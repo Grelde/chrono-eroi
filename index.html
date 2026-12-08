@@ -64,7 +64,7 @@ div.port,canvas.port{flex:0 0 auto;background:linear-gradient(#cfe8ff,#f3e6c8);b
 <div id="app"></div>
 <div id="ov"><div class="box" id="box"></div></div>
 <script>
-const VERSION="0.13.0";
+const VERSION="0.14.0";
 // (contenuti: vedi content.js)
 const CLOZE=[
  [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`],"r"],
@@ -417,6 +417,300 @@ const XS=[
  {k:"lamp"}]
 ];
 XS.forEach((x,i)=>{GAIO[i].xs=x});
+// ===== Preistoria · Paleontologa Elena: «Fossili e dinosauri» (lezioni 1-5) =====
+const Q=(q,ok,bad,ex)=>[q,ok,bad.split("|"),ex];
+const LEG=(s,ex)=>({k:"leg",s,ex,lab:"⚖️ Vero o falso?",h:"Vero o falso?",sm:"Decidi per ogni frase se è vera o falsa.",l1:"✅ Vero",l2:"❌ Falso"});
+const MEM=p=>({k:"mem",p});
+const ELENA=[
+{t:"Che cos'è un fossile",d:1,nOld:6,txt:[
+`Un fossile è ciò che resta di un essere vivente di moltissimo tempo fa, conservato nelle rocce. Di solito non si conserva il corpo intero: si pietrificano le parti dure, come ossa, denti e conchiglie. Gli scienziati che studiano i fossili si chiamano paleontologi.`,
+`Perché si formi un fossile, l'animale deve essere coperto in fretta da fango, sabbia o cenere, prima che altri animali lo mangino e che si decomponga. Nel corso di tempi lunghissimi, anche milioni di anni, i minerali dell'acqua penetrano nelle ossa e le trasformano in pietra. Per questo i fossili si trovano soprattutto nelle rocce sedimentarie, formate da strati di sabbia e fango.`,
+`Non tutti i fossili sono ossa. Anche le impronte lasciate nel fango, come le orme, le uova e le piante possono diventare fossili. In casi rari un insetto resta intrappolato nell'ambra, la resina degli alberi diventata dura nel tempo, e si conserva quasi intatto. Di solito si chiama fossile un resto più antico di circa diecimila anni: l'osso di un animale morto l'anno scorso non lo è.`],
+f:[
+Q(`Che cos'è un fossile?`,`Ciò che resta di un essere vivente di moltissimo tempo fa`,`Un animale vissuto la settimana scorsa|Un tipo di roccia vulcanica|Un attrezzo dei cavernicoli`,`Un fossile è ciò che resta di un essere vivente di moltissimo tempo fa.`),
+Q(`Come si chiamano gli scienziati che studiano i fossili?`,`Paleontologi`,`Astronomi|Geografi|Musicisti`,`Gli scienziati che studiano i fossili si chiamano paleontologi.`),
+Q(`Quali parti di un animale si fossilizzano più facilmente?`,`Le parti dure, come ossa e denti`,`I muscoli|La pelle e il pelo|Il sangue`,`Le parti dure, come ossa, denti e conchiglie, si conservano meglio.`),
+Q(`Che cosa deve accadere subito dopo la morte perché si formi un fossile?`,`L'animale viene coperto in fretta da fango o sabbia`,`Viene mangiato dagli altri animali|Resta al sole per anni|Viene bruciato dal fuoco`,`L'animale deve essere coperto in fretta da fango, sabbia o cenere.`),
+Q(`In quali rocce si trovano soprattutto i fossili?`,`Rocce sedimentarie`,`Rocce vulcaniche|Cristalli di quarzo|Rocce lunari`,`I fossili si trovano soprattutto nelle rocce sedimentarie.`),
+Q(`Che cos'è l'ambra?`,`La resina degli alberi diventata dura`,`Un osso trasformato in oro|Una pietra vulcanica|Un guscio di conchiglia`,`L'ambra è la resina degli alberi diventata dura nel tempo.`),
+Q(`Quale di questi è un fossile?`,`Un'orma conservata nella roccia`,`Un osso di gatto morto l'anno scorso|Una moneta antica|Un vaso di vetro`,`Un'orma conservata nella roccia è un fossile; un osso recente no.`),
+Q(`Quanto tempo serve perché i minerali trasformino un osso in pietra?`,`Tempi lunghissimi, anche milioni di anni`,`Una notte|Pochi giorni|Un mese`,`Servono tempi lunghissimi, anche milioni di anni.`),
+Q(`Che cosa può restare intrappolato nell'ambra?`,`Un insetto`,`Un elefante intero|Un albero|Una balena`,`Nell'ambra può restare intrappolato un insetto, conservato quasi intatto.`),
+Q(`Oltre alle ossa, quali altri resti possono diventare fossili?`,`Impronte, uova e piante`,`Solo i metalli|Solo i vestiti|Nessuno: solo le ossa`,`Anche impronte, uova e piante possono fossilizzarsi.`),
+Q(`Perché i fossili si trovano più facilmente nelle rocce sedimentarie?`,`Perché gli animali venivano sepolti da strati di sabbia e fango`,`Perché sono più dure del granito|Perché si formano nel fuoco|Perché le crea l'uomo`,`Gli strati di sabbia e fango seppellivano gli animali e li conservavano.`),
+Q(`Quanti anni deve avere, di solito, un resto per essere chiamato fossile?`,`Più di circa diecimila anni`,`Più di un anno|Più di dieci anni|Più di cento anni`,`Di solito si chiama fossile un resto più antico di circa diecimila anni.`)],
+mid:{t:"Un tuffo nel fango",txt:[`Immagina un grande rettile che muore sulla riva di un fiume, tanto tempo fa. Una piena lo ricopre di fango. Anno dopo anno nuovi strati di sabbia si accumulano sopra di lui e il loro peso li trasforma lentamente in roccia.`,`Salta ora in avanti di milioni di anni: il fiume è sparito, le rocce si sono sollevate e la pioggia le consuma. Un giorno un paleontologo vede spuntare un osso dalla parete. Quasi nessun animale diventa fossile: è una questione di fortuna, ed è per questo che ogni scoperta è preziosa.`]},
+cur:[`La parola «fossile» viene dal latino «fossilis», che significa «estratto scavando».`,`Più di 2.500 anni fa il filosofo greco Senofane notò conchiglie fossili sui monti e capì che un tempo lì c'era il mare.`,`Secondo un'ipotesi, i crani fossili di elefanti nani trovati in Sicilia furono scambiati nell'antichità per quelli dei Ciclopi: il grande foro del naso sembrava un occhio!`,`Tra i fossili più comuni ci sono quelli di animali marini, perché il fondo del mare si riempie continuamente di sedimenti.`],
+ord:{items:[`L'animale muore`,`Viene ricoperto da fango e sabbia`,`I minerali trasformano le ossa in pietra`,`Un paleontologo scopre il fossile`],ex:`Questo è il percorso di un fossile, dalla morte alla scoperta.`},
+sc:{q:`Sei un piccolo animale appena morto in un lago. Che cosa aumenta le tue possibilità di diventare un fossile?`,ok:`Essere coperto in fretta dal fango`,bad:[`Restare sulla riva al sole`,`Essere mangiato dagli altri animali`,`Essere trascinato via dal vento`],ex:`Se il corpo viene coperto in fretta dal fango si conserva e può fossilizzarsi.`},
+xs:[LEG([[`Le impronte conservate nella roccia sono fossili.`,"S"],[`Un osso di un animale morto ieri è un fossile.`,"L"],[`I fossili si trovano soprattutto nelle rocce sedimentarie.`,"S"]],`Anche le impronte sono fossili. Un osso recente non lo è, e i fossili stanno soprattutto nelle rocce sedimentarie.`),
+ {k:"ind",c:[`Sono resina di un albero.`,`Sono diventata dura nel tempo.`,`Dentro di me può essere rimasto intrappolato un insetto.`],ok:`L'ambra`,bad:[`Il granito`,`Il corallo`,`La selce`],ex:`Era l'ambra, la resina degli alberi diventata dura.`},
+ MEM([[`Paleontologo`,`Studia i fossili`],[`Ambra`,`Resina diventata dura, con insetti`],[`Orma`,`Impronta fossile nel fango`],[`Roccia sedimentaria`,`Strati di sabbia e fango`],[`Conchiglia`,`Parte dura che si conserva bene`]])],
+oq:{obj:"ambra",f:[`Che cosa può restare intrappolato dentro l'ambra?`,`Un insetto`,[`Un elefante`,`Una balena`,`Un albero intero`],`L'ambra può conservare quasi intatto un insetto.`]}},
+
+{t:"Il tempo profondo",d:1,nOld:6,txt:[
+`La Terra è molto, molto vecchia: ha circa 4,5 miliardi di anni. Per misurare un tempo così lungo si usano i «milioni di anni». Un milione è mille volte mille: se un anno durasse un secondo, un milione di anni durerebbe più di undici giorni.`,
+`Gli scienziati dividono la storia della Terra in grandi capitoli, le ere geologiche. Il Paleozoico, «vita antica», è l'era dei trilobiti e dei primi pesci e finisce 252 milioni di anni fa. Poi viene il Mesozoico, «vita di mezzo», che dura fino a 66 milioni di anni fa: è l'era dei dinosauri. Infine il Cenozoico, «vita recente», che dura ancora oggi: è l'era dei mammiferi.`,
+`Il Mesozoico si divide in tre periodi, dal più antico al più recente: Triassico, Giurassico e Cretaceo. I primi dinosauri compaiono nel Triassico, circa 230 milioni di anni fa. Il Cretaceo finisce 66 milioni di anni fa. La nostra specie, Homo sapiens, compare invece circa 300.000 anni fa: un istante, se confrontato con la storia dei dinosauri!`],
+f:[
+Q(`Quanti anni ha circa la Terra?`,`4,5 miliardi di anni`,`4,5 milioni di anni|4.500 anni|66 milioni di anni`,`La Terra ha circa 4,5 miliardi di anni.`),
+Q(`Se un anno durasse un secondo, quanto durerebbe un milione di anni?`,`Più di undici giorni`,`Circa un minuto|Circa un'ora|Circa dieci anni`,`Un milione di secondi sono più di undici giorni.`),
+Q(`Come si chiamano i grandi capitoli della storia della Terra?`,`Ere geologiche`,`Dinastie|Secoli|Stagioni`,`Le ere geologiche sono i grandi capitoli della storia della Terra.`),
+Q(`Qual è l'era dei dinosauri?`,`Mesozoico`,`Paleozoico|Cenozoico|Neolitico`,`I dinosauri vissero nel Mesozoico.`),
+Q(`Che cosa significa «Paleozoico»?`,`Vita antica`,`Vita recente|Vita di mezzo|Vita marina`,`Paleozoico significa «vita antica».`),
+Q(`Che cosa significa «Cenozoico»?`,`Vita recente`,`Vita antica|Vita di mezzo|Era dei ghiacci`,`Cenozoico significa «vita recente».`),
+Q(`Quali sono i tre periodi del Mesozoico, dal più antico?`,`Triassico, Giurassico, Cretaceo`,`Cretaceo, Giurassico, Triassico|Giurassico, Triassico, Cretaceo|Triassico, Cretaceo, Giurassico`,`Dal più antico: Triassico, Giurassico, Cretaceo.`),
+Q(`Quando finì il Mesozoico?`,`66 milioni di anni fa`,`252 milioni di anni fa|300.000 anni fa|4,5 miliardi di anni fa`,`Il Mesozoico finì 66 milioni di anni fa.`),
+Q(`In quale periodo comparvero i primi dinosauri?`,`Nel Triassico`,`Nel Cretaceo|Nel Cenozoico|Nell'era glaciale`,`I primi dinosauri compaiono nel Triassico, circa 230 milioni di anni fa.`),
+Q(`In quale era viviamo oggi?`,`Cenozoico`,`Mesozoico|Paleozoico|Triassico`,`Oggi viviamo nel Cenozoico, l'era dei mammiferi.`),
+Q(`Quali animali sono tipici del Paleozoico?`,`Trilobiti e primi pesci`,`Dinosauri giganti|Mammut|Tirannosauri`,`Il Paleozoico è l'era dei trilobiti e dei primi pesci.`),
+Q(`Quando comparve Homo sapiens?`,`Circa 300.000 anni fa`,`Circa 66 milioni di anni fa|Circa 230 milioni di anni fa|Circa 4,5 miliardi di anni fa`,`Homo sapiens compare circa 300.000 anni fa.`)],
+mid:{t:"Una scala per misurare l'infinito",txt:[`Prova a immaginare la storia della Terra lunga quanto le tue braccia aperte, da una mano all'altra. I dinosauri occuperebbero solo una parte del braccio verso la fine, e tutta la storia della nostra specie starebbe in una frazione piccolissima.`,`Per questo i paleontologi parlano di «tempo profondo»: non è facile da immaginare nemmeno per loro, ma i fossili e le rocce ci permettono di orientarci, come i cartelli su una strada lunghissima.`]},
+cur:[`Se la storia della Terra durasse 24 ore, i dinosauri apparirebbero verso le 22:45 e scomparirebbero verso le 23:40. Homo sapiens arriverebbe pochi secondi prima di mezzanotte!`,`«Giurassico» viene dal Giura, una catena di montagne tra Francia e Svizzera dove quelle rocce furono studiate per la prima volta.`,`«Cretaceo» viene dal latino «creta», cioè gesso: in quel periodo si formarono grandi strati di rocce bianche.`,`«Triassico» viene da «tre»: in Germania le rocce di quel periodo si presentavano in tre strati.`],
+ord:{items:[`Paleozoico: l'era dei trilobiti`,`Triassico: compaiono i primi dinosauri`,`Cretaceo: finisce l'era dei dinosauri`,`Cenozoico: l'era dei mammiferi`],ex:`Dal più antico al più recente: Paleozoico, Triassico, Cretaceo, Cenozoico.`},
+sc:{q:`Un amico dice: «I dinosauri e gli uomini sono vissuti insieme!» Che cosa rispondi?`,ok:`No: i dinosauri sono scomparsi 66 milioni di anni fa, molto prima di noi`,bad:[`Sì, i cavernicoli cacciavano i tirannosauri`,`Sì, ma solo in Africa`,`Non si può sapere`],ex:`I dinosauri scomparvero 66 milioni di anni fa; Homo sapiens compare circa 300.000 anni fa.`},
+xs:[LEG([[`La Terra ha circa 4,5 miliardi di anni.`,"S"],[`I dinosauri sono vissuti nel Cenozoico.`,"L"],[`Oggi viviamo nel Cenozoico.`,"S"]],`I dinosauri vissero nel Mesozoico; oggi siamo nel Cenozoico.`),
+ {k:"ind",c:[`Sono un periodo del Mesozoico.`,`Sono l'ultimo dei tre periodi.`,`Sono finito 66 milioni di anni fa.`],ok:`Il Cretaceo`,bad:[`Il Triassico`,`Il Giurassico`,`Il Paleozoico`],ex:`Era il Cretaceo, l'ultimo periodo del Mesozoico.`},
+ MEM([[`Paleozoico`,`Vita antica`],[`Mesozoico`,`Era dei dinosauri`],[`Cenozoico`,`Vita recente`],[`Triassico`,`Compaiono i primi dinosauri`],[`Homo sapiens`,`Compare circa 300.000 anni fa`]])],
+oq:{obj:"ere",f:[`Quale era viene chiamata «vita di mezzo»?`,`Mesozoico`,[`Paleozoico`,`Cenozoico`,`Triassico`],`Mesozoico significa «vita di mezzo».`]}},
+
+{t:"I dinosauri: chi erano",d:1,nOld:6,txt:[
+`«Dinosauro» significa «lucertola terribile»: il nome fu inventato nel 1842 dall'inglese Richard Owen. In realtà i dinosauri non erano lucertole. Erano rettili che vivevano sulla terraferma e tenevano le zampe sotto il corpo, dritte come colonne, e non ai lati come le lucertole.`,
+`Non tutti i grandi rettili preistorici erano dinosauri. Gli pterosauri, come lo Pteranodon, volavano; gli ittiosauri e i plesiosauri nuotavano nei mari. Erano parenti dei dinosauri, ma non erano dinosauri. Nemmeno il Dimetrodonte, con la grande vela sul dorso, lo era: visse prima dei dinosauri.`,
+`Ma i dinosauri non sono scomparsi del tutto: gli uccelli sono i loro discendenti! Un gruppo di dinosauri con le piume diede origine agli uccelli, quindi ogni passerotto, in un certo senso, è un dinosauro. Secondo la forma delle anche, i dinosauri si dividono in due grandi gruppi: i saurischi, con le anche «da lucertola», e gli ornitischi, con le anche «da uccello».`],
+f:[
+Q(`Che cosa significa «dinosauro»?`,`Lucertola terribile`,`Drago di fuoco|Serpente gigante|Rettile volante`,`«Dinosauro» significa «lucertola terribile».`),
+Q(`Chi inventò il nome «dinosauro»?`,`Richard Owen`,`Charles Darwin|Mary Anning|Walter Alvarez`,`Il nome fu inventato nel 1842 da Richard Owen.`),
+Q(`In che anno fu inventato il nome «dinosauro»?`,`1842`,`1492|1942|1742`,`Il nome «dinosauro» fu inventato nel 1842.`),
+Q(`Come tenevano le zampe i dinosauri?`,`Sotto il corpo, dritte come colonne`,`Ai lati, come le lucertole|Come ali|Non avevano zampe`,`Tenevano le zampe sotto il corpo, dritte come colonne.`),
+Q(`Lo Pteranodon era un dinosauro?`,`No, era uno pterosauro che volava`,`Sì, il più grande|Sì, ma nuotava|No, era un mammifero`,`Lo Pteranodon era uno pterosauro, un parente dei dinosauri che volava.`),
+Q(`Quali animali nuotavano nei mari del Mesozoico?`,`Ittiosauri e plesiosauri`,`Pterosauri|Tirannosauri|Mammut`,`Nei mari nuotavano gli ittiosauri e i plesiosauri.`),
+Q(`Perché il Dimetrodonte non era un dinosauro?`,`Perché visse prima dei dinosauri`,`Perché era troppo piccolo|Perché volava|Perché era un pesce`,`Il Dimetrodonte non era un dinosauro: visse prima dei dinosauri.`),
+Q(`Chi sono i discendenti dei dinosauri?`,`Gli uccelli`,`Le lucertole|I serpenti|Gli elefanti`,`Gli uccelli sono i discendenti dei dinosauri.`),
+Q(`Quale caratteristica avevano alcuni dinosauri e hanno oggi gli uccelli?`,`Le piume`,`Le branchie|Il pelo|Le ali di pipistrello`,`Alcuni dinosauri avevano le piume, come gli uccelli.`),
+Q(`Che cosa distingue i dinosauri dalle lucertole?`,`Le zampe dritte sotto il corpo`,`Il colore della pelle|Il numero degli occhi|Vivevano sott'acqua`,`I dinosauri tenevano le zampe dritte sotto il corpo, non ai lati.`),
+Q(`Ogni passerotto, in un certo senso, è...`,`Un dinosauro`,`Un mammifero preistorico|Uno pterosauro|Un ittiosauro`,`Gli uccelli discendono dai dinosauri: un passerotto è un dinosauro.`),
+Q(`In quanti grandi gruppi si dividono i dinosauri, secondo la forma delle anche?`,`Due`,`Uno|Cinque|Dieci`,`I dinosauri si dividono in due gruppi: saurischi e ornitischi.`)],
+mid:{t:"Il pollo e il tirannosauro",txt:[`Un ricercatore, esaminando le proteine conservate in un osso di tirannosauro, scoprì che assomigliavano più a quelle del pollo che a quelle di una lucertola. Una conferma, dal laboratorio, della parentela tra dinosauri e uccelli!`,`Quando guardi un gabbiano su una spiaggia o un piccione in piazza, stai guardando uno degli ultimi rappresentanti di una famiglia nata più di 200 milioni di anni fa. Il resto della famiglia, purtroppo, è scomparso: nella prossima lezione ne conosceremo uno dei più famosi.`]},
+cur:[`Il nome «dinosauro» fu dato quando si conoscevano solo tre specie: oggi ne conosciamo molte centinaia.`,`Lo Pteranodon non aveva denti: aveva un lungo becco.`,`Il Dimetrodonte, anche se sembra un rettile, è più vicino a noi mammiferi che alle lucertole!`,`Alcuni dinosauri piumati, come il Microraptor, avevano ali anche sulle zampe posteriori e planavano tra gli alberi.`],
+ord:{items:[`Alcuni dinosauri hanno le piume`,`Le piume si trasformano e compaiono le ali`,`Compaiono i primi uccelli`,`Oggi gli uccelli volano nei nostri giardini`],ex:`Dai dinosauri piumati sono nati gli uccelli di oggi.`},
+sc:{q:`Trovi il fossile di un rettile con ali di pelle e zampe che non stanno sotto il corpo. Che cos'era?`,ok:`Uno pterosauro, parente dei dinosauri`,bad:[`Un dinosauro piumato`,`Un mammifero`,`Un ittiosauro`],ex:`Gli pterosauri volavano con ali di pelle, ma non erano dinosauri.`},
+xs:[{k:"odd",q:`Quale di queste frasi NON descrive i dinosauri?`,ok:`Tenevano le zampe ai lati, come le lucertole`,bad:[`Tenevano le zampe sotto il corpo`,`Gli uccelli sono i loro discendenti`,`Alcuni avevano le piume`],ex:`I dinosauri tenevano le zampe sotto il corpo, non ai lati.`},
+ LEG([[`I dinosauri erano lucertole giganti.`,"L"],[`Lo Pteranodon era uno pterosauro.`,"S"],[`Gli uccelli discendono dai dinosauri.`,"S"]],`I dinosauri non erano lucertole; lo Pteranodon era uno pterosauro e gli uccelli discendono dai dinosauri.`),
+ MEM([[`Richard Owen`,`Inventò il nome «dinosauro»`],[`Pteranodon`,`Rettile volante, non dinosauro`],[`Plesiosauro`,`Rettile marino, non dinosauro`],[`Dimetrodonte`,`Vela sul dorso, visse prima dei dinosauri`],[`Uccelli`,`Discendenti dei dinosauri`]])],
+oq:{obj:"orma",f:[`Come tenevano le zampe i dinosauri, e quindi come sono le loro orme?`,`Sotto il corpo, dritte come colonne`,[`Ai lati, come le lucertole`,`Come ali`,`Non avevano zampe`],`I dinosauri tenevano le zampe sotto il corpo.`]}},
+
+{t:"T. rex e i carnivori",d:2,nOld:6,txt:[
+`Il Tyrannosaurus rex, «re dei lucertoloni tiranni», fu uno dei più grandi carnivori terrestri di sempre. Era lungo circa 12 metri, alto circa 4 metri all'anca e pesava intorno alle 8 tonnellate. Visse alla fine del Cretaceo, tra 68 e 66 milioni di anni fa, in Nord America.`,
+`Aveva una testa enorme con denti lunghi fino a 30 centimetri, radice compresa, e un morso potentissimo, capace di spezzare le ossa. Le sue braccia, invece, erano piccolissime, lunghe circa un metro. Camminava su due zampe, sostenuto dalle potenti zampe posteriori. «Sue», uno scheletro quasi completo scoperto nel 1990 nel South Dakota, è uno dei più famosi: oggi è esposto in un museo di Chicago.`,
+`I carnivori che camminavano su due zampe, come il T. rex, si chiamano teropodi. Il Velociraptor, a differenza di quello dei film, era grande come un tacchino: lungo circa due metri e coperto di piume. Visse in Asia, in Mongolia. Lo Spinosaurus, invece, viveva vicino ai fiumi in Africa e catturava i pesci con il suo muso lungo e i denti conici.`],
+f:[
+Q(`Che cosa significa «Tyrannosaurus rex»?`,`Re dei lucertoloni tiranni`,`Piccolo cacciatore|Lucertola con le corna|Drago con la vela`,`«Tyrannosaurus rex» significa «re dei lucertoloni tiranni».`),
+Q(`Quanto era lungo il T. rex?`,`Circa 12 metri`,`Circa 2 metri|Circa 40 metri|Circa 1 metro`,`Il T. rex era lungo circa 12 metri.`),
+Q(`Quanto pesava circa il T. rex?`,`Circa 8 tonnellate`,`Circa 80 chili|Circa 100 tonnellate|Circa 30 chili`,`Il T. rex pesava intorno alle 8 tonnellate.`),
+Q(`Quando visse il T. rex?`,`Alla fine del Cretaceo`,`Nel Triassico|Nel Paleozoico|Nel Cenozoico`,`Il T. rex visse alla fine del Cretaceo.`),
+Q(`Dove visse il T. rex?`,`In Nord America`,`In Italia|In Antartide|In Australia`,`Il T. rex visse in Nord America.`),
+Q(`Quanto erano lunghi i denti più grandi del T. rex, radice compresa?`,`Fino a 30 centimetri`,`Circa 1 centimetro|Circa 2 metri|Circa 3 millimetri`,`I denti del T. rex arrivavano a 30 centimetri, radice compresa.`),
+Q(`Com'erano le braccia del T. rex?`,`Piccolissime`,`Lunghissime|Trasformate in ali|Non ne aveva`,`Le braccia del T. rex erano piccolissime, lunghe circa un metro.`),
+Q(`Come camminava il T. rex?`,`Su due zampe`,`Su quattro zampe|Strisciando|Saltando come un canguro`,`Il T. rex camminava su due zampe.`),
+Q(`Come si chiama lo scheletro quasi completo di T. rex scoperto nel 1990?`,`Sue`,`Lucy|Ciro|Rex`,`Lo scheletro scoperto nel 1990 si chiama Sue.`),
+Q(`Come si chiamano i carnivori che camminavano su due zampe come il T. rex?`,`Teropodi`,`Sauropodi|Ornitopodi|Pterosauri`,`I carnivori su due zampe si chiamano teropodi.`),
+Q(`Quanto era grande il vero Velociraptor?`,`Come un tacchino`,`Come un elefante|Come una balena|Come un autobus`,`Il vero Velociraptor era grande come un tacchino ed era piumato.`),
+Q(`Di che cosa si nutriva lo Spinosaurus?`,`Di pesci`,`Solo di foglie|Solo di erba|Di insetti`,`Lo Spinosaurus catturava i pesci vicino ai fiumi.`)],
+mid:{t:"Cacciatore o spazzino?",txt:[`Per anni gli scienziati hanno discusso: il T. rex era un cacciatore o uno spazzino che si nutriva di animali già morti? Oggi pensano che facesse entrambe le cose, come molti predatori di oggi, per esempio i leoni.`,`Una prova? Alcune ossa di erbivori mostrano segni di morsi che poi sono guariti: significa che la preda era sopravvissuta all'attacco. Quindi il T. rex cacciava davvero!`]},
+cur:[`Un giovane T. rex cresceva in fretta: durante l'adolescenza poteva aumentare di circa 2 chili al giorno.`,`Sue prende il nome da Sue Hendrickson, la paleontologa che la scoprì. Nel 1997 fu venduta all'asta per circa 8 milioni di dollari.`,`Il Velociraptor aveva sulle zampe posteriori un grande artiglio a forma di falce.`,`Il T. rex aveva un olfatto finissimo: il suo cervello dedicava molto spazio ai profumi.`],
+ord:{items:[`Il T. rex muore e viene coperto di sedimenti`,`Passano milioni di anni e le ossa diventano pietra`,`Nel 1990 Sue Hendrickson scopre un osso`,`Lo scheletro di Sue arriva in un museo`],ex:`Così Sue è arrivata fino a noi.`},
+sc:{q:`Un amico dice che il T. rex usava le braccia per afferrare le prede. Che cosa rispondi?`,ok:`Erano troppo piccole: la sua arma era il morso`,bad:[`Sì, erano lunghissime`,`Aveva quattro braccia`,`Le usava per volare`],ex:`Le braccia erano piccolissime; il T. rex cacciava con il potente morso.`},
+xs:[{k:"ind",c:[`Sono lungo 12 metri e peso 8 tonnellate.`,`Ho braccia piccolissime.`,`Vivevo in Nord America, alla fine del Cretaceo.`],ok:`Il Tyrannosaurus rex`,bad:[`Il Velociraptor`,`Lo Spinosaurus`,`Il Dimetrodonte`],ex:`Era il Tyrannosaurus rex.`},
+ LEG([[`Il Velociraptor era grande come un elefante.`,"L"],[`Il T. rex viveva in Nord America.`,"S"],[`Lo Spinosaurus mangiava pesci.`,"S"]],`Il Velociraptor era piccolo come un tacchino; T. rex e Spinosaurus sono corretti.`),
+ MEM([[`T. rex`,`Morso potente e braccia piccole`],[`Velociraptor`,`Piumato, grande come un tacchino`],[`Spinosaurus`,`Mangiatore di pesci in Africa`],[`Sue`,`Scheletro scoperto nel 1990`],[`Teropodi`,`Carnivori su due zampe`]])],
+oq:{obj:"tirex",f:[`Quanto era lungo, circa, un T. rex adulto?`,`12 metri`,[`2 metri`,`40 metri`,`1 metro`],`Un T. rex era lungo circa 12 metri.`]}},
+
+{t:"Erbivori giganti, corazze e corna",d:2,nOld:6,txt:[
+`I sauropodi erano i giganti dal collo lungo: camminavano su quattro zampe e mangiavano soltanto piante. Il Diplodocus era lungo circa 25 metri; l'Argentinosaurus, trovato in Argentina, superava i 30 metri ed è tra i più grandi animali terrestri mai scoperti. Mangiavano foglie di conifere, felci e cicadee: i prati d'erba, come li conosciamo, non esistevano ancora.`,
+`Altri erbivori si difendevano in modi diversi. Lo Stegosaurus, del Giurassico, aveva grandi placche sul dorso e spine sulla coda. L'Ankylosaurus, del Cretaceo, era coperto da una corazza ossea e portava sulla coda una mazza. Il Triceratopo, «faccia a tre corna», aveva tre corna e un collare osseo che proteggeva il collo.`,
+`Gli adrosauri erano chiamati «dinosauri dal becco d'anatra» per il muso piatto e vivevano spesso in branchi. Attenzione ai tempi: lo Stegosaurus visse circa 150 milioni di anni fa, il T. rex circa 68 milioni di anni fa. Tra loro passano più di 80 milioni di anni: il T. rex è più vicino a noi, nel tempo, che allo Stegosaurus!`],
+f:[
+Q(`Come si chiamano gli erbivori giganti dal collo lungo?`,`Sauropodi`,`Teropodi|Ceratopsi|Pterosauri`,`I giganti dal collo lungo si chiamano sauropodi.`),
+Q(`Quanto era lungo il Diplodocus?`,`Circa 25 metri`,`Circa 2 metri|Circa 5 metri|Circa 100 metri`,`Il Diplodocus era lungo circa 25 metri.`),
+Q(`Dove fu trovato l'Argentinosaurus?`,`In Argentina`,`In Italia|In Cina|In Egitto`,`L'Argentinosaurus fu trovato in Argentina.`),
+Q(`Di che cosa si nutrivano i sauropodi?`,`Foglie di conifere, felci e cicadee`,`Erba dei prati|Carne|Pesci`,`I sauropodi mangiavano foglie di conifere, felci e cicadee.`),
+Q(`Perché i sauropodi non brucavano prati?`,`I prati d'erba non esistevano ancora`,`Era troppo dura|Preferivano la carne|Non avevano denti`,`I prati d'erba, come li conosciamo, non esistevano ancora.`),
+Q(`Che cosa aveva lo Stegosaurus sul dorso?`,`Grandi placche`,`Una vela|Tre corna|Un guscio come una tartaruga`,`Lo Stegosaurus aveva grandi placche sul dorso.`),
+Q(`Che cosa portava l'Ankylosaurus sulla coda?`,`Una mazza ossea`,`Una vela|Delle piume|Delle ali`,`L'Ankylosaurus aveva sulla coda una mazza ossea.`),
+Q(`Quante corna aveva il Triceratopo?`,`Tre`,`Una|Due|Sette`,`Il Triceratopo aveva tre corna.`),
+Q(`Che cosa proteggeva il collo del Triceratopo?`,`Un collare osseo`,`Una pelliccia|Una criniera|Una vela`,`Il collo era protetto da un collare osseo.`),
+Q(`Come si chiamano i dinosauri con il muso a becco d'anatra?`,`Adrosauri`,`Sauropodi|Teropodi|Pterosauri`,`I dinosauri dal becco d'anatra si chiamano adrosauri.`),
+Q(`Come vivevano spesso gli adrosauri?`,`In branchi`,`Sempre da soli|Sott'acqua|In grotta`,`Gli adrosauri vivevano spesso in branchi.`),
+Q(`Chi visse prima, lo Stegosaurus o il T. rex?`,`Lo Stegosaurus, più di 80 milioni di anni prima`,`Il T. rex|Vissero nello stesso periodo|Non si può sapere`,`Lo Stegosaurus visse più di 80 milioni di anni prima del T. rex.`)],
+mid:{t:"Un pasto da giganti",txt:[`Per sostenere un corpo grande come quello di un sauropode, ci voleva moltissimo cibo: ogni giorno un grande erbivoro doveva mangiare centinaia di chili di piante! Con il loro lungo collo, potevano raggiungere i rami più alti restando quasi fermi, risparmiando energie.`,`Ma erano anche prede: per questo gli erbivori hanno inventato tante difese. Corazze, corna, spine, placche, mazze... e il numero. Un branco numeroso è più difficile da attaccare di un animale solitario.`]},
+cur:[`Il collo di alcuni sauropodi, come il Mamenchisaurus, era lungo più di 10 metri.`,`Il nome «Stegosaurus» significa «lucertola con il tetto».`,`Si pensa che le spine sulla coda dello Stegosaurus servissero da arma: su un osso di un predatore si trova un foro compatibile con una di esse.`,`Il Triceratopo era uno degli ultimi dinosauri: visse fino alla fine del Cretaceo.`],
+ord:{items:[`Velociraptor (circa 2 metri)`,`T. rex (circa 12 metri)`,`Diplodocus (circa 25 metri)`,`Argentinosaurus (oltre 30 metri)`],ex:`Dal più piccolo al più grande: Velociraptor, T. rex, Diplodocus, Argentinosaurus.`},
+sc:{q:`Sei un Triceratopo e un T. rex ti attacca. Come ti difendi?`,ok:`Abbassi la testa e usi le corna e il collare osseo`,bad:[`Voli via`,`Ti nascondi sott'acqua`,`Scavi un nido`],ex:`Il Triceratopo si difendeva con le sue tre corna e il collare osseo.`},
+xs:[{k:"odd",q:`Quale di questi NON era un erbivoro?`,ok:`Il T. rex`,bad:[`Il Diplodocus`,`Lo Stegosaurus`,`Il Triceratopo`],ex:`Il T. rex era un carnivoro.`},
+ {k:"img",big:`🦕`,q:`Questo animale dal collo lungo mangiava solo piante. A quale gruppo appartiene?`,ok:`Sauropodi`,bad:[`Teropodi`,`Adrosauri`,`Pterosauri`],ex:`I giganti dal collo lungo sono i sauropodi.`},
+ MEM([[`Sauropodi`,`Giganti dal collo lungo`],[`Stegosaurus`,`Placche sul dorso`],[`Ankylosaurus`,`Corazza e mazza sulla coda`],[`Triceratopo`,`Tre corna e collare osseo`],[`Adrosauri`,`Muso a becco d'anatra`]])]}
+];
+// ===== Preistoria · Paleontologa Elena (lezioni 6-10) =====
+ELENA.push(
+{t:"Uova, nidi e piume",d:2,nOld:6,txt:[
+`Tutti i dinosauri nascevano da uova, con un guscio duro come quello degli uccelli. Le dimensioni cambiavano molto: alcune uova erano lunghe fino a mezzo metro. Le deponevano in nidi, scavati nel terreno o costruiti con fango e vegetazione.`,
+`Nel 1978, in Montana (Stati Uniti), furono trovati nidi con dentro i piccoli di un dinosauro chiamato Maiasaura, «buona madre lucertola»: la prova che alcuni dinosauri accudivano i cuccioli. Un altro dinosauro, l'Oviraptor, «ladro d'uova», fu trovato sopra un nido di uova: pensarono che le stesse rubando, ma in realtà le stava covando. Il nome è un errore rimasto fino a oggi!`,
+`E le piume? Nel 1996, in Cina, fu scoperto il Sinosauropteryx, il primo dinosauro con le piume. Le piume servivano a scaldarsi e a farsi belli, non a volare. L'Archaeopteryx, trovato in Germania nel 1861 e vissuto circa 150 milioni di anni fa, aveva ali con piume, ma anche denti e una lunga coda: un anello tra i dinosauri e gli uccelli.`],
+f:[
+Q(`Come nascevano i dinosauri?`,`Da uova`,`Vivi dalla pancia della mamma|Da un bozzolo|Da semi`,`Tutti i dinosauri nascevano da uova.`),
+Q(`Dove deponevano le uova i dinosauri?`,`In nidi`,`Solo sugli alberi|In mezzo al mare|Nei vulcani`,`I dinosauri deponevano le uova in nidi.`),
+Q(`Quanto potevano essere lunghe le uova più grandi?`,`Fino a mezzo metro`,`Pochi millimetri|Due metri|Dieci centimetri`,`Alcune uova erano lunghe fino a mezzo metro.`),
+Q(`Che cosa significa «Maiasaura»?`,`Buona madre lucertola`,`Ladro d'uova|Lucertola terribile|Re dei lucertoloni`,`«Maiasaura» significa «buona madre lucertola».`),
+Q(`In quale paese furono trovati, nel 1978, i nidi di Maiasaura?`,`Negli Stati Uniti`,`In Italia|In Cina|In Marocco`,`I nidi di Maiasaura furono trovati nel Montana, negli Stati Uniti.`),
+Q(`Che cosa dimostrano i nidi di Maiasaura con i piccoli?`,`Che alcuni dinosauri accudivano i cuccioli`,`Che vivevano sott'acqua|Che volavano|Che erano tutti carnivori`,`I nidi con i piccoli provano che alcuni dinosauri accudivano i cuccioli.`),
+Q(`Che cosa significa «Oviraptor»?`,`Ladro d'uova`,`Buona madre|Cacciatore di pesci|Re dei lucertoloni`,`«Oviraptor» significa «ladro d'uova».`),
+Q(`Che cosa faceva davvero l'Oviraptor sopra il nido?`,`Covava le sue uova`,`Le rubava|Le rompeva|Le mangiava`,`L'Oviraptor stava covando le uova: il nome è un errore.`),
+Q(`In quale paese fu scoperto il Sinosauropteryx?`,`In Cina`,`In Egitto|In Brasile|In Groenlandia`,`Il Sinosauropteryx fu scoperto in Cina.`),
+Q(`In che anno fu scoperto il primo dinosauro con le piume?`,`1996`,`1796|1896|2016`,`Il Sinosauropteryx fu scoperto nel 1996.`),
+Q(`A che cosa servivano le piume dei primi dinosauri?`,`A scaldarsi e a farsi belli`,`A volare in alto|A nuotare|A scavare`,`Le piume servivano a scaldarsi e a farsi belli, non a volare.`),
+Q(`Che cos'è l'Archaeopteryx?`,`Un animale con ali, denti e coda lunga: un anello tra dinosauri e uccelli`,`Un pesce gigante|Un mammifero volante|Un pterosauro senza ali`,`L'Archaeopteryx aveva ali con piume, denti e una lunga coda: un anello tra dinosauri e uccelli.`)],
+mid:{t:"Un nido di tanti milioni di anni fa",txt:[`Immagina un piccolo di Maiasaura appena uscito dal guscio. Nei nidi fossili i piccoli hanno i denti già consumati dall'uso: significa che mangiavano mentre erano ancora nel nido, e quindi che gli adulti portavano loro il cibo.`,`Sembra una scena da animali di oggi: gli uccelli fanno proprio così. Il nido, le uova, le cure ai piccoli: sono comportamenti che gli uccelli hanno ereditato dai loro antenati dinosauri.`]},
+cur:[`L'uovo più grande tra gli animali di oggi, quello dello struzzo, pesa circa un chilo e mezzo: alcune uova di dinosauro erano molto più grandi.`,`Alcune uova di dinosauro erano di colore blu-verde, come quelle di certi uccelli di oggi.`,`L'Archaeopteryx fu scoperto solo due anni dopo la pubblicazione dell'«Origine delle specie» di Darwin.`,`Anche coccodrilli e tartarughe depongono le uova: in questo assomigliano ai dinosauri.`],
+ord:{items:[`L'adulto costruisce il nido`,`Depone le uova`,`I piccoli escono dal guscio`,`L'adulto porta il cibo ai cuccioli`],ex:`Così, secondo i fossili, si prendeva cura dei piccoli la Maiasaura.`},
+sc:{q:`Trovi uno scheletro sopra un nido di uova e leggi «Oviraptor, ladro d'uova». Che cosa pensi, oggi?`,ok:`Forse non le rubava: le stava covando`,bad:[`Rubava sicuramente le uova`,`Non era un dinosauro`,`Era un uccello moderno`],ex:`L'Oviraptor stava covando le sue uova: il nome è un errore.`},
+xs:[LEG([[`Tutti i dinosauri nascevano da uova.`,"S"],[`L'Oviraptor rubava le uova degli altri.`,"L"],[`Le piume servivano ai primi dinosauri solo per volare.`,"L"]],`I dinosauri nascevano da uova; l'Oviraptor le covava e le prime piume servivano a scaldarsi.`),
+ {k:"ind",c:[`Vivevo in Montana, in un nido pieno di piccoli.`,`Il mio nome significa «buona madre lucertola».`,`Accudivo i miei cuccioli.`],ok:`La Maiasaura`,bad:[`L'Oviraptor`,`Lo Stegosaurus`,`L'Archaeopteryx`],ex:`Era la Maiasaura, la «buona madre lucertola».`},
+ MEM([[`Maiasaura`,`Buona madre lucertola`],[`Oviraptor`,`«Ladro d'uova» per errore`],[`Sinosauropteryx`,`Primo dinosauro piumato, in Cina`],[`Archaeopteryx`,`Ali, denti e coda lunga`],[`Piume`,`Per scaldarsi e farsi belli`]])],
+oq:{obj:"uovo",f:[`Quale dinosauro, il cui nome significa «buona madre lucertola», accudiva i piccoli?`,`Maiasaura`,[`Oviraptor`,`Stegosaurus`,`Spinosaurus`],`La Maiasaura accudiva i cuccioli nel nido.`]}},
+
+{t:"Il mondo dei dinosauri e l'Italia",d:2,nOld:6,txt:[
+`Quando comparvero i primi dinosauri, i continenti erano uniti in un'unica grande massa di terre, la Pangea, circondata dall'oceano. Nel Mesozoico la Pangea si spezzò lentamente: i continenti si allontanavano di pochi centimetri all'anno, quanto crescono le unghie. Il clima era in generale caldo e ai poli non c'erano i ghiacci.`,
+`Dove oggi c'è l'Italia c'era un mare caldo e poco profondo, la Tetide, con isole e lagune. Sul fondale si accumulavano gusci e fanghi, che diventarono roccia e, sollevandosi, formarono le Alpi e gli Appennini. Per questo in Italia si trovano soprattutto fossili marini e pochi dinosauri: c'era soprattutto mare.`,
+`Eppure qualche dinosauro c'è. A Pietraroja, vicino a Benevento, fu trovato nel 1980 un cucciolo di dinosauro carnivoro, lo Scipionyx, soprannominato «Ciro»: è eccezionale perché si sono conservati persino gli organi interni, come l'intestino e il fegato. Ai Lavini di Marco, vicino a Rovereto, in Trentino, si vedono oltre duecento orme di dinosauri, lasciate circa 200 milioni di anni fa su un'antica spiaggia.`],
+f:[
+Q(`Come si chiamava il supercontinente dei primi dinosauri?`,`Pangea`,`Atlantide|Eurasia|Tetide`,`I continenti erano uniti nella Pangea.`),
+Q(`Che cosa accadde alla Pangea nel Mesozoico?`,`Si spezzò lentamente`,`Rimase sempre intera|Sprofondò in un giorno|Si sciolse nei ghiacci`,`La Pangea si spezzò lentamente.`),
+Q(`Quanto si muovono i continenti ogni anno?`,`Pochi centimetri, come crescono le unghie`,`Un metro al giorno|Dieci chilometri|Per niente`,`I continenti si spostano di pochi centimetri all'anno.`),
+Q(`Com'era in generale il clima dei dinosauri?`,`Caldo, senza ghiacci ai poli`,`Gelido|Sempre secco|Come quello dell'Artico`,`Il clima era caldo e ai poli non c'erano ghiacci.`),
+Q(`Come si chiamava il mare dove oggi c'è l'Italia?`,`Tetide`,`Mar Rosso|Oceano Atlantico|Mar Nero`,`Dove oggi c'è l'Italia c'era la Tetide, un mare caldo e poco profondo.`),
+Q(`Perché in Italia si trovano pochi dinosauri?`,`Perché c'era soprattutto mare`,`Perché le Alpi li bloccavano|Perché sono stati tutti portati via|Perché l'Italia non esisteva`,`In Italia si trovano pochi dinosauri perché c'era soprattutto mare.`),
+Q(`Quale soprannome ha lo Scipionyx trovato a Pietraroja?`,`Ciro`,`Sue|Lucy|Rex`,`Lo Scipionyx si chiama Ciro.`),
+Q(`Che cosa rende speciale Ciro?`,`Si sono conservati organi interni, come l'intestino e il fegato`,`È il più grande dinosauro d'Europa|È un tirannosauro|Ha le ali`,`In Ciro si sono conservati persino gli organi interni.`),
+Q(`Vicino a quale città si trova Pietraroja, dove fu trovato Ciro?`,`Benevento`,`Venezia|Torino|Bolzano`,`Pietraroja si trova vicino a Benevento.`),
+Q(`Che cosa si trova ai Lavini di Marco?`,`Oltre duecento orme di dinosauri`,`Uno scheletro di T. rex|Una mummia|Un nido di struzzo`,`Ai Lavini di Marco si vedono oltre duecento orme di dinosauri.`),
+Q(`Vicino a quale città trentina si trovano i Lavini di Marco?`,`Rovereto`,`Bolzano|Verona|Cortina`,`I Lavini di Marco sono vicino a Rovereto.`),
+Q(`Quanti anni hanno circa le orme dei Lavini di Marco?`,`Circa 200 milioni di anni`,`Circa 2.000 anni|Circa 300.000 anni|Circa 4 miliardi di anni`,`Le orme dei Lavini di Marco risalgono a circa 200 milioni di anni fa.`)],
+mid:{t:"Un viaggio in treno nel tempo",txt:[`Immagina di salire su un treno che parte da dove oggi sorge Roma, duecento milioni di anni fa. Dal finestrino non vedresti né Alpi né Appennini: solo un mare caldo, con piccole isole e lagune dove l'acqua è bassa e trasparente.`,`Sulle isole potrebbe passare un dinosauro, e le sue orme resterebbero nel fango di una laguna. Poi sabbia e fango le coprirebbero, e le conserverebbero per milioni di anni, fino a diventare un fossile che qualcuno, oggi, può camminarci accanto.`]},
+cur:[`Le Dolomiti sono antiche scogliere di corallo del mare della Tetide, sollevate e trasformate in montagne!`,`Il Mediterraneo è un resto della Tetide.`,`Il nome «Scipionyx samniticus» significa «artiglio di Scipione dei Sanniti»: i Sanniti erano l'antico popolo della zona di Benevento.`,`Sulle Alpi si trovano ancora fossili di animali marini: un tempo lì c'era il mare.`],
+ord:{items:[`Un mare caldo e poco profondo, la Tetide, copre la zona`,`Sul fondale si accumulano gusci e fanghi`,`Le rocce si sollevano`,`Nascono le Alpi e gli Appennini`],ex:`Dal fondo della Tetide sono nate le nostre montagne.`},
+sc:{q:`Vuoi cercare fossili di dinosauro in Italia. Dove ha più senso scavare?`,ok:`In rocce formate in lagune vicino alla costa, come a Pietraroja`,bad:[`Nei ghiacci di un ghiacciaio`,`Nella lava di un vulcano di oggi`,`In una cantina qualsiasi`],ex:`I dinosauri vivevano su isole e coste: Ciro fu trovato in rocce di una laguna.`},
+xs:[{k:"odd",q:`Quale di questi NON è un luogo di fossili di dinosauri in Italia?`,ok:`Il Colosseo`,bad:[`Pietraroja`,`I Lavini di Marco`,`Il Carso triestino`],ex:`Il Colosseo è un monumento romano, non un sito di fossili.`},
+ LEG([[`L'Italia, al tempo dei dinosauri, era coperta in gran parte da un mare caldo.`,"S"],[`I continenti oggi sono fermi.`,"L"],[`La Pangea era un unico grande continente.`,"S"]],`La Pangea era un unico continente e l'Italia era in gran parte mare; i continenti si muovono ancora.`),
+ MEM([[`Pangea`,`Unico grande continente`],[`Tetide`,`Mare caldo dove oggi c'è l'Italia`],[`Ciro`,`Cucciolo con gli organi conservati`],[`Lavini di Marco`,`Orme vicino a Rovereto`],[`Pietraroja`,`Il paese di Ciro`]])]},
+
+{t:"L'asteroide e la grande estinzione",d:3,nOld:6,txt:[
+`Circa 66 milioni di anni fa un asteroide largo circa 10 chilometri cadde nell'attuale Messico, a Chicxulub, nella penisola dello Yucatán. Il cratere è largo circa 180 chilometri. L'impatto provocò incendi, enormi onde e una nube di polvere e fuliggine che oscurò il cielo per anni. Senza luce le piante non riuscivano a fare la fotosintesi, cioè a produrre il loro cibo con la luce, e le catene alimentari crollarono.`,
+`Come lo sappiamo? Negli anni Settanta il geologo Walter Alvarez, studiando le rocce vicino a Gubbio, in Umbria, trovò un sottile strato di argilla ricco di iridio, un metallo raro sulla crosta terrestre ma frequente negli asteroidi. Nel 1980, insieme al padre, il fisico Luis Alvarez, propose che quello strato fosse la polvere dell'asteroide. Lo stesso strato si trova in molte parti del mondo, sempre della stessa età.`,
+`Il cratere fu individuato solo più tardi, sotto lo Yucatán. Scomparvero circa tre quarti delle specie: i dinosauri non uccelli, gli pterosauri, i plesiosauri e le ammoniti. Sopravvissero gli uccelli, i piccoli mammiferi, i coccodrilli e le tartarughe: animali piccoli, capaci di nascondersi, di scavare tane e di mangiare semi o insetti anche quando il cibo scarseggiava.`],
+f:[
+Q(`Quanti anni fa cadde l'asteroide?`,`66 milioni di anni fa`,`66 mila anni fa|6 milioni di anni fa|660 milioni di anni fa`,`L'asteroide cadde 66 milioni di anni fa.`),
+Q(`Quanto era largo circa l'asteroide?`,`Circa 10 chilometri`,`Circa 10 metri|Circa 100 metri|Circa 1.000 chilometri`,`L'asteroide era largo circa 10 chilometri.`),
+Q(`Dove cadde l'asteroide?`,`Nell'attuale Messico, a Chicxulub`,`Nel Mar Mediterraneo|In Antartide|In Egitto`,`L'asteroide cadde a Chicxulub, nell'attuale Messico.`),
+Q(`Quanto è largo circa il cratere?`,`Circa 180 chilometri`,`Circa 18 metri|Circa 1,8 chilometri|Circa 1.800 chilometri`,`Il cratere è largo circa 180 chilometri.`),
+Q(`Che cosa oscurò il cielo per anni?`,`Polvere e fuliggine nell'atmosfera`,`Una gigantesca eclissi|Le ali degli pterosauri|La neve`,`Polvere e fuliggine oscurarono il cielo per anni.`),
+Q(`Perché le piante soffrirono dopo l'impatto?`,`Mancava la luce per la fotosintesi`,`C'era troppo sole|Mancava il vento|Si riempirono di insetti`,`Senza luce le piante non riuscivano a fare la fotosintesi.`),
+Q(`Chi trovò lo strato ricco di iridio?`,`Walter Alvarez`,`Richard Owen|Sue Hendrickson|Giovanni Todesco`,`Lo strato fu trovato dal geologo Walter Alvarez.`),
+Q(`In quale città italiana fu trovato lo strato con l'iridio?`,`Gubbio`,`Pisa|Bari|Trento`,`Lo strato fu trovato vicino a Gubbio, in Umbria.`),
+Q(`Che cos'è l'iridio?`,`Un metallo raro sulla Terra ma frequente negli asteroidi`,`Un gas|Un tipo di fossile|Una pianta`,`L'iridio è un metallo raro sulla crosta terrestre ma frequente negli asteroidi.`),
+Q(`Quanta parte delle specie scomparve?`,`Circa tre quarti`,`Circa un decimo|Nessuna|Tutte`,`Scomparvero circa tre quarti delle specie.`),
+Q(`Quale di questi gruppi sopravvisse?`,`Gli uccelli e i piccoli mammiferi`,`Gli pterosauri|Le ammoniti|Il T. rex e il Triceratopo`,`Sopravvissero gli uccelli, i piccoli mammiferi, i coccodrilli e le tartarughe.`),
+Q(`Perché i piccoli animali sopravvissero più facilmente?`,`Potevano nascondersi e mangiare semi o insetti`,`Erano più forti|Non avevano bisogno di cibo|Vivevano sulla Luna`,`I piccoli animali potevano nascondersi, scavare tane e mangiare semi o insetti.`)],
+mid:{t:"Un giorno di 66 milioni di anni fa",txt:[`Immagina un giorno qualunque di quel mondo: un Triceratopo bruca felci, un T. rex dorme all'ombra di una conifera. Nel cielo compare una luce più forte del Sole: è l'asteroide, che attraversa l'atmosfera in pochi secondi.`,`Quello che segue non dura un solo giorno: dura anni. Ma è anche l'inizio di una nuova storia, perché dai piccoli sopravvissuti nasceranno i mammiferi e gli uccelli che conosciamo. Dalla fine di un mondo nasce l'inizio di un altro.`]},
+cur:[`L'energia dell'impatto fu pari a molti miliardi di bombe atomiche come quella di Hiroshima.`,`Il cratere è in gran parte coperto dal mare e da rocce più recenti: fu individuato grazie a misure geofisiche fatte durante ricerche di petrolio.`,`Gli uccelli sono dinosauri sopravvissuti: puoi vederli ogni giorno!`,`Lo strato di iridio si trova nella Gola del Bottaccione, vicino a Gubbio, ed è visitabile.`],
+ord:{items:[`L'asteroide colpisce la Terra`,`Polvere e fuliggine oscurano il cielo`,`Le piante non riescono a fare la fotosintesi`,`Gli erbivori, e poi i carnivori, restano senza cibo`],ex:`Una catena di conseguenze: dall'impatto alla fame degli animali.`},
+sc:{q:`Trovi in una roccia uno strato sottile e ricchissimo di iridio. Che cosa può significare?`,ok:`Che lì è caduta la polvere di un grande asteroide`,bad:[`Che c'era un vulcano spento`,`Che c'è una miniera d'oro`,`Che il mare era più profondo`],ex:`L'iridio è frequente negli asteroidi: uno strato ricco di iridio può essere la loro polvere.`},
+xs:[LEG([[`Un grande asteroide cadde sulla Terra 66 milioni di anni fa.`,"S"],[`I dinosauri e gli uomini furono spazzati via insieme.`,"L"],[`Gli uccelli sopravvissero all'estinzione.`,"S"]],`L'asteroide cadde 66 milioni di anni fa; gli uomini non c'erano ancora e gli uccelli sopravvissero.`),
+ {k:"who",q:`Con mio padre Luis proposi che lo strato di iridio venisse da un asteroide.`,ok:`Walter Alvarez`,bad:[`Richard Owen`,`Mary Anning`,`Sue Hendrickson`],ex:`Lo disse Walter Alvarez insieme a suo padre.`},
+ MEM([[`Alvarez`,`Trovò lo strato di iridio a Gubbio`],[`Chicxulub`,`Il cratere dell'impatto`],[`Iridio`,`Metallo frequente negli asteroidi`],[`Sopravvissuti`,`Uccelli e piccoli mammiferi`],[`Fotosintesi`,`Impossibile con il cielo oscurato`]])],
+oq:{obj:"iridio",f:[`Quale metallo, raro sulla crosta terrestre ma frequente negli asteroidi, fu trovato a Gubbio?`,`Iridio`,[`Oro`,`Ferro`,`Rame`],`A Gubbio fu trovato uno strato ricco di iridio.`]}},
+
+{t:"Prima e dopo: i mammiferi",d:3,nOld:6,txt:[
+`Prima dei dinosauri, 252 milioni di anni fa, avvenne la più grave estinzione di tutte, la «Grande Moria»: scomparve circa il 90% delle specie marine, compresi gli ultimi trilobiti. La causa fu una serie di eruzioni vulcaniche enormi in Siberia, che cambiarono il clima e i mari. Poi la vita ripartì e comparvero i dinosauri.`,
+`I primi mammiferi compaiono già nel Triassico, circa 220 milioni di anni fa, ai tempi dei primi dinosauri. Erano piccoli come topi, uscivano di notte e mangiavano insetti. Per circa 150 milioni di anni restarono piccoli. Dopo l'estinzione dei dinosauri si diversificarono: comparvero i primi cavalli, come l'Eohippus, grande come un cane, e i primi antenati delle balene.`,
+`Nel Cenozoico arrivò la megafauna, cioè i grandi mammiferi: il mammut lanoso, coperto di pelo e con grandi zanne, e lo Smilodon, la «tigre dai denti a sciabola», con enormi canini superiori. A partire da circa 2,6 milioni di anni fa iniziò un periodo di grandi glaciazioni. Quando i ghiacci si ritirarono, circa 11.700 anni fa, molti grandi mammiferi si estinsero, forse per il clima e per la caccia degli uomini.`],
+f:[
+Q(`Come si chiama la più grave estinzione di massa?`,`La Grande Moria`,`Il Grande Gelo|La Grande Piena|L'Eruzione di Pompei`,`La più grave estinzione fu la Grande Moria.`),
+Q(`Quando avvenne la Grande Moria?`,`252 milioni di anni fa`,`66 milioni di anni fa|10.000 anni fa|4,5 miliardi di anni fa`,`La Grande Moria avvenne 252 milioni di anni fa.`),
+Q(`Quante specie marine scomparvero nella Grande Moria?`,`Circa il 90%`,`Circa il 5%|Circa il 25%|Nessuna`,`Scomparve circa il 90% delle specie marine.`),
+Q(`Che cosa provocò la Grande Moria?`,`Enormi eruzioni vulcaniche in Siberia`,`Un asteroide caduto a Gubbio|Una glaciazione|L'arrivo dell'uomo`,`La causa fu una serie di enormi eruzioni vulcaniche in Siberia.`),
+Q(`Quale animale marino scomparve nella Grande Moria?`,`I trilobiti`,`Le balene|I delfini|I coccodrilli`,`Con la Grande Moria scomparvero gli ultimi trilobiti.`),
+Q(`Quando comparvero i primi mammiferi?`,`Nel Triassico, ai tempi dei primi dinosauri`,`Dopo l'asteroide|Circa 50.000 anni fa|Nel Paleozoico`,`I primi mammiferi comparvero nel Triassico, circa 220 milioni di anni fa.`),
+Q(`Com'erano i primi mammiferi?`,`Piccoli come topi, attivi di notte`,`Giganteschi|Volanti|Enormi carnivori`,`I primi mammiferi erano piccoli come topi e uscivano di notte.`),
+Q(`Per quanto tempo i mammiferi restarono piccoli?`,`Circa 150 milioni di anni`,`Un anno|Mille anni|Pochi milioni di anni`,`Per circa 150 milioni di anni i mammiferi restarono piccoli.`),
+Q(`Che cosa accadde ai mammiferi dopo l'estinzione dei dinosauri?`,`Si diversificarono: comparvero cavalli e balene`,`Si estinsero|Restarono sempre topi|Diventarono rettili`,`Dopo l'estinzione dei dinosauri i mammiferi si diversificarono.`),
+Q(`Quanto era grande l'Eohippus, uno dei primi cavalli?`,`Come un cane`,`Come un elefante|Come un topo|Come una giraffa`,`L'Eohippus era grande come un cane.`),
+Q(`Quale animale della megafauna era coperto di pelo e aveva grandi zanne?`,`Il mammut lanoso`,`Il Triceratopo|Il T. rex|Lo Pteranodon`,`Il mammut lanoso aveva pelo e grandi zanne.`),
+Q(`Che cosa aveva di speciale lo Smilodon?`,`Enormi canini superiori a forma di sciabola`,`Una vela sul dorso|Tre corna|Le piume`,`Lo Smilodon aveva enormi canini superiori a forma di sciabola.`)],
+mid:{t:"Il pianeta riparte",txt:[`Dopo ogni grande estinzione la vita non sparisce: ricomincia. Con meno concorrenti, i sopravvissuti trovano spazio, cibo, nuove case. Per questo dopo la Grande Moria arrivarono i dinosauri, e dopo l'asteroide i mammiferi.`,`È una storia che si ripete: ogni fine lascia un'occasione a qualcun altro. E noi, mammiferi, siamo arrivati solo molto tempo dopo: circa 300.000 anni fa, quando i mammut già camminavano nelle steppe fredde.`]},
+cur:[`In Sicilia e a Malta vivevano elefanti nani alti circa un metro.`,`Il mammut lanoso era grande come un elefante indiano di oggi.`,`Le glaciazioni abbassarono il livello del mare: tra alcune isole si poteva camminare a piedi asciutti.`,`Alcuni mammiferi tornarono nel mare: le balene discendono da animali che camminavano sulla terraferma.`],
+xs:[{k:"tl",q:`Metti in ordine dal più antico al più recente. Attenzione: più sono i milioni di anni, più è antico!`,items:[`252 milioni di anni fa – La Grande Moria`,`220 milioni di anni fa – Compaiono i primi mammiferi`,`66 milioni di anni fa – Cade l'asteroide`,`2,6 milioni di anni fa – Iniziano le grandi glaciazioni`],ex:`Con i milioni di anni, il numero più grande è il più antico.`},
+ LEG([[`I primi mammiferi comparvero dopo la fine dei dinosauri.`,"L"],[`La Grande Moria avvenne prima dei dinosauri.`,"S"],[`I mammut lanosi vissero ai tempi dei T. rex.`,"L"]],`I primi mammiferi sono contemporanei dei primi dinosauri; il mammut visse molto dopo i T. rex.`),
+ MEM([[`Grande Moria`,`Scomparve il 90% delle specie marine`],[`Eruzioni siberiane`,`Causa della Grande Moria`],[`Eohippus`,`Primo cavallo, grande come un cane`],[`Smilodon`,`Denti a sciabola`],[`Megafauna`,`Grandi mammiferi delle glaciazioni`]])],
+sc:{q:`Sei un piccolo mammifero 66 milioni di anni fa. Che cosa ti aiuta a sopravvivere?`,ok:`Scavare una tana e mangiare semi e insetti`,bad:[`Sfidare un T. rex`,`Volare sopra i vulcani`,`Mangiare solo erba`],ex:`I piccoli animali che scavavano tane e mangiavano semi e insetti sopravvissero più facilmente.`}},
+
+{t:"Come lavora un paleontologo",d:3,nOld:6,txt:[
+`Scavare un fossile è un lavoro lento e paziente. Si individua un osso che affiora dalla roccia, poi si scava con picconi e martelli e, vicino all'osso, con pennelli e piccoli punteruoli. Prima di spostare qualcosa, si disegna la mappa dello scavo e si fotografa ogni osso nella posizione in cui si trova.`,
+`Per trasportare un osso fragile si fa la «giacca di gesso»: l'osso viene avvolto in bende e gesso, come un braccio rotto, così non si rompe durante il viaggio. In laboratorio i preparatori lo liberano dalla roccia con strumenti sottili. Poi i paleontologi lo studiano, lo confrontano con altri animali e, a volte, ricostruiscono lo scheletro per un museo.`,
+`Per conoscere l'età di un fossile, di solito si datano le rocce vulcaniche vicine, con il metodo degli isotopi radioattivi. Il carbonio-14, invece, funziona solo fino a circa 50.000 anni fa: non serve per i dinosauri. Tra i grandi paleontologi c'è Mary Anning, nata a Lyme Regis, in Inghilterra: a 12 anni, con il fratello, trovò lo scheletro di un ittiosauro. Era una donna di famiglia povera e non poté studiare all'università, ma oggi è ricordata come una grande paleontologa.`],
+f:[
+Q(`Che cosa si fa prima di spostare un osso?`,`Si disegna la mappa e si fotografa`,`Si porta via subito|Si lava con l'acqua|Si spezza in due`,`Prima di spostare un osso si disegna la mappa dello scavo e si fotografa.`),
+Q(`Con quali strumenti si scava vicino all'osso?`,`Con pennelli e piccoli punteruoli`,`Con ruspe|Con martelli pneumatici|Con la dinamite`,`Vicino all'osso si usano pennelli e piccoli punteruoli.`),
+Q(`Che cos'è la «giacca di gesso»?`,`Una protezione di bende e gesso intorno all'osso`,`Un vestito del paleontologo|Un tipo di roccia|Un fossile di pelle`,`La giacca di gesso è una protezione di bende e gesso intorno all'osso.`),
+Q(`A che cosa serve la giacca di gesso?`,`A trasportare ossa fragili senza romperle`,`A datare i fossili|A colorare le ossa|A illuminare lo scavo`,`La giacca di gesso serve a trasportare ossa fragili senza romperle.`),
+Q(`Chi libera l'osso dalla roccia in laboratorio?`,`I preparatori`,`I pescatori|Gli astronomi|Gli architetti`,`In laboratorio sono i preparatori a liberare l'osso dalla roccia.`),
+Q(`Come si datano di solito i fossili di dinosauro?`,`Datando le rocce vulcaniche vicine`,`Contando gli anelli dell'osso|Guardando il colore|Chiedendo al museo`,`Di solito si datano le rocce vulcaniche vicine con gli isotopi radioattivi.`),
+Q(`Fino a quanto tempo fa funziona il carbonio-14?`,`Circa 50.000 anni`,`66 milioni di anni|4,5 miliardi di anni|Circa un secolo`,`Il carbonio-14 funziona solo fino a circa 50.000 anni fa.`),
+Q(`Perché il carbonio-14 non serve per i dinosauri?`,`Perché sono molto più antichi di 50.000 anni`,`Perché erano troppo grandi|Perché non avevano carbonio|Perché sono tutti falsi`,`I dinosauri sono molto più antichi dei 50.000 anni misurabili con il carbonio-14.`),
+Q(`Chi fu Mary Anning?`,`Una cacciatrice di fossili inglese`,`Una regina|Una pittrice|Un'astronoma`,`Mary Anning fu una grande paleontologa inglese.`),
+Q(`Dove viveva Mary Anning?`,`A Lyme Regis`,`A Gubbio|A Pietraroja|A Chicago`,`Mary Anning era nata a Lyme Regis, in Inghilterra.`),
+Q(`Che cosa trovò a 12 anni con il fratello?`,`Lo scheletro di un ittiosauro`,`Un T. rex|Un nido di Maiasaura|Una piramide`,`A 12 anni Mary Anning trovò lo scheletro di un ittiosauro.`),
+Q(`Perché Mary Anning non poté studiare all'università?`,`Era una donna di famiglia povera`,`Era troppo giovane|Non esistevano università|Non voleva`,`Mary Anning era una donna di famiglia povera e non poté studiare all'università.`)],
+mid:{t:"Una giornata sullo scavo",txt:[`Sveglia all'alba: il sole del deserto è già forte. Il gruppo cammina fino alla parete dove ieri è spuntato un osso. Si lavora in ginocchio, con il pennello in mano, millimetro dopo millimetro: un gesto sbagliato potrebbe rovinare un fossile unico.`,`A sera, si sistemano le ossa nelle casse e si scrivono i quaderni di scavo. Può servire un'intera estate per liberare un solo scheletro: ma ogni osso racconta qualcosa di un mondo che nessuno ha mai visto.`]},
+cur:[`Mary Anning scoprì anche il primo scheletro completo di plesiosauro, nel 1823.`,`Chi scopre una nuova specie può proporne il nome: molti nomi ricordano il luogo della scoperta, come Scipionyx samniticus.`,`Nei laboratori, per liberare un osso dalla roccia si usano anche microscopi e minuscoli martelletti ad aria compressa.`,`Per liberare un solo grande scheletro possono servire anni di lavoro.`],
+ord:{items:[`Si trova un osso che affiora dalla roccia`,`Si disegna la mappa e si fotografa lo scavo`,`Si avvolge l'osso nella giacca di gesso`,`In laboratorio i preparatori liberano l'osso`],ex:`Questo è il percorso di un osso, dalla roccia al laboratorio.`},
+sc:{q:`Hai trovato un osso fragile nel deserto, lontano dal laboratorio. Come lo porti via?`,ok:`Lo avvolgi in una giacca di gesso`,bad:[`Lo infili in uno zaino senza proteggerlo`,`Lo rompi in pezzi piccoli`,`Lo lasci lì e te ne vai`],ex:`La giacca di gesso protegge le ossa fragili durante il trasporto.`},
+xs:[{k:"who",q:`Ho trovato il primo scheletro di ittiosauro quando avevo 12 anni.`,ok:`Mary Anning`,bad:[`Walter Alvarez`,`Richard Owen`,`Sue Hendrickson`],ex:`Fu Mary Anning, a Lyme Regis.`},
+ LEG([[`Il carbonio-14 serve a datare i dinosauri.`,"L"],[`I fossili si possono datare con le rocce vulcaniche vicine.`,"S"],[`Un osso si sposta prima di essere fotografato.`,"L"]],`Si datano le rocce vicine, non si usa il carbonio-14 per i dinosauri, e prima si fotografa.`),
+ MEM([[`Giacca di gesso`,`Protegge le ossa fragili`],[`Pennelli`,`Per liberare l'osso con delicatezza`],[`Isotopi radioattivi`,`Per datare le rocce`],[`Mary Anning`,`Grande paleontologa di Lyme Regis`],[`Preparatori`,`Liberano l'osso in laboratorio`]])]}
+);
+// ===== Preistoria: persone, oggetti, layout =====
+const PRE_NPCS=LK=>[
+ {id:"elena",room:"preistoria",gx:6,gy:10,name:"Paleontologa Elena",f:true,sub:"Fossili e dinosauri",lessons:ELENA,look:LK("#e8b88a","#5a3a22","bob","tunic","#f5f5f5","#9ca3af","none")},
+ {id:"bruni",room:"preistoria",gx:10,gy:6,name:"Prof. Bruni",sub:"Le rocce e il tempo",lessons:[],look:LK("#e2b48a","#999","short","tunic","#7a5a3a","#fff8","none")},
+ {id:"noor",room:"preistoria",gx:10,gy:14,name:"Dott.ssa Noor",f:true,sub:"La vita prima dei dinosauri",lessons:[],look:LK("#c68642","#111","long","dress","#14b8a6","#fff8","none")},
+ {id:"paolo",room:"preistoria",gx:14,gy:10,name:"Paolo il ricercatore",sub:"Il lavoro sullo scavo",lessons:[],look:LK("#d9a273","#3a2a1a","short","tunic","#f59e0b","#fff8","none")},
+ {id:"tadesse",room:"preistoria2",gx:6,gy:10,name:"Dott. Tadesse",sub:"Lucy e i primi antenati",lessons:[],look:LK("#8d5524","#111","short","tunic","#f5f5f5","#9ca3af","none")},
+ {id:"amina",room:"preistoria2",gx:10,gy:6,name:"Archeologa Amina",f:true,sub:"Utensili e fuoco",lessons:[],look:LK("#a8693f","#111","long","dress","#c2410c","#fff8","band")},
+ {id:"tok",room:"preistoria2",gx:10,gy:14,name:"Tok, il Neanderthal",sub:"La vita dei Neanderthal",lessons:[],look:LK("#e0b08a","#4a2a1a","long","kilt","#8b5a2b","#6b4a2b","none")},
+ {id:"lia",room:"preistoria2",gx:14,gy:10,name:"Lia, artista rupestre",f:true,sub:"Le pitture nelle grotte",lessons:[],look:LK("#e8b88a","#a0522d","long","dress","#d4a373","#8b5a2b","band")},
+ {id:"sara",room:"preistoria",gx:9,gy:20.2,name:"Guida Sara",f:true,chat:["Benvenuto nella Preistoria! Nella prima sala vedrai fossili e dinosauri, nella seconda i nostri antenati.","Attenzione: i dinosauri e gli uomini non hanno mai vissuto insieme! Li separano più di 60 milioni di anni.","Non ci sono quadri di persone: guarda le pareti, ci sono tabelle, mappe e pitture di caverna."],look:LK("#e8b88a","#6b3a1e","long","dress","#16a34a","#15803d","none")}
+];
+const PRE_OBJS=(OBJ,OBJW)=>[
+ OBJ("ammonite","preistoria","🐚","Ammonite",`Le ammoniti erano molluschi marini con la conchiglia a spirale, parenti dei polpi e dei calamari di oggi. Vissero per circa 340 milioni di anni e si estinsero insieme ai dinosauri, 66 milioni di anni fa. Siccome cambiavano forma con il tempo, i paleontologi le usano per capire l'età delle rocce.`),
+ OBJ("trilobite","preistoria","🪲","Trilobite",`I trilobiti erano animali marini con il corpo diviso in tre parti, parenti lontani di granchi e insetti. Comparvero circa 520 milioni di anni fa e scomparvero circa 252 milioni di anni fa, molto prima dei dinosauri.`),
+ OBJ("uovo","preistoria","🥚","Uovo di dinosauro",`Le uova fossili mostrano che i dinosauri deponevano uova, spesso in nidi. Alcuni, come la Maiasaura, accudivano i piccoli. Dentro un uovo fossile a volte si trovano persino resti dell'embrione.`),
+ OBJ("tirex","preistoria","🦖","Scheletro di T. rex",`Il Tyrannosaurus rex fu uno dei più grandi carnivori terrestri: lungo circa 12 metri, con denti lunghi fino a 30 centimetri. Visse alla fine del Cretaceo in Nord America, tra 68 e 66 milioni di anni fa. Le sue braccia erano piccolissime.`),
+ OBJ("ambra","preistoria","🟠","Ambra con insetto",`L'ambra è resina di alberi diventata dura nel tempo. A volte intrappola insetti, ragni e piume, che si conservano quasi intatti. Le ambre più antiche contengono animali di oltre 100 milioni di anni fa, vissuti ai tempi dei dinosauri.`),
+ OBJ("orma","preistoria","👣","Orma fossile",`Le impronte sono fossili che raccontano come viveva un animale: dalla distanza tra un'orma e l'altra si calcola quanto era grande e quanto velocemente camminava. Un'orma si forma nel fango, poi viene coperta da sedimenti e diventa roccia.`),
+ OBJW("ere","preistoria","R",1,"📊","Tabella delle ere",`Paleozoico, «vita antica»: fino a 252 milioni di anni fa. Mesozoico, «vita di mezzo»: da 252 a 66 milioni di anni fa, l'era dei dinosauri, divisa in Triassico, Giurassico e Cretaceo. Cenozoico, «vita recente»: da 66 milioni di anni fa a oggi.`),
+ OBJW("iridio","preistoria","L",1,"☄️","Lo strato dell'estinzione",`Vicino a Gubbio, in Umbria, tra due strati di roccia c'è una sottile fascia di argilla ricca di iridio, un metallo raro sulla Terra ma frequente negli asteroidi. Segna il momento in cui cadde l'asteroide che portò alla fine dei dinosauri, 66 milioni di anni fa.`),
+ OBJ("lucy","preistoria2","🦴","Lucy",`Lucy è lo scheletro di un'Australopithecus afarensis, trovato nel 1974 in Etiopia, in Africa. Visse circa 3 milioni di anni fa, era alta circa un metro e già camminava su due gambe. Fu chiamata così da una canzone dei Beatles che il gruppo di ricercatori ascoltava durante lo scavo.`),
+ OBJ("neanderthal","preistoria2","💀","Cranio di Neanderthal",`L'uomo di Neanderthal visse in Europa e in Asia occidentale da circa 400.000 a 40.000 anni fa. Era robusto e adatto al freddo. Prende il nome dalla valle di Neander, in Germania, dove nel 1856 furono trovati i suoi primi resti. Molte persone di oggi hanno ancora un po' del suo DNA.`),
+ OBJ("selce","preistoria2","🪨","Utensile di selce",`La selce, scheggiata con un altro sasso, produce bordi molto taglienti. I primi utensili di pietra risalgono a più di 2 milioni di anni fa e servivano a tagliare la carne, raschiare le pelli e lavorare il legno. Questo periodo è chiamato Paleolitico, «età della pietra antica».`),
+ OBJ("fuoco","preistoria2","🔥","Il fuoco",`I nostri antenati impararono a controllare il fuoco più di un milione di anni fa. Serviva a scaldarsi, a cuocere il cibo, a tenere lontane le fiere e a ritrovarsi la sera. Il cibo cotto è più facile da digerire e più sicuro.`),
+ OBJ("zanna","preistoria2","🐘","Zanna di mammut",`Il mammut lanoso viveva in Europa, Asia e Nord America durante le glaciazioni. Il lungo pelo lo proteggeva dal freddo e le zanne potevano superare i tre metri. Fu cacciato dagli uomini preistorici, che costruivano capanne con le sue ossa.`),
+ OBJ("cacciatore","preistoria2","🏹","Il cacciatore del Paleolitico",`I cacciatori-raccoglitori si coprivano con pelli di animali, cucite con aghi d'osso. Cacciavano in gruppo con lance dalla punta di selce, e si ornavano con collane di conchiglie e denti. Non coltivavano i campi: seguivano le prede e raccoglievano frutti e radici.`),
+ OBJW("grotta","preistoria2","R",1,"🎨","Pittura di caverna",`Nelle grotte di Lascaux e Chauvet, in Francia, e di Altamira, in Spagna, i cacciatori del Paleolitico dipinsero bisonti, cavalli e mani, usando ocra e carbone. Forse erano pitture legate a riti di caccia, ma nessuno lo sa con certezza.`),
+ OBJW("migrazioni","preistoria2","L",1,"🗺️","Le grandi migrazioni",`Homo sapiens nacque in Africa circa 300.000 anni fa. Da lì, poco alla volta, gruppi di cacciatori-raccoglitori si spostarono verso l'Asia, l'Europa, l'Australia e le Americhe, camminando per migliaia di anni.`)
+];
+const PRE_KIND={ammonite:["case",1],trilobite:["case",5],uovo:["plinth",3],tirex:["stand",8],ambra:["case",10],orma:["plinth",6],
+ lucy:["stand",1],neanderthal:["case",5],selce:["case",3],fuoco:["plinth",10],zanna:["stand",6],cacciatore:["stand",8]};
 // ================= MUSEO ISOMETRICO: DATI =================
 const LK=(skin,hair,style,outfit,c1,c2,head)=>({skin,hair,style,outfit,c1,c2,head});
 const L_PROF=LK("#e8b88a","#6b3a1e","long","dress","#3b82f6","#1d4ed8","none"),L_LUCA=LK("#f2c7a0","#3a2a1a","short","tunic","#22c55e","#fff8","none"),L_SOFIA=LK("#d9a273","#1a1a1a","long","tunic","#f59e0b","#fff8","none");
@@ -446,6 +740,7 @@ const NPCS=[
  {id:"amosis",room:"egitto2",gx:10,gy:14,name:"Generale Amosis",sub:"Guerre e carri",lessons:[],look:LK("#c68642","#1a1a1a","short","kilt","#f4f1ea","#b8860b","helmet")},
  {id:"ramses",room:"egitto2",gx:10,gy:6,name:"Faraone Ramses",sub:"I faraoni",lessons:[],look:LK("#c68642","#1a1a1a","bald","kilt","#f4f1ea","#d4a017","nemes")}
 ];
+NPCS.push(...PRE_NPCS(LK));
 NPCS.forEach(n=>{n.kind="npc";n.ax=-34;n.hx=n.gx;n.hy=n.gy;n.wr=n.id=="prof"||n.id=="marta"||n.id=="omar"?1.1:2;n.wait=Math.random()*3;n.tx=null;n.mv=false;n.flip=false});
 const OBJ=(id,room,emoji,name,txt)=>({id,room,gx:0,gy:0,emoji,name,txt,kind:"obj",ax:-30,k:"case"});
 const OBJS=[
@@ -473,10 +768,11 @@ const OBJS=[
  OBJ("barca","egitto2","⛵","La barca solare",`Gli Egizi credevano che il dio Sole Ra attraversasse il cielo su una barca. Accanto alla piramide di Cheope fu sepolta una vera barca, per accompagnare il faraone nel suo viaggio.`),
  OBJ("rosetta","egitto2","🪨","La Stele di Rosetta",`Scoperta nel 1799, riporta lo stesso testo in tre scritture: geroglifico, demotico e greco. Grazie a lei Champollion riuscì a decifrare i geroglifici nel 1822.`),
  OBJ("usekh","egitto2","📿","Collana usekh",`L'usekh era un largo collare di perline e metalli preziosi indossato da faraoni e nobili come ornamento e protezione.`),
- OBJ("mappa","hall","🗺️","Mappa del museo",`Il museo ha una sala per ogni epoca. Per ora sono aperte Roma e l'Egitto: Medioevo e Rinascimento apriranno presto. In ogni sala parla con le persone per fare le lezioni e cerca gli oggetti che si illuminano!`)
+ OBJ("mappa","hall","🗺️","Mappa del museo",`Il museo ha una sala per ogni epoca. Per ora sono aperte Preistoria, Egitto e Roma: Medioevo e Rinascimento apriranno presto. In ogni sala parla con le persone per fare le lezioni e cerca gli oggetti che si illuminano!`)
 ];
 
 const OBJW=(id,room,wall,wi,emoji,name,txt)=>{const p=2+3.2*wi;return{id,room,wall,wi,p,emoji,name,txt,kind:"obj",k:"wall",gx:wall=="R"?p:1.3,gy:wall=="R"?1.3:p,ax:0}};
+OBJS.push(...PRE_OBJS(OBJ,OBJW));
 OBJS.push(
  OBJW("colli","roma","R",1,"🗺️","Mappa dei sette colli",`Questa mappa mostra i sette colli di Roma: Palatino, Campidoglio, Quirinale, Viminale, Esquilino, Celio e Aventino. Le prime case sorsero proprio qui, vicino al Tevere.`),
  OBJW("fasci","roma","L",1,"🪓","I fasci littori",`I fasci erano fasci di verghe legate intorno a un'ascia, portati dai littori che accompagnavano i magistrati: simbolo del potere di comandare e di punire. Un console era scortato da dodici littori.`),
@@ -488,7 +784,7 @@ OBJS.push(
  OBJW("djoser","egitto2","L",1,"🔺","La piramide a gradoni",`La più antica piramide, a gradoni, fu costruita per il faraone Djoser dall'architetto Imhotep, a Saqqara, circa quattromilaseicento anni fa.`)
 );
 const DOORS=[
- {id:"h1",room:"hall",wall:"R",p:5.5,name:"① Preistoria (presto)",locked:true,emoji:"🦴"},
+ {id:"d0",room:"hall",wall:"R",p:5.5,name:"① Preistoria",portal:"preistoria",emoji:"🦴"},
  {id:"h2",room:"hall",wall:"R",p:8.5,name:"② Mesopotamia e Fenici (presto)",locked:true,emoji:"🏺"},
  {id:"d2",room:"hall",wall:"R",p:11.5,name:"③ Antico Egitto",portal:"egitto",emoji:"🔺"},
  {id:"h4",room:"hall",wall:"L",p:5.5,name:"④ Grecia e Persia (presto)",locked:true,emoji:"🏺"},
@@ -496,7 +792,8 @@ const DOORS=[
  {id:"h6",room:"hall",wall:"L",p:11.5,name:"⑥ Medioevo e Rinascimento (presto)",locked:true,emoji:"🏰"},
  {id:"d5",room:"ext",wall:"R",p:6,name:"Ingresso del museo",portal:"hall",emoji:"🏛️",needs:"briefed"},
  {id:"d6",room:"roma",wall:"L",p:10,name:"Torna all'atrio",portal:"hall",emoji:"🚪"},
- {id:"d7",room:"egitto",wall:"L",p:10,name:"Torna all'atrio",portal:"hall",emoji:"🚪"}
+ {id:"d7",room:"egitto",wall:"L",p:10,name:"Torna all'atrio",portal:"hall",emoji:"🚪"},
+ {id:"d8",room:"preistoria",wall:"L",p:10,name:"Torna all'atrio",portal:"hall",emoji:"🚪"}
 ];
 DOORS.forEach(d=>{d.kind="door";d.gx=d.wall=="R"?d.p:.8;d.gy=d.wall=="R"?.8:d.p;d.ax=-45});
 const THEMES={
@@ -507,17 +804,20 @@ const THEMES={
  roma_c:{a:"#e2d9c8",b:"#d3c8b2",wr:"#ece0cc",wl:"#e0d2ba",title:"ROMA · CORRIDOIO"},
  egitto_c:{a:"#e5cb94",b:"#d8b878",wr:"#e2c280",wl:"#d3b068",title:"EGITTO · CORRIDOIO"},
  roma2:{a:"#e6d8c8",b:"#d6c6ae",wr:"#ecd5c4",wl:"#dec6b2",title:"ROMA · L'IMPERO"},
+ preistoria:{a:"#b9a58a",b:"#a8937a",wr:"#8f7a62",wl:"#816d57",title:"PREISTORIA · PRIMA DELL'UOMO"},
+ preistoria_c:{a:"#a89478",b:"#9a8669",wr:"#85715a",wl:"#786550",title:"PREISTORIA · CORRIDOIO"},
+ preistoria2:{a:"#b5a07f",b:"#a58f6e",wr:"#8a7357",wl:"#7a654c",title:"PREISTORIA · I PRIMI UOMINI"},
  egitto2:{a:"#e2c487",b:"#d4b06c",wr:"#dcb87a",wl:"#cda660",title:"EGITTO · FARAONI E PIRAMIDI"}
 };
-const BANNER={roma_c:"🚪 Corridoio di Roma",egitto_c:"🚪 Corridoio dell'Egitto",roma:"🏛️ Roma · Le origini",roma2:"🏛️ Roma · L'Impero",egitto:"🔺 Egitto · Scrittura e dei",egitto2:"🔺 Egitto · Faraoni e piramidi",hall:"🏛️ Atrio del museo",ext:"🚌 Piazzale del museo"};
+const BANNER={preistoria_c:"🚪 Corridoio della Preistoria",preistoria:"🦴 Preistoria · Prima dell'uomo",preistoria2:"🔥 Preistoria · I primi uomini",roma_c:"🚪 Corridoio di Roma",egitto_c:"🚪 Corridoio dell'Egitto",roma:"🏛️ Roma · Le origini",roma2:"🏛️ Roma · L'Impero",egitto:"🔺 Egitto · Scrittura e dei",egitto2:"🔺 Egitto · Faraoni e piramidi",hall:"🏛️ Atrio del museo",ext:"🚌 Piazzale del museo"};
 let room="ext";
 const ents=()=>[...DOORS,...NPCS,...OBJS].filter(e=>e.room==room);
 const lesDone=n=>n.lessons.filter((l,i)=>S.les[n.id+i]).length;
 const lesOpen=(n,i)=>i==0||!!S.les[n.id+(i-1)];
 // ================= PROIEZIONE ISOMETRICA =================
-const W=900,H=520,OX=450,OY=150,WH=115;const cam={x:0,y:0};let NX=12,NY=12;const DIMS={ext:[12,12],hall:[14,14],roma:[18,40.4],egitto:[18,40.4]};const OFF=22.4;const REGS={roma:[[18,"roma"],[22.4,"roma_c"],[99,"roma2"]],egitto:[[18,"egitto"],[22.4,"egitto_c"],[99,"egitto2"]]};
+const W=900,H=520,OX=450,OY=150,WH=115;const cam={x:0,y:0};let NX=12,NY=12;const DIMS={ext:[12,12],hall:[14,14],roma:[18,40.4],egitto:[18,40.4],preistoria:[18,40.4]};const OFF=22.4;const REGS={roma:[[18,"roma"],[22.4,"roma_c"],[99,"roma2"]],egitto:[[18,"egitto"],[22.4,"egitto_c"],[99,"egitto2"]],preistoria:[[18,"preistoria"],[22.4,"preistoria_c"],[99,"preistoria2"]]};
 const regKey=(r,gy)=>{const R=REGS[r];return R?R.find(x=>gy<x[0])[1]:r};const bannerOf=o=>BANNER[regKey(o.room,o.gy)];
-const PART={roma:[[0,6.5,18,22.4],[11.5,18,18,22.4]],egitto:[[0,6.5,18,22.4],[11.5,18,18,22.4]]};
+const PART={roma:[[0,6.5,18,22.4],[11.5,18,18,22.4]],egitto:[[0,6.5,18,22.4],[11.5,18,18,22.4]],preistoria:[[0,6.5,18,22.4],[11.5,18,18,22.4]]};
 const fam=()=>room;
 const px=(gx,gy)=>OX+(gx-gy)*32,py=(gx,gy)=>OY+(gx+gy)*16;
 const toGround=(x,y)=>{const a=(x-OX)/32,b=(y-OY)/16;return[(a+b)/2,(b-a)/2]};
@@ -531,11 +831,12 @@ const unlockedDoor=d=>!d.locked&&(!d.needs||S[d.needs]);
 // ================= LAYOUT: DECORI E OGGETTI SELEZIONABILI =================
 const KIND={armatura:["stand",1],anfora:["plinth",3],monete:["case",5],tavoletta:["case",6],lupa:["plinth",8],aquila:["stand",10],
  busto:["plinth",0],pugnale:["case",2],calendario:["case",4],colosseo:["stand",7],alloro:["case",9],acquedotto:["plinth",11],maschera:["case",1],corona:["plinth",3],piramide:["stand",5],barca:["case",6],rosetta:["plinth",8],usekh:["case",10],sarcofago:["plinth",0],papiro:["case",2],scarabeo:["case",4],gatto:["plinth",7],canopi:["case",9],bilancia:["stand",11],mappa:["plinth",0]};
-const POOL={roma2:["🗿","🏟️","⚔️","🌿","📜","🏺","🪙","🛡️","🦅","⚖️","🔱","📅"],egitto2:["👑","🔺","🪲","🏺","🦅","🗿","⚱️","🐍","👁️","📿","🪙","📜"],roma:["🏺","⚱️","🪙","📜","🗿","🛡️","⚔️","🪖","🐺","🦅","🔱","⚖️"],egitto:["⚱️","🏺","🐈‍⬛","🪲","📜","🗿","⚖️","🐍","🦅","👁️","🔺","🪙"],hall:["🗿","🏺","🖼️"],ext:["🌳","🪴"]};
+Object.assign(KIND,PRE_KIND);
+const POOL={preistoria:["🦴","🐚","🪨","🌿","🥚","🦕","🪶","🌋","🍃","🐾","🔶","🌴"],preistoria2:["🦴","🪨","🔥","🏹","🐘","🪶","🎨","🌿","🐾","🦌","🍖","💀"],roma2:["🗿","🏟️","⚔️","🌿","📜","🏺","🪙","🛡️","🦅","⚖️","🔱","📅"],egitto2:["👑","🔺","🪲","🏺","🦅","🗿","⚱️","🐍","👁️","📿","🪙","📜"],roma:["🏺","⚱️","🪙","📜","🗿","🛡️","⚔️","🪖","🐺","🦅","🔱","⚖️"],egitto:["⚱️","🏺","🐈‍⬛","🪲","📜","🗿","⚖️","🐍","🦅","👁️","🔺","🪙"],hall:["🗿","🏺","🖼️"],ext:["🌳","🪴"]};
 const SOLIDS={},DECOR={};
 const slotsFor=()=>{const s=[];[4,8,12,16].forEach(a=>[4,8,12,16].forEach(b=>{if(!(Math.abs(a-10)<3&&Math.abs(b-10)<3))s.push([a,b])}));return s};
 OBJS.forEach(o=>{if(o.k=="wall")return;const[k,i]=KIND[o.id];o.k=k;if(o.room=="hall"){o.gx=7;o.gy=1.6;o.k="stand"}else{const s=slotsFor()[i];o.gx=s[0];o.gy=s[1]}});
-["roma","roma2","egitto","egitto2"].forEach(r=>{const sl=slotsFor(),used=OBJS.filter(o=>o.room==r).map(o=>o.gx+","+o.gy);DECOR[r]=[];
+["roma","roma2","egitto","egitto2","preistoria","preistoria2"].forEach(r=>{const sl=slotsFor(),used=OBJS.filter(o=>o.room==r).map(o=>o.gx+","+o.gy);DECOR[r]=[];
  sl.forEach(([a,b],i)=>{if(used.includes(a+","+b))return;DECOR[r].push({gx:a,gy:b,k:["case","plinth","case","stand"][i%4],emoji:POOL[r][(i*5+3)%POOL[r].length]})});
  [[2,2],[2,17],[17,2],[17,17]].forEach(([a,b],i)=>DECOR[r].push({gx:a,gy:b,k:"plant",emoji:"🪴"}));
  [[6,10],[14,10],[10,6],[10,14]].forEach(([a,b],i)=>{});
@@ -543,15 +844,15 @@ OBJS.forEach(o=>{if(o.k=="wall")return;const[k,i]=KIND[o.id];o.k=k;if(o.room=="h
 });
 DECOR.hall=[{gx:3,gy:7,k:"bench",emoji:""},{gx:11,gy:7,k:"bench",emoji:""},{gx:2,gy:12,k:"plant",emoji:"🪴"},{gx:12,gy:12,k:"plant",emoji:"🪴"},{gx:2,gy:2.5,k:"plant",emoji:"🪴"},{gx:12,gy:2.5,k:"plant",emoji:"🪴"},{gx:4,gy:11,k:"plinth",emoji:"🗿"},{gx:10,gy:11,k:"plinth",emoji:"🗿"}];
 DECOR.ext=[{gx:2,gy:3,k:"plant",emoji:"🌳"},{gx:10,gy:3,k:"plant",emoji:"🌳"},{gx:2,gy:11,k:"plant",emoji:"🌳"},{gx:10,gy:11,k:"plant",emoji:"🌳"},{gx:3,gy:6,k:"bench",emoji:""},{gx:9,gy:6,k:"bench",emoji:""}];
-DECOR.roma_c=[];DECOR.egitto_c=[];
+DECOR.roma_c=[];DECOR.egitto_c=[];DECOR.preistoria_c=[];
 // fusione: le seconde stanze diventano la seconda parte della stessa mappa
-["roma","egitto"].forEach(f=>{
+["roma","egitto","preistoria"].forEach(f=>{
  NPCS.filter(n=>n.room==f+"2").forEach(n=>{n.room=f;n.gy+=OFF;n.hy+=OFF});
  OBJS.filter(o=>o.room==f+"2").forEach(o=>{o.room=f;
   if(o.k=="wall"){if(o.wall=="R"){o.wall="P";o.gy=OFF+1.3}else{o.wi+=7;o.p+=OFF;o.gy=o.p}}else o.gy+=OFF});
  DECOR[f]=DECOR[f].concat(DECOR[f+"2"].map(d=>({...d,gy:d.gy+OFF})));
 });
-["ext","hall","roma","egitto"].forEach(r=>{SOLIDS[r]=[...(DECOR[r]||[]).map(d=>({gx:d.gx,gy:d.gy,r:d.k=="bench"?.9:d.k=="plant"?.5:.62})),...OBJS.filter(o=>o.room==r&&o.k!="wall").map(o=>({gx:o.gx,gy:o.gy,r:.62}))]});
+["ext","hall","roma","egitto","preistoria"].forEach(r=>{SOLIDS[r]=[...(DECOR[r]||[]).map(d=>({gx:d.gx,gy:d.gy,r:d.k=="bench"?.9:d.k=="plant"?.5:.62})),...OBJS.filter(o=>o.room==r&&o.k!="wall").map(o=>({gx:o.gx,gy:o.gy,r:.62}))]});
 const blocked=(gx,gy)=>(SOLIDS[room]||[]).some(s=>Math.hypot(s.gx-gx,s.gy-gy)<s.r)||(PART[room]||[]).some(r=>gx>r[0]-.35&&gx<r[1]+.35&&gy>r[2]-.35&&gy<r[3]+.35);
 // oggetti collegati alle lezioni (domanda che si risolve solo con l'informazione dell'oggetto)
 CESARE[0].fr=["vici","alea"];
@@ -568,9 +869,9 @@ GAIO[8].oq={obj:"aquila",f:[`Come si chiamava il soldato che portava l'aquila de
 GAIO[9].oq={obj:"monete",f:[`Di quale metallo era il denario romano?`,`Argento`,[`Oro`,`Ferro`,`Piombo`],`Il denario era una moneta d'argento.`]};
 
 // sequenze didattiche per sezione: le persone delle stanze successive ripassano le lezioni precedenti
-const SEQ=[["gaio",GAIO],["cesare",CESARE]];
-function prevLessons(n,i){const flat=[];SEQ.forEach(([pid,ls])=>ls.forEach((l,k)=>flat.push({key:pid+k,les:l,who:NPCS.find(x=>x.id==pid).name})));
- const idx=flat.findIndex(x=>x.key==n.id+i);return idx<0?[]:flat.slice(0,idx)}
+const SEQ=[["gaio",GAIO],["cesare",CESARE],["elena",ELENA]];
+function prevLessons(n,i){const flat=[];SEQ.forEach(([pid,ls])=>ls.forEach((l,k)=>flat.push({key:pid+k,les:l,who:NPCS.find(x=>x.id==pid).name,room:NPCS.find(x=>x.id==pid).room})));
+ const idx=flat.findIndex(x=>x.key==n.id+i);return idx<0?[]:flat.slice(0,idx).filter(x=>x.room==flat[idx].room)}
 function person(c,x,y,o,t,mv,s,flip){
  c.save();c.translate(x,y);c.scale((flip?-1:1)*s,s);
  c.fillStyle="#0003";c.beginPath();c.ellipse(0,0,16,5,0,0,7);c.fill();
@@ -852,9 +1153,9 @@ function isoBox(c,gx,gy,w,h,col){
 const P3=(a,b,z)=>[px(a,b),py(a,b)-(z||0)];
 function wallQuad(c,wall,g,hw,z1,z2,fill,stroke){const A=wall=="R"?[g-hw,0]:wall=="P"?[g-hw,OFF]:[0,g-hw],B=wall=="R"?[g+hw,0]:wall=="P"?[g+hw,OFF]:[0,g+hw];poly(c,[P3(A[0],A[1],z1),P3(B[0],B[1],z1),P3(B[0],B[1],z2),P3(A[0],A[1],z2)],fill,stroke)}
 function paintAt(c,wall,g,i,wo,fm,low){
- const PAINT=["#8aa7c7","#c79a6a","#7fae8a","#b46d6d","#a79ac7","#d9c27a"],EM={roma:["🏛️","🏺","🗿","⚔️","🌿","🦅"],egitto:["👁️","🐍","🦅","🪲","🔺","🌊"],hall:["🖼️","🌄","🏰","🎨","📜","🌳"],ext:["","","","","",""]};
+ const PAINT=["#8aa7c7","#c79a6a","#7fae8a","#b46d6d","#a79ac7","#d9c27a"],EM={roma:["🏛️","🏺","🗿","⚔️","🌿","🦅"],egitto:["👁️","🐍","🦅","🪲","🔺","🌊"],preistoria:["🦴","🌋","🌿","🦕","🪨","🔥"],hall:["🖼️","🌄","🏰","🎨","📜","🌳"],ext:["","","","","",""]};
  const z1=low?12:38,z2=low?52:98,hw=low?.42:.95;
- wallQuad(c,wall,g,hw,z1,z2,fm=="egitto"?"#7a5a1f":"#6b4a1f");wallQuad(c,wall,g,hw*.86,z1+4,z2-5,fm=="egitto"?"#e9d9a6":PAINT[i%6]);
+ wallQuad(c,wall,g,hw,z1,z2,fm=="egitto"||fm=="preistoria"?"#7a5a1f":"#6b4a1f");wallQuad(c,wall,g,hw*.86,z1+4,z2-5,fm=="egitto"?"#e9d9a6":fm=="preistoria"?"#d8c7a3":PAINT[i%6]);
  const gx=wall=="L"?0:g,gy=wall=="R"?0:wall=="P"?OFF:g,x=px(gx,gy),y=py(gx,gy);c.fillStyle="#000";c.font=(low?18:24)+"px serif";c.textAlign="center";c.fillText(wo?wo.emoji:EM[fm][i%6],x,y-(low?26:60)+ (low?8:0));c.textAlign="left"}
 function wallDecor(c){
  const th0=THEMES[regKey(room,0)],fm=fam(),isMap=!!REGS[room];
@@ -867,12 +1168,12 @@ function wallDecor(c){
    const wo=OBJS.find(o=>o.room==room&&o.k=="wall"&&o.wall==wall&&o.wi==i),k=wo?0:(i+(wall=="R"?0:2))%3;
    if(wo&&(near==wo||hover==wo))wallQuad(c,wall,g,1.15,32,104,"rgba(255,226,120,.9)");
    if(room=="ext"){wallQuad(c,wall,g,.9,28,88,"#6b5b43");wallQuad(c,wall,g,.78,32,84,"#9bc3e0");continue}
-   if(k==0||fm=="egitto"&&k==1){paintAt(c,wall,g,i,wo,fm,false)}
+   if(k==0||(fm=="egitto"||fm=="preistoria")&&k==1){paintAt(c,wall,g,i,wo,fm,false)}
    else if(k==1){wallQuad(c,wall,g,.55,24,108,["#7b2d8e","#b3282d","#2a6fd6"][i%3]);wallQuad(c,wall,g,.55,24,32,"#d4a017")}
-   else{const x=px(wall=="L"?0:g,wall=="R"?0:g),y=py(wall=="L"?0:g,wall=="R"?0:g);c.fillStyle="#d4a017";c.beginPath();c.arc(x,y-62,17,0,7);c.fill();c.fillStyle="#000";c.font="22px serif";c.textAlign="center";c.fillText(fm=="egitto"?"☀️":"🛡️",x,y-54);c.textAlign="left"}
+   else{const x=px(wall=="L"?0:g,wall=="R"?0:g),y=py(wall=="L"?0:g,wall=="R"?0:g);c.fillStyle="#d4a017";c.beginPath();c.arc(x,y-62,17,0,7);c.fill();c.fillStyle="#000";c.font="22px serif";c.textAlign="center";c.fillText(fm=="egitto"?"☀️":fm=="preistoria"?"🦴":"🛡️",x,y-54);c.textAlign="left"}
   }});
  [[0,0,NX,0],[0,0,0,NY]].forEach(([a,b,a2,b2])=>{poly(c,[P3(a,b,0),P3(a2,b2,0),P3(a2,b2,12),P3(a,b,12)],shade(th0.wr,.8));poly(c,[P3(a,b,WH-8),P3(a2,b2,WH-8),P3(a2,b2,WH),P3(a,b,WH)],shade(th0.wr,.85))});
- const st=fm=="roma"?["#7b2d8e",WH-24,WH-16]:fm=="egitto"?["#2a9d8f",WH-24,WH-14]:null;
+ const st=fm=="roma"?["#7b2d8e",WH-24,WH-16]:fm=="egitto"?["#2a9d8f",WH-24,WH-14]:fm=="preistoria"?["#c2410c",WH-24,WH-14]:null;
  if(st)[[0,0,NX,0],[0,0,0,NY]].forEach(([a,b,a2,b2])=>poly(c,[P3(a,b,st[1]),P3(a2,b2,st[1]),P3(a2,b2,st[2]),P3(a,b,st[2])],st[0]));
 }
 function isoRect(c,x0,x1,y0,y1,h,col){
@@ -880,7 +1181,7 @@ function isoRect(c,x0,x1,y0,y1,h,col){
  poly(c,[P3(x1,y0,0),P3(x1,y1,0),P3(x1,y1,h),P3(x1,y0,h)],shade(col,.66));
  poly(c,[P3(x0,y0,h),P3(x1,y0,h),P3(x1,y1,h),P3(x0,y1,h)],shade(col,1.08))}
 function drawSlab(c,x0,x1,y0,y1,fm){
- const th=THEMES[regKey(room,y1+.5)],h=62;isoRect(c,x0,x1,y0,y1,h,fm=="egitto"?"#d8c08a":"#d9d0c0");
+ const th=THEMES[regKey(room,y1+.5)],h=62;isoRect(c,x0,x1,y0,y1,h,fm=="egitto"?"#d8c08a":fm=="preistoria"?"#a89478":"#d9d0c0");
  const PG=[1.2,2.6,4,5.2,13,14.4,15.8,17];
  PG.forEach((g,i)=>{if(g<x0||g>=x1)return;const wo=OBJS.find(o=>o.room==room&&o.k=="wall"&&o.wall=="P"&&Math.abs(o.p-g)<.05);
   if(wo&&(near==wo||hover==wo))wallQuad(c,"P",g,.6,8,56,"rgba(255,226,120,.95)");paintAt(c,"P",g,i,wo,fm,true)})}
@@ -901,8 +1202,8 @@ function drawRoom(c,t){
  for(let i=0;i<NX;i++)for(let j=0;j<NY;j++){const cx0=px(i+.5,j+.5),cy0=py(i+.5,j+.5);if(cx0<x0||cx0>x1||cy0<y0c||cy0>y1c)continue;
   const key=regKey(room,j+.5),th=THEMES[key];let col=(i+j)%2?th.a:th.b;
   if(room=="hall"&&i>=5&&i<9)col=(i+j)%2?"#8e2b3a":"#842636";if(room=="ext"&&(i>=5&&i<8))col=(i+j)%2?"#d9d3c3":"#cdc6b4";
-  if(key.endsWith("_c")&&i>=6&&i<12)col=key.startsWith("roma")?((i+j)%2?"#8e2b3a":"#842636"):((i+j)%2?"#2a9d8f":"#248a7e");
-  if((key=="roma"||key=="egitto")&&i>=8&&i<10&&j>=8&&j<10)col=key=="roma"?"#7b2d8e":"#2a9d8f";
+  if(key.endsWith("_c")&&i>=6&&i<12)col=key.startsWith("roma")?((i+j)%2?"#8e2b3a":"#842636"):key.startsWith("pre")?((i+j)%2?"#9a4a2a":"#8c4122"):((i+j)%2?"#2a9d8f":"#248a7e");
+  if((key=="roma"||key=="egitto"||key=="preistoria")&&i>=8&&i<10&&j>=8&&j<10)col=key=="roma"?"#7b2d8e":key=="egitto"?"#2a9d8f":"#c2410c";
   poly(c,[[px(i,j),py(i,j)],[px(i+1,j),py(i+1,j)],[px(i+1,j+1),py(i+1,j+1)],[px(i,j+1),py(i,j+1)]],col)}
  const thb=THEMES[regKey(room,NY-.5)];
  poly(c,[P3(0,NY,0),P3(NX,NY,0),P3(NX,NY,-12),P3(0,NY,-12)],shade(thb.b,.6));
@@ -1255,7 +1556,7 @@ function dressGame(o,which){
    if(s.n=="Testa"){L.head=ch[3]==="none"?"none":ch[3];if(L.head=="helmet"){L.c1="#b3282d"}}
    if(s.n=="Corpo"||s.n=="Veste"){L.outfit=ch[3]}});
   if(L.outfit=="lorica"){L.c1="#b3282d";L.c2="#b8c0cc"}if(L.outfit=="kilt"){L.c1="#f4f1ea";L.c2="#d4a017"}if(L.outfit=="toga"){L.c1="#f5f3ee";L.c2="#7b2d8e"}
-  if(which=="faraone"&&pick[0]==null)L.style="bald";return L};
+  if(which=="faraone"&&pick[0]==null)L.style="bald";if(which=="cacciatore"&&L.outfit=="tunic"){L.c1="#8b5a2b";L.c2="#5a3a1c"}return L};
  let checked=false;
  const render=()=>{
   openOv(`${ogHeader("👗 "+D.t)}<div class="center"><canvas id="dp" width="220" height="230" style="background:linear-gradient(#cfe8ff,#f3e6c8);border-radius:14px"></canvas></div>
@@ -1272,18 +1573,44 @@ function dressGame(o,which){
    document.querySelector("#chk").scrollIntoView({block:"center"})};
  };render();
 }
+// ===== Preistoria: domande di sblocco, mini giochi, vestizione =====
+Object.assign(UQ,{
+ ammonite:[`Con quali animali di oggi erano parenti le ammoniti?`,`Polpi e calamari`,[`Granchi e aragoste`,`Pesci`,`Meduse`]],
+ trilobite:[`Quando vissero i trilobiti?`,`Molto prima dei dinosauri`,[`Insieme ai dinosauri`,`Dopo i dinosauri`,`Insieme ai primi uomini`]],
+ uovo:[`Che cosa ci dicono le uova fossili sui dinosauri?`,`Che deponevano uova, spesso in nidi`,[`Che partorivano piccoli vivi`,`Che vivevano sempre in acqua`,`Che non avevano genitori`]],
+ tirex:[`Dove visse il Tyrannosaurus rex?`,`In Nord America`,[`In Italia`,`In Antartide`,`In Australia`]],
+ ambra:[`Che cos'è l'ambra?`,`Resina di albero diventata dura`,[`Un osso pietrificato`,`Una roccia lavica`,`Un guscio di conchiglia`]],
+ orma:[`Che cosa si capisce da una pista di orme fossili?`,`Come camminava l'animale e quanto velocemente`,[`Di che colore era`,`Quanti anni aveva esattamente`,`Che cosa pensava`]],
+ ere:[`In quale era vissero i dinosauri?`,`Mesozoico`,[`Paleozoico`,`Cenozoico`,`Era del bronzo`]],
+ iridio:[`In quale città italiana si trova lo strato con l'iridio?`,`Gubbio`,[`Pisa`,`Bari`,`Trento`]],
+ lucy:[`In quale continente fu trovata Lucy?`,`Africa`,[`Europa`,`Asia`,`America`]],
+ neanderthal:[`Da quale valle prende il nome l'uomo di Neanderthal?`,`La valle di Neander, in Germania`,[`La valle del Nilo`,`La Valle d'Aosta`,`La valle del Rodano`]],
+ selce:[`Perché si usava la selce per gli utensili?`,`Scheggiandola si ottengono bordi taglienti`,[`Perché brillava come l'oro`,`Perché non si rompeva mai`,`Perché era leggerissima`]],
+ fuoco:[`A che cosa serviva il fuoco ai nostri antenati?`,`A scaldarsi, cuocere il cibo e tenere lontane le fiere`,[`A fondere il ferro`,`A scrivere`,`A fare il vetro`]],
+ zanna:[`A che cosa serviva al mammut il lungo pelo?`,`A proteggersi dal freddo`,[`A nuotare meglio`,`A volare`,`A spaventare i T. rex`]],
+ cacciatore:[`Come si vestivano i cacciatori del Paleolitico?`,`Con pelli di animali`,[`Con tessuti di lino`,`Con cotone`,`Con lana lavorata al telaio`]],
+ grotta:[`Che cosa raffigurano più spesso le pitture delle grotte?`,`Animali come bisonti e cavalli`,[`Città e castelli`,`Navi a vela`,`Re e regine`]],
+ migrazioni:[`Quando nacque, circa, la nostra specie, Homo sapiens?`,`Circa 300.000 anni fa`,[`Circa 66 milioni di anni fa`,`Circa 5.000 anni fa`,`Circa 2 miliardi di anni fa`]]
+});
+Object.assign(MG,{ammonite:["puzzle"],trilobite:["puzzle"],uovo:["puzzle"],tirex:["puzzle"],ambra:["puzzle"],orma:["puzzle"],ere:["puzzle"],iridio:["puzzle"],
+ lucy:["puzzle"],neanderthal:["puzzle"],selce:["puzzle"],fuoco:["puzzle"],zanna:["puzzle"],cacciatore:["dress","cacciatore"],grotta:["puzzle"],migrazioni:["puzzle"]});
+DRESS.cacciatore={t:"Vesti il cacciatore del Paleolitico",ok:"Il cacciatore è pronto per la caccia al mammut!",look:{skin:"#e0b08a",hair:"#4a2a1a",style:"long"},slots:[
+ {n:"Veste",o:[["🦌","Pelli di animali cucite insieme",1,"tunic"],["👔","Camicia di cotone",0,"tunic"],["🥋","Toga romana",0,"toga"]]},
+ {n:"Arma",o:[["🏹","Lancia con la punta di selce",1],["🔫","Pistola laser",0],["🗡️","Spada d'acciaio",0]]},
+ {n:"Collo",o:[["🐚","Collana di conchiglie e denti",1],["👔","Cravatta",0],["📿","Collare usekh",0]]},
+ {n:"Piedi",o:[["🥿","Pelli di animali legate ai piedi",1],["👟","Scarpe da ginnastica",0],["🩴","Infradito",0]]}]};
 // ===== Esercizi extra: Verità o leggenda, Indovina chi, Memory, Mappa, Bivio, Sfida lampo =====
 const XLAB={who:"🗣️ Chi l'ha detto?",odd:"🔍 Trova l'intruso",word:"🔤 Parola-detective",img:"🖼️ Che cos'è?",tl:"⏳ Linea del tempo",leg:"⚖️ Verità o leggenda?",ind:"🕵️ Indovina chi sono",mem:"🃏 Memory",where:"🗺️ Dov'è successo?",biv:"🔀 Scegli tu",lamp:"⚡ Sfida lampo"};
 function xsToItem(x){
  if(["who","odd","word","img"].includes(x.k))return{t:"mc",lab:XLAB[x.k],big:x.big,f:[x.k=="who"?"«"+x.q+"»":x.q,x.ok,x.bad,x.ex]};
  if(x.k=="tl")return{t:"ord",lab:XLAB.tl,o:{q:x.q,items:x.items,ex:x.ex}};
- return{t:"xt",k:x.k,lab:XLAB[x.k],d:x};
+ return{t:"xt",k:x.k,lab:x.lab||XLAB[x.k],d:x};
 }
 function xShell(it,body){openOv(hdr()+bubbleHTML(it,body)+`<div id="xb"></div><div id="fb"></div><button class="btn" id="nx" style="display:none">Continua</button>`);$("#x").onclick=()=>lessonList(run.n)}
 function runExtra(it){({leg:xLeg,ind:xInd,mem:xMem,where:xWhere,biv:xBiv,lamp:xLamp})[it.k](it)}
 function xLeg(it){const d=it.d,ans=[];
- xShell(it,`<b>Fatto storico o leggenda?</b><br><small>Classifica ogni frase: ciò che si racconta «secondo la tradizione» conta come leggenda.</small>`);
- $("#xb").innerHTML=d.s.map((s,i)=>`<div class="card" style="padding:10px"><div>${s[0]}</div><div style="display:flex;gap:8px;margin-top:6px"><button class="opt" data-i="${i}" data-v="S" style="flex:1;text-align:center;margin:0">📜 Fatto storico</button><button class="opt" data-i="${i}" data-v="L" style="flex:1;text-align:center;margin:0">🐺 Leggenda</button></div></div>`).join("")+`<button class="btn" id="lc" disabled>✔️ Controlla</button>`;
+ xShell(it,`<b>${d.h||"Fatto storico o leggenda?"}</b><br><small>${d.sm||"Classifica ogni frase: ciò che si racconta «secondo la tradizione» conta come leggenda."}</small>`);
+ $("#xb").innerHTML=d.s.map((s,i)=>`<div class="card" style="padding:10px"><div>${s[0]}</div><div style="display:flex;gap:8px;margin-top:6px"><button class="opt" data-i="${i}" data-v="S" style="flex:1;text-align:center;margin:0">${d.l1||"📜 Fatto storico"}</button><button class="opt" data-i="${i}" data-v="L" style="flex:1;text-align:center;margin:0">${d.l2||"🐺 Leggenda"}</button></div></div>`).join("")+`<button class="btn" id="lc" disabled>✔️ Controlla</button>`;
  document.querySelectorAll("#xb .opt").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;ans[i]=b.dataset.v;document.querySelectorAll(`#xb .opt[data-i="${i}"]`).forEach(o=>{o.style.borderColor=o===b?"var(--pri)":"";o.style.background=o===b?"#efe9ff":""});$("#lc").disabled=ans.filter(Boolean).length<d.s.length});
  $("#lc").onclick=()=>{let ok=0;d.s.forEach((s,i)=>{if(ans[i]==s[1])ok++;document.querySelectorAll(`#xb .opt[data-i="${i}"]`).forEach(o=>{o.disabled=true;o.style.background="";o.style.borderColor="";if(o.dataset.v==s[1])o.classList.add("ok");else if(o.dataset.v==ans[i])o.classList.add("bad")})});
   $("#lc").style.display="none";const good=ok>=d.s.length-1;

@@ -3,13 +3,13 @@ const XLAB={who:"🗣️ Chi l'ha detto?",odd:"🔍 Trova l'intruso",word:"🔤 
 function xsToItem(x){
  if(["who","odd","word","img"].includes(x.k))return{t:"mc",lab:XLAB[x.k],big:x.big,f:[x.k=="who"?"«"+x.q+"»":x.q,x.ok,x.bad,x.ex]};
  if(x.k=="tl")return{t:"ord",lab:XLAB.tl,o:{q:x.q,items:x.items,ex:x.ex}};
- return{t:"xt",k:x.k,lab:XLAB[x.k],d:x};
+ return{t:"xt",k:x.k,lab:x.lab||XLAB[x.k],d:x};
 }
 function xShell(it,body){openOv(hdr()+bubbleHTML(it,body)+`<div id="xb"></div><div id="fb"></div><button class="btn" id="nx" style="display:none">Continua</button>`);$("#x").onclick=()=>lessonList(run.n)}
 function runExtra(it){({leg:xLeg,ind:xInd,mem:xMem,where:xWhere,biv:xBiv,lamp:xLamp})[it.k](it)}
 function xLeg(it){const d=it.d,ans=[];
- xShell(it,`<b>Fatto storico o leggenda?</b><br><small>Classifica ogni frase: ciò che si racconta «secondo la tradizione» conta come leggenda.</small>`);
- $("#xb").innerHTML=d.s.map((s,i)=>`<div class="card" style="padding:10px"><div>${s[0]}</div><div style="display:flex;gap:8px;margin-top:6px"><button class="opt" data-i="${i}" data-v="S" style="flex:1;text-align:center;margin:0">📜 Fatto storico</button><button class="opt" data-i="${i}" data-v="L" style="flex:1;text-align:center;margin:0">🐺 Leggenda</button></div></div>`).join("")+`<button class="btn" id="lc" disabled>✔️ Controlla</button>`;
+ xShell(it,`<b>${d.h||"Fatto storico o leggenda?"}</b><br><small>${d.sm||"Classifica ogni frase: ciò che si racconta «secondo la tradizione» conta come leggenda."}</small>`);
+ $("#xb").innerHTML=d.s.map((s,i)=>`<div class="card" style="padding:10px"><div>${s[0]}</div><div style="display:flex;gap:8px;margin-top:6px"><button class="opt" data-i="${i}" data-v="S" style="flex:1;text-align:center;margin:0">${d.l1||"📜 Fatto storico"}</button><button class="opt" data-i="${i}" data-v="L" style="flex:1;text-align:center;margin:0">${d.l2||"🐺 Leggenda"}</button></div></div>`).join("")+`<button class="btn" id="lc" disabled>✔️ Controlla</button>`;
  document.querySelectorAll("#xb .opt").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;ans[i]=b.dataset.v;document.querySelectorAll(`#xb .opt[data-i="${i}"]`).forEach(o=>{o.style.borderColor=o===b?"var(--pri)":"";o.style.background=o===b?"#efe9ff":""});$("#lc").disabled=ans.filter(Boolean).length<d.s.length});
  $("#lc").onclick=()=>{let ok=0;d.s.forEach((s,i)=>{if(ans[i]==s[1])ok++;document.querySelectorAll(`#xb .opt[data-i="${i}"]`).forEach(o=>{o.disabled=true;o.style.background="";o.style.borderColor="";if(o.dataset.v==s[1])o.classList.add("ok");else if(o.dataset.v==ans[i])o.classList.add("bad")})});
   $("#lc").style.display="none";const good=ok>=d.s.length-1;

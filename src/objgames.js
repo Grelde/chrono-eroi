@@ -123,7 +123,7 @@ function dressGame(o,which){
    if(s.n=="Testa"){L.head=ch[3]==="none"?"none":ch[3];if(L.head=="helmet"){L.c1="#b3282d"}}
    if(s.n=="Corpo"||s.n=="Veste"){L.outfit=ch[3]}});
   if(L.outfit=="lorica"){L.c1="#b3282d";L.c2="#b8c0cc"}if(L.outfit=="kilt"){L.c1="#f4f1ea";L.c2="#d4a017"}if(L.outfit=="toga"){L.c1="#f5f3ee";L.c2="#7b2d8e"}
-  if(which=="faraone"&&pick[0]==null)L.style="bald";return L};
+  if(which=="faraone"&&pick[0]==null)L.style="bald";if(which=="cacciatore"&&L.outfit=="tunic"){L.c1="#8b5a2b";L.c2="#5a3a1c"}return L};
  let checked=false;
  const render=()=>{
   openOv(`${ogHeader("👗 "+D.t)}<div class="center"><canvas id="dp" width="220" height="230" style="background:linear-gradient(#cfe8ff,#f3e6c8);border-radius:14px"></canvas></div>

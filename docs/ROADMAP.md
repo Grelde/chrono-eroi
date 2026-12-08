@@ -3,7 +3,7 @@
 Principio: ordine cronologico coerente e sguardo sul mondo intero, non solo Mediterraneo/Occidente.
 
 ## Sale in ordine (atrio del museo)
-1. **Preistoria**: evoluzione dell'uomo (australopitechi, Homo habilis, Homo erectus e il fuoco, Neanderthal, Homo sapiens), arte rupestre (Altamira, Lascaux), Paleolitico, Mesolitico, Neolitico e rivoluzione agricola, Göbekli Tepe, Çatalhöyük, età dei metalli.
+1. **Preistoria** (v0.14: sale e lezioni di Elena fatte; mancano le lezioni delle altre 7 persone): evoluzione dell'uomo (australopitechi, Homo habilis, Homo erectus e il fuoco, Neanderthal, Homo sapiens), arte rupestre (Altamira, Lascaux), Paleolitico, Mesolitico, Neolitico e rivoluzione agricola, Göbekli Tepe, Çatalhöyük, età dei metalli.
 2. **Mesopotamia e Vicino Oriente**: Sumeri (Uruk, scrittura cuneiforme, ziggurat), Accadi (Sargon), Babilonesi (Hammurabi, Babilonia), Assiri (Ninive, Assurbanipal), Ittiti, Fenici (alfabeto, Tiro, Cartagine), Ebrei, Persiani (Ciro, Dario).
 3. **Antico Egitto** (esistente) e **Nubia/Kush**.
 4. **Grecia**: Minoici, Micenei, polis, Atene e Sparta, guerre persiane, Alessandro Magno.

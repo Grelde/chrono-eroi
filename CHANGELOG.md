@@ -1,4 +1,11 @@
 # Cambiamenti
+## v0.14.0
+- Nuova sezione **Preistoria** (porta ① dell'atrio), con due sale come Roma ed Egitto: «Prima dell'uomo» (fossili e dinosauri) e «I primi uomini»
+- 8 persone e una guida; completa la Paleontologa Elena con 10 lezioni: fossili, tempo profondo, dinosauri, T. rex, erbivori, uova e piume, dinosauri in Italia, asteroide, mammiferi, lavoro del paleontologo
+- 16 oggetti (fossili, uova, ambra, orme, Lucy, Neanderthal, selce, fuoco, mammut, pitture rupestri...) con domanda di sblocco e mini gioco, più la vestizione del cacciatore del Paleolitico
+- I ripassi nelle lezioni pescano solo dalla stessa sezione (Elena non chiede più Roma)
+- Esercizi «Vero o falso» con etichette dedicate
+
 ## v0.13.0
 - A fine lezione compare la percentuale di correttezza (risposte giuste al primo tentativo); la migliore è mostrata nell'elenco lezioni
 - Calendario dei giorni in cui si completa almeno una lezione, con serie di giorni consecutivi

@@ -1,4 +1,8 @@
 # Cambiamenti
+## v0.8.1
+- Accesso con Google (richiede di attivare il provider Google in Supabase)
+- Modulo di accesso più ordinato
+
 ## v0.8.0
 - Account con email (Supabase): registrazione, accesso, salvataggio e sincronizzazione dei progressi tra dispositivi (si attiva inserendo URL e chiave in `src/config.js`)
 - Script del database: `supabase.sql`

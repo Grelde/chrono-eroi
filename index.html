@@ -487,6 +487,12 @@ async function authCall(mode,email,pw){
   throw new Error(/invalid login/.test(m)?"Email o password non corrette.":/already|registered/.test(m)?"Esiste già un account con questa email: usa «Accedi».":/password/.test(m)?"La password deve avere almeno 6 caratteri.":/email.*(confirm|verif)/.test(m)?"Prima conferma l'email: controlla la posta.":"Operazione non riuscita. Riprova.")}
  if(!j.access_token)return null; // serve conferma email
  setSess({access_token:j.access_token,refresh_token:j.refresh_token,email,uid:j.user.id});return true}
+function googleLogin(){location.href=SB.url+"/auth/v1/authorize?provider=google&redirect_to="+encodeURIComponent(location.origin+location.pathname)}
+// ritorno dall'accesso con Google: i dati arrivano nell'indirizzo (#access_token=...)
+(async()=>{if(!cloudOn()||!/access_token=/.test(location.hash))return;
+ const q=new URLSearchParams(location.hash.slice(1));const at=q.get("access_token"),rt=q.get("refresh_token");history.replaceState(null,"",location.pathname+location.search);
+ try{const r=await fetch(SB.url+"/auth/v1/user",{headers:{apikey:SB.key,Authorization:"Bearer "+at}});if(!r.ok)return;const u=await r.json();
+  setSess({access_token:at,refresh_token:rt,email:u.email,uid:u.id});const ch=await cloudPull();if(ch)location.reload();else{cloudPush();if(typeof accountScreen=="function"&&S.nome)accountScreen()}}catch(e){}})();
 function accountScreen(after){
  const close=()=>{closeOv();if(after)after()};
  if(!cloudOn()){openOv(`<h2>👤 Account</h2><div class="card">L'accesso con email non è ancora attivo in questa versione. I tuoi progressi restano salvati su questo dispositivo.</div><button class="btn" id="ax">Chiudi</button>`);$("#ax").onclick=close;return}
@@ -495,9 +501,9 @@ function accountScreen(after){
   $("#asy").onclick=async()=>{$("#afb").textContent="Sincronizzo…";try{const ch=await cloudPull();if(ch){location.reload();return}cloudPush();$("#afb").textContent="✅ Tutto sincronizzato."}catch(e){$("#afb").textContent="Connessione non riuscita. Riprova."}};return}
  let mode="login";
  const draw=(msg)=>{openOv(`<h2>👤 ${mode=="login"?"Accedi":"Crea un account"}</h2><div class="card"><p style="margin:0 0 8px">Con un account i tuoi progressi si salvano online e puoi continuare da telefono, tablet o computer.</p>
-  <b>Email</b><input type="email" id="em" autocomplete="email" placeholder="nome@esempio.it"><b>Password</b><input type="password" id="pw" autocomplete="${mode=="login"?"current-password":"new-password"}" placeholder="almeno 6 caratteri"></div>
-  <div id="afb">${msg||""}</div><button class="btn" id="ago">${mode=="login"?"Accedi":"Registrati"}</button><button class="btn ghost" id="asw">${mode=="login"?"Non hai un account? Registrati":"Hai già un account? Accedi"}</button><button class="btn ghost" id="ax">Non ora</button>`);
-  $("#ax").onclick=close;$("#asw").onclick=()=>{mode=mode=="login"?"signup":"login";draw()};
+  <b>Email</b><input style="display:block;width:100%;box-sizing:border-box;padding:12px;margin:4px 0 12px;border:2px solid #e3dccf;border-radius:12px;font-size:1rem" type="email" id="em" autocomplete="email" placeholder="nome@esempio.it"><b>Password</b><input style="display:block;width:100%;box-sizing:border-box;padding:12px;margin:4px 0 12px;border:2px solid #e3dccf;border-radius:12px;font-size:1rem" type="password" id="pw" autocomplete="${mode=="login"?"current-password":"new-password"}" placeholder="almeno 6 caratteri"></div>
+  <div id="afb">${msg||""}</div><button class="btn ghost" id="agg" style="display:flex;align-items:center;justify-content:center;gap:8px"><span style="font-weight:900;color:#4285f4;font-size:1.2rem">G</span> Continua con Google</button><div class="center" style="margin:6px;color:var(--mut)">oppure con email</div><button class="btn" id="ago">${mode=="login"?"Accedi":"Registrati"}</button><button class="btn ghost" id="asw">${mode=="login"?"Non hai un account? Registrati":"Hai già un account? Accedi"}</button><button class="btn ghost" id="ax">Non ora</button>`);
+  $("#agg").onclick=googleLogin;$("#ax").onclick=close;$("#asw").onclick=()=>{mode=mode=="login"?"signup":"login";draw()};
   $("#ago").onclick=async()=>{const em=$("#em").value.trim(),pw=$("#pw").value;if(!/^\S+@\S+\.\S+$/.test(em)||pw.length<6){$("#afb").innerHTML=`<div class="fb bad">Inserisci un'email valida e una password di almeno 6 caratteri.</div>`;return}
    $("#ago").disabled=true;$("#afb").textContent="Un attimo…";
    try{const ok=await authCall(mode,em,pw);

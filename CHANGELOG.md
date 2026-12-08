@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.19.0
+- Preistoria, livello 5: Dott. Tadesse con 15 lezioni sui primi antenati (ominini, scimpanzé, Africa, Toumaï e Ardi, bipedismo, Lucy, Laetoli, Selam, datazioni, australopitechi, cervello, Homo habilis e utensili, Homo erectus, evoluzione a cespuglio, sfida finale)
+
 ## v0.18.0
 - Preistoria, livello 4: Paolo il ricercatore con 15 lezioni sul metodo scientifico applicato ai dinosauri (nomi e olotipo, albero della vita, istologia, tecnologie moderne, piste, tafonomia, falsi e errori, cervello e sensi, colori e suoni, vita sociale, crescita, malattie, biomeccanica, musei e leggi, sfida finale)
 

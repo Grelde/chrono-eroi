@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.28.0
+- Sala 1 della Preistoria: difficoltà crescente nei tre livelli. Le lezioni di Bruni (livello giallo) ora mescolano 4 domande più difficili (calcoli, ragionamenti, collegamenti tra fatti) e quelle di Noor (livello rosso) 6; le lezioni di Elena (verde) restano semplici. Le nuove domande usano solo cose insegnate nelle lezioni
+
 ## v0.27.0
 - Preistoria riorganizzata in 5 sale da 3 persone (sezioni): Prima dell'uomo, Le origini umane, I cacciatori dell'era glaciale, Agricoltura e allevamento, Villaggi/metalli/grande viaggio. In ogni sala i 3 livelli hanno pallino verde, giallo e rosso (difficoltà crescente nella stessa fascia di tempo). Nuova sala e corridoio, oggetti spostati nelle sale giuste
 - Dieci visitatori del museo (2 per sala): avvicinandosi raccontano curiosità sul periodo

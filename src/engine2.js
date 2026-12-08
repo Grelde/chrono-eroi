@@ -143,7 +143,8 @@ function blankIt(f){const m=new RegExp("(?<![\\wàèéìòù])"+esc(f[1].toLower
  if(!m)return null;return f[3].slice(0,m.index)+"___"+f[3].slice(m.index+f[1].length)}
 function makeItems(les,n,li){
  const k=les.nOld||les.f.length;
- const F=[...shuffle(les.f.slice(0,k)),...shuffle(les.f.slice(k))];let c=0;
+ const H=les.h&&n&&n.tier?shuffle(les.h).slice(0,n.tier==1?4:6):[];
+ const F=[...H,...shuffle(les.f.slice(0,k)),...shuffle(les.f.slice(k))];let c=0;
  const used=new Set();
  const take=()=>{let f=F.find(x=>!used.has(x));if(!f){used.clear();f=F[0]}used.add(f);return f};
  const takeClz=()=>{const f=F.find(x=>!used.has(x)&&blankIt(x));if(f)used.add(f);return f||null};

@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.20.0
+- Preistoria, livello 6: Archeologa Amina con 15 lezioni su utensili e fuoco (archeologia, Paleolitico, scheggiatura, bifacciale, fuoco, cottura, accendere il fuoco, Schöningen, Levallois, legno e colle, Paleolitico superiore, archeologia sperimentale, preistoria in Italia, sfida finale)
+
 ## v0.19.0
 - Preistoria, livello 5: Dott. Tadesse con 15 lezioni sui primi antenati (ominini, scimpanzé, Africa, Toumaï e Ardi, bipedismo, Lucy, Laetoli, Selam, datazioni, australopitechi, cervello, Homo habilis e utensili, Homo erectus, evoluzione a cespuglio, sfida finale)
 

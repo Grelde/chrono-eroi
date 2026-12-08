@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.15.1
+- Preistoria, livello 1 (Elena) completo: 15 lezioni; nuove: rettili del cielo e dei mari, chi mangia chi, sangue caldo o freddo, fossili famosi nel mondo, sfida finale di ripasso
+
 ## v0.15.0
 - Ogni persona è un livello, con pallino numerato verde (1-5), giallo (6-10) o rosso (11-15) sul cartellino e nel dialogo
 - Parlando con un livello superiore compare prima un test d'ingresso: 3 domande sull'ultima lezione del livello precedente. 3 su 3 permette di saltare avanti, altrimenti si ripassa

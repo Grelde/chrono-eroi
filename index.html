@@ -64,7 +64,7 @@ div.port,canvas.port{flex:0 0 auto;background:linear-gradient(#cfe8ff,#f3e6c8);b
 <div id="app"></div>
 <div id="ov"><div class="box" id="box"></div></div>
 <script>
-const VERSION="0.15.0";
+const VERSION="0.15.1";
 // (contenuti: vedi content.js)
 const CLOZE=[
  [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`],"r"],
@@ -678,6 +678,137 @@ sc:{q:`Hai trovato un osso fragile nel deserto, lontano dal laboratorio. Come lo
 xs:[{k:"who",q:`Ho trovato il primo scheletro di ittiosauro quando avevo 12 anni.`,ok:`Mary Anning`,bad:[`Walter Alvarez`,`Richard Owen`,`Sue Hendrickson`],ex:`Fu Mary Anning, a Lyme Regis.`},
  LEG([[`Il carbonio-14 serve a datare i dinosauri.`,"L"],[`I fossili si possono datare con le rocce vulcaniche vicine.`,"S"],[`Un osso si sposta prima di essere fotografato.`,"L"]],`Si datano le rocce vicine, non si usa il carbonio-14 per i dinosauri, e prima si fotografa.`),
  MEM([[`Giacca di gesso`,`Protegge le ossa fragili`],[`Pennelli`,`Per liberare l'osso con delicatezza`],[`Isotopi radioattivi`,`Per datare le rocce`],[`Mary Anning`,`Grande paleontologa di Lyme Regis`],[`Preparatori`,`Liberano l'osso in laboratorio`]])]}
+);
+// ===== Preistoria · Paleontologa Elena (lezioni 11-15, livello 1 completo) =====
+ELENA.push(
+{t:"Rettili del cielo e dei mari",d:3,nOld:6,txt:[
+`Gli pterosauri furono i primi vertebrati capaci di volare battendo le ali. L'ala era una membrana di pelle sostenuta da un solo dito, il quarto, lunghissimo. Il più grande, il Quetzalcoatlus, aveva un'apertura alare di circa 10 metri, come un piccolo aereo. Molti pterosauri vivevano sulle coste e si nutrivano di pesci.`,
+`Nei mari vivevano altri rettili. Gli ittiosauri somigliavano ai delfini, ma erano rettili: respiravano aria e partorivano i piccoli vivi, in mare. Avevano occhi grandissimi. I plesiosauri avevano il collo lungo e quattro pinne a forma di remo. I mosasauri, del Cretaceo, erano parenti dei varani di oggi e potevano superare i dieci metri.`,
+`Nessuno di questi animali era un dinosauro, e tutti scomparvero 66 milioni di anni fa. Il mostro di Loch Ness è spesso paragonato a un plesiosauro, ma non esiste alcuna prova che un plesiosauro sia sopravvissuto fino a oggi: i fossili più recenti hanno 66 milioni di anni.`],
+f:[
+Q(`Che cosa sosteneva l'ala di uno pterosauro?`,`Un solo dito lunghissimo`,`Le piume|La coda|Le costole`,`L'ala era sostenuta da un solo dito, il quarto, lunghissimo.`),
+Q(`Di che cosa era fatta l'ala degli pterosauri?`,`Di una membrana di pelle`,`Di piume|Di scaglie ossee|Di foglie`,`L'ala era una membrana di pelle.`),
+Q(`Quanto era l'apertura alare del Quetzalcoatlus?`,`Circa 10 metri`,`Circa 1 metro|Circa 50 centimetri|Circa 100 metri`,`Il Quetzalcoatlus aveva un'apertura alare di circa 10 metri.`),
+Q(`Di che cosa si nutrivano molti pterosauri?`,`Di pesci`,`Di erba|Di foglie di felci|Di grandi dinosauri`,`Molti pterosauri vivevano sulle coste e mangiavano pesci.`),
+Q(`A quale animale di oggi somigliavano gli ittiosauri?`,`Al delfino`,`Al coccodrillo|Alla tartaruga|Al pinguino`,`Gli ittiosauri somigliavano ai delfini.`),
+Q(`Gli ittiosauri erano pesci?`,`No, erano rettili che respiravano aria`,`Sì, respiravano con le branchie|No, erano mammiferi|Sì, ma vivevano sulla terraferma`,`Gli ittiosauri erano rettili e respiravano aria.`),
+Q(`Come nascevano i piccoli di ittiosauro?`,`Vivi, in mare`,`Da uova deposte sulla spiaggia|Da uova su un albero|Da un bozzolo`,`Gli ittiosauri partorivano i piccoli vivi, in mare.`),
+Q(`Com'erano gli occhi degli ittiosauri?`,`Grandissimi`,`Minuscoli|Assenti|Sempre chiusi`,`Gli ittiosauri avevano occhi grandissimi.`),
+Q(`Che cosa avevano i plesiosauri al posto delle zampe?`,`Quattro pinne a forma di remo`,`Due ali|Otto tentacoli|Zampe con artigli`,`I plesiosauri avevano quattro pinne a forma di remo.`),
+Q(`Com'era il collo dei plesiosauri?`,`Lungo`,`Cortissimo|Coperto di piume|Assente`,`I plesiosauri avevano il collo lungo.`),
+Q(`A quali rettili di oggi erano parenti i mosasauri?`,`Ai varani`,`Ai delfini|Alle tartarughe|Ai pinguini`,`I mosasauri erano parenti dei varani di oggi.`),
+Q(`Quando scomparvero questi rettili del cielo e dei mari?`,`66 milioni di anni fa`,`10.000 anni fa|252 milioni di anni fa|300.000 anni fa`,`Tutti scomparvero 66 milioni di anni fa.`)],
+mid:{t:"Un cielo diverso dal nostro",txt:[`Prova a immaginare un cielo dove, al posto degli uccelli, volano rettili grandi come aerei. Gli pterosauri si alzavano in volo con le correnti d'aria calda, come fanno oggi gli albatros.`,`E sotto di loro il mare è pieno di ittiosauri che inseguono i pesci e di plesiosauri che li sorprendono dal basso. Nel Mesozoico non c'erano solo i dinosauri: ogni ambiente aveva i suoi grandi dominatori.`]},
+cur:[`Il nome «Quetzalcoatlus» viene da Quetzalcoatl, il serpente piumato degli Aztechi.`,`Un ittiosauro fossile con un piccolo nato a metà fu scoperto in Inghilterra: la prova che partorivano.`,`Nonostante il nome, il «Pterodattilo» non è un dinosauro: il suo nome significa «dito alato».`,`I plesiosauri non si muovevano come i pesci: usavano le quattro pinne come ali, quasi «volando» sott'acqua.`],
+ord:{items:[`Un ittiosauro partorisce un piccolo in mare`,`Il piccolo impara a nuotare e a cacciare`,`Diventa un adulto con occhi enormi`,`66 milioni di anni fa la specie scompare`],ex:`Dalla nascita in mare alla scomparsa, il ciclo di un ittiosauro.`},
+sc:{q:`Un amico dice: «Un plesiosauro vive ancora nel lago di Loch Ness!» Che cosa rispondi?`,ok:`Non ci sono prove: i plesiosauri sono scomparsi 66 milioni di anni fa`,bad:[`Certo, è un dinosauro sopravvissuto`,`Sì, è stato fotografato più volte`,`Sì, vivono in tutti i laghi`],ex:`Non c'è alcuna prova che un plesiosauro sia sopravvissuto: i fossili più recenti hanno 66 milioni di anni.`},
+xs:[{k:"odd",q:`Quale di questi animali era un dinosauro?`,ok:`Nessuno: sono tutti rettili non dinosauri`,bad:[`Il Quetzalcoatlus`,`L'ittiosauro`,`Il plesiosauro`],ex:`Pterosauri, ittiosauri e plesiosauri erano parenti dei dinosauri, ma non dinosauri.`},
+ LEG([[`Gli ittiosauri partorivano piccoli vivi.`,"S"],[`Gli pterosauri avevano le ali di piume.`,"L"],[`I plesiosauri avevano quattro pinne.`,"S"]],`Gli ittiosauri partorivano vivi, le ali degli pterosauri erano di pelle, i plesiosauri avevano quattro pinne.`),
+ MEM([[`Quetzalcoatlus`,`Pterosauro di circa 10 m di apertura`],[`Ittiosauro`,`Rettile marino simile a un delfino`],[`Plesiosauro`,`Collo lungo e quattro pinne`],[`Mosasauro`,`Parente dei varani`],[`Loch Ness`,`Nessuna prova di plesiosauri`]])]},
+
+{t:"Chi mangia chi",d:3,nOld:6,txt:[
+`Una catena alimentare mostra chi mangia chi. Alla base ci sono le piante, che producono il loro cibo con la luce. Poi vengono gli erbivori, che mangiano le piante, e sopra di loro i carnivori, che mangiano gli erbivori. A ogni passaggio si perde molta energia: per questo ci sono molti più erbivori che carnivori.`,
+`Un esempio del Cretaceo: felci e cicadee, poi il Triceratopo, poi il T. rex. Nel mare: il plancton, poi i pesci, poi gli ittiosauri. Come sappiamo cosa mangiavano? Dai denti: quelli a lama, aguzzi, sono di carnivori; quelli piatti, adatti a macinare, di erbivori. E dai coproliti, gli escrementi fossili, dove si trovano resti di semi, ossa e foglie.`,
+`A volte un fossile conserva persino l'ultimo pasto. In un Microraptor, un piccolo dinosauro piumato, nello stomaco si è conservato un uccello. E in un esemplare di Ciro lo stomaco è fossilizzato insieme all'intestino. Molti dinosauri erano onnivori: mangiavano sia piante sia piccoli animali, come fanno oggi gli orsi.`],
+f:[
+Q(`Che cosa mostra una catena alimentare?`,`Chi mangia chi`,`Dove vive un animale|Quanti anni ha un fossile|Quanto pesa un animale`,`Una catena alimentare mostra chi mangia chi.`),
+Q(`Che cosa c'è alla base di una catena alimentare?`,`Le piante`,`I carnivori|Gli erbivori|I funghi giganti`,`Alla base ci sono le piante, che producono il loro cibo con la luce.`),
+Q(`Che cosa mangiano gli erbivori?`,`Piante`,`Altri erbivori|Carne|Pesci`,`Gli erbivori mangiano le piante.`),
+Q(`Perché ci sono molti più erbivori che carnivori?`,`A ogni passaggio si perde molta energia`,`Perché i carnivori dormono|Perché gli erbivori vivono di più|Perché i carnivori sono piccoli`,`A ogni passaggio della catena si perde molta energia.`),
+Q(`Quale catena alimentare è corretta?`,`Felci e cicadee, Triceratopo, T. rex`,`T. rex, Triceratopo, felci|Triceratopo, felci, T. rex|Plancton, T. rex, pesci`,`La catena è: piante, Triceratopo, T. rex.`),
+Q(`Che denti hanno i carnivori?`,`Aguzzi, a lama`,`Piatti per macinare|Nessun dente|Solo molari enormi`,`I carnivori hanno denti aguzzi, a lama.`),
+Q(`Che denti hanno gli erbivori?`,`Piatti, per macinare`,`A lama|Lunghi come sciabole|Come un ago`,`Gli erbivori hanno denti piatti, adatti a macinare.`),
+Q(`Che cosa sono i coproliti?`,`Escrementi fossili`,`Uova fossili|Ossa fossili|Orme fossili`,`I coproliti sono escrementi fossili.`),
+Q(`Che cosa si può scoprire dai coproliti?`,`Che cosa mangiava l'animale`,`Quanti anni aveva|Di che colore era|Dove è nato`,`I coproliti mostrano resti di semi, ossa e foglie: che cosa mangiava l'animale.`),
+Q(`Che cosa si è conservato nello stomaco di un Microraptor?`,`Un uccello`,`Un pesce|Un fiore|Un ciottolo`,`Nello stomaco di un Microraptor si è conservato un uccello.`),
+Q(`Che cosa significa «onnivoro»?`,`Mangia sia piante sia piccoli animali`,`Mangia solo carne|Mangia solo erba|Non mangia mai`,`Gli onnivori mangiano sia piante sia piccoli animali.`),
+Q(`Quale animale di oggi è un onnivoro, come molti dinosauri?`,`L'orso`,`La tigre|La mucca|Il leone`,`Come molti dinosauri, l'orso è onnivoro.`)],
+mid:{t:"La piramide del cibo",txt:[`Disegna una piramide: in basso tantissime piante, sopra gli erbivori, in cima pochi carnivori. È la forma di ogni ecosistema, anche del nostro. In cima c'è sempre poco spazio.`,`Per questo un T. rex aveva bisogno di un territorio enorme per trovare abbastanza prede. E per questo, quando l'asteroide spense la luce, i predatori in cima furono i primi a scomparire.`]},
+cur:[`In un solo coprolito di T. rex trovato in Canada c'erano ossa frantumate di un erbivoro.`,`Alcuni pesci fossili sono stati trovati con un altro pesce ancora nello stomaco!`,`Anche gli uccelli di oggi, discendenti dei dinosauri, mangiano di tutto: semi, insetti, pesci.`,`Gli «spazzini» mangiano gli animali morti: così riciclano la carne e puliscono l'ambiente.`],
+ord:{items:[`Le felci producono il loro cibo con la luce`,`Il Triceratopo mangia le felci`,`Il T. rex attacca il Triceratopo`,`Dopo la morte, i batteri e gli spazzini riciclano i resti`],ex:`Nella catena alimentare l'energia passa da un essere vivente all'altro.`},
+sc:{q:`Trovi un fossile con denti piatti e larghi. Che dieta aveva probabilmente?`,ok:`Mangiava piante`,bad:[`Mangiava solo carne`,`Mangiava solo pesci`,`Non mangiava`],ex:`I denti piatti servono a macinare le piante.`},
+xs:[{k:"odd",q:`Quale di questi NON fa parte di una catena alimentare del Cretaceo?`,ok:`Un cavernicolo`,bad:[`Una felce`,`Un Triceratopo`,`Un T. rex`],ex:`I cavernicoli vissero decine di milioni di anni dopo.`},
+ LEG([[`I carnivori hanno denti piatti, per macinare.`,"L"],[`I coproliti sono escrementi fossili.`,"S"],[`Ci sono più carnivori che erbivori.`,"L"]],`I carnivori hanno denti a lama; i coproliti sono escrementi fossili; gli erbivori sono molti di più.`),
+ MEM([[`Erbivoro`,`Mangia piante`],[`Carnivoro`,`Denti a lama`],[`Onnivoro`,`Mangia piante e animali`],[`Coprolito`,`Escremento fossile`],[`Microraptor`,`Con un uccello nello stomaco`]])]},
+
+{t:"Sangue caldo o sangue freddo?",d:3,nOld:6,txt:[
+`I rettili di oggi sono a sangue freddo: la loro temperatura dipende dall'ambiente, e per scaldarsi stanno al sole. Uccelli e mammiferi sono a sangue caldo: producono calore dentro il corpo e restano caldi anche col freddo. Dei dinosauri, per molto tempo si è pensato che fossero lenti e a sangue freddo.`,
+`Oggi molti pensano che molti dinosauri fossero attivi e veloci, forse a sangue caldo. Le prove: ossa ricche di vasi sanguigni e con crescita rapida, come nei T. rex giovani; le piume, che isolano dal freddo; e fossili di dinosauri trovati vicino ai poli, in Alaska e in Australia, dove faceva freddo d'inverno. I giganti dal collo lungo, invece, restavano caldi per la loro stessa mole.`,
+`Non erano tutti uguali: ogni gruppo poteva avere un metabolismo diverso. Alcuni fossili hanno conservato la pelle: era coperta di squame, come mostra l'impronta di pelle di un adrosauro. Studiando i melanosomi, piccole strutture che danno il colore, i ricercatori hanno scoperto che il Sinosauropteryx aveva la coda a strisce rossastre.`],
+f:[
+Q(`Come sono i rettili di oggi?`,`A sangue freddo`,`A sangue caldo|Senza sangue|Sempre veloci`,`I rettili di oggi sono a sangue freddo.`),
+Q(`Che cosa significa «a sangue freddo»?`,`La temperatura dipende dall'ambiente`,`Si ha sempre freddo|Non si ammala|Si vive sott'acqua`,`A sangue freddo significa che la temperatura dipende dall'ambiente.`),
+Q(`Quali animali di oggi sono a sangue caldo?`,`Uccelli e mammiferi`,`Rettili e pesci|Rane e serpenti|Insetti`,`Uccelli e mammiferi sono a sangue caldo.`),
+Q(`Che cosa si è pensato per molto tempo dei dinosauri?`,`Che fossero lenti e a sangue freddo`,`Che fossero tutti volanti|Che fossero mammiferi|Che vivessero sott'acqua`,`Per molto tempo si è pensato che fossero lenti e a sangue freddo.`),
+Q(`Quale prova suggerisce un sangue caldo in molti dinosauri?`,`Ossa con molti vasi sanguigni e crescita rapida`,`Il colore degli occhi|La lunghezza della coda|La forma dei nidi`,`Le ossa ricche di vasi sanguigni e con crescita rapida suggeriscono un sangue caldo.`),
+Q(`A che cosa servono le piume, oltre che ad abbellire?`,`A isolare dal freddo`,`A nuotare|A scavare|A fare rumore`,`Le piume isolano dal freddo.`),
+Q(`Dove sono stati trovati dinosauri che vivevano vicino ai poli?`,`In Alaska e in Australia`,`Nel Sahara|In Amazzonia|Nell'Oceano Pacifico`,`Dinosauri polari sono stati trovati in Alaska e in Australia.`),
+Q(`Come restavano caldi i giganti dal collo lungo?`,`Grazie alla loro mole enorme`,`Dormendo al sole|Mangiando carne|Scavando tane`,`I giganti restavano caldi per la loro stessa mole.`),
+Q(`Come era la pelle di un adrosauro, secondo le impronte?`,`Coperta di squame`,`Coperta di pelo|Liscia come quella di un delfino|Coperta di piume`,`L'impronta di pelle di un adrosauro mostra le squame.`),
+Q(`Che cosa sono i melanosomi?`,`Piccole strutture che danno il colore`,`Piccoli denti|Tipi di uova|Ossa dei piedi`,`I melanosomi sono piccole strutture che danno il colore.`),
+Q(`Com'era la coda del Sinosauropteryx?`,`A strisce rossastre`,`Verde brillante|Blu|Priva di colore`,`La coda del Sinosauropteryx era a strisce rossastre.`),
+Q(`I dinosauri erano tutti uguali per metabolismo?`,`No, ogni gruppo poteva essere diverso`,`Sì, tutti a sangue freddo|Sì, tutti a sangue caldo|Nessuno aveva un metabolismo`,`Ogni gruppo di dinosauri poteva avere un metabolismo diverso.`)],
+mid:{t:"Un enigma ancora aperto",txt:[`Non tutto è deciso. I paleontologi ne discutono ancora: forse i dinosauri erano una via di mezzo, né «freddi» come una lucertola né «caldi» come un cane. È il bello della scienza: ogni nuova scoperta può cambiare quello che pensavamo.`,`Quando sentirai dire «gli scienziati pensano che...» ricordati che è proprio questo: la migliore spiegazione, finché non se ne trova una ancora migliore.`]},
+cur:[`I coccodrilli di oggi sono a sangue freddo, ma discendono da antenati molto più attivi.`,`Il Sinosauropteryx ha una «maschera da procione» sul volto, come mostrano alcuni studi sul colore.`,`Il dinosauro Anchiornis, grande come un piccione, aveva penne nere, bianche e una cresta rossa.`,`Il sangue caldo ha un costo: un animale a sangue caldo ha bisogno di molto più cibo di uno a sangue freddo.`],
+ord:{items:[`Si scoprono ossa di dinosauro con molti vasi sanguigni`,`Gli scienziati si accorgono che crescevano in fretta`,`Si trovano dinosauri nei luoghi freddi vicino ai poli`,`Nasce l'idea che molti fossero a sangue caldo`],ex:`Le prove si sommano, fino a far cambiare idea agli scienziati.`},
+sc:{q:`Trovi i fossili di un dinosauro vicino al Polo, in un luogo freddo d'inverno. Che cosa può indicare?`,ok:`Che forse produceva calore da solo, come gli uccelli`,bad:[`Che viveva solo d'estate al sole`,`Che era un pesce`,`Che era un mammifero`],ex:`Un dinosauro che viveva al freddo poteva avere il sangue caldo e le piume.`},
+xs:[LEG([[`Gli uccelli sono a sangue freddo.`,"L"],[`Il Sinosauropteryx aveva la coda a strisce.`,"S"],[`Si è trovata pelle di dinosauro coperta di squame.`,"S"]],`Gli uccelli sono a sangue caldo; il Sinosauropteryx aveva la coda a strisce e la pelle di un adrosauro era a squame.`),
+ {k:"ind",c:[`Sono un animale a sangue caldo.`,`Ho le piume che mi tengono al caldo.`,`Sono un discendente dei dinosauri.`],ok:`Un uccello`,bad:[`Una lucertola`,`Un coccodrillo`,`Una tartaruga`],ex:`Era un uccello.`},
+ MEM([[`Sangue freddo`,`Temperatura che dipende dall'ambiente`],[`Sangue caldo`,`Calore prodotto dal corpo`],[`Piume`,`Isolano dal freddo`],[`Melanosomi`,`Danno il colore`],[`Dinosauri polari`,`Trovati in Alaska e Australia`]])]},
+
+{t:"Fossili famosi nel mondo",d:3,nOld:6,txt:[
+`Nel deserto del Gobi, in Mongolia, sono stati trovati moltissimi dinosauri: il Velociraptor, nidi con uova e il famoso fossile di un Velociraptor e di un Protoceratops intrecciati in un combattimento, sepolti insieme da una frana di sabbia circa 75 milioni di anni fa.`,
+`A Hell Creek, nel Montana, vissero T. rex e Triceratopo: lì sono stati trovati molti scheletri. A Solnhofen, in Baviera, in Germania, il calcare finissimo ha conservato l'Archaeopteryx fin nelle piume. In Patagonia, in Argentina, sono stati trovati i più grandi sauropodi, come l'Argentinosaurus.`,
+`In Italia c'è Pietraroja, con Ciro. Ma i fossili non servono solo agli scienziati: sono nei musei di tutto il mondo e raccontano storie. Alcuni scheletri esposti sono calchi, cioè copie in resina, perché gli originali sono troppo preziosi o fragili; il fossile vero resta nei laboratori. Un museo che ospita fossili e scheletri è un museo di storia naturale.`],
+f:[
+Q(`In quale deserto, in Mongolia, sono stati trovati molti dinosauri?`,`Il Gobi`,`Il Sahara|Il Kalahari|L'Atacama`,`Molti dinosauri sono stati trovati nel deserto del Gobi.`),
+Q(`Che cosa mostra il famoso fossile del Gobi?`,`Un Velociraptor e un Protoceratops in combattimento`,`Un T. rex che dorme|Un nido di pterosauri|Una mummia`,`Il fossile mostra un Velociraptor e un Protoceratops intrecciati.`),
+Q(`Che cosa seppellì i due animali?`,`Una frana di sabbia`,`Un'eruzione|La neve|Un incendio`,`Furono sepolti da una frana di sabbia.`),
+Q(`Quanti anni ha circa quel fossile?`,`Circa 75 milioni`,`Circa 75 mila|Circa 7 milioni|Circa 750 milioni`,`Il fossile ha circa 75 milioni di anni.`),
+Q(`Dove vissero T. rex e Triceratopo, a Hell Creek?`,`Nel Montana`,`In Italia|In Cina|In Egitto`,`A Hell Creek, nel Montana, vissero T. rex e Triceratopo.`),
+Q(`In quale paese è Solnhofen, dove si trova l'Archaeopteryx?`,`In Germania`,`In Francia|In Argentina|In Cina`,`Solnhofen è in Baviera, in Germania.`),
+Q(`Che cosa ha conservato l'Archaeopteryx a Solnhofen?`,`Un calcare finissimo`,`Il ghiaccio|La lava|L'ambra`,`Il calcare finissimo ha conservato le piume.`),
+Q(`In quale paese sono stati trovati i più grandi sauropodi, come l'Argentinosaurus?`,`In Argentina`,`In Italia|In Mongolia|In Egitto`,`I più grandi sauropodi sono stati trovati in Patagonia, in Argentina.`),
+Q(`Dove fu trovato Ciro?`,`A Pietraroja`,`Al Gobi|A Solnhofen|A Hell Creek`,`Ciro fu trovato a Pietraroja.`),
+Q(`Che cos'è un calco di fossile?`,`Una copia in resina`,`Un fossile originale|Un disegno|Una pietra`,`Un calco è una copia in resina dello scheletro.`),
+Q(`Perché in un museo si espongono spesso i calchi?`,`Perché gli originali sono preziosi o fragili`,`Perché costano di più|Perché sono più antichi|Perché sono più grandi`,`Gli originali sono preziosi e fragili, e restano nei laboratori.`),
+Q(`Come si chiama un museo che ospita fossili e scheletri?`,`Museo di storia naturale`,`Museo d'arte|Museo del cinema|Museo della musica`,`I fossili si vedono nei musei di storia naturale.`)],
+mid:{t:"Come si arriva a un museo",txt:[`Lo scheletro che vedi esposto ha fatto un viaggio lunghissimo: scavato in un deserto o in una cava, avvolto nel gesso, trasportato in laboratorio, ripulito per mesi, studiato, e infine montato in una posa viva.`,`Pensa a quante persone hanno lavorato per mostrarti, in pochi minuti, qualcosa che per milioni di anni è rimasto sepolto. Ogni museo è anche un tributo a loro.`]},
+cur:[`Il Gobi è uno dei più grandi deserti dell'Asia: d'inverno può fare moltissimo freddo.`,`Gli scheletri di dinosauro nei musei sono spesso assemblati con parti di individui diversi.`,`In Patagonia sono stati trovati nidi con centinaia di uova di sauropodi.`,`A Solnhofen il calcare era usato un tempo anche per la stampa: il fossile fu scoperto in una cava.`],
+ord:{items:[`Si scava il fossile nel deserto`,`Si avvolge nella giacca di gesso`,`Si ripulisce in laboratorio`,`Si espone in un museo di storia naturale`],ex:`Dallo scavo al museo: il viaggio di un fossile.`},
+sc:{q:`Visiti un museo e vedi uno scheletro di T. rex che sembra nuovissimo. Che cosa può essere?`,ok:`Un calco, cioè una copia in resina`,bad:[`Un animale vivo`,`Un fossile di plastica nata 3 milioni di anni fa`,`Un modellino da 1 metro`],ex:`Molti scheletri esposti sono calchi, cioè copie in resina.`},
+xs:[{k:"odd",q:`Quale di questi NON è un luogo di fossili famosi?`,ok:`Il Colosseo`,bad:[`Il Gobi`,`Hell Creek`,`Solnhofen`],ex:`Il Colosseo è un monumento romano.`},
+ LEG([[`Il Gobi è in Mongolia.`,"S"],[`L'Archaeopteryx fu trovato in Argentina.`,"L"],[`Ciro è stato trovato a Pietraroja.`,"S"]],`Il Gobi è in Mongolia, Ciro è di Pietraroja e l'Archaeopteryx fu trovato in Germania.`),
+ MEM([[`Gobi`,`Mongolia, combattimento fossile`],[`Hell Creek`,`T. rex e Triceratopo, Montana`],[`Solnhofen`,`Archaeopteryx in Germania`],[`Patagonia`,`Sauropodi giganti`],[`Calco`,`Copia in resina di uno scheletro`]])]},
+
+{t:"La grande sfida di Elena",d:3,nOld:12,txt:[
+`Ripassiamo. I fossili sono resti di esseri viventi di moltissimo tempo fa, conservati nelle rocce sedimentarie. La Terra ha circa 4,5 miliardi di anni; i dinosauri vissero nel Mesozoico, tra 252 e 66 milioni di anni fa, divisi in Triassico, Giurassico e Cretaceo.`,
+`I dinosauri non erano lucertole: tenevano le zampe sotto il corpo. Il T. rex era lungo circa 12 metri; i sauropodi come il Diplodocus erano giganti erbivori. Si riproducevano deponendo uova in nidi, e gli uccelli sono i loro discendenti. Gli pterosauri, gli ittiosauri e i plesiosauri non erano dinosauri.`,
+`66 milioni di anni fa un asteroide cadde a Chicxulub: lo sappiamo dallo strato di iridio di Gubbio. Scomparvero circa tre quarti delle specie. Sopravvissero uccelli e piccoli mammiferi. Homo sapiens compare circa 300.000 anni fa: mai insieme ai dinosauri.`],
+f:[
+Q(`Che cos'è un fossile?`,`Un resto di un essere vivente di moltissimo tempo fa`,`Un animale morto ieri|Un oggetto di metallo|Una pianta di oggi`,`Un fossile è il resto di un essere vivente di moltissimo tempo fa.`),
+Q(`In quali rocce si trovano soprattutto i fossili?`,`Sedimentarie`,`Vulcaniche|Metalliche|Lunari`,`I fossili si trovano soprattutto nelle rocce sedimentarie.`),
+Q(`Quanti anni ha circa la Terra?`,`4,5 miliardi`,`4,5 milioni|45 mila|66 milioni`,`La Terra ha circa 4,5 miliardi di anni.`),
+Q(`In quale era vissero i dinosauri?`,`Mesozoico`,`Paleozoico|Cenozoico|Neolitico`,`I dinosauri vissero nel Mesozoico.`),
+Q(`Quali sono i tre periodi del Mesozoico?`,`Triassico, Giurassico, Cretaceo`,`Giurassico, Cenozoico, Paleozoico|Cretaceo, Neolitico, Triassico|Triassico, Plastico, Giurassico`,`I periodi sono Triassico, Giurassico e Cretaceo.`),
+Q(`Come tenevano le zampe i dinosauri?`,`Sotto il corpo`,`Ai lati|Come ali|Non le avevano`,`Tenevano le zampe sotto il corpo.`),
+Q(`Quanto era lungo il T. rex?`,`Circa 12 metri`,`Circa 2 metri|Circa 100 metri|Circa 1 metro`,`Il T. rex era lungo circa 12 metri.`),
+Q(`Come si chiamano i giganti dal collo lungo?`,`Sauropodi`,`Teropodi|Ceratopsi|Pterosauri`,`I giganti dal collo lungo sono i sauropodi.`),
+Q(`Come nascevano i dinosauri?`,`Da uova deposte in nidi`,`Vivi|Da semi|Da bozzoli`,`I dinosauri nascevano da uova deposte in nidi.`),
+Q(`Chi sono i discendenti dei dinosauri?`,`Gli uccelli`,`Le lucertole|I mammiferi|I pesci`,`Gli uccelli discendono dai dinosauri.`),
+Q(`Quale di questi NON era un dinosauro?`,`Il plesiosauro`,`Il T. rex|Il Triceratopo|Il Diplodocus`,`Il plesiosauro era un rettile marino, non un dinosauro.`),
+Q(`Quando cadde l'asteroide?`,`66 milioni di anni fa`,`66 mila anni fa|6 milioni di anni fa|252 milioni di anni fa`,`L'asteroide cadde 66 milioni di anni fa.`),
+Q(`Che cosa si trova a Gubbio?`,`Lo strato ricco di iridio`,`Un T. rex|Un nido di Maiasaura|Un vulcano`,`A Gubbio c'è lo strato ricco di iridio.`),
+Q(`Quanta parte delle specie scomparve con l'asteroide?`,`Circa tre quarti`,`Circa un decimo|Nessuna|Tutte`,`Scomparvero circa tre quarti delle specie.`),
+Q(`Quando compare Homo sapiens?`,`Circa 300.000 anni fa`,`Circa 66 milioni di anni fa|Circa 5.000 anni fa|Circa 4,5 miliardi di anni fa`,`Homo sapiens compare circa 300.000 anni fa.`),
+Q(`I dinosauri e gli uomini sono vissuti insieme?`,`No, mai`,`Sì, in Africa|Sì, nelle grotte|Solo in Asia`,`Tra i dinosauri e Homo sapiens passano più di 65 milioni di anni.`)],
+mid:{t:"Un momento di pausa",txt:[`Hai imparato davvero molto: dai fossili agli asteroidi. Ricorda una cosa: la scienza non ti chiede di sapere tutto a memoria, ma di capire come sappiamo ciò che sappiamo.`,`Ora la sfida: le ultime domande sono un ripasso di tutto il livello. Chi arriva fin qui merita di passare al livello successivo!`]},
+cur:[`Il paleontologo Jack Horner ha ispirato il personaggio del paleontologo nel film «Jurassic Park».`,`Ogni anno vengono descritte decine di nuove specie di dinosauri.`,`La scienza dei fossili ha un nome greco: «paleontologia», cioè lo studio degli esseri antichi.`,`Anche tu puoi diventare paleontologo: molte scoperte sono state fatte da ragazzi!`],
+ord:{items:[`La Terra si forma`,`Compaiono i primi dinosauri`,`Cade l'asteroide e finiscono i dinosauri`,`Compare Homo sapiens`],ex:`Dalla nascita della Terra a noi: i dinosauri sono nel mezzo, molto prima di Homo sapiens.`},
+sc:{q:`Un compagno dice: «Il T. rex è stato cacciato dai primi uomini!» Che cosa rispondi?`,ok:`Impossibile: sono vissuti a più di 65 milioni di anni di distanza`,bad:[`Sì, nelle grotte della Francia`,`Sì, ma solo in Africa`,`Dipende dalla stagione`],ex:`I T. rex sono scomparsi 66 milioni di anni fa; Homo sapiens compare 300.000 anni fa.`},
+xs:[{k:"tl",q:`Metti in ordine dal più antico al più recente. Più sono i milioni di anni, più è antico!`,items:[`252 milioni di anni fa – Fine del Paleozoico`,`230 milioni di anni fa – Compaiono i primi dinosauri`,`66 milioni di anni fa – Cade l'asteroide`,`300.000 anni fa – Compare Homo sapiens`],ex:`Dal più antico al più recente.`},
+ LEG([[`I dinosauri vissero nel Cenozoico.`,"L"],[`Gli uccelli sono dinosauri discendenti.`,"S"],[`Homo sapiens ha vissuto con il T. rex.`,"L"]],`I dinosauri vissero nel Mesozoico, gli uccelli ne sono discendenti e Homo sapiens è comparso molto dopo.`),
+ MEM([[`Paleontologo`,`Studia i fossili`],[`Pangea`,`Supercontinente`],[`Iridio`,`Strato dell'asteroide a Gubbio`],[`Ciro`,`Cucciolo di Pietraroja`],[`Mesozoico`,`Era dei dinosauri`]])]}
 );
 // ===== Preistoria: persone, oggetti, layout =====
 const PRE_NPCS=LK=>[

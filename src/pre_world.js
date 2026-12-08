@@ -2,7 +2,7 @@
 const PRE_NPCS=LK=>[
  {id:"elena",room:"preistoria",gx:6,gy:10,name:"Paleontologa Elena",f:true,sub:"Fossili e dinosauri",lessons:ELENA,look:LK("#e8b88a","#5a3a22","bob","tunic","#f5f5f5","#9ca3af","none")},
  {id:"bruni",room:"preistoria",gx:10,gy:6,name:"Prof. Bruni",sub:"Le rocce e il tempo",lessons:BRUNI,look:LK("#e2b48a","#999","short","tunic","#7a5a3a","#fff8","none")},
- {id:"noor",room:"preistoria",gx:10,gy:14,name:"Dott.ssa Noor",f:true,sub:"La vita prima dei dinosauri",lessons:[],look:LK("#c68642","#111","long","dress","#14b8a6","#fff8","none")},
+ {id:"noor",room:"preistoria",gx:10,gy:14,name:"Dott.ssa Noor",f:true,sub:"La vita prima dei dinosauri",lessons:NOOR,look:LK("#c68642","#111","long","dress","#14b8a6","#fff8","none")},
  {id:"paolo",room:"preistoria",gx:14,gy:10,name:"Paolo il ricercatore",sub:"Il lavoro sullo scavo",lessons:[],look:LK("#d9a273","#3a2a1a","short","tunic","#f59e0b","#fff8","none")},
  {id:"tadesse",room:"preistoria2",gx:6,gy:10,name:"Dott. Tadesse",sub:"Lucy e i primi antenati",lessons:[],look:LK("#8d5524","#111","short","tunic","#f5f5f5","#9ca3af","none")},
  {id:"amina",room:"preistoria2",gx:10,gy:6,name:"Archeologa Amina",f:true,sub:"Utensili e fuoco",lessons:[],look:LK("#a8693f","#111","long","dress","#c2410c","#fff8","band")},

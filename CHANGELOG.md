@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.17.0
+- Preistoria, livello 3: Dott.ssa Noor con 15 lezioni sulla vita prima dei dinosauri (origini, Cambriano, mari e pesci, dal mare alla terra, Carbonifero, anfibi e rettili, sinapsidi, Permiano, Grande Moria, Triassico, fossili viventi, microfossili, Paleozoico in Italia, sfida finale)
+
 ## v0.16.1
 - Tre nuovi mini giochi per gli oggetti della Preistoria: Classifica (carnivoro/erbivoro, dinosauro o no...), Scavo (pennello e numeri come nel campo minato) e Ordine degli eventi; il puzzle resta solo su un oggetto
 

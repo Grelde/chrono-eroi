@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.21.0
+- Preistoria, livello 7: Tok, il Neanderthal con 15 lezioni (chi erano, corpo, era glaciale, caccia, dieta, fuoco e dimora, ornamenti, linguaggio, cura e sepolture, DNA antico, incontri con i sapiens, arte, estinzione, Italia, sfida finale)
+
 ## v0.20.0
 - Preistoria, livello 6: Archeologa Amina con 15 lezioni su utensili e fuoco (archeologia, Paleolitico, scheggiatura, bifacciale, fuoco, cottura, accendere il fuoco, Schöningen, Levallois, legno e colle, Paleolitico superiore, archeologia sperimentale, preistoria in Italia, sfida finale)
 

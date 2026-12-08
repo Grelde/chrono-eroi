@@ -1,17 +1,23 @@
 // (contenuti: vedi content.js)
 const CLOZE=[
- [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`]],
- [`Secondo la leggenda Roma fu fondata da ___.`,`Romolo`,[`Augusto`,`Cesare`,`Scipione`]],
- [`La Repubblica era guidata da due ___ eletti ogni anno.`,`consoli`,[`re`,`faraoni`,`gladiatori`]],
- [`L'ultimo imperatore d'Occidente fu Romolo ___.`,`Augustolo`,[`Superbo`,`Magno`,`Pio`]],
- [`Giulio Cesare fu ucciso alle ___ di marzo.`,`Idi`,[`Calende`,`None`,`Feste`]],
- [`I faraoni venivano sepolti nelle ___.`,`piramidi`,[`terme`,`arene`,`catacombe`]],
- [`Il fiume che dà vita all'Egitto è il ___.`,`Nilo`,[`Tevere`,`Po`,`Danubio`]],
- [`Gli antichi Egizi scrivevano su fogli di ___.`,`papiro`,[`plastica`,`pergamena`,`stoffa`]],
- [`Gli obelischi erano dedicati al dio Sole ___.`,`Ra`,[`Zeus`,`Giove`,`Anubi`]],
- [`Annibale era il generale di ___.`,`Cartagine`,[`Atene`,`Sparta`,`Troia`]],
- [`Il primo imperatore di Roma fu ___.`,`Augusto`,[`Nerone`,`Traiano`,`Costantino`]],
- [`La scrittura degli antichi Egizi si chiama ___.`,`geroglifica`,[`cuneiforme`,`alfabetica`,`latina`]]
+ [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`],"r"],
+ [`Secondo la leggenda Roma fu fondata da ___.`,`Romolo`,[`Augusto`,`Cesare`,`Scipione`],"r"],
+ [`La Repubblica era guidata da due ___ eletti ogni anno.`,`consoli`,[`re`,`dittatori`,`gladiatori`],"r"],
+ [`L'ultimo imperatore d'Occidente fu Romolo ___.`,`Augustolo`,[`Superbo`,`Magno`,`Pio`],"r"],
+ [`Giulio Cesare fu ucciso alle ___ di marzo.`,`Idi`,[`Calende`,`None`,`Feste`],"r"],
+ [`Annibale era il generale di ___.`,`Cartagine`,[`Atene`,`Sparta`,`Troia`],"r"],
+ [`Il primo imperatore di Roma fu ___.`,`Augusto`,[`Nerone`,`Traiano`,`Costantino`],"r"],
+ [`La piazza principale di Roma era il ___.`,`Foro`,[`Circo`,`Porto`,`Teatro`],"r"],
+ [`I plebei ottennero dei magistrati che li difendevano: i ___ della plebe.`,`tribuni`,[`consoli`,`senatori`,`littori`],"r"],
+ [`I faraoni venivano sepolti nelle ___.`,`piramidi`,[`terme`,`arene`,`catacombe`],"e"],
+ [`Il fiume che dà vita all'Egitto è il ___.`,`Nilo`,[`Tevere`,`Po`,`Danubio`],"e"],
+ [`Gli antichi Egizi scrivevano su fogli di ___.`,`papiro`,[`plastica`,`pergamena`,`stoffa`],"e"],
+ [`Gli obelischi erano dedicati al dio Sole ___.`,`Ra`,[`Zeus`,`Giove`,`Anubi`],"e"],
+ [`La scrittura degli antichi Egizi si chiama ___.`,`geroglifica`,[`cuneiforme`,`alfabetica`,`latina`],"e"],
+ [`Il re dell'antico Egitto si chiamava ___.`,`faraone`,[`console`,`imperatore`,`sultano`],"e"],
+ [`Il dio dalla testa di sciacallo, protettore dei morti, è ___.`,`Anubi`,[`Ra`,`Zeus`,`Marte`],"e"],
+ [`La Stele di ___ aiutò a decifrare i geroglifici.`,`Rosetta`,[`Giza`,`Menfi`,`Tebe`],"e"],
+ [`La grande piramide di Cheope si trova a ___.`,`Giza`,[`Roma`,`Atene`,`Troia`],"e"]
 ];
 const GL=[["🦉","M"],["🌊","N"],["🦅","A"],["🐍","F"],["🦶","B"],["👄","R"],["🏠","H"],["🧺","K"],["🌿","I"]];
 const GWORDS=["RA","MANI","FAMA","RAMI","BRAMA","FIAMMA","BARBA","NAFA","KIRA"];

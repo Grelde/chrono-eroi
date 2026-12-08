@@ -21,7 +21,7 @@ function gObelisk(n){
 }
 // ================= MINIGIOCO: PAROLA MANCANTE =================
 function gCloze(n){
- const qs=shuffle(CLOZE).slice(0,8);let i=0,ok=0,wrong=[],second=false;
+ const sec=/^egitto/.test(n.room)?"e":"r";const qs=shuffle(CLOZE.filter(q=>q[3]==sec)).slice(0,8);let i=0,ok=0,wrong=[],second=false;
  const next=()=>{
   if(i>=qs.length){if(!second&&wrong.length){second=true;qs.push(...wrong);wrong=[];return next()}return end()}
   const q=qs[i],opts=shuffle([q[1],...q[2]]);

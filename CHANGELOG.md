@@ -1,4 +1,9 @@
 # Cambiamenti
+## v0.9.0
+- Pausa discorsiva a metà di ogni lezione (leggibile e ascoltabile), senza domande
+- «Lo sapevi che…»: curiosità durante gli esercizi (4 per lezione)
+- Il gioco «parola mancante» usa solo frasi della sezione in cui ci si trova (niente Roma in Egitto e viceversa)
+
 ## v0.8.1
 - Accesso con Google (richiede di attivare il provider Google in Supabase)
 - Modulo di accesso più ordinato

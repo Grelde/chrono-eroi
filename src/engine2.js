@@ -163,14 +163,16 @@ function finishItem(ok,msg,gain,it){
  const st=run;
  if(ok){st.done++;st.right++;if(gain)addXP(gain)}else{st.hearts--;st.queue.splice(Math.min(3,st.queue.length),0,{...it,rep:true})}
  $("#hh").textContent="❤️".repeat(Math.max(0,st.hearts))||"💔";
- $("#fb").innerHTML=`<div class="fb ${ok?"ok":"bad"} pop">${msg}</div>`;
- if(S.voice)TTS.say(ok?"Giusto!":"Non proprio. "+(it.f?it.f[3]:""),null,st.n.f);
+ const cu=st.les.cur,showCu=ok&&cu&&(st.curI||0)<cu.length&&st.done%3==2?cu[st.curI=(st.curI||0)+1-1]:null;if(showCu)st.curI++;
+ $("#fb").innerHTML=`<div class="fb ${ok?"ok":"bad"} pop">${msg}</div>`+(showCu?`<div class="fb pop" style="background:#e8f5ff;color:#0b4a7a;margin-top:6px">💡 <b>Lo sapevi che…</b> ${showCu}</div>`:"");
+ if(S.voice)TTS.say((ok?"Giusto!":"Non proprio. "+(it.f?it.f[3]:""))+(showCu?" Lo sapevi che. "+showCu:""),null,st.n.f);
  const nx=$("#nx");nx.style.display="block";nx.onclick=()=>{TTS.stop();nextItem()};nx.scrollIntoView&&nx.scrollIntoView({block:"nearest"});
 }
 function nextItem(){
  const {n,les}=run;
  if(run.hearts<=0){openOv(`<div class="npcrow">${portHTML(n.id)}<div class="bubble"><b>${n.name}</b><br>Hai finito le vite, ${S.nome}. Rileggi la lezione e riprova: ce la farai!</div></div><div class="center big">💔</div><button class="btn" id="a">📖 Rileggi la lezione</button><button class="btn ghost" id="b">Esci</button>`);$("#a").onclick=()=>lessonIntro(n,run.i);$("#b").onclick=()=>lessonList(n);return}
  if(!run.queue.length)return winLesson();
+ if(run.done>=7&&!run.midShown&&les.mid){run.midShown=true;return readLesson(n,"📖 A metà strada: "+les.mid.t,les.mid.txt,nextItem,()=>lessonList(n),"➡️ Continua gli esercizi",`<div class="card" style="background:#fff8e1">☕ Respira! Qui non ci sono domande: leggi (o ascolta) e poi riparti con il resto degli esercizi.</div>`)}
  const it=run.queue.shift(),f=it.f;
  if(it.t=="mc"||it.t=="cloze"){
   const opts=shuffle([f[1],...f[2]]),q=it.t=="mc"?`<b>${f[0]}</b>`:`<b>${it.s.replace("___","<u>&nbsp;&nbsp;&nbsp;?&nbsp;&nbsp;&nbsp;</u>")}</b>`;

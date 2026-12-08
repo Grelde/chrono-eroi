@@ -27,12 +27,12 @@ function person(c,x,y,o,t,mv,s,flip){
 }
 // ================= STATO =================
 const LVL_XP=60;
-let S={nome:"",skin:0,hair:0,tunic:0,xp:0,les:{},games:{},voice:true};
+let S={nome:"",sex:"m",skin:0,hair:0,tunic:0,xp:0,les:{},games:{},voice:true};
 try{const x=JSON.parse(localStorage.getItem("chrono2")||"null");if(x&&x.nome)S=Object.assign(S,x)}catch(e){}
 const save=()=>{try{localStorage.setItem("chrono2",JSON.stringify(S))}catch(e){}};
 const level=()=>Math.floor(S.xp/LVL_XP)+1;
 const ACC=["none","band","helmet","crown"];
-const heroLook=()=>({skin:SKINS[S.skin],hair:HAIRS[S.hair][0],style:HAIRS[S.hair][1],outfit:"tunic",c1:TUNICS[S.tunic],c2:"#fff8",head:ACC[Math.min(level()-1,3)]});
+const heroLook=()=>({skin:SKINS[S.skin],hair:HAIRS[S.hair][0],style:S.sex=="f"?"long":"short",outfit:S.sex=="f"?"dress":"tunic",c1:TUNICS[S.tunic],c2:"#fff8",head:ACC[Math.min(level()-1,3)]});
 const $=s=>document.querySelector(s),app=$("#app");
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function toast(m){const d=document.createElement("div");d.className="toast pop";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
@@ -63,11 +63,13 @@ function drawPorts(){document.querySelectorAll("canvas.port").forEach(cv=>{const
 function screenCreate(){
  app.innerHTML=`<h1 class="center">⏳ Chrono Eroi</h1><p class="center">Crea il tuo eroe e viaggia nella storia!</p>
  <div class="card"><div class="center"><canvas id="pv" width="160" height="190"></canvas></div>
- <b>Nome dell'eroe</b><input type="text" id="nome" maxlength="16" placeholder="Es. Aurelia" value="${S.nome}">
- <p><b>Pelle</b></p><div class="opts" id="o1"></div><p><b>Capelli</b></p><div class="opts" id="o2"></div><p><b>Tunica</b></p><div class="opts" id="o3"></div></div>
+ <p><b>Sei…</b></p><div id="o0" style="display:flex;gap:6px"></div><b>Nome dell'eroe</b><input type="text" id="nome" maxlength="16" placeholder="Es. Aurelia" value="${S.nome}">
+ <p><b>Pelle</b></p><div class="opts" id="o1"></div><p><b>Capelli</b></p><div class="opts" id="o2"></div><p><b>Colore della veste</b></p><div class="opts" id="o3"></div></div>
  <button class="btn" id="go">Inizia l'avventura</button>`;
  const draw=()=>{
   const c=$("#pv").getContext("2d");c.clearRect(0,0,160,190);person(c,80,178,heroLook(),0,false,2.3);
+  $("#o0").innerHTML=[["m","👦 Un ragazzo"],["f","👧 Una ragazza"]].map(s=>`<button class="opt" data-sex="${s[0]}" style="flex:1;margin:3px;white-space:nowrap;text-align:center;${S.sex==s[0]?"border-color:var(--pri);background:#efe9ff":""}">${s[1]}</button>`).join("");
+  document.querySelectorAll("[data-sex]").forEach(e=>e.onclick=()=>{S.sex=e.dataset.sex;draw()});
   $("#o1").innerHTML=SKINS.map((s,i)=>`<div class="sw ${i==S.skin?"sel":""}" data-k="skin" data-i="${i}" style="background:${s}"></div>`).join("");
   $("#o2").innerHTML=HAIRS.map((s,i)=>`<div class="sw ${i==S.hair?"sel":""}" data-k="hair" data-i="${i}" style="background:${s[0]}"></div>`).join("");
   $("#o3").innerHTML=TUNICS.map((s,i)=>`<div class="sw ${i==S.tunic?"sel":""}" data-k="tunic" data-i="${i}" style="background:${s}"></div>`).join("");

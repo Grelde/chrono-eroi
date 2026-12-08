@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.22.0
+- Preistoria, livello 8: Lia, artista rupestre con 15 lezioni (arte rupestre, colori, strumenti e lampade, mani in negativo, Chauvet, Lascaux, Altamira, animali dipinti, perché dipingevano, segni, Veneri e Uomo-leone, arte nel mondo, datazioni, Italia, sfida finale)
+
 ## v0.21.0
 - Preistoria, livello 7: Tok, il Neanderthal con 15 lezioni (chi erano, corpo, era glaciale, caccia, dieta, fuoco e dimora, ornamenti, linguaggio, cura e sepolture, DNA antico, incontri con i sapiens, arte, estinzione, Italia, sfida finale)
 

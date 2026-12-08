@@ -64,7 +64,7 @@ div.port,canvas.port{flex:0 0 auto;background:linear-gradient(#cfe8ff,#f3e6c8);b
 <div id="app"></div>
 <div id="ov"><div class="box" id="box"></div></div>
 <script>
-const VERSION="0.14.0";
+const VERSION="0.15.0";
 // (contenuti: vedi content.js)
 const CLOZE=[
  [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`],"r"],
@@ -1245,7 +1245,7 @@ function draw(t){
   else L.push({d:n.gx+n.gy,f:()=>{
    if(act&&near==n){c.fillStyle="rgba(255,226,120,.3)";c.beginPath();c.ellipse(x,y,26,11,0,0,7);c.fill()}
    person(c,x,y,n.look,t+n.hx,n.mv,1,n.flip);
-   c.textAlign="center";c.font="bold 12px system-ui";const w=c.measureText(n.name).width+12;c.fillStyle="#000a";c.fillRect(x-w/2,y+6,w,17);c.fillStyle="#fff";c.fillText(n.name,x,y+18);
+   c.textAlign="center";c.font="bold 12px system-ui";const w=c.measureText(n.name).width+12;c.fillStyle="#000a";c.fillRect(x-w/2,y+6,w,17);c.fillStyle="#fff";c.fillText(n.name,x,y+18);if(n.lv){c.fillStyle=lvCol(n.lv);c.beginPath();c.arc(x-w/2-9,y+14.5,8,0,7);c.fill();c.strokeStyle="#fff";c.lineWidth=2;c.stroke();c.fillStyle=n.lv>5&&n.lv<=10?"#3a2a00":"#fff";c.font="bold 10px system-ui";c.fillText(n.lv,x-w/2-9,y+18);}
    let m=n.chat?"💬":n.game&&!n.lessons.length?"🎮":!n.lessons.length?"⏳":lesDone(n)==n.lessons.length?"✅":"❗";
    if(n.id=="prof"&&!S.briefed)m="❗";c.fillStyle="#000";c.font="22px serif";c.fillText(m,x,y-86+Math.sin(t*3+n.hx)*3);c.textAlign="left"}})});
  L.push({d:hero.gx+hero.gy,f:()=>{const x=px(hero.gx,hero.gy),y=py(hero.gx,hero.gy);person(c,x,y,heroLook(),t,hero.mv,1.05,hero.flip);c.textAlign="center";c.font="bold 12px system-ui";c.fillStyle="#2b2438";c.fillText(S.nome,x,y-86);c.textAlign="left"}});
@@ -1664,6 +1664,31 @@ function xLamp(it){const Q=shuffle(run.les.f).slice(0,4);let i=0,ok=0,iv=null;
   stop();iv=setInterval(()=>{if(!$("#lb")){stop();return}t--;$("#lb").style.width=t+"%";if(t<=0&&!ans){ans=true;document.querySelectorAll("#xb .opt").forEach(o=>{o.disabled=true;if(opts[+o.dataset.o]==f[1])o.classList.add("ok")});next()}},100);
   document.querySelectorAll("#xb .opt").forEach(b=>b.onclick=()=>{if(ans)return;ans=true;const g=opts[+b.dataset.o]==f[1];if(g)ok++;document.querySelectorAll("#xb .opt").forEach(o=>{o.disabled=true;if(opts[+o.dataset.o]==f[1])o.classList.add("ok")});if(!g)b.classList.add("bad","shake");next()})};
  nq()}
+// ===== Livelli: ogni persona è un livello (15 lezioni); colori verde/giallo/rosso; domande d'ingresso =====
+const LV_ORDER={
+ roma:["gaio","lucio","claudia","livia","cesare","augusto","spartaco","galeno"],
+ egitto:["nefer","hori","meret","isi","imhotep","cleopatra","amosis","ramses"],
+ preistoria:["elena","bruni","noor","paolo","tadesse","amina","tok","lia"]};
+Object.values(LV_ORDER).forEach(ids=>ids.forEach((id,i)=>{const n=NPCS.find(x=>x.id==id);if(n){n.lv=i+1;n.sect=n.room}}));
+const lvCol=l=>l<=5?"#22c55e":l<=10?"#eab308":"#ef4444";
+const lvName=l=>l<=5?"verde":l<=10?"giallo":"rosso";
+const lvChip=n=>n.lv?`<span class="tag" style="background:${lvCol(n.lv)};color:${n.lv>5&&n.lv<=10?"#3a2a00":"#fff"}">Livello ${n.lv} · ${lvName(n.lv)}</span> `:"";
+// livello precedente con lezioni (nella stessa sezione)
+function prevLevel(n){if(!n.lv)return null;for(let k=n.lv-2;k>=0;k--){const p=NPCS.find(x=>x.id==LV_ORDER[n.sect][k]);if(p&&p.lessons.length)return p}return null}
+function gateNeeded(n){if(!n.lv||!n.lessons||!n.lessons.length)return false;S.gate=S.gate||{};if(S.gate[n.id])return false;
+ const p=prevLevel(n);if(!p)return false;if(S.les[p.id+(p.lessons.length-1)]){S.gate[n.id]=1;return false}return true}
+function gateQuiz(n){const p=prevLevel(n),last=p.lessons[p.lessons.length-1],F=shuffle(last.f.slice(0,Math.max(3,last.nOld||last.f.length))).slice(0,3);let i=0,ok=0;
+ const ask=()=>{if(i>=3){
+   if(ok==3){S.gate[n.id]=1;save();openOv(`<div class="npcrow">${portHTML(n.id)}<div class="bubble"><b>${n.name}</b><br>Bravo, ${S.nome}! Conosci già ciò che insegna ${p.name}: puoi saltare al mio livello.</div></div><button class="btn green" id="go">Continua ➡️</button>`);$("#go").onclick=()=>{closeOv();talk(n)}}
+   else openOv(`<div class="npcrow">${portHTML(n.id)}<div class="bubble"><b>${n.name}</b><br>Hai risposto bene a ${ok} domande su 3. Per arrivare da me ripassa prima con ${p.name}, poi torna: ti aspetto!</div></div><button class="btn" id="go">Riprova il test</button><button class="btn ghost" id="x">Chiudi</button>`),$("#go").onclick=()=>gateQuiz(n),$("#x").onclick=closeOv;return}
+  const f=F[i],opts=shuffle([f[1],...f[2]]);
+  openOv(`<div class="npcrow">${portHTML(n.id)}<div class="bubble"><b>${n.name}</b><br>${i==0?`Prima di cominciare, ${S.nome}, vediamo cosa sai dell'ultima lezione di ${p.name} («${last.t}»). Servono 3 risposte giuste su 3, altrimenti ripassa!`:""}<div style="margin-top:6px">${chip()}Domanda ${i+1} di 3</div></div></div><div class="card"><b>${f[0]}</b></div>${opts.map((o,k)=>`<button class="opt" data-o="${k}">${o}</button>`).join("")}<div id="fb"></div><button class="btn ghost" id="x">Chiudi</button>`);
+  $("#x").onclick=closeOv;
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const good=opts[+b.dataset.o]==f[1];document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(opts[+x.dataset.o]==f[1])x.classList.add("ok")});if(good)ok++;else b.classList.add("bad");
+   $("#fb").innerHTML=`<div class="fb ${good?"ok":"bad"} pop">${good?"✅ Giusto!":"❌ "+f[3]}</div><button class="btn" id="nx2">Avanti</button>`;$("#nx2").onclick=()=>{i++;ask()}})};
+ const chip=()=>lvChip(n);ask()}
+const _talk0=talk;
+talk=function(n){if(gateNeeded(n))return gateQuiz(n);_talk0(n);const b=document.querySelector(".bubble");if(b&&n.lv)b.insertAdjacentHTML("afterbegin",lvChip(n)+"<br>")};
 // ===== Più personaggi, ognuno con i propri progressi =====
 function newChar(){save();ALL.prev=ALL.cur;ALL.cur=null;persist();location.reload()}
 function switchChar(id){const o=S,t=ALL.chars[id];if(!t)return;save();t.voice=o.voice;t.vm=o.vm;t.vf=o.vf;ALL.cur=id;persist();location.reload()}

@@ -205,7 +205,7 @@ function draw(t){
   else L.push({d:n.gx+n.gy,f:()=>{
    if(act&&near==n){c.fillStyle="rgba(255,226,120,.3)";c.beginPath();c.ellipse(x,y,26,11,0,0,7);c.fill()}
    person(c,x,y,n.look,t+n.hx,n.mv,1,n.flip);
-   c.textAlign="center";c.font="bold 12px system-ui";const w=c.measureText(n.name).width+12;c.fillStyle="#000a";c.fillRect(x-w/2,y+6,w,17);c.fillStyle="#fff";c.fillText(n.name,x,y+18);
+   c.textAlign="center";c.font="bold 12px system-ui";const w=c.measureText(n.name).width+12;c.fillStyle="#000a";c.fillRect(x-w/2,y+6,w,17);c.fillStyle="#fff";c.fillText(n.name,x,y+18);if(n.lv){c.fillStyle=lvCol(n.lv);c.beginPath();c.arc(x-w/2-9,y+14.5,8,0,7);c.fill();c.strokeStyle="#fff";c.lineWidth=2;c.stroke();c.fillStyle=n.lv>5&&n.lv<=10?"#3a2a00":"#fff";c.font="bold 10px system-ui";c.fillText(n.lv,x-w/2-9,y+18);}
    let m=n.chat?"💬":n.game&&!n.lessons.length?"🎮":!n.lessons.length?"⏳":lesDone(n)==n.lessons.length?"✅":"❗";
    if(n.id=="prof"&&!S.briefed)m="❗";c.fillStyle="#000";c.font="22px serif";c.fillText(m,x,y-86+Math.sin(t*3+n.hx)*3);c.textAlign="left"}})});
  L.push({d:hero.gx+hero.gy,f:()=>{const x=px(hero.gx,hero.gy),y=py(hero.gx,hero.gy);person(c,x,y,heroLook(),t,hero.mv,1.05,hero.flip);c.textAlign="center";c.font="bold 12px system-ui";c.fillStyle="#2b2438";c.fillText(S.nome,x,y-86);c.textAlign="left"}});

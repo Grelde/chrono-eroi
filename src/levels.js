@@ -1,0 +1,25 @@
+// ===== Livelli: ogni persona è un livello (15 lezioni); colori verde/giallo/rosso; domande d'ingresso =====
+const LV_ORDER={
+ roma:["gaio","lucio","claudia","livia","cesare","augusto","spartaco","galeno"],
+ egitto:["nefer","hori","meret","isi","imhotep","cleopatra","amosis","ramses"],
+ preistoria:["elena","bruni","noor","paolo","tadesse","amina","tok","lia"]};
+Object.values(LV_ORDER).forEach(ids=>ids.forEach((id,i)=>{const n=NPCS.find(x=>x.id==id);if(n){n.lv=i+1;n.sect=n.room}}));
+const lvCol=l=>l<=5?"#22c55e":l<=10?"#eab308":"#ef4444";
+const lvName=l=>l<=5?"verde":l<=10?"giallo":"rosso";
+const lvChip=n=>n.lv?`<span class="tag" style="background:${lvCol(n.lv)};color:${n.lv>5&&n.lv<=10?"#3a2a00":"#fff"}">Livello ${n.lv} · ${lvName(n.lv)}</span> `:"";
+// livello precedente con lezioni (nella stessa sezione)
+function prevLevel(n){if(!n.lv)return null;for(let k=n.lv-2;k>=0;k--){const p=NPCS.find(x=>x.id==LV_ORDER[n.sect][k]);if(p&&p.lessons.length)return p}return null}
+function gateNeeded(n){if(!n.lv||!n.lessons||!n.lessons.length)return false;S.gate=S.gate||{};if(S.gate[n.id])return false;
+ const p=prevLevel(n);if(!p)return false;if(S.les[p.id+(p.lessons.length-1)]){S.gate[n.id]=1;return false}return true}
+function gateQuiz(n){const p=prevLevel(n),last=p.lessons[p.lessons.length-1],F=shuffle(last.f.slice(0,Math.max(3,last.nOld||last.f.length))).slice(0,3);let i=0,ok=0;
+ const ask=()=>{if(i>=3){
+   if(ok==3){S.gate[n.id]=1;save();openOv(`<div class="npcrow">${portHTML(n.id)}<div class="bubble"><b>${n.name}</b><br>Bravo, ${S.nome}! Conosci già ciò che insegna ${p.name}: puoi saltare al mio livello.</div></div><button class="btn green" id="go">Continua ➡️</button>`);$("#go").onclick=()=>{closeOv();talk(n)}}
+   else openOv(`<div class="npcrow">${portHTML(n.id)}<div class="bubble"><b>${n.name}</b><br>Hai risposto bene a ${ok} domande su 3. Per arrivare da me ripassa prima con ${p.name}, poi torna: ti aspetto!</div></div><button class="btn" id="go">Riprova il test</button><button class="btn ghost" id="x">Chiudi</button>`),$("#go").onclick=()=>gateQuiz(n),$("#x").onclick=closeOv;return}
+  const f=F[i],opts=shuffle([f[1],...f[2]]);
+  openOv(`<div class="npcrow">${portHTML(n.id)}<div class="bubble"><b>${n.name}</b><br>${i==0?`Prima di cominciare, ${S.nome}, vediamo cosa sai dell'ultima lezione di ${p.name} («${last.t}»). Servono 3 risposte giuste su 3, altrimenti ripassa!`:""}<div style="margin-top:6px">${chip()}Domanda ${i+1} di 3</div></div></div><div class="card"><b>${f[0]}</b></div>${opts.map((o,k)=>`<button class="opt" data-o="${k}">${o}</button>`).join("")}<div id="fb"></div><button class="btn ghost" id="x">Chiudi</button>`);
+  $("#x").onclick=closeOv;
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const good=opts[+b.dataset.o]==f[1];document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(opts[+x.dataset.o]==f[1])x.classList.add("ok")});if(good)ok++;else b.classList.add("bad");
+   $("#fb").innerHTML=`<div class="fb ${good?"ok":"bad"} pop">${good?"✅ Giusto!":"❌ "+f[3]}</div><button class="btn" id="nx2">Avanti</button>`;$("#nx2").onclick=()=>{i++;ask()}})};
+ const chip=()=>lvChip(n);ask()}
+const _talk0=talk;
+talk=function(n){if(gateNeeded(n))return gateQuiz(n);_talk0(n);const b=document.querySelector(".bubble");if(b&&n.lv)b.insertAdjacentHTML("afterbegin",lvChip(n)+"<br>")};

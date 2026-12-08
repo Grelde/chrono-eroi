@@ -1,4 +1,9 @@
 # Cambiamenti
+## v0.15.0
+- Ogni persona è un livello, con pallino numerato verde (1-5), giallo (6-10) o rosso (11-15) sul cartellino e nel dialogo
+- Parlando con un livello superiore compare prima un test d'ingresso: 3 domande sull'ultima lezione del livello precedente. 3 su 3 permette di saltare avanti, altrimenti si ripassa
+- Obiettivo di contenuto: 15 livelli x 15 lezioni per periodo, più almeno 20 curiosità/giochi (da scrivere a blocchi)
+
 ## v0.14.0
 - Nuova sezione **Preistoria** (porta ① dell'atrio), con due sale come Roma ed Egitto: «Prima dell'uomo» (fossili e dinosauri) e «I primi uomini»
 - 8 persone e una guida; completa la Paleontologa Elena con 10 lezioni: fossili, tempo profondo, dinosauri, T. rex, erbivori, uova e piume, dinosauri in Italia, asteroide, mammiferi, lavoro del paleontologo

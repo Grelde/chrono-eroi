@@ -1,4 +1,8 @@
 # Cambiamenti
+## v0.11.0
+- 10 nuovi tipi di esercizio nelle lezioni di Gaio: Chi l'ha detto?, Trova l'intruso, Verità o leggenda, Parola-detective, Indovina chi, Memory, Linea del tempo, Dov'è successo? (mappa), Scegli tu (bivio), Sfida lampo, Che cos'è? (immagine)
+- 3 esercizi speciali per lezione, distribuiti in modo diverso
+
 ## v0.10.1
 - «Metti in ordine gli eventi»: ora si trascinano le caselle (mouse e dito) e poi si controlla
 

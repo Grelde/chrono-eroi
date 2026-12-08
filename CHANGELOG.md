@@ -1,4 +1,9 @@
 # Cambiamenti
+## v0.10.0
+- Lezioni di Gaio: 17 domande per lezione (prima 8), più un paragrafo di approfondimento ciascuna; i 15 esercizi non ripetono più le stesse domande
+- Nuovi tipi di esercizio: «Metti in ordine gli eventi» e «Cosa avresti fatto?» (scenario)
+- Difficoltà graduale: prima le domande del testo base, poi quelle di approfondimento
+
 ## v0.9.0
 - Pausa discorsiva a metà di ogni lezione (leggibile e ascoltabile), senza domande
 - «Lo sapevi che…»: curiosità durante gli esercizi (4 per lezione)

@@ -258,6 +258,130 @@ const EXTRA={
  ]};
 GAIO.forEach((l,i)=>{if(EXTRA.GAIO[i]){l.mid=EXTRA.GAIO[i].mid;l.cur=EXTRA.GAIO[i].cur}});
 CESARE.forEach((l,i)=>{if(EXTRA.CESARE[i]){l.mid=EXTRA.CESARE[i].mid;l.cur=EXTRA.CESARE[i].cur}});
+// ===== Gaio: contenuti aggiuntivi (paragrafo di approfondimento, 9 domande, ordine eventi, scenario) =====
+const GP=[
+{p:`Secondo il racconto, i gemelli erano figli del dio Marte, il dio della guerra, e di Rea Silvia, una discendente dell'eroe troiano Enea. Il re Amulio li fece abbandonare, perché temeva che gli togliessero il trono. Quando Romolo e Remo decisero chi dovesse comandare, chiesero un segno agli dèi osservando il volo degli uccelli: Remo vide sei avvoltoi, Romolo ne vide dodici. Romolo tracciò con l'aratro un solco sacro, il pomerio, per segnare il confine della città. Remo lo scavalcò e Romolo lo uccise. Per popolare Roma, Romolo accolse esuli e fuggiaschi e poi rapì le donne dei vicini Sabini: è il famoso ratto delle Sabine.`,
+ f:[[`Di quale dio erano figli Romolo e Remo?`,`Marte`,[`Giove`,`Nettuno`,`Apollo`],`I gemelli erano figli di Marte, il dio della guerra.`],
+ [`Come si chiamava la madre dei gemelli?`,`Rea Silvia`,[`Didone`,`Livia`,`Giunone`],`La madre era Rea Silvia, discendente di Enea.`],
+ [`Chi fece abbandonare i gemelli?`,`Il re Amulio`,[`Il re Numa`,`Tarquinio`,`Faustolo`],`Fu il re Amulio, che temeva di perdere il trono.`],
+ [`Da quale eroe discendeva Rea Silvia?`,`Enea`,[`Ulisse`,`Achille`,`Annibale`],`Rea Silvia discendeva dall'eroe troiano Enea.`],
+ [`Come cercarono un segno degli dèi?`,`Osservando il volo degli uccelli`,[`Lanciando dei dadi`,`Pesando l'oro`,`Con un duello`],`Chiesero un segno osservando il volo degli uccelli.`],
+ [`Quanti avvoltoi vide Romolo?`,`Dodici`,[`Sei`,`Sette`,`Tre`],`Romolo ne vide dodici, Remo solo sei.`],
+ [`Come si chiamava il solco sacro tracciato con l'aratro?`,`Pomerio`,[`Foro`,`Guado`,`Lupercale`],`Il pomerio era il confine sacro della città.`],
+ [`Che cosa fecero i Romani ai vicini Sabini?`,`Rapirono le loro donne`,[`Costruirono un muro`,`Regalarono il grano`,`Li cacciarono dal Lazio`],`È il famoso ratto delle Sabine.`],
+ [`Che cosa fece Remo e provocò la sua morte?`,`Scavalcò il solco sacro`,[`Rubò l'aratro`,`Insultò gli dèi`,`Fuggì da Roma`],`Remo scavalcò il pomerio e Romolo lo uccise.`]],
+ ord:{items:[`I gemelli vengono abbandonati sul Tevere`,`Una lupa li allatta`,`Faustolo li cresce come figli`,`Romolo fonda Roma`],ex:`Questo è l'ordine del racconto.`},
+ sc:{q:`Sei Romolo e vuoi una città piena di abitanti, ma nessuno vuole viverci. Secondo la leggenda, che cosa fai?`,ok:`Accogli esuli e fuggiaschi`,bad:[`Chiudi le porte a tutti`,`Chiedi aiuto agli Egizi`,`Aspetti che nascano nuovi bambini`],ex:`Romolo accolse chiunque cercasse una nuova vita: nacque così l'abitudine romana di accogliere nuovi cittadini.`}},
+{p:`Ogni colle aveva il suo carattere. Sul Campidoglio sorgeva il tempio di Giove, il re degli dèi, e la rocca, cioè la parte fortificata dove ci si rifugiava in caso di attacco. Sul Palatino abitavano le famiglie più ricche. L'Aventino divenne il quartiere dei plebei. Tra i colli c'era una valle paludosa, che i Romani prosciugarono con un grande canale, la Cloaca Massima: lì nacque il Foro, la piazza della città. Il Tevere si attraversava su un ponte di legno, il ponte Sublicio, e vicino all'Isola Tiberina il guado era più facile.`,
+ f:[[`Quale tempio sorgeva sul Campidoglio?`,`Quello di Giove`,[`Quello di Venere`,`Quello di Marte`,`Quello di Vesta`],`Sul Campidoglio c'era il tempio di Giove, il re degli dèi.`],
+ [`Che cos'era la rocca?`,`La parte fortificata dove rifugiarsi`,[`Un tipo di nave`,`Una tomba`,`Un mercato`],`La rocca era la zona fortificata, l'ultimo rifugio in caso di attacco.`],
+ [`Quale colle divenne il quartiere dei plebei?`,`Aventino`,[`Palatino`,`Campidoglio`,`Quirinale`],`L'Aventino divenne il quartiere dei plebei.`],
+ [`Chi abitava sul Palatino?`,`Le famiglie più ricche`,[`I contadini`,`Gli schiavi`,`I soldati stranieri`],`Sul Palatino abitavano le famiglie più ricche.`],
+ [`Com'era la valle tra i colli prima del Foro?`,`Paludosa`,[`Un deserto`,`Un lago di montagna`,`Un bosco di abeti`],`Era una valle paludosa, piena d'acqua.`],
+ [`Come fu prosciugata la valle?`,`Con un grande canale, la Cloaca Massima`,[`Con una diga sul Tevere`,`Spostando il fiume`,`Con il fuoco`],`La prosciugarono con la Cloaca Massima, una grande fognatura.`],
+ [`Che cosa nacque nella valle prosciugata?`,`Il Foro`,[`Il Pantheon`,`Un teatro`,`Un porto`],`Nella valle prosciugata nacque il Foro.`],
+ [`Come si chiamava il ponte di legno sul Tevere?`,`Ponte Sublicio`,[`Ponte Milvio`,`Ponte Vecchio`,`Ponte Sant'Angelo`],`Il ponte di legno era il ponte Sublicio.`],
+ [`Vicino a quale isola del Tevere il guado era più facile?`,`Isola Tiberina`,[`Isola d'Elba`,`Isola Bella`,`Isola Palatina`],`Vicino all'Isola Tiberina il fiume era più facile da attraversare.`]],
+ ord:{items:[`Romolo costruisce il villaggio sul Palatino`,`Le colline vicine si popolano`,`La valle paludosa viene prosciugata`,`Nel Foro nasce la piazza della città`],ex:`Da un villaggio sul Palatino nacque il cuore di Roma.`},
+ sc:{q:`Devi scegliere dove costruire un villaggio: il fiume straripa spesso e i nemici attaccano. Dove lo costruisci?`,ok:`Su una collina vicina al fiume`,bad:[`Nel punto più basso della valle`,`In mezzo al fiume`,`In un deserto lontano dall'acqua`],ex:`Una collina vicina al fiume dava acqua, commerci e sicurezza: la scelta dei Romani.`}},
+{p:`I re non erano ereditari: il nuovo re veniva scelto dal Senato e poi approvato dal popolo. Tullo Ostilio fu un re guerriero e distrusse la città di Alba Longa. Anco Marzio fondò Ostia, il porto di Roma alla foce del Tevere. Tarquinio Prisco iniziò il tempio di Giove sul Campidoglio. Servio Tullio organizzò il primo censimento: i cittadini venivano contati e divisi in classi in base alla ricchezza. Il re portava come simbolo del potere una toga bordata di porpora. Gli ultimi tre re erano di origine etrusca.`,
+ f:[[`Chi sceglieva il nuovo re?`,`Il Senato, poi approvato dal popolo`,[`Il re precedente`,`Il figlio maggiore`,`Un sorteggio`],`Il Senato lo sceglieva e il popolo lo approvava.`],
+ [`Quale re distrusse Alba Longa?`,`Tullo Ostilio`,[`Numa Pompilio`,`Servio Tullio`,`Romolo`],`Fu Tullo Ostilio, il re guerriero.`],
+ [`Quale porto fondò Anco Marzio?`,`Ostia`,[`Napoli`,`Taranto`,`Brindisi`],`Anco Marzio fondò Ostia.`],
+ [`Dove si trova Ostia?`,`Alla foce del Tevere`,[`Sul Palatino`,`In Sicilia`,`Sul Po`],`Ostia si trova dove il Tevere arriva al mare.`],
+ [`Quale re iniziò il tempio di Giove sul Campidoglio?`,`Tarquinio Prisco`,[`Numa Pompilio`,`Romolo`,`Anco Marzio`],`Fu Tarquinio Prisco a iniziarlo.`],
+ [`Che cos'è un censimento?`,`Un conteggio dei cittadini`,[`Una battaglia`,`Una festa religiosa`,`Una tassa sul sale`],`Il censimento serve a contare i cittadini.`],
+ [`Quale re organizzò il primo censimento?`,`Servio Tullio`,[`Tarquinio il Superbo`,`Tullo Ostilio`,`Numa Pompilio`],`Servio Tullio contò e divise i cittadini in classi.`],
+ [`Di quale colore era bordata la toga del re?`,`Porpora`,[`Verde`,`Nero`,`Azzurro`],`La toga del re era bordata di porpora.`],
+ [`Di quale origine erano gli ultimi tre re?`,`Etrusca`,[`Greca`,`Egizia`,`Gallica`],`Gli ultimi tre re erano di origine etrusca.`]],
+ ord:{items:[`Romolo fonda Roma`,`Numa Pompilio organizza la religione`,`Servio Tullio costruisce le mura`,`Tarquinio il Superbo governa in modo duro`],ex:`Dal fondatore al settimo e ultimo re.`},
+ sc:{q:`Il re è morto e non c'è un erede stabilito. Secondo la tradizione romana, che cosa succede?`,ok:`Il Senato propone un nuovo re e il popolo lo approva`,bad:[`Il figlio maggiore comanda automaticamente`,`Si tira a sorte`,`Si chiama un re straniero`],ex:`Il potere del re non si ereditava: lo sceglievano Senato e popolo.`}},
+{p:`Gli Etruschi vivevano in città indipendenti, come Tarquinia, Cerveteri e Veio, unite in una lega di dodici città. Sfruttavano il ferro dell'isola d'Elba e commerciavano con Greci e Fenici. I loro indovini, gli aruspici, leggevano il futuro nelle viscere degli animali. Dagli Etruschi deriva anche l'alfabeto latino. Dopo la cacciata di Tarquinio il Superbo, il re etrusco Porsenna assediò Roma per rimettere Tarquinio sul trono. Secondo la leggenda, il giovane Muzio Scevola entrò nel campo nemico per uccidere Porsenna, sbagliò persona e, catturato, mise la mano sul fuoco per mostrare il suo coraggio. Porsenna, colpito, rinunciò all'assedio.`,
+ f:[[`Quante città formavano la lega etrusca?`,`Dodici`,[`Tre`,`Sette`,`Cento`],`La lega etrusca univa dodici città.`],
+ [`Quale di queste era una città etrusca?`,`Tarquinia`,[`Palermo`,`Atene`,`Alessandria`],`Tarquinia era una delle grandi città etrusche.`],
+ [`Quale isola forniva il ferro agli Etruschi?`,`Elba`,[`Sicilia`,`Sardegna`,`Creta`],`Il ferro veniva dall'isola d'Elba.`],
+ [`Con quali popoli commerciavano gli Etruschi?`,`Greci e Fenici`,[`Vichinghi e Cinesi`,`Aztechi e Maya`,`Unni e Mongoli`],`Commerciavano con Greci e Fenici.`],
+ [`Che cosa cercavano gli aruspici nelle viscere degli animali?`,`Il futuro`,[`Le leggi di Roma`,`La ricetta del vino`,`Il nome dei re`],`Gli aruspici cercavano di leggere il futuro.`],
+ [`Chi erano gli aruspici?`,`Indovini etruschi`,[`Soldati`,`Commercianti`,`Scrittori`],`Gli aruspici erano gli indovini etruschi.`],
+ [`Quale re etrusco assediò Roma dopo la cacciata di Tarquinio?`,`Porsenna`,[`Brenno`,`Pirro`,`Annibale`],`Fu Porsenna, re di Chiusi.`],
+ [`Chi mise la mano sul fuoco per mostrare il suo coraggio?`,`Muzio Scevola`,[`Cincinnato`,`Scipione`,`Menenio Agrippa`],`Fu Muzio Scevola: da qui il suo soprannome, «mancino».`],
+ [`Da quale alfabeto deriva quello latino?`,`Da quello etrusco`,[`Dai geroglifici egizi`,`Da quello cinese`,`Dalle rune dei Germani`],`L'alfabeto latino deriva da quello etrusco.`]],
+ ord:{items:[`Gli ultimi re di Roma sono etruschi`,`I Romani cacciano Tarquinio il Superbo`,`Porsenna assedia Roma`,`Muzio Scevola mette la mano sul fuoco`],ex:`Dalla cacciata del re all'assedio di Porsenna.`},
+ sc:{q:`Un giovane romano ti mostra di non temere neppure il fuoco. Secondo la leggenda, che cosa decise Porsenna?`,ok:`Colpito dal suo coraggio, rinunciò all'assedio`,bad:[`Lo fece giustiziare e continuò l'assedio`,`Distrusse Roma`,`Chiese un riscatto in oro`],ex:`Porsenna rimase così impressionato dai Romani che rinunciò all'assedio.`}},
+{p:`Per evitare che un solo uomo diventasse troppo potente, i due consoli potevano fermarsi a vicenda con il veto, una parola latina che significa «io vieto». Ogni console era accompagnato da guardie chiamate littori, che portavano i fasci: un fascio di verghe con una scure. Oltre ai consoli c'erano altri magistrati: i pretori giudicavano nei tribunali e i questori si occupavano del denaro dello Stato. Il Senato aveva circa trecento membri e i senatori restavano in carica a vita. Il dittatore più famoso fu Cincinnato, un agricoltore che nel 458 a.C. salvò un esercito romano e dopo sedici giorni tornò a coltivare i suoi campi.`,
+ f:[[`Che cosa significa «veto»?`,`Io vieto`,[`Io comando`,`Io voto`,`Io giuro`],`«Veto» in latino significa «io vieto».`],
+ [`Che cosa portavano i littori?`,`I fasci`,[`Le spade`,`Le monete`,`Gli scudi`],`I littori portavano i fasci, simbolo del potere.`],
+ [`Che cos'era un fascio?`,`Un fascio di verghe con una scure`,[`Un mantello viola`,`Un tipo di moneta`,`Una tavoletta di cera`],`Era un fascio di verghe con una scure.`],
+ [`Chi giudicava nei tribunali?`,`I pretori`,[`I questori`,`I littori`,`I decemviri`],`I pretori giudicavano.`],
+ [`Di che cosa si occupavano i questori?`,`Del denaro dello Stato`,[`Dell'esercito`,`Dei templi`,`Delle strade`],`I questori gestivano il denaro dello Stato.`],
+ [`Quanti membri aveva circa il Senato?`,`Circa trecento`,[`Tre`,`Dodici`,`Mille`],`Il Senato aveva circa trecento membri.`],
+ [`Per quanto tempo restava in carica un senatore?`,`A vita`,[`Un anno`,`Sei mesi`,`Cinque anni`],`I senatori restavano in carica a vita.`],
+ [`Quale fu il dittatore più famoso della prima Repubblica?`,`Cincinnato`,[`Cesare`,`Silla`,`Pompeo`],`Fu Cincinnato, un agricoltore.`],
+ [`Quanti giorni durò la dittatura di Cincinnato?`,`Sedici`,[`Sette`,`Cento`,`Trenta`],`Cincinnato restò dittatore solo sedici giorni.`]],
+ ord:{items:[`Dopo la cacciata dei re nasce la Repubblica`,`Ogni anno si eleggono due consoli`,`Il Senato consiglia i consoli`,`In un momento di pericolo si nomina un dittatore`],ex:`Dalla nascita della Repubblica ai poteri straordinari.`},
+ sc:{q:`Sei console e il tuo collega vuole fare una legge che ritieni pericolosa. Che cosa puoi fare?`,ok:`Usare il veto per bloccarla`,bad:[`Cacciare il collega da Roma`,`Nominarti re`,`Ignorarlo e basta`],ex:`Con il veto un console poteva fermare l'altro: il potere era diviso.`}},
+{p:`Molti plebei avevano debiti con i patrizi: chi non riusciva a pagare poteva diventare schiavo per debiti. Nel 494 a.C. il patrizio Menenio Agrippa convinse i plebei a tornare a Roma raccontando la favola dello stomaco e delle membra. I tribuni della plebe erano all'inizio due e poi divennero dieci. La loro persona era sacra: nessuno poteva toccarli. Con il tempo i plebei conquistarono più diritti: nel 445 a.C. poterono sposare i patrizi, nel 367 a.C. si stabilì che uno dei due consoli potesse essere plebeo e nel 287 a.C. le decisioni dell'assemblea dei plebei, i plebisciti, valsero per tutti i cittadini.`,
+ f:[[`Che cosa rischiava chi non pagava i debiti?`,`Diventare schiavo per debiti`,[`Pagare il doppio`,`Perdere il nome`,`Diventare tribuno`],`Poteva perdere la libertà e diventare schiavo.`],
+ [`Chi convinse i plebei a tornare a Roma?`,`Menenio Agrippa`,[`Cincinnato`,`Brenno`,`Appio Claudio`],`Fu Menenio Agrippa, un patrizio.`],
+ [`Quale favola raccontò Menenio Agrippa?`,`Lo stomaco e le membra`,[`La lupa e l'agnello`,`La cicala e la formica`,`Il lupo e il cane`],`Raccontò la favola dello stomaco e delle membra.`],
+ [`Quanti erano all'inizio i tribuni della plebe?`,`Due`,[`Uno`,`Cinque`,`Dodici`],`All'inizio erano due.`],
+ [`Quanti divennero con il tempo?`,`Dieci`,[`Tre`,`Venti`,`Cento`],`I tribuni divennero dieci.`],
+ [`Perché non si potevano toccare i tribuni?`,`La loro persona era sacra`,[`Erano molto ricchi`,`Erano stranieri`,`Portavano armi`],`La persona del tribuno era sacra.`],
+ [`Che cosa ottennero i plebei nel 445 a.C.?`,`Poter sposare i patrizi`,[`La fine della schiavitù`,`Un tempio tutto loro`,`Il diritto di fare la guerra`],`Nel 445 a.C. poterono sposare i patrizi.`],
+ [`Che cosa si stabilì nel 367 a.C.?`,`Uno dei due consoli poteva essere plebeo`,[`I consoli diventarono tre`,`I plebei diventarono senatori a vita`,`Il Senato fu abolito`],`Dal 367 a.C. un console poteva essere plebeo.`],
+ [`Come si chiamano le decisioni dell'assemblea dei plebei?`,`Plebisciti`,[`Veti`,`Decreti dei consoli`,`Tavole`],`Si chiamano plebisciti.`]],
+ ord:{items:[`I plebei si ritirano sul Monte Sacro`,`Nascono i tribuni della plebe`,`I plebei possono sposare i patrizi`,`Un console può essere plebeo`],ex:`Passo dopo passo i plebei conquistarono i loro diritti.`},
+ sc:{q:`Sei un plebeo pieno di debiti e un patrizio minaccia di farti schiavo. Chi può difenderti?`,ok:`Un tribuno della plebe`,bad:[`Un console patrizio`,`Un aruspice`,`Un senatore a vita`],ex:`I tribuni della plebe difendevano i plebei dalle ingiustizie.`}},
+{p:`Le leggi furono scritte da dieci uomini, i decemviri, nel 451 a.C. e completate l'anno dopo con altre due tavole. Riguardavano la famiglia, la proprietà, i debiti e i processi. Una regola, il taglione, stabiliva una pena uguale al danno subito. Un'altra vietava di seppellire i morti dentro la città: per questo le tombe romane si trovano lungo le strade fuori dalle mura, come la via Appia. Un debitore aveva trenta giorni per pagare. Secondo la tradizione le tavole erano di bronzo e il grande scrittore Cicerone raccontò che da bambino le imparò a memoria. Il lavoro dei giuristi romani diventò il diritto romano.`,
+ f:[[`Quanti uomini formavano la commissione dei decemviri?`,`Dieci`,[`Dodici`,`Tre`,`Cento`],`Decemviri significa «dieci uomini».`],
+ [`Che cosa regolavano le tavole?`,`Famiglia, proprietà, debiti e processi`,[`Solo le guerre`,`Solo i templi`,`Solo il commercio con l'estero`],`Regolavano famiglia, proprietà, debiti e processi.`],
+ [`Che cos'è il taglione?`,`Una pena uguale al danno subito`,[`Una tassa`,`Un tipo di moneta`,`Un premio ai soldati`],`Il taglione prevedeva una pena uguale al danno.`],
+ [`Dove era vietato seppellire i morti?`,`Dentro la città`,[`In campagna`,`Sulle colline`,`Vicino ai fiumi`],`Era vietato seppellire dentro la città.`],
+ [`Quale famosa strada è costeggiata da tombe romane?`,`La via Appia`,[`La via Francigena`,`La via della Seta`,`La via Emilia`],`Lungo la via Appia ci sono molte tombe antiche.`],
+ [`Quanti giorni aveva un debitore per pagare?`,`Trenta`,[`Dieci`,`Cento`,`Un anno`],`Aveva trenta giorni.`],
+ [`Di che materiale erano le tavole secondo la tradizione?`,`Bronzo`,[`Oro`,`Carta`,`Argilla`],`Secondo la tradizione erano di bronzo.`],
+ [`Chi scrisse di aver imparato le tavole a memoria da bambino?`,`Cicerone`,[`Cesare`,`Augusto`,`Annibale`],`Lo raccontò Cicerone.`],
+ [`Come si chiama il lavoro dei giuristi romani?`,`Diritto romano`,[`Religione romana`,`Esercito romano`,`Scrittura romana`],`Il lavoro dei giuristi diventò il diritto romano.`]],
+ ord:{items:[`Le leggi non sono scritte`,`I plebei chiedono leggi scritte`,`I decemviri scrivono le Dodici Tavole`,`Le tavole vengono esposte nel Foro`],ex:`Dalla richiesta dei plebei alle leggi visibili a tutti.`},
+ sc:{q:`Se vivessi a Roma prima del 451 a.C., come potresti conoscere le leggi?`,ok:`Non potresti: solo i patrizi le conoscevano`,bad:[`Leggendole nel Foro`,`Studiandole a scuola`,`Chiedendole al re`],ex:`Prima delle Dodici Tavole le leggi non erano scritte e le interpretavano solo i patrizi.`}},
+{p:`Le guerre contro i Sanniti furono tre. Nel 321 a.C., alle Forche Caudine, i Romani subirono una sconfitta umiliante e dovettero passare sotto il giogo, cioè sotto una lancia, in segno di sottomissione. Il re Pirro, che veniva dall'Epiro, in Grecia, aiutò Taranto e vinse due battaglie, ma perse troppi soldati: da qui la «vittoria di Pirro». Nel 275 a.C. i Romani lo sconfissero a Maleventum, la futura Benevento. La via Appia fu iniziata nel 312 a.C. dal censore Appio Claudio Cieco e fu poi prolungata fino a Brindisi. Per controllare il territorio Roma fondava colonie, cioè nuove città abitate da cittadini romani.`,
+ f:[[`Quante furono le guerre contro i Sanniti?`,`Tre`,[`Una`,`Sette`,`Dieci`],`Le guerre sannitiche furono tre.`],
+ [`Dove i Romani subirono una sconfitta umiliante nel 321 a.C.?`,`Alle Forche Caudine`,[`A Canne`,`A Zama`,`A Roma`],`Alle Forche Caudine.`],
+ [`Che cosa dovettero fare i soldati romani sconfitti?`,`Passare sotto il giogo`,[`Pagare un riscatto in oro`,`Cantare un inno ai nemici`,`Costruire un tempio ai Sanniti`],`Dovettero passare sotto il giogo.`],
+ [`Da dove veniva il re Pirro?`,`Dall'Epiro, in Grecia`,[`Dall'Egitto`,`Dalla Spagna`,`Dalla Gallia`],`Pirro era il re dell'Epiro, in Grecia.`],
+ [`Dove Pirro fu sconfitto nel 275 a.C.?`,`A Maleventum`,[`A Zama`,`A Canne`,`Ad Alesia`],`A Maleventum, oggi Benevento.`],
+ [`Chi iniziò la via Appia?`,`Appio Claudio Cieco`,[`Appio Cesare`,`Scipione`,`Pirro`],`Fu Appio Claudio Cieco.`],
+ [`Fino a quale città fu prolungata la via Appia?`,`Brindisi`,[`Milano`,`Genova`,`Venezia`],`Fu prolungata fino a Brindisi.`],
+ [`Che cosa erano le colonie romane?`,`Nuove città abitate da cittadini romani`,[`Navi da guerra`,`Tasse`,`Templi`],`Erano nuove città di cittadini romani.`],
+ [`Perché la vittoria di Pirro fu «di Pirro»?`,`Perse troppi soldati`,[`Perse la corona`,`Non vinse mai`,`Era ricchissimo`],`Vinse, ma con perdite così alte che quasi non gli servì.`]],
+ ord:{items:[`I Galli di Brenno saccheggiano Roma`,`Roma inizia la via Appia`,`Pirro è sconfitto a Maleventum`,`Roma conquista Taranto`],ex:`Dal sacco dei Galli alla conquista del Sud.`},
+ sc:{q:`Roma ha vinto una città italiana. Che cosa fa, secondo la tradizione, per farsene un alleato?`,ok:`Offre alleanza e a volte la cittadinanza`,bad:[`La distrugge sempre`,`Porta via tutto l'oro e se ne va`,`Rende schiavi tutti gli abitanti`],ex:`Roma non toglieva tutto ai popoli sottomessi: spesso li rendeva alleati e li faceva crescere con sé.`}},
+{p:`Cartagine fu fondata dai Fenici, venuti dalla città di Tiro, nell'814 a.C. secondo la tradizione. Aveva un grande porto circolare e una flotta fortissima. Roma aveva bisogno di una flotta per combattere Cartagine in mare e, secondo lo storico Polibio, copiò una nave cartaginese naufragata. Nel 241 a.C., alla battaglia delle isole Egadi, Roma vinse la prima guerra. I Cartaginesi dovettero lasciare la Sicilia e pagare una enorme somma di denaro. Nel 146 a.C. il generale Scipione Emiliano distrusse Cartagine.`,
+ f:[[`Chi fondò Cartagine?`,`I Fenici`,[`Gli Egizi`,`Gli Etruschi`,`I Galli`],`Cartagine fu fondata dai Fenici.`],
+ [`Da quale città fenicia vennero i fondatori?`,`Tiro`,[`Atene`,`Menfi`,`Roma`],`Vennero dalla città di Tiro.`],
+ [`Com'era il porto di Cartagine?`,`Circolare`,[`Quadrato`,`Senza banchine`,`Sotterraneo`],`Aveva un grande porto circolare.`],
+ [`Che cosa copiarono i Romani per costruire le navi?`,`Una nave cartaginese naufragata`,[`Una nave greca`,`Una barca egizia`,`Un traghetto etrusco`],`Copiarono una nave cartaginese naufragata.`],
+ [`Perché Roma aveva bisogno di una flotta?`,`Per combattere Cartagine in mare`,[`Per attraversare il Tevere`,`Per commerciare con l'Egitto`,`Per esplorare l'Oceano`],`Serviva per affrontare Cartagine in mare.`],
+ [`In quale battaglia Roma vinse la prima guerra punica?`,`Alle isole Egadi`,[`A Zama`,`A Canne`,`Ad Alesia`],`Alle isole Egadi, nel 241 a.C.`],
+ [`Che cosa dovettero pagare i Cartaginesi?`,`Una enorme somma di denaro`,[`Mille elefanti`,`Un fiume intero`,`Nulla`],`Dovettero pagare una grande somma.`],
+ [`Chi distrusse Cartagine nel 146 a.C.?`,`Scipione Emiliano`,[`Scipione l'Africano`,`Annibale`,`Catone`],`Fu Scipione Emiliano.`],
+ [`In quale anno fu fondata Cartagine, secondo la tradizione?`,`814 a.C.`,[`753 a.C.`,`509 a.C.`,`146 a.C.`],`Secondo la tradizione, nell'814 a.C.`]],
+ ord:{items:[`Roma e Cartagine si scontrano per la Sicilia`,`Roma vince la prima guerra punica`,`Annibale invade l'Italia`,`Cartagine viene distrutta`],ex:`Dalla prima guerra alla distruzione di Cartagine.`},
+ sc:{q:`Cartagine domina il mare e Roma ha solo soldati di terra. Che cosa inventano i Romani?`,ok:`Il corvo, un ponte con uncino`,bad:[`Un tunnel sotto il mare`,`Navi volanti`,`Un muro nel Mediterraneo`],ex:`Con il corvo le battaglie navali diventavano combattimenti corpo a corpo, dove i Romani erano fortissimi.`}},
+{p:`Annibale era figlio del generale Amilcare Barca e da giovane giurò di essere per sempre nemico di Roma. Nel 219 a.C. attaccò la città spagnola di Sagunto, alleata di Roma, e iniziò la guerra. Con lui c'erano elefanti e cavalieri numidi. Nel 216 a.C., a Canne, accerchiò l'esercito romano e ne uccise decine di migliaia. A Roma si diceva «Annibale alle porte!» per indicare un pericolo vicinissimo. Il generale Fabio Massimo, detto il Temporeggiatore, evitava le battaglie aperte per stancare Annibale. Scipione sbarcò in Africa nel 204 a.C. e a Zama sconfisse Annibale. Dopo la sconfitta, Cartagine perse la flotta e le colonie e dovette pagare una grande somma.`,
+ f:[[`Come si chiamava il padre di Annibale?`,`Amilcare Barca`,[`Fabio Massimo`,`Pirro`,`Brenno`],`Il padre era il generale Amilcare Barca.`],
+ [`Quale città spagnola attaccò Annibale nel 219 a.C.?`,`Sagunto`,[`Marsiglia`,`Atene`,`Taranto`],`Attaccò Sagunto, alleata di Roma.`],
+ [`Quali cavalieri erano con Annibale?`,`Numidi`,[`Galli`,`Sanniti`,`Etruschi`],`Erano cavalieri numidi.`],
+ [`Con quale tattica vinse a Canne?`,`Accerchiò l'esercito romano`,[`Costruì un muro`,`Usò delle navi`,`Evitò lo scontro`],`Accerchiò l'esercito romano.`],
+ [`Che soprannome aveva Fabio Massimo?`,`Il Temporeggiatore`,[`L'Africano`,`Il Superbo`,`Il Censore`],`Si chiamava il Temporeggiatore.`],
+ [`Perché Fabio Massimo evitava le battaglie aperte?`,`Per stancare Annibale`,[`Perché amava la pace`,`Perché era malato`,`Perché non conosceva la zona`],`Voleva stancare Annibale.`],
+ [`In che anno Scipione sbarcò in Africa?`,`204 a.C.`,[`216 a.C.`,`146 a.C.`,`509 a.C.`],`Sbarcò nel 204 a.C.`],
+ [`Che cosa perse Cartagine dopo Zama?`,`La flotta e le colonie`,[`Il suo re`,`Nulla`,`Il suo tempio principale`],`Perse la flotta e le colonie.`],
+ [`Che cosa significava «Annibale alle porte!»?`,`Un pericolo vicinissimo`,[`Una grande festa`,`Un invito`,`Una vittoria sicura`],`Indicava un pericolo vicinissimo.`]],
+ ord:{items:[`Annibale parte dalla Spagna`,`Annibale attraversa le Alpi`,`Annibale vince a Canne`,`Scipione sconfigge Annibale a Zama`],ex:`Dalla partenza dalla Spagna alla sconfitta finale.`},
+ sc:{q:`Sei Scipione: Annibale è in Italia e nessuno riesce a batterlo. Qual è la tua idea geniale?`,ok:`Portare la guerra in Africa, vicino a Cartagine`,bad:[`Aspettare che se ne vada da solo`,`Chiedere subito la pace`,`Attaccare le Alpi in inverno`],ex:`Scipione portò la guerra in Africa e costrinse Annibale a tornare a difendere Cartagine.`}}
+];
+GP.forEach((g,i)=>{const l=GAIO[i];l.txt.push(g.p);l.nOld=l.f.length;l.f.push(...g.f);l.ord=g.ord;l.sc=g.sc});
 // ================= MUSEO ISOMETRICO: DATI =================
 const LK=(skin,hair,style,outfit,c1,c2,head)=>({skin,hair,style,outfit,c1,c2,head});
 const L_PROF=LK("#e8b88a","#6b3a1e","long","dress","#3b82f6","#1d4ed8","none"),L_LUCA=LK("#f2c7a0","#3a2a1a","short","tunic","#22c55e","#fff8","none"),L_SOFIA=LK("#d9a273","#1a1a1a","long","tunic","#f59e0b","#fff8","none");
@@ -852,18 +976,23 @@ function readLesson(n,title,txt,onGo,onBack,goLabel,extra){
  $("#q").onclick=()=>{stop();onGo()};$("#b").onclick=()=>{stop();onBack()};
 }
 // ================= LEZIONE: 15 ESERCIZI MISTI =================
-const PATTERN=["mc","mc","vf","mc","match","mc","cloze","vf","mc","mc","match","cloze","vf","mc","mc"];
+const PATTERN=["mc","mc","vf","mc","match","mc","cloze","vf","ord","mc","match","sc","vf","mc","mc"];
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 function blankIt(f){const m=new RegExp("(?<![\\wàèéìòù])"+esc(f[1].toLowerCase())+"(?![\\wàèéìòù])").exec(f[3].toLowerCase());
  if(!m)return null;return f[3].slice(0,m.index)+"___"+f[3].slice(m.index+f[1].length)}
 function makeItems(les,n,li){
- const F=shuffle(les.f);let mi=0,vi=0,ci=0,ma=0;
- const clz=F.filter(f=>blankIt(f));
+ const k=les.nOld||les.f.length;
+ const F=[...shuffle(les.f.slice(0,k)),...shuffle(les.f.slice(k))];let c=0;
+ const used=new Set();
+ const take=()=>{let f=F.find(x=>!used.has(x));if(!f){used.clear();f=F[0]}used.add(f);return f};
+ const takeClz=()=>{const f=F.find(x=>!used.has(x)&&blankIt(x));if(f)used.add(f);return f||null};
  const items=PATTERN.map(t=>{
-  if(t=="mc")return{t:"mc",f:F[(mi++)%F.length]};
-  if(t=="vf"){const f=F[(F.length-1-vi++)%F.length],tr=Math.random()<.5;return{t:"vf",f,tr,shown:tr?f[1]:shuffle(f[2])[0]}}
-  if(t=="match"){const s=ma++*4;return{t:"match",fs:[0,1,2,3].map(k=>F[(s+k)%F.length])}}
-  if(t=="cloze"){const f=clz.length?clz[(ci++)%clz.length]:null;return f?{t:"cloze",f,s:blankIt(f)}:{t:"mc",f:F[(mi++)%F.length]}}
+  if(t=="mc")return{t:"mc",f:take()};
+  if(t=="vf"){const f=take(),tr=Math.random()<.5;return{t:"vf",f,tr,shown:tr?f[1]:shuffle(f[2])[0]}}
+  if(t=="match"){return{t:"match",fs:[take(),take(),take(),take()]}}
+  if(t=="cloze"){const f=takeClz();return f?{t:"cloze",f,s:blankIt(f)}:{t:"mc",f:take()}}
+  if(t=="ord")return les.ord?{t:"ord",o:les.ord}:{t:"mc",f:take()};
+  if(t=="sc")return les.sc?{t:"mc",sc:true,f:[les.sc.q,les.sc.ok,les.sc.bad,les.sc.ex]}:{t:"mc",f:take()};
  });
  if(les.oq)items[5]={t:"mc",f:les.oq.f,obj:les.oq.obj,oq:true};
  const pool=n?prevLessons(n,li):[];
@@ -873,7 +1002,7 @@ function makeItems(les,n,li){
 let run=null;
 function startLesson(n,i){const les=n.lessons[i];run={n,i,les,hearts:5,queue:makeItems(les,n,i),total:15,done:0,right:0,rep:0};nextItem()}
 function hdr(){return `<div class="top"><button class="chip" id="x">✕</button><div style="flex:1"><div class="bar"><i style="width:${run.done/run.total*100}%"></i></div></div><span class="chip" id="hh">${"❤️".repeat(Math.max(0,run.hearts))||"💔"}</span></div>`}
-function bubbleHTML(it,body){const kind=it.t=="mc"?"Domanda":it.t=="vf"?"Vero o falso":it.t=="cloze"?"Completa la frase":"Abbina";
+function bubbleHTML(it,body){const kind=it.sc?"🎭 Cosa avresti fatto?":it.t=="ord"?"🎮 Metti in ordine":it.t=="mc"?"Domanda":it.t=="vf"?"Vero o falso":it.t=="cloze"?"Completa la frase":"Abbina";
  return `<div class="npcrow">${portHTML(run.n.id)}<div class="bubble"><span class="tag">${DL[run.les.d]}</span><span class="tag">${it.t=="match"||it.t=="cloze"?"🎮 ":""}${kind}</span>${it.oq?`<span class="tag" style="background:#fff3c4;color:#8a6200">🔎 Dall'oggetto</span>`:""}${it.rev?(it.rev.done?`<span class="tag rep">🧠 Ripasso</span>`:`<span class="tag" style="background:#fde8e8;color:#a3262a">🔒 Lezione precedente</span>`):""}${it.rep?`<span class="tag rep">🔁 Ripetizione</span>`:""}<br>${body}</div></div>`}
 function finishItem(ok,msg,gain,it){
  const st=run;
@@ -909,6 +1038,15 @@ function nextItem(){
   document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=(b.dataset.v=="1")==it.tr;
    document.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if((o.dataset.v=="1")==it.tr)o.classList.add("ok")});if(!ok)b.classList.add("bad","shake");
    finishItem(ok,ok?`✅ Giusto! +${it.rep?3:5} XP. ${f[3]}`:`❌ Non proprio. ${f[3]} Te la rifarò tra poco!`,it.rep?3:5,it)});
+}else if(it.t=="ord"){
+  const O=it.o,R=shuffle(O.items.map((_,k)=>k));let nxt=0,miss=0;
+  openOv(hdr()+bubbleHTML(it,`<b>${O.q||"Metti in ordine gli eventi"}</b><br><small>Tocca gli eventi nell'ordine giusto: il primo è il più antico.</small>`)+`<div>${R.map(k=>`<button class="opt" data-k="${k}">${O.items[k]}</button>`).join("")}</div><div id="fb"></div><button class="btn" id="nx" style="display:none">Continua</button>`);
+  $("#x").onclick=()=>lessonList(n);
+  document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{if(b.disabled)return;
+   if(+b.dataset.k==nxt){b.classList.add("ok");b.disabled=true;b.innerHTML=`<b>${nxt+1}.</b> `+b.innerHTML;nxt++;
+    if(nxt==O.items.length){const good=miss<=1;document.querySelectorAll("[data-k]").forEach(o=>o.disabled=true);finishItem(good,good?`✅ Ordine giusto! +${it.rep?3:5} XP. ${O.ex||""}`:`❌ Troppi errori. L'ordine giusto era: ${O.items.join(" → ")}. Te lo rifarò tra poco!`,it.rep?3:5,{...it,f:null})}}
+   else{miss++;run.hearts--;b.classList.add("bad","shake");setTimeout(()=>b.classList.remove("bad","shake"),400);$("#hh").textContent="❤️".repeat(Math.max(0,run.hearts))||"💔";
+    if(run.hearts<=0){run.hearts++;finishItem(false,"❌ Hai finito le vite!",0,{...it,f:null});run.hearts=0;$("#hh").textContent="💔"}}});
  }else{
   let sel=null,miss=0,got=0;const R=shuffle(it.fs.map((_,k)=>k));
   openOv(hdr()+bubbleHTML(it,`<b>Collega ogni domanda alla risposta giusta</b>`)+`<div id="ml">${it.fs.map((x,k)=>`<button class="opt" data-l="${k}" style="padding:10px;font-size:.92rem">${x[0]}</button>`).join("")}</div><div style="text-align:center;margin:4px">⬇️</div><div id="mr">${R.map(k=>`<button class="opt" data-r="${k}" style="padding:10px;font-size:.92rem">${it.fs[k][1]}</button>`).join("")}</div><div id="fb"></div><button class="btn" id="nx" style="display:none">Continua</button>`);

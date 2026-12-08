@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.16.1
+- Tre nuovi mini giochi per gli oggetti della Preistoria: Classifica (carnivoro/erbivoro, dinosauro o no...), Scavo (pennello e numeri come nel campo minato) e Ordine degli eventi; il puzzle resta solo su un oggetto
+
 ## v0.16.0
 - Preistoria, livello 2: Prof. Bruni con 15 lezioni di geologia (strati, rocce, datazioni, orologi radioattivi, placche, vulcani, montagne, ghiacci, estinzioni, climi, paesaggio, lavoro del geologo, sfida finale)
 - Il test d'ingresso di Bruni chiede 3 cose sull'ultima lezione di Elena

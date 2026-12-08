@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.18.0
+- Preistoria, livello 4: Paolo il ricercatore con 15 lezioni sul metodo scientifico applicato ai dinosauri (nomi e olotipo, albero della vita, istologia, tecnologie moderne, piste, tafonomia, falsi e errori, cervello e sensi, colori e suoni, vita sociale, crescita, malattie, biomeccanica, musei e leggi, sfida finale)
+
 ## v0.17.0
 - Preistoria, livello 3: Dott.ssa Noor con 15 lezioni sulla vita prima dei dinosauri (origini, Cambriano, mari e pesci, dal mare alla terra, Carbonifero, anfibi e rettili, sinapsidi, Permiano, Grande Moria, Triassico, fossili viventi, microfossili, Paleozoico in Italia, sfida finale)
 

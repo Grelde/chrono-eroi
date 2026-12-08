@@ -1,4 +1,8 @@
 # Cambiamenti
+## v0.16.0
+- Preistoria, livello 2: Prof. Bruni con 15 lezioni di geologia (strati, rocce, datazioni, orologi radioattivi, placche, vulcani, montagne, ghiacci, estinzioni, climi, paesaggio, lavoro del geologo, sfida finale)
+- Il test d'ingresso di Bruni chiede 3 cose sull'ultima lezione di Elena
+
 ## v0.15.1
 - Preistoria, livello 1 (Elena) completo: 15 lezioni; nuove: rettili del cielo e dei mari, chi mangia chi, sangue caldo o freddo, fossili famosi nel mondo, sfida finale di ripasso
 

@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.23.0
+- Preistoria: due nuove sale («Dopo il ghiaccio» e «Villaggi e metalli») con corridoi, per distribuire i livelli 9-15. Sette nuovi personaggi segnaposto (Dag, Yara, Marek, Nuria, Bran, Ötzi, Kemal) con i loro pallini di livello. I ripassi delle lezioni ora pescano solo dalla stessa sala
+
 ## v0.22.0
 - Preistoria, livello 8: Lia, artista rupestre con 15 lezioni (arte rupestre, colori, strumenti e lampade, mani in negativo, Chauvet, Lascaux, Altamira, animali dipinti, perché dipingevano, segni, Veneri e Uomo-leone, arte nel mondo, datazioni, Italia, sfida finale)
 

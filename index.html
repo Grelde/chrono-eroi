@@ -64,7 +64,7 @@ div.port,canvas.port{flex:0 0 auto;background:linear-gradient(#cfe8ff,#f3e6c8);b
 <div id="app"></div>
 <div id="ov"><div class="box" id="box"></div></div>
 <script>
-const VERSION="0.22.0";
+const VERSION="0.23.0";
 // (contenuti: vedi content.js)
 const CLOZE=[
  [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`],"r"],
@@ -3504,7 +3504,14 @@ const PRE_NPCS=LK=>[
  {id:"amina",room:"preistoria2",gx:10,gy:6,name:"Archeologa Amina",f:true,sub:"Utensili e fuoco",lessons:AMINA,look:LK("#a8693f","#111","long","dress","#c2410c","#fff8","band")},
  {id:"tok",room:"preistoria2",gx:10,gy:14,name:"Tok, il Neanderthal",sub:"La vita dei Neanderthal",lessons:TOK,look:LK("#e0b08a","#4a2a1a","long","kilt","#8b5a2b","#6b4a2b","none")},
  {id:"lia",room:"preistoria2",gx:14,gy:10,name:"Lia, artista rupestre",f:true,sub:"Le pitture nelle grotte",lessons:LIA,look:LK("#e8b88a","#a0522d","long","dress","#d4a373","#8b5a2b","band")},
- {id:"sara",room:"preistoria",gx:9,gy:20.2,name:"Guida Sara",f:true,chat:["Benvenuto nella Preistoria! Nella prima sala vedrai fossili e dinosauri, nella seconda i nostri antenati.","Attenzione: i dinosauri e gli uomini non hanno mai vissuto insieme! Li separano più di 60 milioni di anni.","Non ci sono quadri di persone: guarda le pareti, ci sono tabelle, mappe e pitture di caverna."],look:LK("#e8b88a","#6b3a1e","long","dress","#16a34a","#15803d","none")}
+ {id:"dag",room:"preistoria3",gx:6,gy:10,name:"Dag, il pescatore",sub:"Dopo l'era glaciale",lessons:[],look:LK("#e0b08a","#c9a15a","short","tunic","#0e7490","#6b4a2b","none")},
+ {id:"yara",room:"preistoria3",gx:10,gy:6,name:"Dott.ssa Yara",f:true,sub:"Le prime coltivazioni",lessons:[],look:LK("#b9794f","#222","long","dress","#65a30d","#fff8","band")},
+ {id:"marek",room:"preistoria3",gx:10,gy:14,name:"Marek, il pastore",sub:"Gli animali addomesticati",lessons:[],look:LK("#d9a273","#5a3a22","short","kilt","#a16207","#6b4a2b","none")},
+ {id:"nuria",room:"preistoria3",gx:14,gy:10,name:"Nuria, la ceramista",f:true,sub:"Villaggi e ceramica",lessons:[],look:LK("#c68642","#3a2a1a","bob","dress","#b45309","#fff8","none")},
+ {id:"bran",room:"preistoria4",gx:6,gy:10,name:"Bran, il costruttore",sub:"Menhir e megaliti",lessons:[],look:LK("#e2b48a","#8a5a2b","long","tunic","#78716c","#fff8","none")},
+ {id:"otzi",room:"preistoria4",gx:10,gy:6,name:"Ötzi, l'uomo dei ghiacci",sub:"L'Età del Rame",lessons:[],look:LK("#c9966b","#4a3220","long","kilt","#7c5a35","#6b4a2b","none")},
+ {id:"kemal",room:"preistoria4",gx:10,gy:14,name:"Prof. Kemal",sub:"Bronzo, ruota e scrittura",lessons:[],look:LK("#a8693f","#111","short","tunic","#1d4ed8","#fff8","none")},
+ {id:"sara",room:"preistoria",gx:9,gy:20.2,name:"Guida Sara",f:true,chat:["Benvenuto nella Preistoria! Nella prima sala vedrai fossili e dinosauri, nella seconda i nostri antenati, nella terza la fine dell'era glaciale e i primi contadini, nella quarta villaggi, megaliti e metalli.","Attenzione: i dinosauri e gli uomini non hanno mai vissuto insieme! Li separano più di 60 milioni di anni.","Non ci sono quadri di persone: guarda le pareti, ci sono tabelle, mappe e pitture di caverna."],look:LK("#e8b88a","#6b3a1e","long","dress","#16a34a","#15803d","none")}
 ];
 const PRE_OBJS=(OBJ,OBJW)=>[
  OBJ("ammonite","preistoria","🐚","Ammonite",`Le ammoniti erano molluschi marini con la conchiglia a spirale, parenti dei polpi e dei calamari di oggi. Vissero per circa 340 milioni di anni e si estinsero insieme ai dinosauri, 66 milioni di anni fa. Siccome cambiavano forma con il tempo, i paleontologi le usano per capire l'età delle rocce.`),
@@ -3621,25 +3628,27 @@ const THEMES={
  roma2:{a:"#e6d8c8",b:"#d6c6ae",wr:"#ecd5c4",wl:"#dec6b2",title:"ROMA · L'IMPERO"},
  preistoria:{a:"#b9a58a",b:"#a8937a",wr:"#8f7a62",wl:"#816d57",title:"PREISTORIA · PRIMA DELL'UOMO"},
  preistoria_c:{a:"#a89478",b:"#9a8669",wr:"#85715a",wl:"#786550",title:"PREISTORIA · CORRIDOIO"},
+ preistoria3:{a:"#b3a57e",b:"#a2966f",wr:"#85785a",wl:"#766a4e",title:"PREISTORIA · DOPO IL GHIACCIO"},
+ preistoria4:{a:"#b0a089",b:"#9f8f78",wr:"#85735f",wl:"#74644f",title:"PREISTORIA · VILLAGGI E METALLI"},
  preistoria2:{a:"#b5a07f",b:"#a58f6e",wr:"#8a7357",wl:"#7a654c",title:"PREISTORIA · I PRIMI UOMINI"},
  egitto2:{a:"#e2c487",b:"#d4b06c",wr:"#dcb87a",wl:"#cda660",title:"EGITTO · FARAONI E PIRAMIDI"}
 };
-const BANNER={preistoria_c:"🚪 Corridoio della Preistoria",preistoria:"🦴 Preistoria · Prima dell'uomo",preistoria2:"🔥 Preistoria · I primi uomini",roma_c:"🚪 Corridoio di Roma",egitto_c:"🚪 Corridoio dell'Egitto",roma:"🏛️ Roma · Le origini",roma2:"🏛️ Roma · L'Impero",egitto:"🔺 Egitto · Scrittura e dei",egitto2:"🔺 Egitto · Faraoni e piramidi",hall:"🏛️ Atrio del museo",ext:"🚌 Piazzale del museo"};
+const BANNER={preistoria_c:"🚪 Corridoio della Preistoria",preistoria:"🦴 Preistoria · Prima dell'uomo",preistoria2:"🔥 Preistoria · I primi uomini",preistoria3:"🌾 Preistoria · Dopo il ghiaccio",preistoria4:"🏺 Preistoria · Villaggi e metalli",roma_c:"🚪 Corridoio di Roma",egitto_c:"🚪 Corridoio dell'Egitto",roma:"🏛️ Roma · Le origini",roma2:"🏛️ Roma · L'Impero",egitto:"🔺 Egitto · Scrittura e dei",egitto2:"🔺 Egitto · Faraoni e piramidi",hall:"🏛️ Atrio del museo",ext:"🚌 Piazzale del museo"};
 let room="ext";
 const ents=()=>[...DOORS,...NPCS,...OBJS].filter(e=>e.room==room);
 const lesDone=n=>n.lessons.filter((l,i)=>S.les[n.id+i]).length;
 const lesOpen=(n,i)=>i==0||!!S.les[n.id+(i-1)];
 // ================= PROIEZIONE ISOMETRICA =================
-const W=900,H=520,OX=450,OY=150,WH=115;const cam={x:0,y:0};let NX=12,NY=12;const DIMS={ext:[12,12],hall:[14,14],roma:[18,40.4],egitto:[18,40.4],preistoria:[18,40.4]};const OFF=22.4;const REGS={roma:[[18,"roma"],[22.4,"roma_c"],[99,"roma2"]],egitto:[[18,"egitto"],[22.4,"egitto_c"],[99,"egitto2"]],preistoria:[[18,"preistoria"],[22.4,"preistoria_c"],[99,"preistoria2"]]};
+const W=900,H=520,OX=450,OY=150,WH=115;const cam={x:0,y:0};let NX=12,NY=12;const DIMS={ext:[12,12],hall:[14,14],roma:[18,40.4],egitto:[18,40.4],preistoria:[18,85.2]};const OFF=22.4;const REGS={roma:[[18,"roma"],[22.4,"roma_c"],[99,"roma2"]],egitto:[[18,"egitto"],[22.4,"egitto_c"],[99,"egitto2"]],preistoria:[[18,"preistoria"],[22.4,"preistoria_c"],[40.4,"preistoria2"],[44.8,"preistoria_c"],[62.8,"preistoria3"],[67.2,"preistoria_c"],[99,"preistoria4"]]};
 const regKey=(r,gy)=>{const R=REGS[r];return R?R.find(x=>gy<x[0])[1]:r};const bannerOf=o=>BANNER[regKey(o.room,o.gy)];
-const PART={roma:[[0,6.5,18,22.4],[11.5,18,18,22.4]],egitto:[[0,6.5,18,22.4],[11.5,18,18,22.4]],preistoria:[[0,6.5,18,22.4],[11.5,18,18,22.4]]};
+const PART={roma:[[0,6.5,18,22.4],[11.5,18,18,22.4]],egitto:[[0,6.5,18,22.4],[11.5,18,18,22.4]],preistoria:[0,22.4,44.8].flatMap(o=>[[0,6.5,18+o,22.4+o],[11.5,18,18+o,22.4+o]])};
 const fam=()=>room;
 const px=(gx,gy)=>OX+(gx-gy)*32,py=(gx,gy)=>OY+(gx+gy)*16;
 const toGround=(x,y)=>{const a=(x-OX)/32,b=(y-OY)/16;return[(a+b)/2,(b-a)/2]};
 const hero={gx:6,gy:10.5,tx:null,ty:null,flip:false,mv:false};
 const keys=new Set();let pending=null,near=null,hover=null,raf=0,last=0,cv,cx;
 const doorPts=d=>{const g=d.wall=="R"?[[d.p-.75,0],[d.p+.75,0]]:[[0,d.p-.75],[0,d.p+.75]];return g.map(([a,b])=>[px(a,b),py(a,b)])};
-const anchor=e=>{if(e.k=="wall"){const gx=e.wall=="L"?0:e.p,gy=e.wall=="R"?0:e.wall=="P"?OFF:e.p;return[px(gx,gy),py(gx,gy)-(e.wall=="P"?32:68)]}if(e.kind=="door"){const[A,B]=doorPts(e);return[(A[0]+B[0])/2,(A[1]+B[1])/2-45]}return[px(e.gx,e.gy),py(e.gx,e.gy)+e.ax]};
+const anchor=e=>{if(e.k=="wall"){const gx=e.wall=="L"?0:e.p,gy=e.wall=="R"?0:e.wall=="P"?(e.po||OFF):e.p;return[px(gx,gy),py(gx,gy)-(e.wall=="P"?32:68)]}if(e.kind=="door"){const[A,B]=doorPts(e);return[(A[0]+B[0])/2,(A[1]+B[1])/2-45]}return[px(e.gx,e.gy),py(e.gx,e.gy)+e.ax]};
 const radius=e=>e.k=="wall"?44:e.kind=="door"?52:e.kind=="obj"?34:38;
 const unlockedDoor=d=>!d.locked&&(!d.needs||S[d.needs]);
 
@@ -3647,11 +3656,11 @@ const unlockedDoor=d=>!d.locked&&(!d.needs||S[d.needs]);
 const KIND={armatura:["stand",1],anfora:["plinth",3],monete:["case",5],tavoletta:["case",6],lupa:["plinth",8],aquila:["stand",10],
  busto:["plinth",0],pugnale:["case",2],calendario:["case",4],colosseo:["stand",7],alloro:["case",9],acquedotto:["plinth",11],maschera:["case",1],corona:["plinth",3],piramide:["stand",5],barca:["case",6],rosetta:["plinth",8],usekh:["case",10],sarcofago:["plinth",0],papiro:["case",2],scarabeo:["case",4],gatto:["plinth",7],canopi:["case",9],bilancia:["stand",11],mappa:["plinth",0]};
 Object.assign(KIND,PRE_KIND);
-const POOL={preistoria:["🦴","🐚","🪨","🌿","🥚","🦕","🪶","🌋","🍃","🐾","🔶","🌴"],preistoria2:["🦴","🪨","🔥","🏹","🐘","🪶","🎨","🌿","🐾","🦌","🍖","💀"],roma2:["🗿","🏟️","⚔️","🌿","📜","🏺","🪙","🛡️","🦅","⚖️","🔱","📅"],egitto2:["👑","🔺","🪲","🏺","🦅","🗿","⚱️","🐍","👁️","📿","🪙","📜"],roma:["🏺","⚱️","🪙","📜","🗿","🛡️","⚔️","🪖","🐺","🦅","🔱","⚖️"],egitto:["⚱️","🏺","🐈‍⬛","🪲","📜","🗿","⚖️","🐍","🦅","👁️","🔺","🪙"],hall:["🗿","🏺","🖼️"],ext:["🌳","🪴"]};
+const POOL={preistoria:["🦴","🐚","🪨","🌿","🥚","🦕","🪶","🌋","🍃","🐾","🔶","🌴"],preistoria2:["🦴","🪨","🔥","🏹","🐘","🪶","🎨","🌿","🐾","🦌","🍖","💀"],preistoria3:["🌾","🐑","🐐","🛶","🎣","🌱","🥣","🐕","🏹","🌿","🪓","🦌"],preistoria4:["🏺","🪨","⚒️","🧵","🛖","🪙","🐂","🌾","🪵","🔨","🌿","🧶"],roma2:["🗿","🏟️","⚔️","🌿","📜","🏺","🪙","🛡️","🦅","⚖️","🔱","📅"],egitto2:["👑","🔺","🪲","🏺","🦅","🗿","⚱️","🐍","👁️","📿","🪙","📜"],roma:["🏺","⚱️","🪙","📜","🗿","🛡️","⚔️","🪖","🐺","🦅","🔱","⚖️"],egitto:["⚱️","🏺","🐈‍⬛","🪲","📜","🗿","⚖️","🐍","🦅","👁️","🔺","🪙"],hall:["🗿","🏺","🖼️"],ext:["🌳","🪴"]};
 const SOLIDS={},DECOR={};
 const slotsFor=()=>{const s=[];[4,8,12,16].forEach(a=>[4,8,12,16].forEach(b=>{if(!(Math.abs(a-10)<3&&Math.abs(b-10)<3))s.push([a,b])}));return s};
 OBJS.forEach(o=>{if(o.k=="wall")return;const[k,i]=KIND[o.id];o.k=k;if(o.room=="hall"){o.gx=7;o.gy=1.6;o.k="stand"}else{const s=slotsFor()[i];o.gx=s[0];o.gy=s[1]}});
-["roma","roma2","egitto","egitto2","preistoria","preistoria2"].forEach(r=>{const sl=slotsFor(),used=OBJS.filter(o=>o.room==r).map(o=>o.gx+","+o.gy);DECOR[r]=[];
+["roma","roma2","egitto","egitto2","preistoria","preistoria2","preistoria3","preistoria4"].forEach(r=>{const sl=slotsFor(),used=OBJS.filter(o=>o.room==r).map(o=>o.gx+","+o.gy);DECOR[r]=[];
  sl.forEach(([a,b],i)=>{if(used.includes(a+","+b))return;DECOR[r].push({gx:a,gy:b,k:["case","plinth","case","stand"][i%4],emoji:POOL[r][(i*5+3)%POOL[r].length]})});
  [[2,2],[2,17],[17,2],[17,17]].forEach(([a,b],i)=>DECOR[r].push({gx:a,gy:b,k:"plant",emoji:"🪴"}));
  [[6,10],[14,10],[10,6],[10,14]].forEach(([a,b],i)=>{});
@@ -3661,11 +3670,13 @@ DECOR.hall=[{gx:3,gy:7,k:"bench",emoji:""},{gx:11,gy:7,k:"bench",emoji:""},{gx:2
 DECOR.ext=[{gx:2,gy:3,k:"plant",emoji:"🌳"},{gx:10,gy:3,k:"plant",emoji:"🌳"},{gx:2,gy:11,k:"plant",emoji:"🌳"},{gx:10,gy:11,k:"plant",emoji:"🌳"},{gx:3,gy:6,k:"bench",emoji:""},{gx:9,gy:6,k:"bench",emoji:""}];
 DECOR.roma_c=[];DECOR.egitto_c=[];DECOR.preistoria_c=[];
 // fusione: le seconde stanze diventano la seconda parte della stessa mappa
+NPCS.forEach(n=>{n.rm0=n.room});
 ["roma","egitto","preistoria"].forEach(f=>{
- NPCS.filter(n=>n.room==f+"2").forEach(n=>{n.room=f;n.gy+=OFF;n.hy+=OFF});
- OBJS.filter(o=>o.room==f+"2").forEach(o=>{o.room=f;
-  if(o.k=="wall"){if(o.wall=="R"){o.wall="P";o.gy=OFF+1.3}else{o.wi+=7;o.p+=OFF;o.gy=o.p}}else o.gy+=OFF});
- DECOR[f]=DECOR[f].concat(DECOR[f+"2"].map(d=>({...d,gy:d.gy+OFF})));
+ (f=="preistoria"?[["2",OFF],["3",2*OFF],["4",3*OFF]]:[["2",OFF]]).forEach(([sfx,off])=>{
+  NPCS.filter(n=>n.room==f+sfx).forEach(n=>{n.room=f;n.gy+=off;n.hy+=off});
+  OBJS.filter(o=>o.room==f+sfx).forEach(o=>{o.room=f;
+   if(o.k=="wall"){if(o.wall=="R"){o.wall="P";o.po=off;o.gy=off+1.3}else{o.wi+=7*(off/OFF);o.p+=off;o.gy=o.p}}else o.gy+=off});
+  DECOR[f]=DECOR[f].concat(DECOR[f+sfx].map(d=>({...d,gy:d.gy+off})))})
 });
 ["ext","hall","roma","egitto","preistoria"].forEach(r=>{SOLIDS[r]=[...(DECOR[r]||[]).map(d=>({gx:d.gx,gy:d.gy,r:d.k=="bench"?.9:d.k=="plant"?.5:.62})),...OBJS.filter(o=>o.room==r&&o.k!="wall").map(o=>({gx:o.gx,gy:o.gy,r:.62}))]});
 const blocked=(gx,gy)=>(SOLIDS[room]||[]).some(s=>Math.hypot(s.gx-gx,s.gy-gy)<s.r)||(PART[room]||[]).some(r=>gx>r[0]-.35&&gx<r[1]+.35&&gy>r[2]-.35&&gy<r[3]+.35);
@@ -3685,7 +3696,7 @@ GAIO[9].oq={obj:"monete",f:[`Di quale metallo era il denario romano?`,`Argento`,
 
 // sequenze didattiche per sezione: le persone delle stanze successive ripassano le lezioni precedenti
 const SEQ=[["gaio",GAIO],["cesare",CESARE],["elena",ELENA],["bruni",BRUNI],["noor",NOOR],["paolo",PAOLO],["tadesse",TADESSE],["amina",AMINA],["tok",TOK],["lia",LIA]];
-function prevLessons(n,i){const flat=[];SEQ.forEach(([pid,ls])=>ls.forEach((l,k)=>flat.push({key:pid+k,les:l,who:NPCS.find(x=>x.id==pid).name,room:NPCS.find(x=>x.id==pid).room})));
+function prevLessons(n,i){const flat=[];SEQ.forEach(([pid,ls])=>ls.forEach((l,k)=>flat.push({key:pid+k,les:l,who:NPCS.find(x=>x.id==pid).name,room:NPCS.find(x=>x.id==pid).rm0})));
  const idx=flat.findIndex(x=>x.key==n.id+i);return idx<0?[]:flat.slice(0,idx).filter(x=>x.room==flat[idx].room)}
 function person(c,x,y,o,t,mv,s,flip){
  c.save();c.translate(x,y);c.scale((flip?-1:1)*s,s);
@@ -3966,12 +3977,12 @@ function isoBox(c,gx,gy,w,h,col){
  poly(c,[P(gx+w,gy-w),P(gx+w,gy+w),P(gx+w,gy+w,h),P(gx+w,gy-w,h)],shade(col,.65));
  poly(c,[P(gx-w,gy-w,h),P(gx+w,gy-w,h),P(gx+w,gy+w,h),P(gx-w,gy+w,h)],col)}
 const P3=(a,b,z)=>[px(a,b),py(a,b)-(z||0)];
-function wallQuad(c,wall,g,hw,z1,z2,fill,stroke){const A=wall=="R"?[g-hw,0]:wall=="P"?[g-hw,OFF]:[0,g-hw],B=wall=="R"?[g+hw,0]:wall=="P"?[g+hw,OFF]:[0,g+hw];poly(c,[P3(A[0],A[1],z1),P3(B[0],B[1],z1),P3(B[0],B[1],z2),P3(A[0],A[1],z2)],fill,stroke)}
-function paintAt(c,wall,g,i,wo,fm,low){
+function wallQuad(c,wall,g,hw,z1,z2,fill,stroke,po){po=po||OFF;const A=wall=="R"?[g-hw,0]:wall=="P"?[g-hw,po]:[0,g-hw],B=wall=="R"?[g+hw,0]:wall=="P"?[g+hw,po]:[0,g+hw];poly(c,[P3(A[0],A[1],z1),P3(B[0],B[1],z1),P3(B[0],B[1],z2),P3(A[0],A[1],z2)],fill,stroke)}
+function paintAt(c,wall,g,i,wo,fm,low,po){po=po||OFF;
  const PAINT=["#8aa7c7","#c79a6a","#7fae8a","#b46d6d","#a79ac7","#d9c27a"],EM={roma:["🏛️","🏺","🗿","⚔️","🌿","🦅"],egitto:["👁️","🐍","🦅","🪲","🔺","🌊"],preistoria:["🦴","🌋","🌿","🦕","🪨","🔥"],hall:["🖼️","🌄","🏰","🎨","📜","🌳"],ext:["","","","","",""]};
  const z1=low?12:38,z2=low?52:98,hw=low?.42:.95;
- wallQuad(c,wall,g,hw,z1,z2,fm=="egitto"||fm=="preistoria"?"#7a5a1f":"#6b4a1f");wallQuad(c,wall,g,hw*.86,z1+4,z2-5,fm=="egitto"?"#e9d9a6":fm=="preistoria"?"#d8c7a3":PAINT[i%6]);
- const gx=wall=="L"?0:g,gy=wall=="R"?0:wall=="P"?OFF:g,x=px(gx,gy),y=py(gx,gy);c.fillStyle="#000";c.font=(low?18:24)+"px serif";c.textAlign="center";c.fillText(wo?wo.emoji:EM[fm][i%6],x,y-(low?26:60)+ (low?8:0));c.textAlign="left"}
+ wallQuad(c,wall,g,hw,z1,z2,fm=="egitto"||fm=="preistoria"?"#7a5a1f":"#6b4a1f",undefined,po);wallQuad(c,wall,g,hw*.86,z1+4,z2-5,fm=="egitto"?"#e9d9a6":fm=="preistoria"?"#d8c7a3":PAINT[i%6],undefined,po);
+ const gx=wall=="L"?0:g,gy=wall=="R"?0:wall=="P"?po:g,x=px(gx,gy),y=py(gx,gy);c.fillStyle="#000";c.font=(low?18:24)+"px serif";c.textAlign="center";c.fillText(wo?wo.emoji:EM[fm][i%6],x,y-(low?26:60)+ (low?8:0));c.textAlign="left"}
 function wallDecor(c){
  const th0=THEMES[regKey(room,0)],fm=fam(),isMap=!!REGS[room];
  const lens={R:NX,L:NY};
@@ -3979,7 +3990,7 @@ function wallDecor(c){
   const dp=DOORS.filter(d=>d.room==room&&d.wall==wall).map(d=>d.p);
   for(let g=2,i=0;g<lens[wall]-1;g+=3.2,i++){
    if(dp.some(p=>Math.abs(p-g)<2))continue;
-   if(isMap&&wall=="L"&&g>17&&g<24)continue;
+   if(isMap&&wall=="L"&&[0,1,2].some(k=>g>17+OFF*k&&g<24+OFF*k))continue;
    const wo=OBJS.find(o=>o.room==room&&o.k=="wall"&&o.wall==wall&&o.wi==i),k=wo?0:(i+(wall=="R"?0:2))%3;
    if(wo&&(near==wo||hover==wo))wallQuad(c,wall,g,1.15,32,104,"rgba(255,226,120,.9)");
    if(room=="ext"){wallQuad(c,wall,g,.9,28,88,"#6b5b43");wallQuad(c,wall,g,.78,32,84,"#9bc3e0");continue}
@@ -3998,8 +4009,8 @@ function isoRect(c,x0,x1,y0,y1,h,col){
 function drawSlab(c,x0,x1,y0,y1,fm){
  const th=THEMES[regKey(room,y1+.5)],h=62;isoRect(c,x0,x1,y0,y1,h,fm=="egitto"?"#d8c08a":fm=="preistoria"?"#a89478":"#d9d0c0");
  const PG=[1.2,2.6,4,5.2,13,14.4,15.8,17];
- PG.forEach((g,i)=>{if(g<x0||g>=x1)return;const wo=OBJS.find(o=>o.room==room&&o.k=="wall"&&o.wall=="P"&&Math.abs(o.p-g)<.05);
-  if(wo&&(near==wo||hover==wo))wallQuad(c,"P",g,.6,8,56,"rgba(255,226,120,.95)");paintAt(c,"P",g,i,wo,fm,true)})}
+ PG.forEach((g,i)=>{if(g<x0||g>=x1)return;const wo=OBJS.find(o=>o.room==room&&o.k=="wall"&&o.wall=="P"&&(o.po||OFF)==y1&&Math.abs(o.p-g)<.05);
+  if(wo&&(near==wo||hover==wo))wallQuad(c,"P",g,.6,8,56,"rgba(255,226,120,.95)",undefined,y1);paintAt(c,"P",g,i,wo,fm,true,y1)})}
 function drawRoom(c,t){
  const map=!!REGS[room],R=map?REGS[room]:[[NY,room]],th0=THEMES[R[0][1]],fm=fam();
  let y0=0;R.forEach(r=>{const y1=Math.min(r[0],NY),th=THEMES[r[1]];poly(c,[P3(0,y0,0),P3(0,y1,0),P3(0,y1,WH),P3(0,y0,WH)],th.wl);y0=y1});
@@ -4018,7 +4029,7 @@ function drawRoom(c,t){
   const key=regKey(room,j+.5),th=THEMES[key];let col=(i+j)%2?th.a:th.b;
   if(room=="hall"&&i>=5&&i<9)col=(i+j)%2?"#8e2b3a":"#842636";if(room=="ext"&&(i>=5&&i<8))col=(i+j)%2?"#d9d3c3":"#cdc6b4";
   if(key.endsWith("_c")&&i>=6&&i<12)col=key.startsWith("roma")?((i+j)%2?"#8e2b3a":"#842636"):key.startsWith("pre")?((i+j)%2?"#9a4a2a":"#8c4122"):((i+j)%2?"#2a9d8f":"#248a7e");
-  if((key=="roma"||key=="egitto"||key=="preistoria")&&i>=8&&i<10&&j>=8&&j<10)col=key=="roma"?"#7b2d8e":key=="egitto"?"#2a9d8f":"#c2410c";
+  if((key=="roma"||key=="egitto"||key.startsWith("preistoria")&&!key.endsWith("_c"))&&i>=8&&i<10&&j>=8&&j<10)col=key=="roma"?"#7b2d8e":key=="egitto"?"#2a9d8f":"#c2410c";
   poly(c,[[px(i,j),py(i,j)],[px(i+1,j),py(i+1,j)],[px(i+1,j+1),py(i+1,j+1)],[px(i,j+1),py(i,j+1)]],col)}
  const thb=THEMES[regKey(room,NY-.5)];
  poly(c,[P3(0,NY,0),P3(NX,NY,0),P3(NX,NY,-12),P3(0,NY,-12)],shade(thb.b,.6));
@@ -4525,7 +4536,7 @@ function xLamp(it){const Q=shuffle(run.les.f).slice(0,4);let i=0,ok=0,iv=null;
 const LV_ORDER={
  roma:["gaio","lucio","claudia","livia","cesare","augusto","spartaco","galeno"],
  egitto:["nefer","hori","meret","isi","imhotep","cleopatra","amosis","ramses"],
- preistoria:["elena","bruni","noor","paolo","tadesse","amina","tok","lia"]};
+ preistoria:["elena","bruni","noor","paolo","tadesse","amina","tok","lia","dag","yara","marek","nuria","bran","otzi","kemal"]};
 Object.values(LV_ORDER).forEach(ids=>ids.forEach((id,i)=>{const n=NPCS.find(x=>x.id==id);if(n){n.lv=i+1;n.sect=n.room}}));
 const lvCol=l=>l<=5?"#22c55e":l<=10?"#eab308":"#ef4444";
 const lvName=l=>l<=5?"verde":l<=10?"giallo":"rosso";

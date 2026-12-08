@@ -111,12 +111,12 @@ function isoBox(c,gx,gy,w,h,col){
  poly(c,[P(gx+w,gy-w),P(gx+w,gy+w),P(gx+w,gy+w,h),P(gx+w,gy-w,h)],shade(col,.65));
  poly(c,[P(gx-w,gy-w,h),P(gx+w,gy-w,h),P(gx+w,gy+w,h),P(gx-w,gy+w,h)],col)}
 const P3=(a,b,z)=>[px(a,b),py(a,b)-(z||0)];
-function wallQuad(c,wall,g,hw,z1,z2,fill,stroke){const A=wall=="R"?[g-hw,0]:wall=="P"?[g-hw,OFF]:[0,g-hw],B=wall=="R"?[g+hw,0]:wall=="P"?[g+hw,OFF]:[0,g+hw];poly(c,[P3(A[0],A[1],z1),P3(B[0],B[1],z1),P3(B[0],B[1],z2),P3(A[0],A[1],z2)],fill,stroke)}
-function paintAt(c,wall,g,i,wo,fm,low){
+function wallQuad(c,wall,g,hw,z1,z2,fill,stroke,po){po=po||OFF;const A=wall=="R"?[g-hw,0]:wall=="P"?[g-hw,po]:[0,g-hw],B=wall=="R"?[g+hw,0]:wall=="P"?[g+hw,po]:[0,g+hw];poly(c,[P3(A[0],A[1],z1),P3(B[0],B[1],z1),P3(B[0],B[1],z2),P3(A[0],A[1],z2)],fill,stroke)}
+function paintAt(c,wall,g,i,wo,fm,low,po){po=po||OFF;
  const PAINT=["#8aa7c7","#c79a6a","#7fae8a","#b46d6d","#a79ac7","#d9c27a"],EM={roma:["🏛️","🏺","🗿","⚔️","🌿","🦅"],egitto:["👁️","🐍","🦅","🪲","🔺","🌊"],preistoria:["🦴","🌋","🌿","🦕","🪨","🔥"],hall:["🖼️","🌄","🏰","🎨","📜","🌳"],ext:["","","","","",""]};
  const z1=low?12:38,z2=low?52:98,hw=low?.42:.95;
- wallQuad(c,wall,g,hw,z1,z2,fm=="egitto"||fm=="preistoria"?"#7a5a1f":"#6b4a1f");wallQuad(c,wall,g,hw*.86,z1+4,z2-5,fm=="egitto"?"#e9d9a6":fm=="preistoria"?"#d8c7a3":PAINT[i%6]);
- const gx=wall=="L"?0:g,gy=wall=="R"?0:wall=="P"?OFF:g,x=px(gx,gy),y=py(gx,gy);c.fillStyle="#000";c.font=(low?18:24)+"px serif";c.textAlign="center";c.fillText(wo?wo.emoji:EM[fm][i%6],x,y-(low?26:60)+ (low?8:0));c.textAlign="left"}
+ wallQuad(c,wall,g,hw,z1,z2,fm=="egitto"||fm=="preistoria"?"#7a5a1f":"#6b4a1f",undefined,po);wallQuad(c,wall,g,hw*.86,z1+4,z2-5,fm=="egitto"?"#e9d9a6":fm=="preistoria"?"#d8c7a3":PAINT[i%6],undefined,po);
+ const gx=wall=="L"?0:g,gy=wall=="R"?0:wall=="P"?po:g,x=px(gx,gy),y=py(gx,gy);c.fillStyle="#000";c.font=(low?18:24)+"px serif";c.textAlign="center";c.fillText(wo?wo.emoji:EM[fm][i%6],x,y-(low?26:60)+ (low?8:0));c.textAlign="left"}
 function wallDecor(c){
  const th0=THEMES[regKey(room,0)],fm=fam(),isMap=!!REGS[room];
  const lens={R:NX,L:NY};
@@ -124,7 +124,7 @@ function wallDecor(c){
   const dp=DOORS.filter(d=>d.room==room&&d.wall==wall).map(d=>d.p);
   for(let g=2,i=0;g<lens[wall]-1;g+=3.2,i++){
    if(dp.some(p=>Math.abs(p-g)<2))continue;
-   if(isMap&&wall=="L"&&g>17&&g<24)continue;
+   if(isMap&&wall=="L"&&[0,1,2].some(k=>g>17+OFF*k&&g<24+OFF*k))continue;
    const wo=OBJS.find(o=>o.room==room&&o.k=="wall"&&o.wall==wall&&o.wi==i),k=wo?0:(i+(wall=="R"?0:2))%3;
    if(wo&&(near==wo||hover==wo))wallQuad(c,wall,g,1.15,32,104,"rgba(255,226,120,.9)");
    if(room=="ext"){wallQuad(c,wall,g,.9,28,88,"#6b5b43");wallQuad(c,wall,g,.78,32,84,"#9bc3e0");continue}
@@ -143,8 +143,8 @@ function isoRect(c,x0,x1,y0,y1,h,col){
 function drawSlab(c,x0,x1,y0,y1,fm){
  const th=THEMES[regKey(room,y1+.5)],h=62;isoRect(c,x0,x1,y0,y1,h,fm=="egitto"?"#d8c08a":fm=="preistoria"?"#a89478":"#d9d0c0");
  const PG=[1.2,2.6,4,5.2,13,14.4,15.8,17];
- PG.forEach((g,i)=>{if(g<x0||g>=x1)return;const wo=OBJS.find(o=>o.room==room&&o.k=="wall"&&o.wall=="P"&&Math.abs(o.p-g)<.05);
-  if(wo&&(near==wo||hover==wo))wallQuad(c,"P",g,.6,8,56,"rgba(255,226,120,.95)");paintAt(c,"P",g,i,wo,fm,true)})}
+ PG.forEach((g,i)=>{if(g<x0||g>=x1)return;const wo=OBJS.find(o=>o.room==room&&o.k=="wall"&&o.wall=="P"&&(o.po||OFF)==y1&&Math.abs(o.p-g)<.05);
+  if(wo&&(near==wo||hover==wo))wallQuad(c,"P",g,.6,8,56,"rgba(255,226,120,.95)",undefined,y1);paintAt(c,"P",g,i,wo,fm,true,y1)})}
 function drawRoom(c,t){
  const map=!!REGS[room],R=map?REGS[room]:[[NY,room]],th0=THEMES[R[0][1]],fm=fam();
  let y0=0;R.forEach(r=>{const y1=Math.min(r[0],NY),th=THEMES[r[1]];poly(c,[P3(0,y0,0),P3(0,y1,0),P3(0,y1,WH),P3(0,y0,WH)],th.wl);y0=y1});
@@ -163,7 +163,7 @@ function drawRoom(c,t){
   const key=regKey(room,j+.5),th=THEMES[key];let col=(i+j)%2?th.a:th.b;
   if(room=="hall"&&i>=5&&i<9)col=(i+j)%2?"#8e2b3a":"#842636";if(room=="ext"&&(i>=5&&i<8))col=(i+j)%2?"#d9d3c3":"#cdc6b4";
   if(key.endsWith("_c")&&i>=6&&i<12)col=key.startsWith("roma")?((i+j)%2?"#8e2b3a":"#842636"):key.startsWith("pre")?((i+j)%2?"#9a4a2a":"#8c4122"):((i+j)%2?"#2a9d8f":"#248a7e");
-  if((key=="roma"||key=="egitto"||key=="preistoria")&&i>=8&&i<10&&j>=8&&j<10)col=key=="roma"?"#7b2d8e":key=="egitto"?"#2a9d8f":"#c2410c";
+  if((key=="roma"||key=="egitto"||key.startsWith("preistoria")&&!key.endsWith("_c"))&&i>=8&&i<10&&j>=8&&j<10)col=key=="roma"?"#7b2d8e":key=="egitto"?"#2a9d8f":"#c2410c";
   poly(c,[[px(i,j),py(i,j)],[px(i+1,j),py(i+1,j)],[px(i+1,j+1),py(i+1,j+1)],[px(i,j+1),py(i,j+1)]],col)}
  const thb=THEMES[regKey(room,NY-.5)];
  poly(c,[P3(0,NY,0),P3(NX,NY,0),P3(NX,NY,-12),P3(0,NY,-12)],shade(thb.b,.6));

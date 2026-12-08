@@ -2,7 +2,7 @@
 const LV_ORDER={
  roma:["gaio","lucio","claudia","livia","cesare","augusto","spartaco","galeno"],
  egitto:["nefer","hori","meret","isi","imhotep","cleopatra","amosis","ramses"],
- preistoria:["elena","bruni","noor","paolo","tadesse","amina","tok","lia"]};
+ preistoria:["elena","bruni","noor","paolo","tadesse","amina","tok","lia","dag","yara","marek","nuria","bran","otzi","kemal"]};
 Object.values(LV_ORDER).forEach(ids=>ids.forEach((id,i)=>{const n=NPCS.find(x=>x.id==id);if(n){n.lv=i+1;n.sect=n.room}}));
 const lvCol=l=>l<=5?"#22c55e":l<=10?"#eab308":"#ef4444";
 const lvName=l=>l<=5?"verde":l<=10?"giallo":"rosso";

@@ -1,0 +1,51 @@
+// ================= ACCOUNT E SINCRONIZZAZIONE (Supabase, via REST) =================
+const SB={url:"",key:""}; // compilati in config.js al momento della build
+const SESSK="chrono_sess";
+let sess=null;try{sess=JSON.parse(localStorage.getItem(SESSK)||"null")}catch(e){}
+const cloudOn=()=>!!(SB.url&&SB.key);
+const setSess=s=>{sess=s;try{s?localStorage.setItem(SESSK,JSON.stringify(s)):localStorage.removeItem(SESSK)}catch(e){}};
+async function sbFetch(path,opt={},retry=true){
+ const h=Object.assign({apikey:SB.key,"Content-Type":"application/json"},opt.headers||{});
+ if(sess&&!opt.noAuth)h.Authorization="Bearer "+sess.access_token;
+ const r=await fetch(SB.url+path,Object.assign({},opt,{headers:h}));
+ if(r.status==401&&retry&&sess&&sess.refresh_token&&!opt.noAuth){
+  const t=await fetch(SB.url+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:SB.key,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:sess.refresh_token})});
+  if(t.ok){const j=await t.json();setSess({access_token:j.access_token,refresh_token:j.refresh_token,email:sess.email,uid:sess.uid});return sbFetch(path,opt,false)}
+  setSess(null)}
+ return r}
+const LOCAL_ONLY=["vm","vf"];
+const cloudData=()=>{const d=Object.assign({},S);LOCAL_ONLY.forEach(k=>delete d[k]);return d};
+let pushT=0;
+function cloudPush(){if(!cloudOn()||!sess||!S.nome)return;clearTimeout(pushT);pushT=setTimeout(async()=>{
+ try{await sbFetch("/rest/v1/progress?on_conflict=user_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({user_id:sess.uid,data:cloudData(),updated_at:new Date().toISOString()})})}catch(e){}},1500)}
+async function cloudPull(){ // true se i dati locali sono stati sostituiti
+ const r=await sbFetch("/rest/v1/progress?select=data&user_id=eq."+sess.uid);if(!r.ok)throw new Error("lettura");
+ const rows=await r.json(),rem=rows[0]&&rows[0].data;
+ if(rem&&rem.nome&&JSON.stringify(rem)!=JSON.stringify(cloudData())&&(!S.nome||(rem.xp||0)>=(S.xp||0))){const keep={vm:S.vm,vf:S.vf};S=Object.assign({},S,rem,keep);try{localStorage.setItem("chrono2",JSON.stringify(S))}catch(e){}return true}
+ if(S.nome)cloudPush();return false}
+async function authCall(mode,email,pw){
+ const url=mode=="signup"?"/auth/v1/signup":"/auth/v1/token?grant_type=password";
+ const r=await sbFetch(url,{method:"POST",noAuth:true,body:JSON.stringify({email,password:pw})});const j=await r.json().catch(()=>({}));
+ if(!r.ok){const m=(j.msg||j.error_description||j.message||"").toLowerCase();
+  throw new Error(/invalid login/.test(m)?"Email o password non corrette.":/already|registered/.test(m)?"Esiste già un account con questa email: usa «Accedi».":/password/.test(m)?"La password deve avere almeno 6 caratteri.":/email.*(confirm|verif)/.test(m)?"Prima conferma l'email: controlla la posta.":"Operazione non riuscita. Riprova.")}
+ if(!j.access_token)return null; // serve conferma email
+ setSess({access_token:j.access_token,refresh_token:j.refresh_token,email,uid:j.user.id});return true}
+function accountScreen(after){
+ const close=()=>{closeOv();if(after)after()};
+ if(!cloudOn()){openOv(`<h2>👤 Account</h2><div class="card">L'accesso con email non è ancora attivo in questa versione. I tuoi progressi restano salvati su questo dispositivo.</div><button class="btn" id="ax">Chiudi</button>`);$("#ax").onclick=close;return}
+ if(sess){openOv(`<h2>👤 Account</h2><div class="card">Sei collegato come <b>${sess.email}</b>.<br>I progressi si salvano da soli e li ritrovi su ogni dispositivo.</div><button class="btn" id="asy">🔄 Sincronizza ora</button><button class="btn ghost" id="alo">Esci dall'account</button><button class="btn" id="ax">Chiudi</button><div id="afb"></div>`);
+  $("#ax").onclick=close;$("#alo").onclick=()=>{setSess(null);accountScreen(after)};
+  $("#asy").onclick=async()=>{$("#afb").textContent="Sincronizzo…";try{const ch=await cloudPull();if(ch){location.reload();return}cloudPush();$("#afb").textContent="✅ Tutto sincronizzato."}catch(e){$("#afb").textContent="Connessione non riuscita. Riprova."}};return}
+ let mode="login";
+ const draw=(msg)=>{openOv(`<h2>👤 ${mode=="login"?"Accedi":"Crea un account"}</h2><div class="card"><p style="margin:0 0 8px">Con un account i tuoi progressi si salvano online e puoi continuare da telefono, tablet o computer.</p>
+  <b>Email</b><input type="email" id="em" autocomplete="email" placeholder="nome@esempio.it"><b>Password</b><input type="password" id="pw" autocomplete="${mode=="login"?"current-password":"new-password"}" placeholder="almeno 6 caratteri"></div>
+  <div id="afb">${msg||""}</div><button class="btn" id="ago">${mode=="login"?"Accedi":"Registrati"}</button><button class="btn ghost" id="asw">${mode=="login"?"Non hai un account? Registrati":"Hai già un account? Accedi"}</button><button class="btn ghost" id="ax">Non ora</button>`);
+  $("#ax").onclick=close;$("#asw").onclick=()=>{mode=mode=="login"?"signup":"login";draw()};
+  $("#ago").onclick=async()=>{const em=$("#em").value.trim(),pw=$("#pw").value;if(!/^\S+@\S+\.\S+$/.test(em)||pw.length<6){$("#afb").innerHTML=`<div class="fb bad">Inserisci un'email valida e una password di almeno 6 caratteri.</div>`;return}
+   $("#ago").disabled=true;$("#afb").textContent="Un attimo…";
+   try{const ok=await authCall(mode,em,pw);
+    if(ok===null){mode="login";draw(`<div class="fb ok">📧 Ti abbiamo scritto: apri il link nell'email per confermare, poi torna qui e accedi.</div>`);return}
+    const ch=await cloudPull();if(ch){location.reload();return}cloudPush();close()}
+   catch(e){$("#ago").disabled=false;$("#afb").innerHTML=`<div class="fb bad">${e.message=="lettura"?"Accesso riuscito, ma non riesco a leggere i progressi. Riprova.":e.message}</div>`}}};
+ draw()}
+if(cloudOn()&&sess)cloudPull().then(ch=>{if(ch&&getComputedStyle($("#ov")).display=="none")location.reload()}).catch(()=>{});

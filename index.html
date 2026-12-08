@@ -64,7 +64,7 @@ div.port,canvas.port{flex:0 0 auto;background:linear-gradient(#cfe8ff,#f3e6c8);b
 <div id="app"></div>
 <div id="ov"><div class="box" id="box"></div></div>
 <script>
-const VERSION="0.32.0";
+const VERSION="0.33.0";
 // (contenuti: vedi content.js)
 const CLOZE=[
  [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`],"r"],
@@ -6946,6 +6946,11 @@ const PRE_NPCS=LK=>[
  {id:"v_elisa",room:"preistoria4",gx:6,gy:14,name:"Elisa, veterinaria",f:true,chat:[`Il cane fu il primo animale addomesticato, forse più di 15.000 anni fa.`,`Una gallina discende da un uccello della giungla del Sud-est asiatico.`,`Il latte fresco non si digerisce bene da adulti in molte parti del mondo: il formaggio ha meno lattosio.`],look:LK("#c9966b","#222","long","dress","#16a34a","#fff8","none")},
  {id:"v_giulio",room:"preistoria5",gx:14,gy:6.5,name:"Giulio, escursionista",chat:[`Ötzi fu trovato nel 1991 da due escursionisti tedeschi sul ghiacciaio del Similaun.`,`Ötzi aveva 61 tatuaggi, fatti con piccoli tagli riempiti di carbone.`,`Le pietre blu di Stonehenge arrivano dal Galles, a circa 240 chilometri di distanza.`],look:LK("#e2b48a","#4a3220","short","tunic","#78716c","#fff8","none")},
  {id:"v_mei",room:"preistoria5",gx:6,gy:14,name:"Mei, viaggiatrice",f:true,chat:[`Gli antenati degli aborigeni australiani arrivarono in Australia almeno 50.000 anni fa, attraversando il mare.`,`I navigatori del Pacifico viaggiavano di notte seguendo le stelle e le onde.`,`Quando il livello del mare era più basso, la Siberia e l'Alaska erano unite da un ponte di terra.`],look:LK("#f0c9a0","#111","long","dress","#e11d48","#fff8","band")},
+ {id:"v_tommaso",room:"preistoria",gx:2.8,gy:10.5,name:"Tommaso, 9 anni",chat:[`Il Velociraptor era grande come un tacchino e aveva le piume!`,`I coccodrilli sono sopravvissuti all'estinzione che uccise i dinosauri non uccelli.`,`Triassico, Giurassico e Cretaceo sono i tre periodi dell'era dei dinosauri.`],look:LK("#e8b88a","#3a2a1a","short","tunic","#f97316","#fff8","none")},
+ {id:"v_ayana",room:"preistoria2",gx:2.8,gy:10.5,name:"Ayana, antropologa",f:true,chat:[`Le orme di Laetoli, in Tanzania, hanno circa 3,6 milioni di anni: due australopitechi camminavano su due gambe.`,`Il «ragazzo di Turkana», un Homo erectus di circa 1,5 milioni di anni fa, è uno degli scheletri più completi di quell'epoca.`,`Le prime tracce di fuoco controllato risalgono a circa un milione di anni fa.`],look:LK("#8d5524","#111","bob","dress","#0d9488","#fff8","none")},
+ {id:"v_ingrid",room:"preistoria3",gx:2.8,gy:10.5,name:"Ingrid, guida",f:true,chat:[`I dipinti della grotta di Chauvet, in Francia, hanno più di 30.000 anni.`,`A volte i Neanderthal seppellivano i loro morti.`,`Le statuette dette «Veneri» furono scolpite in tutta l'Europa dell'era glaciale.`],look:LK("#f0c9a0","#c9a227","long","dress","#6366f1","#fff8","band")},
+ {id:"v_ravi",room:"preistoria4",gx:2.8,gy:10.5,name:"Ravi, archeologo",chat:[`A Çatalhöyük si entrava nelle case dal tetto, con una scala.`,`Il vino più antico conosciuto ha circa 8.000 anni e viene dalla Georgia.`,`Le palafitte preistoriche delle Alpi sono Patrimonio dell'Umanità UNESCO.`],look:LK("#a8693f","#111","short","tunic","#84cc16","#fff8","none")},
+ {id:"v_tane",room:"preistoria5",gx:2.8,gy:10.5,name:"Tane, navigatore",chat:[`L'isola di Pasqua si chiama così perché un navigatore olandese la raggiunse il giorno di Pasqua del 1722.`,`Stonehenge è Patrimonio dell'Umanità UNESCO dal 1986.`,`Nelle lingue polinesiane Nuova Zelanda si dice Aotearoa.`],look:LK("#a8693f","#222","long","tunic","#0891b2","#fff8","none")},
  {id:"sara",room:"preistoria",gx:9,gy:20.2,name:"Guida Sara",f:true,chat:["Benvenuto nella Preistoria! Le sale sono cinque: nella prima fossili e dinosauri, nella seconda le origini umane, nella terza i cacciatori dell'era glaciale, nella quarta contadini e allevatori, nella quinta villaggi, megaliti, metalli e il grande viaggio.","Attenzione: i dinosauri e gli uomini non hanno mai vissuto insieme! Li separano più di 60 milioni di anni.","Non ci sono quadri di persone: guarda le pareti, ci sono tabelle, mappe e pitture di caverna."],look:LK("#e8b88a","#6b3a1e","long","dress","#16a34a","#15803d","none")}
 ];
 const PRE_OBJS=(OBJ,OBJW)=>[
@@ -6964,10 +6969,27 @@ const PRE_OBJS=(OBJ,OBJW)=>[
  OBJ("zanna","preistoria3","🐘","Zanna di mammut",`Il mammut lanoso viveva in Europa, Asia e Nord America durante le glaciazioni. Il lungo pelo lo proteggeva dal freddo e le zanne potevano superare i tre metri. Fu cacciato dagli uomini preistorici, che costruivano capanne con le sue ossa.`),
  OBJ("cacciatore","preistoria3","🏹","Il cacciatore del Paleolitico",`I cacciatori-raccoglitori si coprivano con pelli di animali, cucite con aghi d'osso. Cacciavano in gruppo con lance dalla punta di selce, e si ornavano con collane di conchiglie e denti. Non coltivavano i campi: seguivano le prede e raccoglievano frutti e radici.`),
  OBJW("grotta","preistoria3","R",1,"🎨","Pittura di caverna",`Nelle grotte di Lascaux e Chauvet, in Francia, e di Altamira, in Spagna, i cacciatori del Paleolitico dipinsero bisonti, cavalli e mani, usando ocra e carbone. Forse erano pitture legate a riti di caccia, ma nessuno lo sa con certezza.`),
- OBJW("migrazioni","preistoria3","L",1,"🗺️","Le grandi migrazioni",`Homo sapiens nacque in Africa circa 300.000 anni fa. Da lì, poco alla volta, gruppi di cacciatori-raccoglitori si spostarono verso l'Asia, l'Europa, l'Australia e le Americhe, camminando per migliaia di anni.`)
+ OBJW("migrazioni","preistoria3","L",1,"🗺️","Le grandi migrazioni",`Homo sapiens nacque in Africa circa 300.000 anni fa. Da lì, poco alla volta, gruppi di cacciatori-raccoglitori si spostarono verso l'Asia, l'Europa, l'Australia e le Americhe, camminando per migliaia di anni.`),
+ OBJ("erectus","preistoria2","🧠","Cranio di Homo erectus",`Homo erectus, «uomo eretto», comparve circa 2 milioni di anni fa in Africa e fu tra i primi a lasciare il continente: i suoi resti si trovano anche in Asia, in Cina e a Giava. Aveva un cervello più grande degli australopitechi, camminava come noi e imparò a usare il fuoco.`),
+ OBJ("bifacciale","preistoria2","🔪","Bifacciale",`Il bifacciale è uno strumento di pietra lavorato su entrambe le facce, con una forma a mandorla e un bordo tagliente. Si chiama anche amigdala e risale a più di un milione e mezzo di anni fa. Serviva per tagliare la carne, scavare e lavorare il legno: un vero coltellino svizzero del Paleolitico.`),
+ OBJ("flauto","preistoria3","🎶","Flauto d'osso",`Nella grotta di Hohle Fels, in Germania, è stato trovato un flauto fatto con un osso d'avvoltoio, con cinque fori, di circa 40.000 anni fa. È tra gli strumenti musicali più antichi del mondo: i cacciatori dell'era glaciale facevano musica.`),
+ OBJ("venere","preistoria3","🗿","Venere di Willendorf",`La Venere di Willendorf è una statuetta di pietra alta circa 11 centimetri, trovata in Austria nel 1908. Ha circa 30.000 anni. Rappresenta una donna con forme molto marcate, ma non sappiamo con certezza che cosa significasse: forse la fertilità, forse un amuleto.`),
+ OBJ("grano","preistoria4","🌾","Grano e falcetto",`I primi contadini coltivarono grano, orzo e legumi. Il grano si seminava, si mieteva con falcetti dalla lama di selce, si macinava tra due pietre e si cuoceva. Con la farina si facevano focacce e polente: il pane lievitato arrivò più tardi.`),
+ OBJ("cane","preistoria4","🐕","Il cane",`Il cane discende dal lupo ed è stato il primo animale addomesticato, già prima dell'agricoltura, forse più di 15.000 anni fa. Aiutava a cacciare e a fare la guardia. Poi vennero le pecore, le capre, i maiali e i bovini.`),
+ OBJ("vaso","preistoria4","🏺","Vaso di ceramica",`La ceramica si fa con argilla impastata, modellata a mano con cordoli o lastre, decorata e cotta nel fuoco. Più è alta la temperatura, più il vaso diventa duro e impermeabile. Con i vasi si poteva cucinare, conservare cereali e liquidi: un'invenzione preziosa per chi vive in villaggio.`),
+ OBJ("fusaiolo","preistoria4","🧶","Fusaiolo e telaio",`Il fusaiolo è un peso di pietra o d'argilla che si metteva sul fuso per filare le fibre. Con i fili si tessevano stoffe di lana e di lino su telai verticali tenuti tesi da pesi. Pochi tessuti si sono conservati, ma si trovano molti pesi e fusaioli.`),
+ OBJW("gerico","preistoria4","L",1,"🏰","Le mura di Gerico",`A Gerico, in Palestina, circa 10.000 anni fa fu costruito un muro di pietra con un fossato e una torre alta circa 8,5 metri, con una scala interna di 22 gradini. Sono tra le costruzioni più antiche del mondo. Gerico è abitata da circa 11.000 anni.`),
+ OBJ("menhir","preistoria5","🗿","Menhir",`Il menhir è una pietra alta piantata in piedi. A Carnac, in Bretagna, ce ne sono circa 3.000 in lunghe file. Per innalzarli si scavava una buca, si faceva scivolare la base e si tirava con le corde. Servivano molte persone che lavoravano insieme.`),
+ OBJW("stonehenge","preistoria5","L",1,"🪨","Stonehenge",`Stonehenge, in Inghilterra, è un cerchio di grandi pietre costruito e modificato per circa 1.500 anni. Le pietre blu vengono dal Galles, a circa 240 chilometri. Al solstizio d'estate il Sole sorge in linea con l'asse del monumento.`),
+ OBJ("ascia","preistoria5","🪓","Ascia di rame di Ötzi",`L'ascia di Ötzi aveva la lama di rame quasi puro e il manico di legno di tasso, lungo circa 60 centimetri. Era un oggetto di grande valore. Ötzi, l'uomo dei ghiacci, visse circa 5.300 anni fa e fu trovato nel 1991 sulle Alpi.`),
+ OBJ("canoa","preistoria5","🛶","Canoa a bilanciere",`I navigatori del Pacifico viaggiavano su canoe con un galleggiante laterale, il bilanciere, o su doppie canoe unite. Si orientavano con le stelle, le onde e gli uccelli. Con queste barche raggiunsero isole lontane migliaia di chilometri.`),
+ OBJ("impronte","preistoria5","👣","Impronte di White Sands",`A White Sands, nel New Mexico, sono state trovate impronte umane datate tra circa 21.000 e 23.000 anni fa. Sono tra le prove più antiche della presenza dell'uomo nelle Americhe, ma la loro datazione è ancora discussa.`),
+ OBJW("viaggio","preistoria5","L",2,"🌍","Il grande viaggio",`Homo sapiens nacque in Africa circa 300.000 anni fa. Tra 70.000 e 50.000 anni fa lasciò il continente e arrivò in Asia e in Australia. Le Americhe furono raggiunte molto presto, forse prima di 20.000 anni fa. Le ultime isole del Pacifico furono abitate solo da circa 1.000 anni.`)
 ];
 const PRE_KIND={ammonite:["case",1],trilobite:["case",5],uovo:["plinth",3],tirex:["stand",8],ambra:["case",10],orma:["plinth",6],
- lucy:["stand",1],neanderthal:["case",5],selce:["case",3],fuoco:["plinth",10],zanna:["stand",6],cacciatore:["stand",8]};
+ lucy:["stand",1],neanderthal:["case",5],selce:["case",3],fuoco:["plinth",10],zanna:["stand",6],cacciatore:["stand",8],
+ erectus:["case",5],bifacciale:["plinth",8],flauto:["case",2],venere:["plinth",9],grano:["case",1],cane:["plinth",5],vaso:["case",8],fusaiolo:["plinth",3],
+ menhir:["stand",1],ascia:["case",6],canoa:["stand",8],impronte:["plinth",4]};
 // ================= MUSEO ISOMETRICO: DATI =================
 const LK=(skin,hair,style,outfit,c1,c2,head)=>({skin,hair,style,outfit,c1,c2,head});
 const L_PROF=LK("#e8b88a","#6b3a1e","long","dress","#3b82f6","#1d4ed8","none"),L_LUCA=LK("#f2c7a0","#3a2a1a","short","tunic","#22c55e","#fff8","none"),L_SOFIA=LK("#d9a273","#1a1a1a","long","tunic","#f59e0b","#fff8","none");
@@ -7904,6 +7926,38 @@ function orderGame(o){const D=ORDERS[o.id];let step=0,err=0;const cards=shuffle(
   $("#x").onclick=closeOv;
   document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i==step){done.add(i);step++;if(step==D.items.length)return ogDone(o,"Ordine perfetto!",err?`Con ${err} errori, ma ci sei arrivato!`:"Nessun errore!",err?10:15);draw()}else{err++;draw();$("#fb").innerHTML=`<div class="fb bad pop">❌ Non è questo l'evento successivo: riprova!</div>`}})};
  draw()}
+// ===== Preistoria: oggetti delle sale 2-5 (domande di sblocco e mini giochi) =====
+Object.assign(UQ,{
+ erectus:[`Che cosa significa Homo erectus?`,`Uomo eretto`,[`Uomo di pietra`,`Uomo del fuoco`,`Uomo di mare`]],
+ bifacciale:[`Che forma ha un bifacciale?`,`A mandorla, con il bordo tagliente`,[`Rotonda e liscia`,`Quadrata`,`A spirale`]],
+ flauto:[`Con quale osso fu fatto il flauto di Hohle Fels?`,`Di avvoltoio`,[`Di mammut`,`Di cavallo`,`Di balena`]],
+ venere:[`Quanto è alta circa la Venere di Willendorf?`,`Circa 11 centimetri`,[`Circa 11 metri`,`Circa 1 metro`,`Circa 1 centimetro`]],
+ grano:[`Con che cosa si mieteva il grano?`,`Con falcetti dalla lama di selce`,[`Con falci d'acciaio`,`Con trattori`,`Con le mani nude`]],
+ cane:[`Da quale animale discende il cane?`,`Dal lupo`,[`Dall'orso`,`Dalla volpe`,`Dal leone`]],
+ vaso:[`Che cosa rende duro e impermeabile un vaso di argilla?`,`La cottura nel fuoco`,[`L'asciugatura al sole`,`Il lavaggio`,`La pittura`]],
+ fusaiolo:[`A che cosa serve il fusaiolo?`,`A filare le fibre`,[`A tagliare il grano`,`A cuocere il pane`,`A pescare`]],
+ gerico:[`Che cosa c'era dentro la torre di Gerico?`,`Una scala di pietra di 22 gradini`,[`Un tesoro`,`Un forno`,`Una piscina`]],
+ menhir:[`Che cos'è un menhir?`,`Una pietra alta piantata in piedi`,[`Una tomba con lastra`,`Un cerchio di pietre`,`Una casa di pietra`]],
+ stonehenge:[`Da dove vengono le pietre blu di Stonehenge?`,`Dal Galles`,[`Dalla Francia`,`Dalla Scozia`,`Dall'Italia`]],
+ ascia:[`Di che materiale era la lama dell'ascia di Ötzi?`,`Rame`,[`Ferro`,`Pietra`,`Vetro`]],
+ canoa:[`Che cosa evita che una canoa a bilanciere si ribalti?`,`Il galleggiante laterale`,[`Una vela di ferro`,`Un motore`,`Una zavorra d'oro`]],
+ impronte:[`In quale Stato si trovano le impronte di White Sands?`,`Nel New Mexico, negli Stati Uniti`,[`In Cile`,`In Australia`,`In Egitto`]],
+ viaggio:[`Dove nacque Homo sapiens?`,`In Africa`,[`In Australia`,`In America`,`In Asia`]]
+});
+Object.assign(SORT,{
+ bifacciale:{t:"A che cosa serviva?",bins:["✅ Serviva","❌ Non serviva"],items:[["Tagliare la carne",0],["Scavare radici",0],["Lavorare il legno",0],["Scrivere un messaggio",1],["Guidare un'auto",1],["Accendere la luce",1]]},
+ fusaiolo:{t:"Fibra animale o vegetale?",bins:["🐑 Animale","🌿 Vegetale"],items:[["Lana di pecora",0],["Pelo di capra",0],["Lino",1],["Ortica",1],["Pelle conciata",0],["Canapa",1]]},
+ ascia:{t:"Che cosa portava Ötzi?",bins:["✅ Aveva con sé","❌ Non aveva"],items:[["Ascia di rame",0],["Arco di tasso",0],["Pugnale di selce",0],["Scarpe imbottite d'erba",0],["Spada di ferro",1],["Telefono",1]]}});
+Object.assign(ORDERS,{
+ grano:{t:"Dal seme al pane",items:["Si semina il grano","Il grano cresce nei campi","Si miete con il falcetto","Si macina tra due pietre","Si impasta e si cuoce la focaccia"]},
+ menhir:{t:"Come si innalza un menhir",items:["Si scava una buca","Si trascina la pietra con slitte e corde","Si fa scivolare la base nella buca","Si tira con le corde","Si blocca con pietre e terra"]},
+ viaggio:{t:"Dal più antico al più recente",items:["Homo sapiens nasce in Africa (300.000 anni fa)","Lascia l'Africa (circa 60.000 anni fa)","Arriva in Australia (almeno 50.000 anni fa)","Arriva nelle Americhe (oltre 15.000 anni fa)","Raggiunge Hawaii e Nuova Zelanda (circa 1.000-700 anni fa)"]}});
+Object.assign(DIGS,{
+ erectus:["💀","Hai scoperto un cranio di Homo erectus!"],
+ vaso:["🏺","Hai scoperto i frammenti di un vaso!"],
+ impronte:["👣","Hai scoperto una pista di impronte!"]});
+Object.assign(MG,{flauto:["puzzle"],venere:["puzzle"],cane:["puzzle"],gerico:["puzzle"],stonehenge:["puzzle"],canoa:["puzzle"]});
+["bifacciale","fusaiolo","ascia"].forEach(k=>MG[k]=["sort"]);["grano","menhir","viaggio"].forEach(k=>MG[k]=["order"]);["erectus","vaso","impronte"].forEach(k=>MG[k]=["dig"]);
 // ===== Esercizi extra: Verità o leggenda, Indovina chi, Memory, Mappa, Bivio, Sfida lampo =====
 const XLAB={who:"🗣️ Chi l'ha detto?",odd:"🔍 Trova l'intruso",word:"🔤 Parola-detective",img:"🖼️ Che cos'è?",tl:"⏳ Linea del tempo",leg:"⚖️ Verità o leggenda?",ind:"🕵️ Indovina chi sono",mem:"🃏 Memory",where:"🗺️ Dov'è successo?",biv:"🔀 Scegli tu",lamp:"⚡ Sfida lampo"};
 function xsToItem(x){

@@ -1,4 +1,8 @@
 # Cambiamenti
+## v0.33.0
+- Preistoria: 15 nuovi oggetti con curiosità e mini giochi (31 in totale), distribuiti nelle sale 2-5: Homo erectus, bifacciale, flauto d'osso, Venere di Willendorf, grano e falcetto, cane, vaso, fusaiolo, mura di Gerico, menhir, Stonehenge, ascia di Ötzi, canoa a bilanciere, impronte di White Sands, il grande viaggio. Giochi di classificazione, scavo e ordine oltre al puzzle
+- Un terzo visitatore per ogni sala (15 in totale) con curiosità sul periodo
+
 ## v0.32.0
 - Sala 5 della Preistoria completata: livello 13 Bran, il costruttore (megaliti, 15 lezioni, verde), livello 14 Ötzi, l'uomo dei ghiacci (Età del Rame, 15 lezioni con 4 domande difficili, giallo), livello 15 Kemal, «Il grande viaggio» (Africa, Australia, Beringia, Americhe, Pacifico: 15 lezioni con 6 domande difficili, rosso). La Preistoria ha ora 15 livelli e 225 lezioni
 

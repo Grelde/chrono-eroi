@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.29.0
+- Sala 2 della Preistoria: domande più difficili nei livelli di Tadesse (giallo, 4 per lezione) e Amina (rosso, 6 per lezione); Paolo (verde) resta semplice. Le domande difficili chiedono calcoli, cause e deduzioni basate sulle lezioni
+
 ## v0.28.0
 - Sala 1 della Preistoria: difficoltà crescente nei tre livelli. Le lezioni di Bruni (livello giallo) ora mescolano 4 domande più difficili (calcoli, ragionamenti, collegamenti tra fatti) e quelle di Noor (livello rosso) 6; le lezioni di Elena (verde) restano semplici. Le nuove domande usano solo cose insegnate nelle lezioni
 

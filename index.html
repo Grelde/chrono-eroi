@@ -64,7 +64,7 @@ div.port,canvas.port{flex:0 0 auto;background:linear-gradient(#cfe8ff,#f3e6c8);b
 <div id="app"></div>
 <div id="ov"><div class="box" id="box"></div></div>
 <script>
-const VERSION="0.33.0";
+const VERSION="0.34.0";
 // (contenuti: vedi content.js)
 const CLOZE=[
  [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`],"r"],
@@ -7000,15 +7000,37 @@ const NPCS=[
  {id:"luca2",room:"hall",gx:5,gy:8,name:"Luca",chat:["Dicono che nella Sala di Roma ci sia un vero senatore che fa le domande!","Cerca gli oggetti che si illuminano: nascondono curiosità."],look:L_LUCA},
  {id:"sofia2",room:"hall",gx:9,gy:8,name:"Sofia",f:true,chat:["La porta a destra porta all'Egitto, quella a sinistra a Roma. O forse è il contrario?","Medioevo e Rinascimento sono ancora chiusi: aprono presto!"],look:L_SOFIA},
  {id:"gaio",room:"roma",gx:6,gy:10,name:"Senatore Gaio",sub:"Dalle origini alla Repubblica",lessons:GAIO,look:LK("#e2b48a","#aaa","short","toga","#f5f3ee","#7b2d8e","laurel")},
- {id:"lucio",room:"roma",gx:10,gy:6,name:"Centurione Lucio",sub:"L'esercito romano",lessons:[],look:LK("#d9a273","#3a2a1a","short","lorica","#b3282d","#b8c0cc","helmet")},
- {id:"cesare",room:"roma2",gx:6,gy:10,name:"Giulio Cesare",sub:"Cesare e l'Impero",lessons:CESARE,look:LK("#e2b48a","#777","short","toga","#6a1b9a","#f1c40f","laurel")},
- {id:"claudia",room:"roma",gx:10,gy:14,name:"Vestale Claudia",f:true,sub:"La religione romana",lessons:[],look:LK("#e8b88a","#5a3a22","long","dress","#f5f3ee","#d4a017","band")},
- {id:"livia",room:"roma",gx:14,gy:10,name:"Matrona Livia",f:true,sub:"La vita quotidiana",lessons:[],look:LK("#e8b88a","#4a2a1a","long","dress","#b5476b","#f1c40f","band")},
+ {id:"lucio",room:"roma2",gx:6,gy:10,name:"Centurione Lucio",sub:"Le legioni e le conquiste",lessons:[],look:LK("#d9a273","#3a2a1a","short","lorica","#b3282d","#b8c0cc","helmet")},
+ {id:"cesare",room:"roma3",gx:10,gy:6,name:"Giulio Cesare",sub:"Cesare e la fine della Repubblica",lessons:CESARE,look:LK("#e2b48a","#777","short","toga","#6a1b9a","#f1c40f","laurel")},
+ {id:"claudia",room:"roma5",gx:10,gy:6,name:"Vestale Claudia",f:true,sub:"Religione e cristianesimo",lessons:[],look:LK("#e8b88a","#5a3a22","long","dress","#f5f3ee","#d4a017","band")},
+ {id:"livia",room:"roma4",gx:10,gy:6,name:"Matrona Livia",f:true,sub:"La vita nell'Impero",lessons:[],look:LK("#e8b88a","#4a2a1a","long","dress","#b5476b","#f1c40f","band")},
 
- {id:"augusto",room:"roma2",gx:10,gy:6,name:"Imperatore Augusto",sub:"Il principato di Augusto",lessons:[],look:LK("#e2b48a","#8a6a3a","short","toga","#f5f3ee","#d4a017","laurel")},
- {id:"spartaco",room:"roma2",gx:10,gy:14,name:"Gladiatore Spartaco",sub:"Gladiatori e Colosseo",lessons:[],look:LK("#d9a273","#2a1a0a","short","lorica","#8b5a2b","#9aa3ae","none")},
- {id:"galeno",room:"roma2",gx:14,gy:10,name:"Medico Galeno",sub:"Medicina e scienza",lessons:[],look:LK("#e2b48a","#999","short","toga","#efe6d2","#3a7a5a","none")},
- {id:"marta",room:"roma",gx:9,gy:20.2,name:"Guida Marta",f:true,chat:["Benvenuto a Roma! A sinistra la sala delle origini, a destra quella dell'Impero.","Le lezioni dell'Impero fanno domande anche sulle origini: studia prima con il Senatore Gaio!","Oltre alle teche, guarda anche i quadri e gli stendardi alle pareti: alcuni si possono esaminare."],look:LK("#e8b88a","#6b3a1e","long","dress","#e5484d","#b91c1c","none")},
+ {id:"thana",room:"roma",gx:10,gy:6,name:"Thana, l'etrusca",f:true,sub:"Re ed Etruschi",lessons:[],look:LK("#e8b88a","#2a1a0a","long","dress","#b45309","#d4a017","none")},
+ {id:"fabio",room:"roma",gx:10,gy:14,name:"Console Fabio",sub:"La Repubblica",lessons:[],look:LK("#e2b48a","#666","short","toga","#f5f3ee","#7b2d8e","none")},
+ {id:"duilio",room:"roma2",gx:10,gy:6,name:"Ammiraglio Duilio",sub:"Le guerre puniche",lessons:[],look:LK("#d9a273","#3a2a1a","short","lorica","#1d4ed8","#9aa3ae","helmet")},
+ {id:"catone",room:"roma2",gx:10,gy:14,name:"Senatore Catone",sub:"Province e cultura greca",lessons:[],look:LK("#e2b48a","#bbb","short","toga","#efe6d2","#7b2d8e","none")},
+ {id:"cicerone",room:"roma3",gx:10,gy:14,name:"Cicerone, l'oratore",sub:"La crisi della Repubblica",lessons:[],look:LK("#e2b48a","#555","short","toga","#f5f3ee","#6a1b9a","none")},
+ {id:"vitruvio",room:"roma4",gx:10,gy:14,name:"Architetto Vitruvio",sub:"Strade, acquedotti e città",lessons:[],look:LK("#d9a273","#3a2a1a","short","tunic","#b45309","#fff8","none")},
+ {id:"costantino",room:"roma5",gx:10,gy:14,name:"Imperatore Costantino",sub:"La tarda antichità",lessons:[],look:LK("#e2b48a","#4a3220","short","toga","#7b2d8e","#d4a017","laurel")},
+ {id:"v_davide",room:"roma",gx:14,gy:6.5,name:"Davide, studente",chat:[`Il Natale di Roma si festeggia il 21 aprile: secondo la tradizione la città fu fondata nel 753 a.C.`,`La parola «repubblica» viene dal latino «res publica», cioè «cosa pubblica».`,`Roma nacque su sette colli vicino a un guado del Tevere.`],look:LK("#e2b48a","#3a2a1a","short","tunic","#2563eb","#fff8","none")},
+ {id:"v_paola",room:"roma",gx:6,gy:14,name:"Paola, insegnante",f:true,chat:[`Gli Etruschi vivevano nell'attuale Toscana e nel Lazio settentrionale.`,`Le Dodici Tavole, intorno al 450 a.C., furono le prime leggi scritte dei Romani.`,`I consoli erano due e restavano in carica un anno.`],look:LK("#e8b88a","#6b3a1e","bob","dress","#db2777","#fff8","none")},
+ {id:"v_chiara",room:"roma",gx:2.8,gy:10.5,name:"Chiara, in gita scolastica",f:true,chat:[`Secondo la leggenda Romolo e Remo furono allattati da una lupa.`,`Il fascio littorio, un fascio di verghe con un'ascia, simboleggiava il potere dei magistrati.`,`In latino «plebe» indicava il popolo comune.`],look:LK("#e8b88a","#a0522d","long","dress","#f59e0b","#fff8","band")},
+ {id:"v_marcello",room:"roma2",gx:14,gy:6.5,name:"Marcello, collezionista",chat:[`Le guerre puniche furono tre: la prima iniziò nel 264 a.C.`,`Annibale attraversò le Alpi con gli elefanti.`,`Cartagine fu distrutta nel 146 a.C.`],look:LK("#d9a273","#222","short","tunic","#7c3aed","#fff8","none")},
+ {id:"v_sara",room:"roma2",gx:6,gy:14,name:"Sara, guida turistica",f:true,chat:[`La via Appia, costruita nel 312 a.C., univa Roma a Capua.`,`Nella battaglia navale di Milazzo, nel 260 a.C., i Romani usarono il corvo, un ponte d'abbordaggio.`,`Una legione contava alcune migliaia di soldati.`],look:LK("#c68642","#222","long","dress","#16a34a","#fff8","none")},
+ {id:"v_tito",room:"roma2",gx:2.8,gy:10.5,name:"Tito, ragazzo",chat:[`La Sicilia fu la prima provincia romana, nel 227 a.C.`,`Dopo la vittoria su Cartagine Roma divenne la potenza dominante del Mediterraneo.`,`Molti schiavi arrivarono a Roma grazie alle conquiste.`],look:LK("#e2b48a","#4a3220","short","tunic","#ef4444","#fff8","none")},
+ {id:"v_lucia",room:"roma3",gx:14,gy:6.5,name:"Lucia, studentessa",f:true,chat:[`Spartaco guidò una rivolta di schiavi e gladiatori dal 73 al 71 a.C.`,`Cesare attraversò il Rubicone nel 49 a.C.: secondo la tradizione disse «alea iacta est», il dado è tratto.`,`Cesare fu ucciso alle Idi di marzo, il 15 marzo del 44 a.C.`],look:LK("#e8b88a","#4a2a1a","long","dress","#0ea5e9","#fff8","none")},
+ {id:"v_fabrizio",room:"roma3",gx:6,gy:14,name:"Fabrizio, storico",chat:[`I fratelli Gracchi cercarono di dare terra ai poveri nel II secolo a.C.`,`Cicerone fu console nel 63 a.C.`,`Dal 58 al 50 a.C. Cesare conquistò la Gallia.`],look:LK("#e2b48a","#777","short","toga","#efe6d2","#3a7a5a","none")},
+ {id:"v_nadia",room:"roma3",gx:2.8,gy:10.5,name:"Nadia, fotografa",f:true,chat:[`Il calendario giuliano durò, con piccole correzioni, fino al 1582.`,`Cleopatra ebbe un figlio con Cesare, Cesarione.`,`Luglio ricorda Giulio Cesare e agosto ricorda Augusto.`],look:LK("#c9966b","#111","bob","dress","#84cc16","#fff8","none")},
+ {id:"v_luigi",room:"roma4",gx:14,gy:6.5,name:"Luigi, turista",chat:[`Il Colosseo fu inaugurato nell'80 d.C.`,`L'Impero raggiunse la massima estensione con Traiano, nel 117 d.C.`,`La cupola del Pantheon, di circa 126 d.C., è ancora oggi la più grande in calcestruzzo non armato.`],look:LK("#e2b48a","#3a2a1a","short","tunic","#0891b2","#fff8","none")},
+ {id:"v_anita",room:"roma4",gx:6,gy:14,name:"Anita, studentessa di latino",f:true,chat:[`Pompei fu sepolta dall'eruzione del Vesuvio nel 79 d.C.`,`Le terme erano luoghi d'incontro, oltre che per lavarsi.`,`Le strade romane si estendevano per decine di migliaia di chilometri.`],look:LK("#e8b88a","#6b3a1e","long","dress","#a855f7","#fff8","band")},
+ {id:"v_enea",room:"roma4",gx:2.8,gy:10.5,name:"Enea, ingegnere",chat:[`Gli acquedotti romani funzionavano con una leggera pendenza, senza pompe.`,`I Romani usavano un calcestruzzo con pozzolana che indurisce anche sott'acqua.`,`Il Pont du Gard, in Francia, è un acquedotto romano alto circa 50 metri.`],look:LK("#a8693f","#111","short","tunic","#78716c","#fff8","none")},
+ {id:"v_gianna",room:"roma5",gx:14,gy:6.5,name:"Gianna, guida",f:true,chat:[`Nel 313 l'editto di Milano concesse ai cristiani la libertà di culto.`,`Costantino fondò Costantinopoli nel 330.`,`L'ultimo imperatore d'Occidente, Romolo Augustolo, fu deposto nel 476.`],look:LK("#e8b88a","#2a1a0a","long","dress","#b45309","#fff8","none")},
+ {id:"v_sandro",room:"roma5",gx:6,gy:14,name:"Sandro, archeologo",chat:[`Alla morte di Teodosio, nel 395, l'Impero fu diviso in Oriente e Occidente.`,`Il cristianesimo divenne religione di Stato nel 380, con l'editto di Tessalonica.`,`Le Terme di Caracalla furono inaugurate nel 216.`],look:LK("#d9a273","#555","short","tunic","#1d4ed8","#fff8","none")},
+ {id:"v_giorgia",room:"roma5",gx:2.8,gy:10.5,name:"Giorgia, restauratrice",f:true,chat:[`Al Colosseo si svolsero giochi fino al VI secolo.`,`L'Impero d'Oriente, detto bizantino, durò fino al 1453.`,`Per Greci e Romani «barbaro» indicava chi non parlava la loro lingua.`],look:LK("#f0c9a0","#c9a227","long","dress","#e11d48","#fff8","none")},
+ {id:"augusto",room:"roma4",gx:6,gy:10,name:"Imperatore Augusto",sub:"Il principato di Augusto",lessons:[],look:LK("#e2b48a","#8a6a3a","short","toga","#f5f3ee","#d4a017","laurel")},
+ {id:"spartaco",room:"roma3",gx:6,gy:10,name:"Gladiatore Spartaco",sub:"Schiavi e gladiatori",lessons:[],look:LK("#d9a273","#2a1a0a","short","lorica","#8b5a2b","#9aa3ae","none")},
+ {id:"galeno",room:"roma5",gx:6,gy:10,name:"Medico Galeno",sub:"Medicina e scienza",lessons:[],look:LK("#e2b48a","#999","short","toga","#efe6d2","#3a7a5a","none")},
+ {id:"marta",room:"roma",gx:9,gy:20.2,name:"Guida Marta",f:true,chat:["Benvenuto a Roma! Cinque sale: origini, conquiste, crisi della Repubblica, Impero e tarda antichità.","In ogni sala i tre livelli ripropongono lo stesso periodo con domande sempre più difficili: verde, giallo, rosso.","Oltre alle teche, guarda anche i quadri e gli stendardi alle pareti: alcuni si possono esaminare."],look:LK("#e8b88a","#6b3a1e","long","dress","#e5484d","#b91c1c","none")},
  {id:"omar",room:"egitto",gx:9,gy:20.2,name:"Guida Omar",chat:["Benvenuto nell'antico Egitto! A destra la sala della scrittura e degli dei, poi quella dei faraoni.","Alcuni dipinti sui muri nascondono informazioni utili: avvicinati e vedi se si illuminano.","Nel corridoio senti il silenzio? Gli Egizi costruivano tombe per l'eternità!"],look:LK("#a8693f","#1a1a1a","short","tunic","#14b8a6","#fff8","none")},
  {id:"nefer",room:"egitto",gx:6,gy:10,name:"Scriba Nefer",sub:"La scrittura geroglifica",lessons:[],game:"glyph",look:LK("#c68642","#1a1a1a","bob","kilt","#f4f1ea","#d4a017","none")},
  {id:"imhotep",room:"egitto2",gx:14,gy:10,name:"Architetto Imhotep",sub:"Piramidi e obelischi",lessons:[],game:"obelisk",look:LK("#c68642","#1a1a1a","bald","kilt","#f4f1ea","#d4a017","nemes")},
@@ -7023,24 +7045,24 @@ NPCS.push(...PRE_NPCS(LK));
 NPCS.forEach(n=>{n.kind="npc";n.ax=-34;n.hx=n.gx;n.hy=n.gy;n.wr=n.id=="prof"||n.id=="marta"||n.id=="omar"?1.1:2;n.wait=Math.random()*3;n.tx=null;n.mv=false;n.flip=false});
 const OBJ=(id,room,emoji,name,txt)=>({id,room,gx:0,gy:0,emoji,name,txt,kind:"obj",ax:-30,k:"case"});
 const OBJS=[
- OBJ("armatura","roma","🛡️","Armatura del legionario",`Questa è una lorica segmentata, l'armatura dei legionari romani: strisce di ferro sovrapposte e legate con cuoio, che proteggevano il torace lasciando libertà di movimento. Il legionario portava anche elmo, scudo rettangolare e una spada corta, il gladio. Sapeva anche costruire strade e accampamenti!`),
+ OBJ("armatura","roma2","🛡️","Armatura del legionario",`Questa è una lorica segmentata, l'armatura dei legionari romani: strisce di ferro sovrapposte e legate con cuoio, che proteggevano il torace lasciando libertà di movimento. Il legionario portava anche elmo, scudo rettangolare e una spada corta, il gladio. Sapeva anche costruire strade e accampamenti!`),
  OBJ("anfora","roma","🏺","Anfora romana",`Le anfore servivano a trasportare olio, vino e salse di pesce. Hanno due manici e il fondo a punta, così si potevano impilare sulle navi. Dai cocci di anfora gli archeologi capiscono quali merci viaggiavano nell'Impero.`),
  OBJ("monete","roma","🪙","Denario d'argento",`Il denario era la moneta d'argento romana. Sulle monete comparivano il volto dei governanti e simboli del potere: erano anche un modo per far conoscere l'imperatore in tutto l'Impero.`),
  OBJ("tavoletta","roma","📜","Tavoletta cerata",`I Romani scrivevano appunti su tavolette ricoperte di cera, con uno stilo di metallo appuntito. Con l'estremità piatta si cancellava per riscrivere. Per i testi importanti si usavano invece i rotoli di papiro.`),
  OBJ("lupa","roma","🐺","La Lupa Capitolina",`La lupa che allatta due gemelli è il simbolo di Roma e ricorda la leggenda di Romolo e Remo. La lupa di bronzo è molto antica, mentre i due gemelli furono aggiunti molti secoli dopo.`),
- OBJ("aquila","roma","🦅","L'aquila legionaria",`Ogni legione aveva la sua aquila, un'insegna dorata portata in battaglia da un soldato speciale, l'aquilifero. Perdere l'aquila era un disonore gravissimo.`),
+ OBJ("aquila","roma2","🦅","L'aquila legionaria",`Ogni legione aveva la sua aquila, un'insegna dorata portata in battaglia da un soldato speciale, l'aquilifero. Perdere l'aquila era un disonore gravissimo.`),
  OBJ("sarcofago","egitto","⚰️","Sarcofago decorato",`Gli Egizi credevano nella vita dopo la morte. Il corpo del defunto veniva mummificato e deposto in un sarcofago decorato con immagini e formule magiche, per proteggerlo nel viaggio verso l'aldilà.`),
  OBJ("papiro","egitto","📜","Rotolo di papiro",`Il papiro è una pianta che cresce lungo il Nilo. Con i suoi steli gli Egizi facevano fogli su cui scrivevano con inchiostro e un pennino di canna. Dal nome papiro deriva la parola carta in molte lingue.`),
  OBJ("scarabeo","egitto","🪲","Scarabeo sacro",`Lo scarabeo era un simbolo sacro: spingendo la sua palla di terra ricordava il sole che attraversa il cielo. Gli Egizi lo usavano come amuleto di rinascita e protezione.`),
  OBJ("gatto","egitto","🐈‍⬛","Il gatto sacro",`Per gli Egizi i gatti erano animali sacri, legati alla dea Bastet. Proteggevano i granai dai topi e far del male a un gatto era un reato gravissimo.`),
  OBJ("canopi","egitto","🏺","Vasi canopi",`Nella mummificazione gli organi interni venivano conservati in quattro vasi, detti canopi, posti accanto al sarcofago del defunto.`),
  OBJ("bilancia","egitto","⚖️","La pesatura del cuore",`Secondo gli Egizi, nell'aldilà il cuore del defunto veniva pesato su una bilancia contro la piuma della dea Maat, simbolo di verità e giustizia. Se il cuore era leggero come la piuma, il defunto poteva entrare nel regno di Osiride.`),
- OBJ("busto","roma2","🗿","Busto di Augusto",`Augusto, il primo imperatore, si faceva ritrarre sempre giovane e sereno. I suoi ritratti furono copiati in tutto l'Impero per far sentire a tutti la sua presenza.`),
- OBJ("pugnale","roma2","🗡️","Il pugnale dei congiurati",`Cesare fu ucciso nel 44 a.C. da un gruppo di senatori, tra cui Bruto e Cassio. Secondo gli storici fu colpito con 23 pugnalate, nella sala dove si riuniva il Senato.`),
- OBJ("calendario","roma2","📅","Il calendario giuliano",`Giulio Cesare riformò il calendario nel 46 a.C.: l'anno di 365 giorni con un giorno in più ogni quattro anni. Il mese di luglio prende il nome da lui.`),
- OBJ("colosseo","roma2","🏟️","Plastico del Colosseo",`Il Colosseo fu inaugurato nell'80 d.C. e poteva ospitare circa cinquantamila spettatori. Vi si svolgevano combattimenti di gladiatori e altri spettacoli.`),
- OBJ("alloro","roma2","🌿","Corona di alloro",`La corona di alloro era il premio dei vincitori e dei generali trionfanti. Cesare ottenne il permesso di indossarla sempre.`),
- OBJ("acquedotto","roma2","🌉","Modello di acquedotto",`I Romani costruirono acquedotti con lunghe file di archi per portare l'acqua dalle sorgenti alle città. L'acqua scorreva grazie a una leggera pendenza, senza pompe.`),
+ OBJ("busto","roma4","🗿","Busto di Augusto",`Augusto, il primo imperatore, si faceva ritrarre sempre giovane e sereno. I suoi ritratti furono copiati in tutto l'Impero per far sentire a tutti la sua presenza.`),
+ OBJ("pugnale","roma3","🗡️","Il pugnale dei congiurati",`Cesare fu ucciso nel 44 a.C. da un gruppo di senatori, tra cui Bruto e Cassio. Secondo gli storici fu colpito con 23 pugnalate, nella sala dove si riuniva il Senato.`),
+ OBJ("calendario","roma3","📅","Il calendario giuliano",`Giulio Cesare riformò il calendario nel 46 a.C.: l'anno di 365 giorni con un giorno in più ogni quattro anni. Il mese di luglio prende il nome da lui.`),
+ OBJ("colosseo","roma4","🏟️","Plastico del Colosseo",`Il Colosseo fu inaugurato nell'80 d.C. e poteva ospitare circa cinquantamila spettatori. Vi si svolgevano combattimenti di gladiatori e altri spettacoli.`),
+ OBJ("alloro","roma3","🌿","Corona di alloro",`La corona di alloro era il premio dei vincitori e dei generali trionfanti. Cesare ottenne il permesso di indossarla sempre.`),
+ OBJ("acquedotto","roma4","🌉","Modello di acquedotto",`I Romani costruirono acquedotti con lunghe file di archi per portare l'acqua dalle sorgenti alle città. L'acqua scorreva grazie a una leggera pendenza, senza pompe.`),
  OBJ("maschera","egitto2","🎭","Maschera funeraria",`Sul volto delle mummie dei faraoni si metteva una maschera, spesso d'oro, che ritraeva il defunto in forma ideale. La più famosa è quella di Tutankhamon.`),
  OBJ("corona","egitto2","👑","La doppia corona",`I faraoni portavano la doppia corona, che univa la corona rossa del Basso Egitto e quella bianca dell'Alto Egitto: simbolo di un Egitto unito.`),
  OBJ("piramide","egitto2","🔺","Piramide in miniatura",`La piramide di Cheope a Giza era alta in origine circa 146 metri e per quasi quattromila anni fu l'edificio più alto del mondo. Napoleone, nel 1798, disse ai suoi soldati: «Dall'alto di queste piramidi quaranta secoli vi contemplano».`),
@@ -7055,8 +7077,8 @@ OBJS.push(...PRE_OBJS(OBJ,OBJW));
 OBJS.push(
  OBJW("colli","roma","R",1,"🗺️","Mappa dei sette colli",`Questa mappa mostra i sette colli di Roma: Palatino, Campidoglio, Quirinale, Viminale, Esquilino, Celio e Aventino. Le prime case sorsero proprio qui, vicino al Tevere.`),
  OBJW("fasci","roma","L",1,"🪓","I fasci littori",`I fasci erano fasci di verghe legate intorno a un'ascia, portati dai littori che accompagnavano i magistrati: simbolo del potere di comandare e di punire. Un console era scortato da dodici littori.`),
- OBJW("mappaimpero","roma2","R",1,"🗺️","Mappa dell'Impero",`Alla sua massima estensione, con l'imperatore Traiano nel 117 d.C., l'Impero Romano si estendeva dalla Britannia al Medio Oriente e circondava tutto il Mediterraneo, che i Romani chiamavano Mare Nostrum.`),
- OBJW("commentari","roma2","L",1,"📖","I commentari di Cesare",`Cesare fu anche scrittore: nei suoi commentari raccontò la guerra in Gallia. L'opera inizia con la celebre frase: «Gallia est omnis divisa in partes tres», cioè la Gallia è tutta divisa in tre parti.`),
+ OBJW("mappaimpero","roma4","R",1,"🗺️","Mappa dell'Impero",`Alla sua massima estensione, con l'imperatore Traiano nel 117 d.C., l'Impero Romano si estendeva dalla Britannia al Medio Oriente e circondava tutto il Mediterraneo, che i Romani chiamavano Mare Nostrum.`),
+ OBJW("commentari","roma3","L",1,"📖","I commentari di Cesare",`Cesare fu anche scrittore: nei suoi commentari raccontò la guerra in Gallia. L'opera inizia con la celebre frase: «Gallia est omnis divisa in partes tres», cioè la Gallia è tutta divisa in tre parti.`),
  OBJW("nilo","egitto","R",1,"🌊","Dipinto del Nilo",`Il Nilo straripava ogni anno e lasciava sulle rive un limo fertile: per questo l'Egitto è chiamato il dono del Nilo: lo scrisse lo storico greco Erodoto. Le piene scandivano il calendario dei contadini.`),
  OBJW("geroglifici","egitto","L",1,"👁️","Muro di geroglifici",`I geroglifici sono centinaia di segni: alcuni indicano suoni, altri intere parole o idee. Si potevano scrivere in righe o in colonne, in una direzione o nell'altra.`),
  OBJW("tut","egitto2","R",1,"🎭","Ritratto di Tutankhamon",`Tutankhamon salì al trono ancora bambino, a circa nove anni, e morì giovane. La sua tomba, scoperta nel 1922 da Howard Carter, era quasi intatta.`),
@@ -7078,11 +7100,14 @@ DOORS.forEach(d=>{d.kind="door";d.gx=d.wall=="R"?d.p:.8;d.gy=d.wall=="R"?.8:d.p;
 const THEMES={
  ext:{a:"#c9cfc0",b:"#bcc3b2",wr:"#d8cdb8",wl:"#cfc3ac",title:"PIAZZALE DEL MUSEO"},
  hall:{a:"#d6c9ae",b:"#c9bb9d",wr:"#e3d9c6",wl:"#d9ceb8",title:"ATRIO DEL MUSEO"},
- roma:{a:"#ece6d8",b:"#ddd5c2",wr:"#f1e3c9",wl:"#e8d6b6",title:"ROMA · LE ORIGINI"},
+ roma:{a:"#ece6d8",b:"#ddd5c2",wr:"#f1e3c9",wl:"#e8d6b6",title:"ROMA · LE ORIGINI E LA REPUBBLICA"},
  egitto:{a:"#ecd195",b:"#e0c07b",wr:"#e8c887",wl:"#d9b66e",title:"EGITTO · SCRITTURA E DEI"},
  roma_c:{a:"#e2d9c8",b:"#d3c8b2",wr:"#ece0cc",wl:"#e0d2ba",title:"ROMA · CORRIDOIO"},
  egitto_c:{a:"#e5cb94",b:"#d8b878",wr:"#e2c280",wl:"#d3b068",title:"EGITTO · CORRIDOIO"},
- roma2:{a:"#e6d8c8",b:"#d6c6ae",wr:"#ecd5c4",wl:"#dec6b2",title:"ROMA · L'IMPERO"},
+ roma2:{a:"#e6dccb",b:"#d6c9b0",wr:"#efdcc4",wl:"#e0cbb0",title:"ROMA · LE CONQUISTE"},
+ roma3:{a:"#e6d8c8",b:"#d6c6ae",wr:"#ecd5c4",wl:"#dec6b2",title:"ROMA · LA CRISI DELLA REPUBBLICA"},
+ roma4:{a:"#e9dccb",b:"#d9c9b0",wr:"#f0d9c0",wl:"#e3ccb0",title:"ROMA · L'IMPERO"},
+ roma5:{a:"#ddd3c6",b:"#cdc2b2",wr:"#e0d0bf",wl:"#d2c0aa",title:"ROMA · LA TARDA ANTICHITÀ"},
  preistoria:{a:"#b9a58a",b:"#a8937a",wr:"#8f7a62",wl:"#816d57",title:"PREISTORIA · PRIMA DELL'UOMO"},
  preistoria_c:{a:"#a89478",b:"#9a8669",wr:"#85715a",wl:"#786550",title:"PREISTORIA · CORRIDOIO"},
  preistoria3:{a:"#a9a38a",b:"#98927a",wr:"#7e7a62",wl:"#6f6b55",title:"PREISTORIA · I CACCIATORI DELL'ERA GLACIALE"},
@@ -7091,15 +7116,15 @@ const THEMES={
  preistoria2:{a:"#b5a07f",b:"#a58f6e",wr:"#8a7357",wl:"#7a654c",title:"PREISTORIA · LE ORIGINI UMANE"},
  egitto2:{a:"#e2c487",b:"#d4b06c",wr:"#dcb87a",wl:"#cda660",title:"EGITTO · FARAONI E PIRAMIDI"}
 };
-const BANNER={preistoria_c:"🚪 Corridoio della Preistoria",preistoria:"🦴 Preistoria · Prima dell'uomo",preistoria2:"🔥 Preistoria · Le origini umane",preistoria3:"🏹 Preistoria · I cacciatori dell'era glaciale",preistoria4:"🌾 Preistoria · Agricoltura e allevamento",preistoria5:"🏺 Preistoria · Villaggi, metalli e grande viaggio",roma_c:"🚪 Corridoio di Roma",egitto_c:"🚪 Corridoio dell'Egitto",roma:"🏛️ Roma · Le origini",roma2:"🏛️ Roma · L'Impero",egitto:"🔺 Egitto · Scrittura e dei",egitto2:"🔺 Egitto · Faraoni e piramidi",hall:"🏛️ Atrio del museo",ext:"🚌 Piazzale del museo"};
+const BANNER={preistoria_c:"🚪 Corridoio della Preistoria",preistoria:"🦴 Preistoria · Prima dell'uomo",preistoria2:"🔥 Preistoria · Le origini umane",preistoria3:"🏹 Preistoria · I cacciatori dell'era glaciale",preistoria4:"🌾 Preistoria · Agricoltura e allevamento",preistoria5:"🏺 Preistoria · Villaggi, metalli e grande viaggio",roma_c:"🚪 Corridoio di Roma",egitto_c:"🚪 Corridoio dell'Egitto",roma:"🏛️ Roma · Le origini e la Repubblica",roma2:"🏛️ Roma · Le conquiste",roma3:"🏛️ Roma · La crisi della Repubblica",roma4:"🏛️ Roma · L'Impero",roma5:"🏛️ Roma · La tarda antichità",egitto:"🔺 Egitto · Scrittura e dei",egitto2:"🔺 Egitto · Faraoni e piramidi",hall:"🏛️ Atrio del museo",ext:"🚌 Piazzale del museo"};
 let room="ext";
 const ents=()=>[...DOORS,...NPCS,...OBJS].filter(e=>e.room==room);
 const lesDone=n=>n.lessons.filter((l,i)=>S.les[n.id+i]).length;
 const lesOpen=(n,i)=>i==0||!!S.les[n.id+(i-1)];
 // ================= PROIEZIONE ISOMETRICA =================
-const W=900,H=520,OX=450,OY=150,WH=115;const cam={x:0,y:0};let NX=12,NY=12;const DIMS={ext:[12,12],hall:[14,14],roma:[18,40.4],egitto:[18,40.4],preistoria:[18,107.6]};const OFF=22.4;const REGS={roma:[[18,"roma"],[22.4,"roma_c"],[99,"roma2"]],egitto:[[18,"egitto"],[22.4,"egitto_c"],[99,"egitto2"]],preistoria:[[18,"preistoria"],[22.4,"preistoria_c"],[40.4,"preistoria2"],[44.8,"preistoria_c"],[62.8,"preistoria3"],[67.2,"preistoria_c"],[85.2,"preistoria4"],[89.6,"preistoria_c"],[999,"preistoria5"]]};
+const W=900,H=520,OX=450,OY=150,WH=115;const cam={x:0,y:0};let NX=12,NY=12;const DIMS={ext:[12,12],hall:[14,14],roma:[18,107.6],egitto:[18,40.4],preistoria:[18,107.6]};const OFF=22.4;const REGS={roma:[[18,"roma"],[22.4,"roma_c"],[40.4,"roma2"],[44.8,"roma_c"],[62.8,"roma3"],[67.2,"roma_c"],[85.2,"roma4"],[89.6,"roma_c"],[999,"roma5"]],egitto:[[18,"egitto"],[22.4,"egitto_c"],[99,"egitto2"]],preistoria:[[18,"preistoria"],[22.4,"preistoria_c"],[40.4,"preistoria2"],[44.8,"preistoria_c"],[62.8,"preistoria3"],[67.2,"preistoria_c"],[85.2,"preistoria4"],[89.6,"preistoria_c"],[999,"preistoria5"]]};
 const regKey=(r,gy)=>{const R=REGS[r];return R?R.find(x=>gy<x[0])[1]:r};const bannerOf=o=>BANNER[regKey(o.room,o.gy)];
-const PART={roma:[[0,6.5,18,22.4],[11.5,18,18,22.4]],egitto:[[0,6.5,18,22.4],[11.5,18,18,22.4]],preistoria:[0,22.4,44.8,67.2].flatMap(o=>[[0,6.5,18+o,22.4+o],[11.5,18,18+o,22.4+o]])};
+const PART={roma:[0,22.4,44.8,67.2].flatMap(o=>[[0,6.5,18+o,22.4+o],[11.5,18,18+o,22.4+o]]),egitto:[[0,6.5,18,22.4],[11.5,18,18,22.4]],preistoria:[0,22.4,44.8,67.2].flatMap(o=>[[0,6.5,18+o,22.4+o],[11.5,18,18+o,22.4+o]])};
 const fam=()=>room;
 const px=(gx,gy)=>OX+(gx-gy)*32,py=(gx,gy)=>OY+(gx+gy)*16;
 const toGround=(x,y)=>{const a=(x-OX)/32,b=(y-OY)/16;return[(a+b)/2,(b-a)/2]};
@@ -7114,11 +7139,11 @@ const unlockedDoor=d=>!d.locked&&(!d.needs||S[d.needs]);
 const KIND={armatura:["stand",1],anfora:["plinth",3],monete:["case",5],tavoletta:["case",6],lupa:["plinth",8],aquila:["stand",10],
  busto:["plinth",0],pugnale:["case",2],calendario:["case",4],colosseo:["stand",7],alloro:["case",9],acquedotto:["plinth",11],maschera:["case",1],corona:["plinth",3],piramide:["stand",5],barca:["case",6],rosetta:["plinth",8],usekh:["case",10],sarcofago:["plinth",0],papiro:["case",2],scarabeo:["case",4],gatto:["plinth",7],canopi:["case",9],bilancia:["stand",11],mappa:["plinth",0]};
 Object.assign(KIND,PRE_KIND);
-const POOL={preistoria:["🦴","🐚","🪨","🌿","🥚","🦕","🪶","🌋","🍃","🐾","🔶","🌴"],preistoria2:["🦴","🪨","🔥","🏹","🐘","🪶","🎨","🌿","🐾","🦌","🍖","💀"],preistoria3:["🌾","🐑","🐐","🛶","🎣","🌱","🥣","🐕","🏹","🌿","🪓","🦌"],preistoria4:["🏺","🪨","⚒️","🧵","🛖","🪙","🐂","🌾","🪵","🔨","🌿","🧶"],preistoria5:["🏺","🪨","⚒️","🧭","🛖","🪙","🛶","🌾","🪵","🔨","🌿","🗿"],roma2:["🗿","🏟️","⚔️","🌿","📜","🏺","🪙","🛡️","🦅","⚖️","🔱","📅"],egitto2:["👑","🔺","🪲","🏺","🦅","🗿","⚱️","🐍","👁️","📿","🪙","📜"],roma:["🏺","⚱️","🪙","📜","🗿","🛡️","⚔️","🪖","🐺","🦅","🔱","⚖️"],egitto:["⚱️","🏺","🐈‍⬛","🪲","📜","🗿","⚖️","🐍","🦅","👁️","🔺","🪙"],hall:["🗿","🏺","🖼️"],ext:["🌳","🪴"]};
+const POOL={preistoria:["🦴","🐚","🪨","🌿","🥚","🦕","🪶","🌋","🍃","🐾","🔶","🌴"],preistoria2:["🦴","🪨","🔥","🏹","🐘","🪶","🎨","🌿","🐾","🦌","🍖","💀"],preistoria3:["🌾","🐑","🐐","🛶","🎣","🌱","🥣","🐕","🏹","🌿","🪓","🦌"],preistoria4:["🏺","🪨","⚒️","🧵","🛖","🪙","🐂","🌾","🪵","🔨","🌿","🧶"],preistoria5:["🏺","🪨","⚒️","🧭","🛖","🪙","🛶","🌾","🪵","🔨","🌿","🗿"],roma3:["🗿","📜","⚔️","🌿","🏺","🪙","🛡️","🦅","⚖️","🔱","📅","🪓"],roma4:["🗿","🏟️","⚔️","🌿","📜","🏺","🪙","🛡️","🦅","⚖️","🔱","📅"],roma5:["🗿","⛪","⚔️","🌿","📜","🏺","🪙","🛡️","🦅","⚖️","✝️","📅"],roma2:["🗿","🏟️","⚔️","🌿","📜","🏺","🪙","🛡️","🦅","⚖️","🔱","📅"],egitto2:["👑","🔺","🪲","🏺","🦅","🗿","⚱️","🐍","👁️","📿","🪙","📜"],roma:["🏺","⚱️","🪙","📜","🗿","🛡️","⚔️","🪖","🐺","🦅","🔱","⚖️"],egitto:["⚱️","🏺","🐈‍⬛","🪲","📜","🗿","⚖️","🐍","🦅","👁️","🔺","🪙"],hall:["🗿","🏺","🖼️"],ext:["🌳","🪴"]};
 const SOLIDS={},DECOR={};
 const slotsFor=()=>{const s=[];[4,8,12,16].forEach(a=>[4,8,12,16].forEach(b=>{if(!(Math.abs(a-10)<3&&Math.abs(b-10)<3))s.push([a,b])}));return s};
 OBJS.forEach(o=>{if(o.k=="wall")return;const[k,i]=KIND[o.id];o.k=k;if(o.room=="hall"){o.gx=7;o.gy=1.6;o.k="stand"}else{const s=slotsFor()[i];o.gx=s[0];o.gy=s[1]}});
-["roma","roma2","egitto","egitto2","preistoria","preistoria2","preistoria3","preistoria4","preistoria5"].forEach(r=>{const sl=slotsFor(),used=OBJS.filter(o=>o.room==r).map(o=>o.gx+","+o.gy);DECOR[r]=[];
+["roma","roma2","roma3","roma4","roma5","egitto","egitto2","preistoria","preistoria2","preistoria3","preistoria4","preistoria5"].forEach(r=>{const sl=slotsFor(),used=OBJS.filter(o=>o.room==r).map(o=>o.gx+","+o.gy);DECOR[r]=[];
  sl.forEach(([a,b],i)=>{if(used.includes(a+","+b))return;DECOR[r].push({gx:a,gy:b,k:["case","plinth","case","stand"][i%4],emoji:POOL[r][(i*5+3)%POOL[r].length]})});
  [[2,2],[2,17],[17,2],[17,17]].forEach(([a,b],i)=>DECOR[r].push({gx:a,gy:b,k:"plant",emoji:"🪴"}));
  [[6,10],[14,10],[10,6],[10,14]].forEach(([a,b],i)=>{});
@@ -7130,7 +7155,7 @@ DECOR.roma_c=[];DECOR.egitto_c=[];DECOR.preistoria_c=[];
 // fusione: le seconde stanze diventano la seconda parte della stessa mappa
 NPCS.forEach(n=>{n.rm0=n.room});
 ["roma","egitto","preistoria"].forEach(f=>{
- (f=="preistoria"?[["2",OFF],["3",2*OFF],["4",3*OFF],["5",4*OFF]]:[["2",OFF]]).forEach(([sfx,off])=>{
+ (f!="egitto"?[["2",OFF],["3",2*OFF],["4",3*OFF],["5",4*OFF]]:[["2",OFF]]).forEach(([sfx,off])=>{
   NPCS.filter(n=>n.room==f+sfx).forEach(n=>{n.room=f;n.gy+=off;n.hy+=off});
   OBJS.filter(o=>o.room==f+sfx).forEach(o=>{o.room=f;
    if(o.k=="wall"){if(o.wall=="R"){o.wall="P";o.po=off;o.gy=off+1.3}else{o.wi+=7*(off/OFF);o.p+=off;o.gy=o.p}}else o.gy+=off});
@@ -7487,7 +7512,7 @@ function drawRoom(c,t){
   const key=regKey(room,j+.5),th=THEMES[key];let col=(i+j)%2?th.a:th.b;
   if(room=="hall"&&i>=5&&i<9)col=(i+j)%2?"#8e2b3a":"#842636";if(room=="ext"&&(i>=5&&i<8))col=(i+j)%2?"#d9d3c3":"#cdc6b4";
   if(key.endsWith("_c")&&i>=6&&i<12)col=key.startsWith("roma")?((i+j)%2?"#8e2b3a":"#842636"):key.startsWith("pre")?((i+j)%2?"#9a4a2a":"#8c4122"):((i+j)%2?"#2a9d8f":"#248a7e");
-  if((key=="roma"||key=="egitto"||key.startsWith("preistoria")&&!key.endsWith("_c"))&&i>=8&&i<10&&j>=8&&j<10)col=key=="roma"?"#7b2d8e":key=="egitto"?"#2a9d8f":"#c2410c";
+  if((key.startsWith("roma")&&!key.endsWith("_c")||key=="egitto"||key.startsWith("preistoria")&&!key.endsWith("_c"))&&i>=8&&i<10&&j>=8&&j<10)col=key.startsWith("roma")?"#7b2d8e":key=="egitto"?"#2a9d8f":"#c2410c";
   poly(c,[[px(i,j),py(i,j)],[px(i+1,j),py(i+1,j)],[px(i+1,j+1),py(i+1,j+1)],[px(i,j+1),py(i,j+1)]],col)}
  const thb=THEMES[regKey(room,NY-.5)];
  poly(c,[P3(0,NY,0),P3(NX,NY,0),P3(NX,NY,-12),P3(0,NY,-12)],shade(thb.b,.6));
@@ -8025,10 +8050,10 @@ function xLamp(it){const Q=shuffle(run.les.f).slice(0,4);let i=0,ok=0,iv=null;
  nq()}
 // ===== Livelli: ogni persona è un livello (15 lezioni); colori verde/giallo/rosso; domande d'ingresso =====
 const LV_ORDER={
- roma:["gaio","lucio","claudia","livia","cesare","augusto","spartaco","galeno"],
+ roma:["gaio","thana","fabio","lucio","duilio","catone","spartaco","cesare","cicerone","augusto","livia","vitruvio","galeno","claudia","costantino"],
  egitto:["nefer","hori","meret","isi","imhotep","cleopatra","amosis","ramses"],
  preistoria:["elena","bruni","noor","paolo","tadesse","amina","tok","lia","dag","yara","marek","nuria","bran","otzi","kemal"]};
-Object.entries(LV_ORDER).forEach(([sec,ids])=>ids.forEach((id,i)=>{const n=NPCS.find(x=>x.id==id);if(n){n.lv=i+1;n.sect=n.room;n.tier=sec=="preistoria"?i%3:(i<5?0:i<10?1:2)}}));
+Object.entries(LV_ORDER).forEach(([sec,ids])=>ids.forEach((id,i)=>{const n=NPCS.find(x=>x.id==id);if(n){n.lv=i+1;n.sect=n.room;n.tier=sec=="preistoria"||sec=="roma"?i%3:(i<5?0:i<10?1:2)}}));
 // il colore indica la difficoltà: nella Preistoria ogni sezione (sala) ha 3 livelli verde, giallo, rosso
 const lvCol=n=>["#22c55e","#eab308","#ef4444"][n.tier||0];
 const lvName=n=>["verde","giallo","rosso"][n.tier||0];

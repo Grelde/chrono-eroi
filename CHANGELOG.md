@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.34.0
+- Roma passa allo schema della Preistoria: 5 sale da 3 persone (origini e Repubblica, conquiste, crisi della Repubblica, Impero, tarda antichità), mappa unica, 15 livelli verde/giallo/rosso (7 nuovi personaggi segnaposto), 15 visitatori con curiosità, oggetti spostati nelle sale giuste. Le lezioni dei nuovi livelli arriveranno sala per sala
+
 ## v0.33.0
 - Preistoria: 15 nuovi oggetti con curiosità e mini giochi (31 in totale), distribuiti nelle sale 2-5: Homo erectus, bifacciale, flauto d'osso, Venere di Willendorf, grano e falcetto, cane, vaso, fusaiolo, mura di Gerico, menhir, Stonehenge, ascia di Ötzi, canoa a bilanciere, impronte di White Sands, il grande viaggio. Giochi di classificazione, scavo e ordine oltre al puzzle
 - Un terzo visitatore per ogni sala (15 in totale) con curiosità sul periodo

@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.24.0
+- Preistoria, livello 9: Dag, il pescatore con 15 lezioni sul Mesolitico (fine dell'era glaciale, mare che sale, nuovi boschi, arco, microliti, pesca e conchiglieri, canoe, cane, Star Carr, uomo di Mondeval, cibo, cimiteri, verso i villaggi stabili, sfida finale). Il livello 15 diventa «Il grande viaggio» (popolamento del mondo): bronzo e scrittura restano a Mesopotamia ed Egitto
+
 ## v0.23.0
 - Preistoria: due nuove sale («Dopo il ghiaccio» e «Villaggi e metalli») con corridoi, per distribuire i livelli 9-15. Sette nuovi personaggi segnaposto (Dag, Yara, Marek, Nuria, Bran, Ötzi, Kemal) con i loro pallini di livello. I ripassi delle lezioni ora pescano solo dalla stessa sala
 

@@ -21,15 +21,20 @@ function xInd(it){const d=it.d,opts=shuffle([d.ok,...d.bad]);let k=1,done=false;
   document.querySelectorAll("#xb .opt").forEach(b=>b.onclick=()=>{if(done)return;done=true;const ok=opts[+b.dataset.o]==d.ok,gn=it.rep?3:6-k;
    document.querySelectorAll("#xb .opt").forEach(o=>{o.disabled=true;if(opts[+o.dataset.o]==d.ok)o.classList.add("ok")});if(!ok)b.classList.add("bad","shake");if($("#mr"))$("#mr").style.display="none";
    finishItem(ok,ok?`✅ Giusto con ${k} indizi! +${gn} XP. ${d.ex}`:`❌ Non proprio. ${d.ex} Te la rifarò tra poco!`,gn,it)})};render()}
-function xMem(it){const d=it.d,cards=shuffle(d.p.flatMap((p,i)=>[{i,t:p[0]},{i,t:p[1]}]));let first=null,lock=false,found=0,miss=0;
- xShell(it,`<b>Trova le coppie</b><br><small>Tocca due caselle: se vanno insieme restano scoperte.</small>`);
- $("#xb").innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${cards.map((c,k)=>`<button class="opt" data-c="${k}" style="min-height:72px;text-align:center;margin:0">❔</button>`).join("")}</div>`;
- document.querySelectorAll("#xb [data-c]").forEach(b=>b.onclick=()=>{if(lock||b.disabled||b===first)return;const c=cards[+b.dataset.c];b.textContent=c.t;b.style.background="#efe9ff";
+function xMem(it){const d=it.d,cards=shuffle(d.p.flatMap((p,i)=>[{i,t:p[0]},{i,t:p[1]}])),seen=new Set();let first=null,lock=false,found=0,err=0;
+ xShell(it,`<b>Trova le coppie</b><br><small>Tocca due caselle: se vanno insieme restano scoperte. Sbagliare è gratis, a meno che tu scelga due caselle che avevi già visto: allora è un errore (−1 vita).</small>`);
+ $("#xb").innerHTML=`<div id="mn"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${cards.map((c,k)=>`<button class="opt" data-c="${k}" style="min-height:72px;text-align:center;margin:0">❔</button>`).join("")}</div>`;
+ const flipBack=(a,b)=>{[a,b].forEach(x=>{x.textContent="❔";x.style.background=""});first=null;lock=false};
+ document.querySelectorAll("#xb [data-c]").forEach(b=>b.onclick=()=>{if(lock||b.disabled||b===first)return;const k=+b.dataset.c,c=cards[k];b.textContent=c.t;b.style.background="#efe9ff";
   if(!first){first=b;return}
-  const a=cards[+first.dataset.c];
+  const fk=+first.dataset.c,a=cards[fk];
   if(a.i==c.i){[first,b].forEach(x=>{x.disabled=true;x.classList.add("ok");x.style.background=""});first=null;found++;
-   if(found==d.p.length){const good=miss<=3;finishItem(good,good?`✅ Tutte le coppie! (${miss} errori) +${it.rep?3:5} XP`:`❌ Troppi tentativi (${miss}). Ci riproviamo tra poco!`,it.rep?3:5,it)}}
-  else{miss++;lock=true;const f=first;setTimeout(()=>{[f,b].forEach(x=>{x.textContent="❔";x.style.background=""});first=null;lock=false},800)}})}
+   if(found==d.p.length){const good=err<=2;finishItem(good,good?`✅ Tutte le coppie! (${err} ${err==1?"errore":"errori"}) +${it.rep?3:5} XP`:`❌ Troppi errori (${err}). Ci riproviamo tra poco!`,it.rep?3:5,it)}return}
+  const known=seen.has(fk)&&seen.has(k);seen.add(fk);seen.add(k);lock=true;const f=first;
+  if(known){err++;run.hearts--;$("#hh").textContent="❤️".repeat(Math.max(0,run.hearts))||"💔";$("#mn").innerHTML=`<div class="fb bad pop">⚠️ Errore: avevi già visto entrambe le caselle. −1 vita.</div>`;f.classList.add("bad","shake");b.classList.add("bad","shake");
+   setTimeout(()=>{f.classList.remove("bad","shake");b.classList.remove("bad","shake");flipBack(f,b)},900);
+   if(run.hearts<=0){run.hearts++;finishItem(false,"❌ Hai finito le vite!",0,it);run.hearts=0;$("#hh").textContent="💔"}}
+  else{$("#mn").innerHTML="";setTimeout(()=>flipBack(f,b),800)}})}
 const MAPR=[{k:"spagna",n:"Spagna",c:[50,74],p:[[10,40],[95,35],[100,70],[80,108],[30,112],[8,80]]},{k:"gallia",n:"Gallia",c:[125,34],p:[[95,20],[150,8],[152,48],[102,62]]},
  {k:"italia",n:"Italia",c:[180,74],p:[[152,50],[178,46],[188,70],[206,95],[226,112],[212,119],[190,101],[172,86],[158,64]]},{k:"sicilia",n:"Sicilia",c:[176,134],p:[[162,128],[192,124],[196,142],[170,144]]},
  {k:"grecia",n:"Grecia",c:[258,82],p:[[230,50],[276,45],[286,86],[262,118],[240,96],[234,70]]},{k:"africa",n:"Africa",c:[160,196],p:[[8,172],[126,172],[130,152],[172,152],[176,172],[312,172],[312,226],[8,226]]}];

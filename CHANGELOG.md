@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.12.1
+- Memory: 5 coppie; è un errore (−1 vita) solo scegliere due caselle già viste che non vanno insieme
+
 ## v0.12.0
 - Più personaggi per lo stesso giocatore, ognuno con i propri progressi (menu → I miei personaggi)
 - La versione del gioco è indicata nel menu e nella schermata di creazione

@@ -64,7 +64,7 @@ div.port,canvas.port{flex:0 0 auto;background:linear-gradient(#cfe8ff,#f3e6c8);b
 <div id="app"></div>
 <div id="ov"><div class="box" id="box"></div></div>
 <script>
-const VERSION="0.12.1";
+const VERSION="0.13.0";
 // (contenuti: vedi content.js)
 const CLOZE=[
  [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`],"r"],
@@ -488,10 +488,12 @@ OBJS.push(
  OBJW("djoser","egitto2","L",1,"🔺","La piramide a gradoni",`La più antica piramide, a gradoni, fu costruita per il faraone Djoser dall'architetto Imhotep, a Saqqara, circa quattromilaseicento anni fa.`)
 );
 const DOORS=[
- {id:"d1",room:"hall",wall:"R",p:4,name:"Roma",portal:"roma",emoji:"🏛️"},
- {id:"d2",room:"hall",wall:"R",p:10,name:"Antico Egitto",portal:"egitto",emoji:"🔺"},
- {id:"d3b",room:"hall",wall:"L",p:4,name:"Medioevo (presto)",locked:true,emoji:"🏰"},
- {id:"d4b",room:"hall",wall:"L",p:10,name:"Rinascimento (presto)",locked:true,emoji:"🎨"},
+ {id:"h1",room:"hall",wall:"R",p:5.5,name:"① Preistoria (presto)",locked:true,emoji:"🦴"},
+ {id:"h2",room:"hall",wall:"R",p:8.5,name:"② Mesopotamia e Fenici (presto)",locked:true,emoji:"🏺"},
+ {id:"d2",room:"hall",wall:"R",p:11.5,name:"③ Antico Egitto",portal:"egitto",emoji:"🔺"},
+ {id:"h4",room:"hall",wall:"L",p:5.5,name:"④ Grecia e Persia (presto)",locked:true,emoji:"🏺"},
+ {id:"d1",room:"hall",wall:"L",p:8.5,name:"⑤ Roma",portal:"roma",emoji:"🏛️"},
+ {id:"h6",room:"hall",wall:"L",p:11.5,name:"⑥ Medioevo e Rinascimento (presto)",locked:true,emoji:"🏰"},
  {id:"d5",room:"ext",wall:"R",p:6,name:"Ingresso del museo",portal:"hall",emoji:"🏛️",needs:"briefed"},
  {id:"d6",room:"roma",wall:"L",p:10,name:"Torna all'atrio",portal:"hall",emoji:"🚪"},
  {id:"d7",room:"egitto",wall:"L",p:10,name:"Torna all'atrio",portal:"hall",emoji:"🚪"}
@@ -611,7 +613,7 @@ const heroLook=()=>({skin:SKINS[S.skin],hair:HAIRS[S.hair][0],style:S.sex=="f"?"
 const $=s=>document.querySelector(s),app=$("#app");
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function toast(m){const d=document.createElement("div");d.className="toast pop";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
-function addXP(n){const b=level();S.xp+=n;save();hud();if(level()>b)toast(`🎉 Livello ${level()}! ${level()<=4?"Nuovo accessorio!":""}`)}
+function addXP(n){const b=level();S.xp+=n;save();if(typeof dBump=="function")dBump("xp",n);hud();if(level()>b)toast(`🎉 Livello ${level()}! ${level()<=4?"Nuovo accessorio!":""}`)}
 // ================= VOCE =================
 const FEM=/elsa|isabella|alice|federica|paola|silvia|chiara|giulia|carla|emma|francesca|google italiano|female|donna|lucia|alessandra|ludovica|aurora|bianca/i,MAL=/cosimo|luca|diego|giorgio|marco|male|uomo|lorenzo|roberto|riccardo|matteo|paolo(?!a)/i,GOOD=/natural|neural|online|premium|enhanced|siri|google|multilingual/i;
 const TTS={ok:typeof speechSynthesis!="undefined"&&typeof SpeechSynthesisUtterance!="undefined",
@@ -670,10 +672,11 @@ async function sbFetch(path,opt={},retry=true){
   if(t.ok){const j=await t.json();setSess({access_token:j.access_token,refresh_token:j.refresh_token,email:sess.email,uid:sess.uid});return sbFetch(path,opt,false)}
   setSess(null)}
  return r}
-const stripAll=A=>{const o={cur:A.cur,del:A.del||{},chars:{}};Object.keys(A.chars).forEach(id=>{const c=Object.assign({},A.chars[id]);delete c.vm;delete c.vf;o.chars[id]=c});return o};
+const stripAll=A=>{const o={cur:A.cur,del:A.del||{},days:A.days||{},chars:{}};Object.keys(A.chars).forEach(id=>{const c=Object.assign({},A.chars[id]);delete c.vm;delete c.vf;o.chars[id]=c});return o};
 function mergeAll(a,b){const del=Object.assign({},a.del||{},b.del||{}),chars={},bc=b.chars||{};
  new Set([...Object.keys(a.chars),...Object.keys(bc)]).forEach(id=>{if(del[id])return;const x=a.chars[id],y=bc[id];chars[id]=!x?y:!y?x:((y.xp||0)>(x.xp||0)?Object.assign({},y,{vm:x.vm,vf:x.vf}):x)});
- return{cur:a.cur&&chars[a.cur]?a.cur:(b.cur&&chars[b.cur]?b.cur:Object.keys(chars)[0]||null),prev:a.prev,chars,del}}
+ const days=Object.assign({},a.days||{});Object.keys(b.days||{}).forEach(k=>{days[k]=Math.max(days[k]||0,b.days[k])});
+ return{days,cur:a.cur&&chars[a.cur]?a.cur:(b.cur&&chars[b.cur]?b.cur:Object.keys(chars)[0]||null),prev:a.prev,chars,del}}
 let pushT=0;
 function cloudPush(){if(!cloudOn()||!sess||!(Object.keys(ALL.chars).length||Object.keys(ALL.del||{}).length))return;clearTimeout(pushT);pushT=setTimeout(async()=>{
  try{await sbFetch("/rest/v1/progress?on_conflict=user_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({user_id:sess.uid,data:stripAll(ALL),updated_at:new Date().toISOString()})})}catch(e){}},1500)}
@@ -721,14 +724,15 @@ if(cloudOn()&&sess)cloudPull().then(ch=>{if(ch&&getComputedStyle($("#ov")).displ
 SB.url="https://llswrigpjwzjktdphgaf.supabase.co";SB.key="sb_publishable_Hvt4LYTYVTt29KfLuTvlew_5xBdncBD";
 // ================= MONDO =================
 function hud(){const e=$("#hud");if(!e)return;const l=S.xp%LVL_XP;
- e.innerHTML=`<span class="chip">🧑 ${S.nome} · Liv. ${level()}</span><div style="flex:1;min-width:80px"><div class="bar xpbar"><i style="width:${l/LVL_XP*100}%"></i></div></div><span class="chip">⭐ ${S.xp}</span><button class="chip" id="vc">${S.voice?"🔊":"🔇"}</button><button class="chip" id="mn">⚙️</button>`;
+ e.innerHTML=`<span class="chip">🧑 ${S.nome} · Liv. ${level()}</span><div style="flex:1;min-width:80px"><div class="bar xpbar"><i style="width:${l/LVL_XP*100}%"></i></div></div><span class="chip">⭐ ${S.xp}</span><button class="chip" id="gb">🎯</button><button class="chip" id="vc">${S.voice?"🔊":"🔇"}</button><button class="chip" id="mn">⚙️</button>`;
  $("#vc").onclick=()=>{S.voice=!S.voice;if(!S.voice)TTS.stop();save();hud()};
- $("#mn").onclick=menu}
+ $("#mn").onclick=menu;$("#gb").onclick=()=>goalsScreen()}
 function menu(){
  const iv=TTS.ok?speechSynthesis.getVoices().filter(v=>/^it/i.test((v.lang||"").replace("_","-"))):[];
  const sel=(id,cur)=>`<select id="${id}" style="width:100%;padding:10px;border-radius:10px;font-size:1rem"><option value="">Automatica</option>${iv.map(v=>`<option ${v.name==cur?"selected":""}>${v.name}</option>`).join("")}</select>`;
- openOv(`<h2>Menu</h2>${iv.length?`<div class="card"><b>🎙️ Voci</b><p style="font-size:.85rem;margin:4px 0">Scegli la voce più naturale tra quelle del tuo dispositivo (cerca nomi con "Natural", "Premium" o "Enhanced").</p>Voce maschile${sel("vm",S.vm)}<div style="height:8px"></div>Voce femminile${sel("vf",S.vf)}<button class="btn ghost" id="tv">▶️ Prova le voci</button></div>`:`<div class="card">Nessuna voce italiana trovata su questo dispositivo.</div>`}<button class="btn ghost" id="ac">👤 Account e salvataggio</button><button class="btn ghost" id="a">✏️ Modifica l'aspetto</button><button class="btn ghost" id="pg">👥 I miei personaggi</button><button class="btn" id="c">Chiudi</button><p class="center" style="color:var(--mut);font-size:.8rem">Chrono Eroi · versione ${VERSION}</p>`);
+ openOv(`<h2>Menu</h2>${iv.length?`<div class="card"><b>🎙️ Voci</b><p style="font-size:.85rem;margin:4px 0">Scegli la voce più naturale tra quelle del tuo dispositivo (cerca nomi con "Natural", "Premium" o "Enhanced").</p>Voce maschile${sel("vm",S.vm)}<div style="height:8px"></div>Voce femminile${sel("vf",S.vf)}<button class="btn ghost" id="tv">▶️ Prova le voci</button></div>`:`<div class="card">Nessuna voce italiana trovata su questo dispositivo.</div>`}<button class="btn ghost" id="gl">🎯 Obiettivi e calendario</button><button class="btn ghost" id="ac">👤 Account e salvataggio</button><button class="btn ghost" id="a">✏️ Modifica l'aspetto</button><button class="btn ghost" id="pg">👥 I miei personaggi</button><button class="btn" id="c">Chiudi</button><p class="center" style="color:var(--mut);font-size:.8rem">Chrono Eroi · versione ${VERSION}</p>`);
  if(iv.length){$("#vm").onchange=e=>{S.vm=e.target.value;save()};$("#vf").onchange=e=>{S.vf=e.target.value;save()};$("#tv").onclick=()=>{TTS.say("Salve, sono un legionario di Roma.",()=>TTS.say("E io sono una sacerdotessa d'Egitto.",null,true),false)}}
+ $("#gl").onclick=()=>goalsScreen(menu);
  $("#ac").onclick=()=>accountScreen(menu);
  $("#a").onclick=()=>{closeOv();cancelAnimationFrame(raf);screenCreate()};
  $("#pg").onclick=()=>charsScreen(menu);
@@ -786,7 +790,7 @@ function interact(n){
  if(n.kind=="obj"){inspect(n);return}
  talk(n)}
 function inspect(o){
- const first=!S.found[o.id];if(first){S.found[o.id]=1;save();addXP(4)}
+ const first=!S.found[o.id];if(first){S.found[o.id]=1;save();addXP(4);if(typeof dBump=="function")dBump("obj")}
  const newPh=PH_OBJ[o.id]&&learnPh(PH_OBJ[o.id]);
  const here=OBJS.filter(x=>x.room==o.room&&regKey(o.room,x.gy)==regKey(o.room,o.gy)),tot=here.length,got=here.filter(x=>S.found[x.id]).length,mg=MG[o.id]&&UQ[o.id];
  const done=S.games["og_"+o.id];
@@ -996,7 +1000,7 @@ const DL=["","🟢 Facile","🟡 Medio","🔴 Difficile"];
 function lessonList(n){
  TTS.stop();
  openOv(`<div class="top"><button class="chip" id="b">←</button><b>${n.sub}</b><span></span></div>
- ${n.lessons.map((l,i)=>{const st=S.les[n.id+i],ok=lesOpen(n,i);return `<button class="opt" data-i="${i}" ${ok?"":"disabled"} style="${ok?"":"opacity:.5"}"><b>${ok?(st?"✅":"▶️"):"🔒"} Lezione ${i+1}: ${l.t}</b><br><small>${DL[l.d]} · 15 esercizi ${st?"· "+"⭐".repeat(st):""}</small></button>`}).join("")}`);
+ ${n.lessons.map((l,i)=>{const st=S.les[n.id+i],ok=lesOpen(n,i);return `<button class="opt" data-i="${i}" ${ok?"":"disabled"} style="${ok?"":"opacity:.5"}"><b>${ok?(st?"✅":"▶️"):"🔒"} Lezione ${i+1}: ${l.t}</b><br><small>${DL[l.d]} · 15 esercizi ${st?"· "+"⭐".repeat(st)+(S.pct&&S.pct[n.id+i]!=null?" · "+S.pct[n.id+i]+"%":""):""}</small></button>`}).join("")}`);
  $("#b").onclick=()=>talk(n);
  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>lessonIntro(n,+b.dataset.i));
 }
@@ -1047,15 +1051,18 @@ function makeItems(les,n,li){
 }
 let run=null;
 function startLesson(n,i){const les=n.lessons[i];run={n,i,les,hearts:5,queue:makeItems(les,n,i),total:15,done:0,right:0,rep:0};nextItem()}
-function hdr(){return `<div class="top"><button class="chip" id="x">✕</button><div style="flex:1"><div class="bar"><i style="width:${run.done/run.total*100}%"></i></div></div><span class="chip" id="hh">${"❤️".repeat(Math.max(0,run.hearts))||"💔"}</span></div>`}
+function hdr(){return `<div class="top"><button class="chip" id="x">✕</button><div style="flex:1"><div class="bar"><i style="width:${run.done/run.total*100}%"></i></div></div><span class="chip" id="hh">${"❤️".repeat(Math.max(0,run.hearts))||"💔"}</span></div>`+pwHTML()}
 function bubbleHTML(it,body){const kind=it.lab?it.lab:it.sc?"🎭 Cosa avresti fatto?":it.t=="ord"?"🎮 Metti in ordine":it.t=="mc"?"Domanda":it.t=="vf"?"Vero o falso":it.t=="cloze"?"Completa la frase":"Abbina";
  return `<div class="npcrow">${portHTML(run.n.id)}<div class="bubble"><span class="tag">${DL[run.les.d]}</span><span class="tag">${it.t=="match"||it.t=="cloze"?"🎮 ":""}${kind}</span>${it.oq?`<span class="tag" style="background:#fff3c4;color:#8a6200">🔎 Dall'oggetto</span>`:""}${it.rev?(it.rev.done?`<span class="tag rep">🧠 Ripasso</span>`:`<span class="tag" style="background:#fde8e8;color:#a3262a">🔒 Lezione precedente</span>`):""}${it.rep?`<span class="tag rep">🔁 Ripetizione</span>`:""}<br>${body}</div></div>`}
 function finishItem(ok,msg,gain,it){
  const st=run;
- if(ok){st.done++;st.right++;if(gain)addXP(gain)}else{st.hearts--;st.queue.splice(Math.min(3,st.queue.length),0,{...it,rep:true})}
+ if(!it.rep){st.tot=(st.tot||0)+1;if(ok)st.ok1=(st.ok1||0)+1}
+ if(ok&&typeof dBump=="function")dBump("ok");
+ const g2=(ok&&gain&&st.x2)?gain*2:gain;
+ if(ok){st.done++;st.right++;if(g2)addXP(g2)}else{st.hearts--;st.queue.splice(Math.min(3,st.queue.length),0,{...it,rep:true})}
  $("#hh").textContent="❤️".repeat(Math.max(0,st.hearts))||"💔";
  const cu=st.les.cur,showCu=ok&&cu&&(st.curI||0)<cu.length&&st.done%3==2?cu[st.curI=(st.curI||0)+1-1]:null;if(showCu)st.curI++;
- $("#fb").innerHTML=`<div class="fb ${ok?"ok":"bad"} pop">${msg}</div>`+(showCu?`<div class="fb pop" style="background:#e8f5ff;color:#0b4a7a;margin-top:6px">💡 <b>Lo sapevi che…</b> ${showCu}</div>`:"");
+ $("#fb").innerHTML=`<div class="fb ${ok?"ok":"bad"} pop">${msg}</div>`+(ok&&gain&&st.x2?`<div class="fb pop" style="background:#fff3c4;color:#7a5a00;margin-top:6px">✖️2 attivo: +${g2} XP in totale!</div>`:"")+(showCu?`<div class="fb pop" style="background:#e8f5ff;color:#0b4a7a;margin-top:6px">💡 <b>Lo sapevi che…</b> ${showCu}</div>`:"");
  if(S.voice)TTS.say((ok?"Giusto!":"Non proprio. "+(it.f?it.f[3]:""))+(showCu?" Lo sapevi che. "+showCu:""),null,st.n.f);
  const nx=$("#nx");nx.style.display="block";nx.onclick=()=>{TTS.stop();nextItem()};nx.scrollIntoView&&nx.scrollIntoView({block:"nearest"});
 }
@@ -1113,10 +1120,12 @@ function nextItem(){
 }
 function winLesson(){
  const {n,i,les}=run,first=!S.les[n.id+i],stars=run.hearts>=5?3:run.hearts>=3?2:1;
- const bonus=first?20:5;addXP(bonus);S.les[n.id+i]=Math.max(S.les[n.id+i]||0,stars);save();
+ const bonus=first?20:5;addXP(bonus);S.les[n.id+i]=Math.max(S.les[n.id+i]||0,stars);
+ const pct=run.tot?Math.round(run.ok1/run.tot*100):100;S.pct=S.pct||{};S.pct[n.id+i]=Math.max(S.pct[n.id+i]||0,pct);save();
+ if(typeof markDay=="function"){markDay();dBump("les");if(pct>=80)dBump("p80")}
  const nextOpen=i+1<n.lessons.length;
  openOv(`<div class="npcrow">${portHTML(n.id)}<div class="bubble"><b>${n.name}</b><br>Bravissimo, ${S.nome}! Hai superato la lezione "${les.t}".</div></div>
- <div class="center big pop">${"⭐".repeat(stars)}</div><div class="card center">Vite rimaste: ${"❤️".repeat(run.hearts)}<br>Bonus lezione: <b>+${bonus} XP</b></div>
+ <div class="center big pop">${"⭐".repeat(stars)}</div><div class="card center">🎯 Correttezza: <b>${pct}%</b><br><small>${run.ok1||0} risposte giuste al primo tentativo su ${run.tot||0}${run.skipped?` (${run.skipped} saltate)`:""}</small><div class="bar" style="margin:6px 0"><i style="width:${pct}%"></i></div>${pct>=90?"Ottimo lavoro! 🌟":pct>=70?"Bene! Con un ripasso puoi fare ancora meglio.":"Rileggi la lezione e riprova: la prossima volta andrà meglio!"}</div><div class="card center">Vite rimaste: ${"❤️".repeat(run.hearts)}<br>Bonus lezione: <b>+${bonus} XP</b></div>
  ${nextOpen?`<button class="btn green" id="a">➡️ Lezione successiva</button>`:`<div class="card center">🏆 Hai finito tutte le lezioni di ${n.name}!</div>`}<button class="btn ghost" id="b">Elenco lezioni</button><button class="btn ghost" id="c">Torna al museo</button>`);
  if(S.voice)TTS.say("Bravissimo "+S.nome+"! Lezione superata.",null,n.f);
  if($("#a"))$("#a").onclick=()=>lessonIntro(n,i+1);$("#b").onclick=()=>lessonList(n);$("#c").onclick=closeOv;
@@ -1200,7 +1209,7 @@ function unlockQuiz(o){
 function playObj(o){const g=MG[o.id];if(g[0]=="puzzle")puzzleGame(o);else if(g[0]=="phrase")phraseGame(o);else if(g[0]=="dress")dressGame(o,g[1]);else glyphFromObj(o)}
 function glyphFromObj(o){gGlyph(NPCS.find(n=>n.id=="nefer"))}
 function ogDone(o,title,msg,xp){
- const first=!S.games["og_"+o.id];S.games["og_"+o.id]=(S.games["og_"+o.id]||0)+1;save();const g=first?xp:Math.ceil(xp/4);addXP(g);
+ const first=!S.games["og_"+o.id];S.games["og_"+o.id]=(S.games["og_"+o.id]||0)+1;save();const g=first?xp:Math.ceil(xp/4);addXP(g);if(typeof dBump=="function")dBump("mg");
  openOv(`<div class="center big pop">🏆</div><h2 class="center">${title}</h2><p class="center">${msg}</p><div class="card center">+${g} XP${first?"":" (ripetizione)"}</div><button class="btn" id="a">🎮 Rigioca</button><button class="btn ghost" id="b">Torna al museo</button>`);
  $("#a").onclick=()=>playObj(o);$("#b").onclick=closeOv;if(S.voice)TTS.say(msg,null,false)}
 // ---- puzzle: rimetti in ordine l'immagine ----
@@ -1343,6 +1352,55 @@ function charsScreen(back){
   document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(ask==b.dataset.del){delChar(ask)}else{ask=b.dataset.del;draw()}});
   $("#nw").onclick=newChar;$("#ax").onclick=()=>{closeOv();if(back)back()}};
  draw()}
+// ===== Calendario, obiettivi giornalieri e premi =====
+const todayKey=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const GOALS=[
+ {id:"les1",t:"Completa 1 lezione",k:"les",n:1},{id:"les2",t:"Completa 2 lezioni",k:"les",n:2},
+ {id:"ok15",t:"Rispondi bene a 15 domande",k:"ok",n:15},{id:"ok25",t:"Rispondi bene a 25 domande",k:"ok",n:25},
+ {id:"obj2",t:"Esamina 2 oggetti nel museo",k:"obj",n:2},{id:"obj3",t:"Esamina 3 oggetti nel museo",k:"obj",n:3},
+ {id:"p80",t:"Finisci una lezione con almeno l'80% di risposte giuste",k:"p80",n:1},
+ {id:"xp60",t:"Guadagna 60 punti XP",k:"xp",n:60},{id:"mg1",t:"Gioca a un mini gioco degli oggetti",k:"mg",n:1}];
+const REW={x2:{e:"✖️2",n:"Doppio dei punti",d:"Per una lezione, ogni punto XP guadagnato vale il doppio."},
+ life:{e:"❤️",n:"Recupero vita",d:"Durante una lezione ti restituisce una vita."},
+ skip:{e:"⏭️",n:"Salta domanda",d:"Durante una lezione salta una domanda senza penalità."}};
+function daily(){const t=todayKey();
+ if(!S.daily||S.daily.d!=t){let s=[...t].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);const nx=()=>(s=(s*1103515245+12345)>>>0);
+  const g=[],used=new Set();while(g.length<3){const c=GOALS[nx()%GOALS.length];if(!used.has(c.k)){used.add(c.k);g.push(c.id)}}
+  const rw=["x2","life","skip"];for(let i=2;i>0;i--){const j=nx()%(i+1);[rw[i],rw[j]]=[rw[j],rw[i]]}
+  S.daily={d:t,g:g.map((id,i)=>({id,r:rw[i],done:false,claimed:false})),p:{les:0,ok:0,obj:0,p80:0,xp:0,mg:0}};save()}
+ S.inv=S.inv||{x2:0,life:0,skip:0};return S.daily}
+function dBump(k,n=1){if(!S.nome)return;const D=daily();D.p[k]=(D.p[k]||0)+n;
+ D.g.forEach(x=>{const G=GOALS.find(q=>q.id==x.id);if(!x.done&&D.p[G.k]>=G.n){x.done=true;toast("🎯 Obiettivo raggiunto: "+G.t+"! Ritira il premio da ⚙️ → Obiettivi")}});save()}
+function markDay(){ALL.days=ALL.days||{};const t=todayKey();ALL.days[t]=(ALL.days[t]||0)+1;persist()}
+function streak(){const D=ALL.days||{};let d=new Date(),n=0;const k=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
+ if(!D[k(d)])d.setDate(d.getDate()-1);while(D[k(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function goalsScreen(back,mon){
+ const D=daily(),days=ALL.days||{},now=new Date(),m=mon||new Date(now.getFullYear(),now.getMonth(),1);
+ const first=(m.getDay()+6)%7,len=new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),MN=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+ let cells="";for(let i=0;i<first;i++)cells+="<div></div>";
+ for(let d=1;d<=len;d++){const key=m.getFullYear()+"-"+String(m.getMonth()+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"),n=days[key],isT=key==todayKey();
+  cells+=`<div style="text-align:center;padding:5px 0;border-radius:10px;${n?"background:#d9f5e0;font-weight:800":""}${isT?";outline:2px solid var(--pri)":""}">${d}${n?"<br><small>✅</small>":""}</div>`}
+ const total=Object.values(days).filter(Boolean).length,inv=S.inv;
+ openOv(`<h2>🎯 Obiettivi di oggi</h2>
+ ${D.g.map((x,i)=>{const G=GOALS.find(q=>q.id==x.id),R=REW[x.r],p=Math.min(D.p[G.k]||0,G.n);return `<div class="card"><b>${G.t}</b><div class="bar" style="margin:6px 0"><i style="width:${p/G.n*100}%"></i></div><small>${p}/${G.n} · Premio: ${R.e} ${R.n}</small>${x.claimed?`<div class="center">✅ Ritirato</div>`:x.done?`<button class="btn green" data-claim="${i}">🎁 Ritira ${R.e} ${R.n}</button>`:""}</div>`}).join("")}
+ <div class="card"><b>🎒 I tuoi premi</b><br>${Object.keys(REW).map(k=>`<span title="${REW[k].d}" style="margin-right:10px">${REW[k].e} ${REW[k].n}: <b>${inv[k]||0}</b></span>`).join("<br>")}<p style="font-size:.85rem;margin:6px 0 0">Li usi con i pulsanti in alto durante una lezione.</p></div>
+ <div class="card"><b>📅 Calendario</b> — giorni in cui hai completato almeno una lezione<br>Serie attuale: <b>${streak()}</b> ${streak()==1?"giorno":"giorni"} · Giorni totali: <b>${total}</b>
+ <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0"><button class="chip" id="pm">◀</button><b>${MN[m.getMonth()]} ${m.getFullYear()}</b><button class="chip" id="nm">▶</button></div>
+ <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;font-size:.85rem"><b style="text-align:center">L</b><b style="text-align:center">M</b><b style="text-align:center">M</b><b style="text-align:center">G</b><b style="text-align:center">V</b><b style="text-align:center">S</b><b style="text-align:center">D</b>${cells}</div></div>
+ <button class="btn" id="ax">Chiudi</button>`);
+ $("#ax").onclick=()=>{closeOv();if(back)back()};
+ $("#pm").onclick=()=>goalsScreen(back,new Date(m.getFullYear(),m.getMonth()-1,1));$("#nm").onclick=()=>goalsScreen(back,new Date(m.getFullYear(),m.getMonth()+1,1));
+ document.querySelectorAll("[data-claim]").forEach(b=>b.onclick=()=>{const x=D.g[+b.dataset.claim];x.claimed=true;S.inv[x.r]=(S.inv[x.r]||0)+1;save();toast(REW[x.r].e+" "+REW[x.r].n+" aggiunto ai tuoi premi!");goalsScreen(back,m)})}
+function pwHTML(){const i=S.inv||{},a=[];
+ if(run.x2)a.push(`<span class="chip" style="background:#fff3c4">✖️2 attivo</span>`);else if(i.x2>0)a.push(`<button class="chip" data-pw="x2">✖️2 ×${i.x2}</button>`);
+ if(i.life>0&&run.hearts<5)a.push(`<button class="chip" data-pw="life">❤️+ ×${i.life}</button>`);
+ if(i.skip>0)a.push(`<button class="chip" data-pw="skip">⏭️ salta ×${i.skip}</button>`);
+ return a.length?`<div style="display:flex;gap:6px;margin:4px 0;flex-wrap:wrap">${a.join("")}</div>`:""}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-pw]");if(!b||typeof run=="undefined"||!run)return;const k=b.dataset.pw;S.inv=S.inv||{};
+ if(!(S.inv[k]>0))return;
+ if(k=="x2"){run.x2=true;S.inv.x2--;save();b.outerHTML=`<span class="chip" style="background:#fff3c4">✖️2 attivo</span>`;toast("✖️2 attivo: punti doppi per questa lezione!")}
+ else if(k=="life"){if(run.hearts>=5)return;run.hearts++;S.inv.life--;save();const h=$("#hh");if(h)h.textContent="❤️".repeat(run.hearts);if(S.inv.life<=0||run.hearts>=5)b.remove();toast("❤️ Vita recuperata!")}
+ else if(k=="skip"){const nx=$("#nx");if(nx&&nx.style.display!="none"){toast("Puoi saltare solo prima di rispondere");return}S.inv.skip--;run.done++;run.skipped=(run.skipped||0)+1;save();toast("⏭️ Domanda saltata");nextItem()}});
 // ================= MINIGIOCO: OBELISCO =================
 function gObelisk(n){
  let hearts=3,placed=0;const order=shuffle(OBE.map((_,i)=>i));

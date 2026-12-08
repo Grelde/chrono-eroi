@@ -51,7 +51,7 @@ function interact(n){
  if(n.kind=="obj"){inspect(n);return}
  talk(n)}
 function inspect(o){
- const first=!S.found[o.id];if(first){S.found[o.id]=1;save();addXP(4)}
+ const first=!S.found[o.id];if(first){S.found[o.id]=1;save();addXP(4);if(typeof dBump=="function")dBump("obj")}
  const newPh=PH_OBJ[o.id]&&learnPh(PH_OBJ[o.id]);
  const here=OBJS.filter(x=>x.room==o.room&&regKey(o.room,x.gy)==regKey(o.room,o.gy)),tot=here.length,got=here.filter(x=>S.found[x.id]).length,mg=MG[o.id]&&UQ[o.id];
  const done=S.games["og_"+o.id];

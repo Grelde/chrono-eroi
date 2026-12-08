@@ -3,14 +3,15 @@ const W=900,H=520;
 const hero={x:450,y:440,tx:null,ty:null,flip:false,mv:false};
 const keys=new Set();let pending=null,near=null,raf=0,last=0,cv,cx;
 function hud(){const e=$("#hud");if(!e)return;const l=S.xp%LVL_XP;
- e.innerHTML=`<span class="chip">🧑 ${S.nome} · Liv. ${level()}</span><div style="flex:1;min-width:80px"><div class="bar xpbar"><i style="width:${l/LVL_XP*100}%"></i></div></div><span class="chip">⭐ ${S.xp}</span><button class="chip" id="vc">${S.voice?"🔊":"🔇"}</button><button class="chip" id="mn">⚙️</button>`;
+ e.innerHTML=`<span class="chip">🧑 ${S.nome} · Liv. ${level()}</span><div style="flex:1;min-width:80px"><div class="bar xpbar"><i style="width:${l/LVL_XP*100}%"></i></div></div><span class="chip">⭐ ${S.xp}</span><button class="chip" id="gb">🎯</button><button class="chip" id="vc">${S.voice?"🔊":"🔇"}</button><button class="chip" id="mn">⚙️</button>`;
  $("#vc").onclick=()=>{S.voice=!S.voice;if(!S.voice)TTS.stop();save();hud()};
- $("#mn").onclick=menu}
+ $("#mn").onclick=menu;$("#gb").onclick=()=>goalsScreen()}
 function menu(){
  const iv=TTS.ok?speechSynthesis.getVoices().filter(v=>/^it/i.test((v.lang||"").replace("_","-"))):[];
  const sel=(id,cur)=>`<select id="${id}" style="width:100%;padding:10px;border-radius:10px;font-size:1rem"><option value="">Automatica</option>${iv.map(v=>`<option ${v.name==cur?"selected":""}>${v.name}</option>`).join("")}</select>`;
- openOv(`<h2>Menu</h2>${iv.length?`<div class="card"><b>🎙️ Voci</b><p style="font-size:.85rem;margin:4px 0">Scegli la voce più naturale tra quelle del tuo dispositivo (cerca nomi con "Natural", "Premium" o "Enhanced").</p>Voce maschile${sel("vm",S.vm)}<div style="height:8px"></div>Voce femminile${sel("vf",S.vf)}<button class="btn ghost" id="tv">▶️ Prova le voci</button></div>`:`<div class="card">Nessuna voce italiana trovata su questo dispositivo.</div>`}<button class="btn ghost" id="ac">👤 Account e salvataggio</button><button class="btn ghost" id="a">✏️ Modifica l'aspetto</button><button class="btn ghost" id="pg">👥 I miei personaggi</button><button class="btn" id="c">Chiudi</button><p class="center" style="color:var(--mut);font-size:.8rem">Chrono Eroi · versione ${VERSION}</p>`);
+ openOv(`<h2>Menu</h2>${iv.length?`<div class="card"><b>🎙️ Voci</b><p style="font-size:.85rem;margin:4px 0">Scegli la voce più naturale tra quelle del tuo dispositivo (cerca nomi con "Natural", "Premium" o "Enhanced").</p>Voce maschile${sel("vm",S.vm)}<div style="height:8px"></div>Voce femminile${sel("vf",S.vf)}<button class="btn ghost" id="tv">▶️ Prova le voci</button></div>`:`<div class="card">Nessuna voce italiana trovata su questo dispositivo.</div>`}<button class="btn ghost" id="gl">🎯 Obiettivi e calendario</button><button class="btn ghost" id="ac">👤 Account e salvataggio</button><button class="btn ghost" id="a">✏️ Modifica l'aspetto</button><button class="btn ghost" id="pg">👥 I miei personaggi</button><button class="btn" id="c">Chiudi</button><p class="center" style="color:var(--mut);font-size:.8rem">Chrono Eroi · versione ${VERSION}</p>`);
  if(iv.length){$("#vm").onchange=e=>{S.vm=e.target.value;save()};$("#vf").onchange=e=>{S.vf=e.target.value;save()};$("#tv").onclick=()=>{TTS.say("Salve, sono un legionario di Roma.",()=>TTS.say("E io sono una sacerdotessa d'Egitto.",null,true),false)}}
+ $("#gl").onclick=()=>goalsScreen(menu);
  $("#ac").onclick=()=>accountScreen(menu);
  $("#a").onclick=()=>{closeOv();cancelAnimationFrame(raf);screenCreate()};
  $("#pg").onclick=()=>charsScreen(menu);
@@ -111,7 +112,7 @@ const DL=["","🟢 Facile","🟡 Medio","🔴 Difficile"];
 function lessonList(n){
  TTS.stop();
  openOv(`<div class="top"><button class="chip" id="b">←</button><b>${n.sub}</b><span></span></div>
- ${n.lessons.map((l,i)=>{const st=S.les[n.id+i],ok=lesOpen(n,i);return `<button class="opt" data-i="${i}" ${ok?"":"disabled"} style="${ok?"":"opacity:.5"}"><b>${ok?(st?"✅":"▶️"):"🔒"} Lezione ${i+1}: ${l.t}</b><br><small>${DL[l.d]} · 15 esercizi ${st?"· "+"⭐".repeat(st):""}</small></button>`}).join("")}`);
+ ${n.lessons.map((l,i)=>{const st=S.les[n.id+i],ok=lesOpen(n,i);return `<button class="opt" data-i="${i}" ${ok?"":"disabled"} style="${ok?"":"opacity:.5"}"><b>${ok?(st?"✅":"▶️"):"🔒"} Lezione ${i+1}: ${l.t}</b><br><small>${DL[l.d]} · 15 esercizi ${st?"· "+"⭐".repeat(st)+(S.pct&&S.pct[n.id+i]!=null?" · "+S.pct[n.id+i]+"%":""):""}</small></button>`}).join("")}`);
  $("#b").onclick=()=>talk(n);
  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>lessonIntro(n,+b.dataset.i));
 }
@@ -162,15 +163,18 @@ function makeItems(les,n,li){
 }
 let run=null;
 function startLesson(n,i){const les=n.lessons[i];run={n,i,les,hearts:5,queue:makeItems(les,n,i),total:15,done:0,right:0,rep:0};nextItem()}
-function hdr(){return `<div class="top"><button class="chip" id="x">✕</button><div style="flex:1"><div class="bar"><i style="width:${run.done/run.total*100}%"></i></div></div><span class="chip" id="hh">${"❤️".repeat(Math.max(0,run.hearts))||"💔"}</span></div>`}
+function hdr(){return `<div class="top"><button class="chip" id="x">✕</button><div style="flex:1"><div class="bar"><i style="width:${run.done/run.total*100}%"></i></div></div><span class="chip" id="hh">${"❤️".repeat(Math.max(0,run.hearts))||"💔"}</span></div>`+pwHTML()}
 function bubbleHTML(it,body){const kind=it.lab?it.lab:it.sc?"🎭 Cosa avresti fatto?":it.t=="ord"?"🎮 Metti in ordine":it.t=="mc"?"Domanda":it.t=="vf"?"Vero o falso":it.t=="cloze"?"Completa la frase":"Abbina";
  return `<div class="npcrow">${portHTML(run.n.id)}<div class="bubble"><span class="tag">${DL[run.les.d]}</span><span class="tag">${it.t=="match"||it.t=="cloze"?"🎮 ":""}${kind}</span>${it.oq?`<span class="tag" style="background:#fff3c4;color:#8a6200">🔎 Dall'oggetto</span>`:""}${it.rev?(it.rev.done?`<span class="tag rep">🧠 Ripasso</span>`:`<span class="tag" style="background:#fde8e8;color:#a3262a">🔒 Lezione precedente</span>`):""}${it.rep?`<span class="tag rep">🔁 Ripetizione</span>`:""}<br>${body}</div></div>`}
 function finishItem(ok,msg,gain,it){
  const st=run;
- if(ok){st.done++;st.right++;if(gain)addXP(gain)}else{st.hearts--;st.queue.splice(Math.min(3,st.queue.length),0,{...it,rep:true})}
+ if(!it.rep){st.tot=(st.tot||0)+1;if(ok)st.ok1=(st.ok1||0)+1}
+ if(ok&&typeof dBump=="function")dBump("ok");
+ const g2=(ok&&gain&&st.x2)?gain*2:gain;
+ if(ok){st.done++;st.right++;if(g2)addXP(g2)}else{st.hearts--;st.queue.splice(Math.min(3,st.queue.length),0,{...it,rep:true})}
  $("#hh").textContent="❤️".repeat(Math.max(0,st.hearts))||"💔";
  const cu=st.les.cur,showCu=ok&&cu&&(st.curI||0)<cu.length&&st.done%3==2?cu[st.curI=(st.curI||0)+1-1]:null;if(showCu)st.curI++;
- $("#fb").innerHTML=`<div class="fb ${ok?"ok":"bad"} pop">${msg}</div>`+(showCu?`<div class="fb pop" style="background:#e8f5ff;color:#0b4a7a;margin-top:6px">💡 <b>Lo sapevi che…</b> ${showCu}</div>`:"");
+ $("#fb").innerHTML=`<div class="fb ${ok?"ok":"bad"} pop">${msg}</div>`+(ok&&gain&&st.x2?`<div class="fb pop" style="background:#fff3c4;color:#7a5a00;margin-top:6px">✖️2 attivo: +${g2} XP in totale!</div>`:"")+(showCu?`<div class="fb pop" style="background:#e8f5ff;color:#0b4a7a;margin-top:6px">💡 <b>Lo sapevi che…</b> ${showCu}</div>`:"");
  if(S.voice)TTS.say((ok?"Giusto!":"Non proprio. "+(it.f?it.f[3]:""))+(showCu?" Lo sapevi che. "+showCu:""),null,st.n.f);
  const nx=$("#nx");nx.style.display="block";nx.onclick=()=>{TTS.stop();nextItem()};nx.scrollIntoView&&nx.scrollIntoView({block:"nearest"});
 }
@@ -228,10 +232,12 @@ function nextItem(){
 }
 function winLesson(){
  const {n,i,les}=run,first=!S.les[n.id+i],stars=run.hearts>=5?3:run.hearts>=3?2:1;
- const bonus=first?20:5;addXP(bonus);S.les[n.id+i]=Math.max(S.les[n.id+i]||0,stars);save();
+ const bonus=first?20:5;addXP(bonus);S.les[n.id+i]=Math.max(S.les[n.id+i]||0,stars);
+ const pct=run.tot?Math.round(run.ok1/run.tot*100):100;S.pct=S.pct||{};S.pct[n.id+i]=Math.max(S.pct[n.id+i]||0,pct);save();
+ if(typeof markDay=="function"){markDay();dBump("les");if(pct>=80)dBump("p80")}
  const nextOpen=i+1<n.lessons.length;
  openOv(`<div class="npcrow">${portHTML(n.id)}<div class="bubble"><b>${n.name}</b><br>Bravissimo, ${S.nome}! Hai superato la lezione "${les.t}".</div></div>
- <div class="center big pop">${"⭐".repeat(stars)}</div><div class="card center">Vite rimaste: ${"❤️".repeat(run.hearts)}<br>Bonus lezione: <b>+${bonus} XP</b></div>
+ <div class="center big pop">${"⭐".repeat(stars)}</div><div class="card center">🎯 Correttezza: <b>${pct}%</b><br><small>${run.ok1||0} risposte giuste al primo tentativo su ${run.tot||0}${run.skipped?` (${run.skipped} saltate)`:""}</small><div class="bar" style="margin:6px 0"><i style="width:${pct}%"></i></div>${pct>=90?"Ottimo lavoro! 🌟":pct>=70?"Bene! Con un ripasso puoi fare ancora meglio.":"Rileggi la lezione e riprova: la prossima volta andrà meglio!"}</div><div class="card center">Vite rimaste: ${"❤️".repeat(run.hearts)}<br>Bonus lezione: <b>+${bonus} XP</b></div>
  ${nextOpen?`<button class="btn green" id="a">➡️ Lezione successiva</button>`:`<div class="card center">🏆 Hai finito tutte le lezioni di ${n.name}!</div>`}<button class="btn ghost" id="b">Elenco lezioni</button><button class="btn ghost" id="c">Torna al museo</button>`);
  if(S.voice)TTS.say("Bravissimo "+S.nome+"! Lezione superata.",null,n.f);
  if($("#a"))$("#a").onclick=()=>lessonIntro(n,i+1);$("#b").onclick=()=>lessonList(n);$("#c").onclick=closeOv;

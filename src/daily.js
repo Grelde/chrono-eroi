@@ -1,0 +1,49 @@
+// ===== Calendario, obiettivi giornalieri e premi =====
+const todayKey=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const GOALS=[
+ {id:"les1",t:"Completa 1 lezione",k:"les",n:1},{id:"les2",t:"Completa 2 lezioni",k:"les",n:2},
+ {id:"ok15",t:"Rispondi bene a 15 domande",k:"ok",n:15},{id:"ok25",t:"Rispondi bene a 25 domande",k:"ok",n:25},
+ {id:"obj2",t:"Esamina 2 oggetti nel museo",k:"obj",n:2},{id:"obj3",t:"Esamina 3 oggetti nel museo",k:"obj",n:3},
+ {id:"p80",t:"Finisci una lezione con almeno l'80% di risposte giuste",k:"p80",n:1},
+ {id:"xp60",t:"Guadagna 60 punti XP",k:"xp",n:60},{id:"mg1",t:"Gioca a un mini gioco degli oggetti",k:"mg",n:1}];
+const REW={x2:{e:"✖️2",n:"Doppio dei punti",d:"Per una lezione, ogni punto XP guadagnato vale il doppio."},
+ life:{e:"❤️",n:"Recupero vita",d:"Durante una lezione ti restituisce una vita."},
+ skip:{e:"⏭️",n:"Salta domanda",d:"Durante una lezione salta una domanda senza penalità."}};
+function daily(){const t=todayKey();
+ if(!S.daily||S.daily.d!=t){let s=[...t].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);const nx=()=>(s=(s*1103515245+12345)>>>0);
+  const g=[],used=new Set();while(g.length<3){const c=GOALS[nx()%GOALS.length];if(!used.has(c.k)){used.add(c.k);g.push(c.id)}}
+  const rw=["x2","life","skip"];for(let i=2;i>0;i--){const j=nx()%(i+1);[rw[i],rw[j]]=[rw[j],rw[i]]}
+  S.daily={d:t,g:g.map((id,i)=>({id,r:rw[i],done:false,claimed:false})),p:{les:0,ok:0,obj:0,p80:0,xp:0,mg:0}};save()}
+ S.inv=S.inv||{x2:0,life:0,skip:0};return S.daily}
+function dBump(k,n=1){if(!S.nome)return;const D=daily();D.p[k]=(D.p[k]||0)+n;
+ D.g.forEach(x=>{const G=GOALS.find(q=>q.id==x.id);if(!x.done&&D.p[G.k]>=G.n){x.done=true;toast("🎯 Obiettivo raggiunto: "+G.t+"! Ritira il premio da ⚙️ → Obiettivi")}});save()}
+function markDay(){ALL.days=ALL.days||{};const t=todayKey();ALL.days[t]=(ALL.days[t]||0)+1;persist()}
+function streak(){const D=ALL.days||{};let d=new Date(),n=0;const k=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
+ if(!D[k(d)])d.setDate(d.getDate()-1);while(D[k(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function goalsScreen(back,mon){
+ const D=daily(),days=ALL.days||{},now=new Date(),m=mon||new Date(now.getFullYear(),now.getMonth(),1);
+ const first=(m.getDay()+6)%7,len=new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),MN=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+ let cells="";for(let i=0;i<first;i++)cells+="<div></div>";
+ for(let d=1;d<=len;d++){const key=m.getFullYear()+"-"+String(m.getMonth()+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"),n=days[key],isT=key==todayKey();
+  cells+=`<div style="text-align:center;padding:5px 0;border-radius:10px;${n?"background:#d9f5e0;font-weight:800":""}${isT?";outline:2px solid var(--pri)":""}">${d}${n?"<br><small>✅</small>":""}</div>`}
+ const total=Object.values(days).filter(Boolean).length,inv=S.inv;
+ openOv(`<h2>🎯 Obiettivi di oggi</h2>
+ ${D.g.map((x,i)=>{const G=GOALS.find(q=>q.id==x.id),R=REW[x.r],p=Math.min(D.p[G.k]||0,G.n);return `<div class="card"><b>${G.t}</b><div class="bar" style="margin:6px 0"><i style="width:${p/G.n*100}%"></i></div><small>${p}/${G.n} · Premio: ${R.e} ${R.n}</small>${x.claimed?`<div class="center">✅ Ritirato</div>`:x.done?`<button class="btn green" data-claim="${i}">🎁 Ritira ${R.e} ${R.n}</button>`:""}</div>`}).join("")}
+ <div class="card"><b>🎒 I tuoi premi</b><br>${Object.keys(REW).map(k=>`<span title="${REW[k].d}" style="margin-right:10px">${REW[k].e} ${REW[k].n}: <b>${inv[k]||0}</b></span>`).join("<br>")}<p style="font-size:.85rem;margin:6px 0 0">Li usi con i pulsanti in alto durante una lezione.</p></div>
+ <div class="card"><b>📅 Calendario</b> — giorni in cui hai completato almeno una lezione<br>Serie attuale: <b>${streak()}</b> ${streak()==1?"giorno":"giorni"} · Giorni totali: <b>${total}</b>
+ <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0"><button class="chip" id="pm">◀</button><b>${MN[m.getMonth()]} ${m.getFullYear()}</b><button class="chip" id="nm">▶</button></div>
+ <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;font-size:.85rem"><b style="text-align:center">L</b><b style="text-align:center">M</b><b style="text-align:center">M</b><b style="text-align:center">G</b><b style="text-align:center">V</b><b style="text-align:center">S</b><b style="text-align:center">D</b>${cells}</div></div>
+ <button class="btn" id="ax">Chiudi</button>`);
+ $("#ax").onclick=()=>{closeOv();if(back)back()};
+ $("#pm").onclick=()=>goalsScreen(back,new Date(m.getFullYear(),m.getMonth()-1,1));$("#nm").onclick=()=>goalsScreen(back,new Date(m.getFullYear(),m.getMonth()+1,1));
+ document.querySelectorAll("[data-claim]").forEach(b=>b.onclick=()=>{const x=D.g[+b.dataset.claim];x.claimed=true;S.inv[x.r]=(S.inv[x.r]||0)+1;save();toast(REW[x.r].e+" "+REW[x.r].n+" aggiunto ai tuoi premi!");goalsScreen(back,m)})}
+function pwHTML(){const i=S.inv||{},a=[];
+ if(run.x2)a.push(`<span class="chip" style="background:#fff3c4">✖️2 attivo</span>`);else if(i.x2>0)a.push(`<button class="chip" data-pw="x2">✖️2 ×${i.x2}</button>`);
+ if(i.life>0&&run.hearts<5)a.push(`<button class="chip" data-pw="life">❤️+ ×${i.life}</button>`);
+ if(i.skip>0)a.push(`<button class="chip" data-pw="skip">⏭️ salta ×${i.skip}</button>`);
+ return a.length?`<div style="display:flex;gap:6px;margin:4px 0;flex-wrap:wrap">${a.join("")}</div>`:""}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-pw]");if(!b||typeof run=="undefined"||!run)return;const k=b.dataset.pw;S.inv=S.inv||{};
+ if(!(S.inv[k]>0))return;
+ if(k=="x2"){run.x2=true;S.inv.x2--;save();b.outerHTML=`<span class="chip" style="background:#fff3c4">✖️2 attivo</span>`;toast("✖️2 attivo: punti doppi per questa lezione!")}
+ else if(k=="life"){if(run.hearts>=5)return;run.hearts++;S.inv.life--;save();const h=$("#hh");if(h)h.textContent="❤️".repeat(run.hearts);if(S.inv.life<=0||run.hearts>=5)b.remove();toast("❤️ Vita recuperata!")}
+ else if(k=="skip"){const nx=$("#nx");if(nx&&nx.style.display!="none"){toast("Puoi saltare solo prima di rispondere");return}S.inv.skip--;run.done++;run.skipped=(run.skipped||0)+1;save();toast("⏭️ Domanda saltata");nextItem()}});

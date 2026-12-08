@@ -40,7 +40,7 @@ const heroLook=()=>({skin:SKINS[S.skin],hair:HAIRS[S.hair][0],style:S.sex=="f"?"
 const $=s=>document.querySelector(s),app=$("#app");
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function toast(m){const d=document.createElement("div");d.className="toast pop";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
-function addXP(n){const b=level();S.xp+=n;save();hud();if(level()>b)toast(`🎉 Livello ${level()}! ${level()<=4?"Nuovo accessorio!":""}`)}
+function addXP(n){const b=level();S.xp+=n;save();if(typeof dBump=="function")dBump("xp",n);hud();if(level()>b)toast(`🎉 Livello ${level()}! ${level()<=4?"Nuovo accessorio!":""}`)}
 // ================= VOCE =================
 const FEM=/elsa|isabella|alice|federica|paola|silvia|chiara|giulia|carla|emma|francesca|google italiano|female|donna|lucia|alessandra|ludovica|aurora|bianca/i,MAL=/cosimo|luca|diego|giorgio|marco|male|uomo|lorenzo|roberto|riccardo|matteo|paolo(?!a)/i,GOOD=/natural|neural|online|premium|enhanced|siri|google|multilingual/i;
 const TTS={ok:typeof speechSynthesis!="undefined"&&typeof SpeechSynthesisUtterance!="undefined",

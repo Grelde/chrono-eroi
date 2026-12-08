@@ -69,10 +69,12 @@ OBJS.push(
  OBJW("djoser","egitto2","L",1,"🔺","La piramide a gradoni",`La più antica piramide, a gradoni, fu costruita per il faraone Djoser dall'architetto Imhotep, a Saqqara, circa quattromilaseicento anni fa.`)
 );
 const DOORS=[
- {id:"d1",room:"hall",wall:"R",p:4,name:"Roma",portal:"roma",emoji:"🏛️"},
- {id:"d2",room:"hall",wall:"R",p:10,name:"Antico Egitto",portal:"egitto",emoji:"🔺"},
- {id:"d3b",room:"hall",wall:"L",p:4,name:"Medioevo (presto)",locked:true,emoji:"🏰"},
- {id:"d4b",room:"hall",wall:"L",p:10,name:"Rinascimento (presto)",locked:true,emoji:"🎨"},
+ {id:"h1",room:"hall",wall:"R",p:5.5,name:"① Preistoria (presto)",locked:true,emoji:"🦴"},
+ {id:"h2",room:"hall",wall:"R",p:8.5,name:"② Mesopotamia e Fenici (presto)",locked:true,emoji:"🏺"},
+ {id:"d2",room:"hall",wall:"R",p:11.5,name:"③ Antico Egitto",portal:"egitto",emoji:"🔺"},
+ {id:"h4",room:"hall",wall:"L",p:5.5,name:"④ Grecia e Persia (presto)",locked:true,emoji:"🏺"},
+ {id:"d1",room:"hall",wall:"L",p:8.5,name:"⑤ Roma",portal:"roma",emoji:"🏛️"},
+ {id:"h6",room:"hall",wall:"L",p:11.5,name:"⑥ Medioevo e Rinascimento (presto)",locked:true,emoji:"🏰"},
  {id:"d5",room:"ext",wall:"R",p:6,name:"Ingresso del museo",portal:"hall",emoji:"🏛️",needs:"briefed"},
  {id:"d6",room:"roma",wall:"L",p:10,name:"Torna all'atrio",portal:"hall",emoji:"🚪"},
  {id:"d7",room:"egitto",wall:"L",p:10,name:"Torna all'atrio",portal:"hall",emoji:"🚪"}

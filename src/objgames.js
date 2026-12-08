@@ -77,7 +77,7 @@ function unlockQuiz(o){
 function playObj(o){const g=MG[o.id];if(g[0]=="puzzle")puzzleGame(o);else if(g[0]=="phrase")phraseGame(o);else if(g[0]=="dress")dressGame(o,g[1]);else glyphFromObj(o)}
 function glyphFromObj(o){gGlyph(NPCS.find(n=>n.id=="nefer"))}
 function ogDone(o,title,msg,xp){
- const first=!S.games["og_"+o.id];S.games["og_"+o.id]=(S.games["og_"+o.id]||0)+1;save();const g=first?xp:Math.ceil(xp/4);addXP(g);
+ const first=!S.games["og_"+o.id];S.games["og_"+o.id]=(S.games["og_"+o.id]||0)+1;save();const g=first?xp:Math.ceil(xp/4);addXP(g);if(typeof dBump=="function")dBump("mg");
  openOv(`<div class="center big pop">🏆</div><h2 class="center">${title}</h2><p class="center">${msg}</p><div class="card center">+${g} XP${first?"":" (ripetizione)"}</div><button class="btn" id="a">🎮 Rigioca</button><button class="btn ghost" id="b">Torna al museo</button>`);
  $("#a").onclick=()=>playObj(o);$("#b").onclick=closeOv;if(S.voice)TTS.say(msg,null,false)}
 // ---- puzzle: rimetti in ordine l'immagine ----

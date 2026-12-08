@@ -1,4 +1,11 @@
 # Cambiamenti
+## v0.13.0
+- A fine lezione compare la percentuale di correttezza (risposte giuste al primo tentativo); la migliore è mostrata nell'elenco lezioni
+- Calendario dei giorni in cui si completa almeno una lezione, con serie di giorni consecutivi
+- Obiettivi giornalieri (3 al giorno) con premi da usare nelle lezioni: doppio dei punti, recupero vita, salta domanda
+- Atrio del museo in ordine cronologico con 6 porte numerate (Preistoria, Mesopotamia e Fenici, Egitto, Grecia, Roma, Medioevo)
+- docs/ROADMAP.md: percorso storico completo da sviluppare
+
 ## v0.12.1
 - Memory: 5 coppie; è un errore (−1 vita) solo scegliere due caselle già viste che non vanno insieme
 

@@ -8,5 +8,7 @@ tail=tail.replace(' keys.clear();hero.tx=null;\n const L=n.lessons',' keys.clear
 a=open('part_a.js').read()
 bb=open('part_b.js').read().replace('les:{},games','les:{},found:{},unlock:{},intro:false,briefed:false,games').replace('save();screenWorld()};','save();S.intro?screenWorld():story()};')
 c=open('part_c.js').read().replace('S.nome?screenWorld():screenCreate();','if(S.nome){room=S.briefed?"hall":"ext";[NX,NY]=DIMS[room];hero.gx=room=="hall"?7:6;hero.gy=room=="hall"?12.5:10.5;snapCam();S.intro?screenWorld():story()}else screenCreate();')
-open('../game.js','w').write(a+open('content.js').read()+open('extras.js').read()+open('gaio_plus.js').read()+open('gaio_xs.js').read()+open('world_iso.js').read()+bb+open('account.js').read()+open('config.js').read()+head+open('world_iso2.js').read()+tail+open('objgames.js').read()+open('engine3.js').read()+c)
+import re as _re
+VER=_re.search(r'## v([0-9.]+)',open('../CHANGELOG.md').read()).group(1)
+open('../game.js','w').write('const VERSION="%s";\n'%VER+a+open('content.js').read()+open('extras.js').read()+open('gaio_plus.js').read()+open('gaio_xs.js').read()+open('world_iso.js').read()+bb+open('account.js').read()+open('config.js').read()+head+open('world_iso2.js').read()+tail+open('objgames.js').read()+open('engine3.js').read()+open('chars.js').read()+c)
 open('../index.html','w').write(open('head.html').read()+open('../game.js').read()+'</script></body></html>')

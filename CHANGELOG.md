@@ -1,4 +1,9 @@
 # Cambiamenti
+## v0.12.0
+- Più personaggi per lo stesso giocatore, ognuno con i propri progressi (menu → I miei personaggi)
+- La versione del gioco è indicata nel menu e nella schermata di creazione
+- I progressi online ora salvano tutti i personaggi
+
 ## v0.11.0
 - 10 nuovi tipi di esercizio nelle lezioni di Gaio: Chi l'ha detto?, Trova l'intruso, Verità o leggenda, Parola-detective, Indovina chi, Memory, Linea del tempo, Dov'è successo? (mappa), Scegli tu (bivio), Sfida lampo, Che cos'è? (immagine)
 - 3 esercizi speciali per lezione, distribuiti in modo diverso

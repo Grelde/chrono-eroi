@@ -64,6 +64,7 @@ div.port,canvas.port{flex:0 0 auto;background:linear-gradient(#cfe8ff,#f3e6c8);b
 <div id="app"></div>
 <div id="ov"><div class="box" id="box"></div></div>
 <script>
+const VERSION="0.12.0";
 // (contenuti: vedi content.js)
 const CLOZE=[
  [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`],"r"],
@@ -597,9 +598,13 @@ function person(c,x,y,o,t,mv,s,flip){
 }
 // ================= STATO =================
 const LVL_XP=60;
-let S={nome:"",sex:"m",skin:0,hair:0,tunic:0,xp:0,les:{},found:{},unlock:{},intro:false,briefed:false,games:{},voice:true};
-try{const x=JSON.parse(localStorage.getItem("chrono2")||"null");if(x&&x.nome)S=Object.assign(S,x)}catch(e){}
-const save=()=>{try{localStorage.setItem("chrono2",JSON.stringify(S))}catch(e){}if(typeof cloudPush=="function")cloudPush()};
+const NEWS=()=>({nome:"",sex:"m",skin:0,hair:0,tunic:0,xp:0,les:{},found:{},unlock:{},intro:false,briefed:false,games:{},voice:true});
+let ALL={cur:null,prev:null,chars:{},del:{}};
+try{const y=JSON.parse(localStorage.getItem("chrono3")||"null");if(y&&y.chars)ALL=Object.assign(ALL,y);else{const x=JSON.parse(localStorage.getItem("chrono2")||"null");if(x&&x.nome){x._id="c1";ALL.chars.c1=x;ALL.cur="c1"}}}catch(e){}
+let S=ALL.cur&&ALL.chars[ALL.cur]?Object.assign(NEWS(),ALL.chars[ALL.cur]):NEWS();
+if(S._id)ALL.chars[S._id]=S;
+const persist=()=>{try{localStorage.setItem("chrono3",JSON.stringify(ALL))}catch(e){}};
+const save=()=>{if(S.nome){if(!S._id)S._id="c"+Date.now().toString(36);ALL.chars[S._id]=S;ALL.cur=S._id}persist();if(typeof cloudPush=="function")cloudPush()};
 const level=()=>Math.floor(S.xp/LVL_XP)+1;
 const ACC=["none","band","helmet","crown"];
 const heroLook=()=>({skin:SKINS[S.skin],hair:HAIRS[S.hair][0],style:S.sex=="f"?"long":"short",outfit:S.sex=="f"?"dress":"tunic",c1:TUNICS[S.tunic],c2:"#fff8",head:ACC[Math.min(level()-1,3)]});
@@ -635,7 +640,8 @@ function screenCreate(){
  <div class="card"><div class="center"><canvas id="pv" width="160" height="190"></canvas></div>
  <p><b>Sei…</b></p><div id="o0" style="display:flex;gap:6px"></div><b>Nome dell'eroe</b><input type="text" id="nome" maxlength="16" placeholder="Es. Aurelia" value="${S.nome}">
  <p><b>Pelle</b></p><div class="opts" id="o1"></div><p><b>Capelli</b></p><div class="opts" id="o2"></div><p><b>Colore della veste</b></p><div class="opts" id="o3"></div></div>
- <button class="btn" id="go">Inizia l'avventura</button><button class="btn ghost" id="acc">🔑 Hai già un account? Accedi</button>`;
+ <button class="btn" id="go">Inizia l'avventura</button><button class="btn ghost" id="acc">🔑 Hai già un account? Accedi</button>${Object.keys(ALL.chars).length?`<button class="btn ghost" id="bk">👥 Torna ai miei personaggi</button>`:""}<p class="center" style="color:var(--mut);font-size:.8rem">Chrono Eroi · versione ${VERSION}</p>`;
+ if($("#bk"))$("#bk").onclick=()=>{ALL.cur=(ALL.prev&&ALL.chars[ALL.prev])?ALL.prev:Object.keys(ALL.chars)[0];persist();location.reload()};
  $("#acc").onclick=()=>accountScreen();
  const draw=()=>{
   const c=$("#pv").getContext("2d");c.clearRect(0,0,160,190);person(c,80,178,heroLook(),0,false,2.3);
@@ -664,16 +670,21 @@ async function sbFetch(path,opt={},retry=true){
   if(t.ok){const j=await t.json();setSess({access_token:j.access_token,refresh_token:j.refresh_token,email:sess.email,uid:sess.uid});return sbFetch(path,opt,false)}
   setSess(null)}
  return r}
-const LOCAL_ONLY=["vm","vf"];
-const cloudData=()=>{const d=Object.assign({},S);LOCAL_ONLY.forEach(k=>delete d[k]);return d};
+const stripAll=A=>{const o={cur:A.cur,del:A.del||{},chars:{}};Object.keys(A.chars).forEach(id=>{const c=Object.assign({},A.chars[id]);delete c.vm;delete c.vf;o.chars[id]=c});return o};
+function mergeAll(a,b){const del=Object.assign({},a.del||{},b.del||{}),chars={},bc=b.chars||{};
+ new Set([...Object.keys(a.chars),...Object.keys(bc)]).forEach(id=>{if(del[id])return;const x=a.chars[id],y=bc[id];chars[id]=!x?y:!y?x:((y.xp||0)>(x.xp||0)?Object.assign({},y,{vm:x.vm,vf:x.vf}):x)});
+ return{cur:a.cur&&chars[a.cur]?a.cur:(b.cur&&chars[b.cur]?b.cur:Object.keys(chars)[0]||null),prev:a.prev,chars,del}}
 let pushT=0;
-function cloudPush(){if(!cloudOn()||!sess||!S.nome)return;clearTimeout(pushT);pushT=setTimeout(async()=>{
- try{await sbFetch("/rest/v1/progress?on_conflict=user_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({user_id:sess.uid,data:cloudData(),updated_at:new Date().toISOString()})})}catch(e){}},1500)}
-async function cloudPull(){ // true se i dati locali sono stati sostituiti
+function cloudPush(){if(!cloudOn()||!sess||!(Object.keys(ALL.chars).length||Object.keys(ALL.del||{}).length))return;clearTimeout(pushT);pushT=setTimeout(async()=>{
+ try{await sbFetch("/rest/v1/progress?on_conflict=user_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({user_id:sess.uid,data:stripAll(ALL),updated_at:new Date().toISOString()})})}catch(e){}},1500)}
+async function cloudPull(){ // true se i dati locali sono cambiati (serve ricaricare)
  const r=await sbFetch("/rest/v1/progress?select=data&user_id=eq."+sess.uid);if(!r.ok)throw new Error("lettura");
- const rows=await r.json(),rem=rows[0]&&rows[0].data;
- if(rem&&rem.nome&&JSON.stringify(rem)!=JSON.stringify(cloudData())&&(!S.nome||(rem.xp||0)>=(S.xp||0))){const keep={vm:S.vm,vf:S.vf};S=Object.assign({},S,rem,keep);try{localStorage.setItem("chrono2",JSON.stringify(S))}catch(e){}return true}
- if(S.nome)cloudPush();return false}
+ const rows=await r.json(),r0=rows[0]&&rows[0].data;let rem=null;
+ if(r0&&r0.chars)rem=r0;else if(r0&&r0.nome){r0._id=r0._id||"c1";rem={chars:{[r0._id]:r0},cur:r0._id,del:{}}}
+ if(!rem){cloudPush();return false}
+ const m=mergeAll(ALL,rem),ch=JSON.stringify(stripAll(m))!=JSON.stringify(stripAll(ALL));
+ if(ch){ALL=m;persist();if(JSON.stringify(stripAll(m))!=JSON.stringify(stripAll(rem)))cloudPush();return true}
+ if(JSON.stringify(stripAll(m))!=JSON.stringify(stripAll(rem)))cloudPush();return false}
 async function authCall(mode,email,pw){
  const url=mode=="signup"?"/auth/v1/signup":"/auth/v1/token?grant_type=password";
  const r=await sbFetch(url,{method:"POST",noAuth:true,body:JSON.stringify({email,password:pw})});const j=await r.json().catch(()=>({}));
@@ -716,11 +727,11 @@ function hud(){const e=$("#hud");if(!e)return;const l=S.xp%LVL_XP;
 function menu(){
  const iv=TTS.ok?speechSynthesis.getVoices().filter(v=>/^it/i.test((v.lang||"").replace("_","-"))):[];
  const sel=(id,cur)=>`<select id="${id}" style="width:100%;padding:10px;border-radius:10px;font-size:1rem"><option value="">Automatica</option>${iv.map(v=>`<option ${v.name==cur?"selected":""}>${v.name}</option>`).join("")}</select>`;
- openOv(`<h2>Menu</h2>${iv.length?`<div class="card"><b>🎙️ Voci</b><p style="font-size:.85rem;margin:4px 0">Scegli la voce più naturale tra quelle del tuo dispositivo (cerca nomi con "Natural", "Premium" o "Enhanced").</p>Voce maschile${sel("vm",S.vm)}<div style="height:8px"></div>Voce femminile${sel("vf",S.vf)}<button class="btn ghost" id="tv">▶️ Prova le voci</button></div>`:`<div class="card">Nessuna voce italiana trovata su questo dispositivo.</div>`}<button class="btn ghost" id="ac">👤 Account e salvataggio</button><button class="btn ghost" id="a">✏️ Cambia personaggio</button><button class="btn ghost" id="b">🗑️ Ricomincia da zero</button><button class="btn" id="c">Chiudi</button>`);
+ openOv(`<h2>Menu</h2>${iv.length?`<div class="card"><b>🎙️ Voci</b><p style="font-size:.85rem;margin:4px 0">Scegli la voce più naturale tra quelle del tuo dispositivo (cerca nomi con "Natural", "Premium" o "Enhanced").</p>Voce maschile${sel("vm",S.vm)}<div style="height:8px"></div>Voce femminile${sel("vf",S.vf)}<button class="btn ghost" id="tv">▶️ Prova le voci</button></div>`:`<div class="card">Nessuna voce italiana trovata su questo dispositivo.</div>`}<button class="btn ghost" id="ac">👤 Account e salvataggio</button><button class="btn ghost" id="a">✏️ Modifica l'aspetto</button><button class="btn ghost" id="pg">👥 I miei personaggi</button><button class="btn" id="c">Chiudi</button><p class="center" style="color:var(--mut);font-size:.8rem">Chrono Eroi · versione ${VERSION}</p>`);
  if(iv.length){$("#vm").onchange=e=>{S.vm=e.target.value;save()};$("#vf").onchange=e=>{S.vf=e.target.value;save()};$("#tv").onclick=()=>{TTS.say("Salve, sono un legionario di Roma.",()=>TTS.say("E io sono una sacerdotessa d'Egitto.",null,true),false)}}
  $("#ac").onclick=()=>accountScreen(menu);
  $("#a").onclick=()=>{closeOv();cancelAnimationFrame(raf);screenCreate()};
- $("#b").onclick=()=>{closeOv();cancelAnimationFrame(raf);S={nome:"",skin:0,hair:0,tunic:0,xp:0,les:{},found:{},unlock:{},intro:false,briefed:false,games:{},voice:true};save();room="ext";screenCreate()};
+ $("#pg").onclick=()=>charsScreen(menu);
  $("#c").onclick=closeOv}
 function screenWorld(){
  cancelAnimationFrame(raf);
@@ -1312,6 +1323,21 @@ function xLamp(it){const Q=shuffle(run.les.f).slice(0,4);let i=0,ok=0,iv=null;
   stop();iv=setInterval(()=>{if(!$("#lb")){stop();return}t--;$("#lb").style.width=t+"%";if(t<=0&&!ans){ans=true;document.querySelectorAll("#xb .opt").forEach(o=>{o.disabled=true;if(opts[+o.dataset.o]==f[1])o.classList.add("ok")});next()}},100);
   document.querySelectorAll("#xb .opt").forEach(b=>b.onclick=()=>{if(ans)return;ans=true;const g=opts[+b.dataset.o]==f[1];if(g)ok++;document.querySelectorAll("#xb .opt").forEach(o=>{o.disabled=true;if(opts[+o.dataset.o]==f[1])o.classList.add("ok")});if(!g)b.classList.add("bad","shake");next()})};
  nq()}
+// ===== Più personaggi, ognuno con i propri progressi =====
+function newChar(){save();ALL.prev=ALL.cur;ALL.cur=null;persist();location.reload()}
+function switchChar(id){const o=S,t=ALL.chars[id];if(!t)return;save();t.voice=o.voice;t.vm=o.vm;t.vf=o.vf;ALL.cur=id;persist();location.reload()}
+function delChar(id){ALL.del=ALL.del||{};ALL.del[id]=Date.now();delete ALL.chars[id];if(ALL.cur==id)ALL.cur=Object.keys(ALL.chars)[0]||null;persist();
+ if(typeof cloudPush=="function")cloudPush();setTimeout(()=>location.reload(),300)}
+function charsScreen(back){
+ const ids=Object.keys(ALL.chars);let ask=null;
+ const draw=()=>{openOv(`<h2>👥 I miei personaggi</h2><p style="margin:0 0 8px">Ogni personaggio ha i suoi progressi: livello, punti, lezioni e oggetti scoperti.</p>
+  ${ids.map(id=>{const c=ALL.chars[id],lv=Math.floor((c.xp||0)/LVL_XP)+1,les=Object.keys(c.les||{}).length,cur=id==ALL.cur;return `<div class="card" style="display:flex;align-items:center;gap:10px;${cur?"border:2px solid var(--pri)":""}"><canvas width="56" height="70" data-id="${id}"></canvas><div style="flex:1"><b>${c.nome}</b> ${cur?"· in gioco":""}<br><small>Livello ${lv} · ${c.xp||0} XP · ${les} lezioni</small></div>${cur?"":`<button class="chip" data-go="${id}">▶️ Gioca</button>`}<button class="chip" data-del="${id}">${ask==id?"Sicuro?":"🗑️"}</button></div>`}).join("")||`<div class="card">Non hai ancora nessun personaggio.</div>`}
+  <button class="btn green" id="nw">➕ Nuovo personaggio</button><button class="btn ghost" id="ax">Chiudi</button>`);
+  document.querySelectorAll("canvas[data-id]").forEach(cv=>{const c=ALL.chars[cv.dataset.id],x=cv.getContext("2d");person(x,28,66,{skin:SKINS[c.skin],hair:HAIRS[c.hair][0],style:c.sex=="f"?"long":"short",outfit:c.sex=="f"?"dress":"tunic",c1:TUNICS[c.tunic],c2:"#fff8",head:"none"},0,false,1.1)});
+  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>switchChar(b.dataset.go));
+  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(ask==b.dataset.del){delChar(ask)}else{ask=b.dataset.del;draw()}});
+  $("#nw").onclick=newChar;$("#ax").onclick=()=>{closeOv();if(back)back()}};
+ draw()}
 // ================= MINIGIOCO: OBELISCO =================
 function gObelisk(n){
  let hearts=3,placed=0;const order=shuffle(OBE.map((_,i)=>i));

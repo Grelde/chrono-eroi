@@ -13,16 +13,21 @@ async function sbFetch(path,opt={},retry=true){
   if(t.ok){const j=await t.json();setSess({access_token:j.access_token,refresh_token:j.refresh_token,email:sess.email,uid:sess.uid});return sbFetch(path,opt,false)}
   setSess(null)}
  return r}
-const LOCAL_ONLY=["vm","vf"];
-const cloudData=()=>{const d=Object.assign({},S);LOCAL_ONLY.forEach(k=>delete d[k]);return d};
+const stripAll=A=>{const o={cur:A.cur,del:A.del||{},chars:{}};Object.keys(A.chars).forEach(id=>{const c=Object.assign({},A.chars[id]);delete c.vm;delete c.vf;o.chars[id]=c});return o};
+function mergeAll(a,b){const del=Object.assign({},a.del||{},b.del||{}),chars={},bc=b.chars||{};
+ new Set([...Object.keys(a.chars),...Object.keys(bc)]).forEach(id=>{if(del[id])return;const x=a.chars[id],y=bc[id];chars[id]=!x?y:!y?x:((y.xp||0)>(x.xp||0)?Object.assign({},y,{vm:x.vm,vf:x.vf}):x)});
+ return{cur:a.cur&&chars[a.cur]?a.cur:(b.cur&&chars[b.cur]?b.cur:Object.keys(chars)[0]||null),prev:a.prev,chars,del}}
 let pushT=0;
-function cloudPush(){if(!cloudOn()||!sess||!S.nome)return;clearTimeout(pushT);pushT=setTimeout(async()=>{
- try{await sbFetch("/rest/v1/progress?on_conflict=user_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({user_id:sess.uid,data:cloudData(),updated_at:new Date().toISOString()})})}catch(e){}},1500)}
-async function cloudPull(){ // true se i dati locali sono stati sostituiti
+function cloudPush(){if(!cloudOn()||!sess||!(Object.keys(ALL.chars).length||Object.keys(ALL.del||{}).length))return;clearTimeout(pushT);pushT=setTimeout(async()=>{
+ try{await sbFetch("/rest/v1/progress?on_conflict=user_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({user_id:sess.uid,data:stripAll(ALL),updated_at:new Date().toISOString()})})}catch(e){}},1500)}
+async function cloudPull(){ // true se i dati locali sono cambiati (serve ricaricare)
  const r=await sbFetch("/rest/v1/progress?select=data&user_id=eq."+sess.uid);if(!r.ok)throw new Error("lettura");
- const rows=await r.json(),rem=rows[0]&&rows[0].data;
- if(rem&&rem.nome&&JSON.stringify(rem)!=JSON.stringify(cloudData())&&(!S.nome||(rem.xp||0)>=(S.xp||0))){const keep={vm:S.vm,vf:S.vf};S=Object.assign({},S,rem,keep);try{localStorage.setItem("chrono2",JSON.stringify(S))}catch(e){}return true}
- if(S.nome)cloudPush();return false}
+ const rows=await r.json(),r0=rows[0]&&rows[0].data;let rem=null;
+ if(r0&&r0.chars)rem=r0;else if(r0&&r0.nome){r0._id=r0._id||"c1";rem={chars:{[r0._id]:r0},cur:r0._id,del:{}}}
+ if(!rem){cloudPush();return false}
+ const m=mergeAll(ALL,rem),ch=JSON.stringify(stripAll(m))!=JSON.stringify(stripAll(ALL));
+ if(ch){ALL=m;persist();if(JSON.stringify(stripAll(m))!=JSON.stringify(stripAll(rem)))cloudPush();return true}
+ if(JSON.stringify(stripAll(m))!=JSON.stringify(stripAll(rem)))cloudPush();return false}
 async function authCall(mode,email,pw){
  const url=mode=="signup"?"/auth/v1/signup":"/auth/v1/token?grant_type=password";
  const r=await sbFetch(url,{method:"POST",noAuth:true,body:JSON.stringify({email,password:pw})});const j=await r.json().catch(()=>({}));

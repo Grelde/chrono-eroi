@@ -27,9 +27,13 @@ function person(c,x,y,o,t,mv,s,flip){
 }
 // ================= STATO =================
 const LVL_XP=60;
-let S={nome:"",sex:"m",skin:0,hair:0,tunic:0,xp:0,les:{},games:{},voice:true};
-try{const x=JSON.parse(localStorage.getItem("chrono2")||"null");if(x&&x.nome)S=Object.assign(S,x)}catch(e){}
-const save=()=>{try{localStorage.setItem("chrono2",JSON.stringify(S))}catch(e){}if(typeof cloudPush=="function")cloudPush()};
+const NEWS=()=>({nome:"",sex:"m",skin:0,hair:0,tunic:0,xp:0,les:{},found:{},unlock:{},intro:false,briefed:false,games:{},voice:true});
+let ALL={cur:null,prev:null,chars:{},del:{}};
+try{const y=JSON.parse(localStorage.getItem("chrono3")||"null");if(y&&y.chars)ALL=Object.assign(ALL,y);else{const x=JSON.parse(localStorage.getItem("chrono2")||"null");if(x&&x.nome){x._id="c1";ALL.chars.c1=x;ALL.cur="c1"}}}catch(e){}
+let S=ALL.cur&&ALL.chars[ALL.cur]?Object.assign(NEWS(),ALL.chars[ALL.cur]):NEWS();
+if(S._id)ALL.chars[S._id]=S;
+const persist=()=>{try{localStorage.setItem("chrono3",JSON.stringify(ALL))}catch(e){}};
+const save=()=>{if(S.nome){if(!S._id)S._id="c"+Date.now().toString(36);ALL.chars[S._id]=S;ALL.cur=S._id}persist();if(typeof cloudPush=="function")cloudPush()};
 const level=()=>Math.floor(S.xp/LVL_XP)+1;
 const ACC=["none","band","helmet","crown"];
 const heroLook=()=>({skin:SKINS[S.skin],hair:HAIRS[S.hair][0],style:S.sex=="f"?"long":"short",outfit:S.sex=="f"?"dress":"tunic",c1:TUNICS[S.tunic],c2:"#fff8",head:ACC[Math.min(level()-1,3)]});
@@ -65,7 +69,8 @@ function screenCreate(){
  <div class="card"><div class="center"><canvas id="pv" width="160" height="190"></canvas></div>
  <p><b>Sei…</b></p><div id="o0" style="display:flex;gap:6px"></div><b>Nome dell'eroe</b><input type="text" id="nome" maxlength="16" placeholder="Es. Aurelia" value="${S.nome}">
  <p><b>Pelle</b></p><div class="opts" id="o1"></div><p><b>Capelli</b></p><div class="opts" id="o2"></div><p><b>Colore della veste</b></p><div class="opts" id="o3"></div></div>
- <button class="btn" id="go">Inizia l'avventura</button><button class="btn ghost" id="acc">🔑 Hai già un account? Accedi</button>`;
+ <button class="btn" id="go">Inizia l'avventura</button><button class="btn ghost" id="acc">🔑 Hai già un account? Accedi</button>${Object.keys(ALL.chars).length?`<button class="btn ghost" id="bk">👥 Torna ai miei personaggi</button>`:""}<p class="center" style="color:var(--mut);font-size:.8rem">Chrono Eroi · versione ${VERSION}</p>`;
+ if($("#bk"))$("#bk").onclick=()=>{ALL.cur=(ALL.prev&&ALL.chars[ALL.prev])?ALL.prev:Object.keys(ALL.chars)[0];persist();location.reload()};
  $("#acc").onclick=()=>accountScreen();
  const draw=()=>{
   const c=$("#pv").getContext("2d");c.clearRect(0,0,160,190);person(c,80,178,heroLook(),0,false,2.3);

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chrono Eroi – Impara la storia giocando</title>
+<meta name="claude:search" content="Gioco educativo in stile Duolingo per imparare la storia. Crei un eroe e lo muovi in un mondo con Roma antica ed Egitto. Personaggi in costume d'epoca ti spiegano le lezioni (con lettura ad alta voce) e ti fanno quiz a difficoltà crescente. Minigiochi: montare un obelisco, completare frasi, decifrare geroglifici. Italiano, grafica semplice.">
+<style>
+:root{--bg:#fdf6e9;--ink:#2b2438;--pri:#7c4dff;--pri-d:#5a35c9;--ok:#2fb344;--bad:#e5484d;--gold:#f5a623;--mut:#8a8499}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;-webkit-tap-highlight-color:transparent}
+#app{max-width:920px;margin:0 auto;padding:10px}
+h1,h2,h3{margin:.3em 0}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:13px 16px;font-size:1.02rem;font-weight:700;color:#fff;background:var(--pri);box-shadow:0 4px 0 var(--pri-d);cursor:pointer;margin-top:10px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--pri-d)}
+.btn.ghost{background:#fff;color:var(--pri);box-shadow:0 4px 0 #ddd;border:2px solid #eee}
+.btn.green{background:var(--ok);box-shadow:0 4px 0 #1f8a33}
+.btn[disabled]{background:#ccc;box-shadow:0 4px 0 #aaa;cursor:not-allowed;color:#fff}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 10px #0001;margin:10px 0}
+input[type=text]{width:100%;font-size:1.2rem;padding:12px;border:2px solid #ddd;border-radius:12px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px;margin:6px 0}
+.sw{height:44px;border-radius:12px;border:3px solid #fff;box-shadow:0 0 0 2px #ddd;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700}
+.sw.sel{box-shadow:0 0 0 3px var(--ink)}
+.chip{background:#fff;border-radius:20px;padding:6px 12px;font-weight:700;box-shadow:0 1px 4px #0001;border:0;font-size:.95rem;color:var(--ink)}
+button.chip{cursor:pointer}
+.top{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap}
+.bar{height:12px;background:#e6e0f2;border-radius:8px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.xpbar>i{background:var(--gold)}
+#wrap{position:relative;width:100%;aspect-ratio:900/520;border-radius:18px;overflow:hidden;box-shadow:0 4px 16px #0003;background:#8ec9f0;touch-action:none}
+canvas#world{width:100%;height:100%;display:block}
+#talk{margin:10px 0 0}
+.hint{text-align:center;color:var(--mut);font-size:.82rem;margin:8px 0}
+#ov{display:none;position:fixed;inset:0;background:#000a;z-index:10;overflow-y:auto;padding:10px}
+#ov .box{max-width:520px;margin:0 auto;background:var(--bg);border-radius:20px;padding:14px;min-height:60vh}
+.npcrow{display:flex;gap:10px;align-items:flex-start}
+div.port,canvas.port{flex:0 0 auto;background:linear-gradient(#cfe8ff,#f3e6c8);border-radius:14px;width:96px;height:112px}
+.bubble{flex:1;background:#fff;border-radius:16px;padding:12px;position:relative;font-size:1.02rem;line-height:1.45;box-shadow:0 2px 8px #0001}
+.bubble:before{content:"";position:absolute;left:-8px;top:22px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+.opt{display:block;width:100%;text-align:left;padding:13px;margin:8px 0;border:2px solid #e3dcf1;border-radius:14px;background:#fff;font-size:1rem;cursor:pointer;color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:#e6f7ea}.opt.bad{border-color:var(--bad);background:#fde8e8}
+.fb{padding:12px;border-radius:14px;margin-top:10px;font-weight:600}
+.fb.ok{background:#e6f7ea;color:#1b7a2c}.fb.bad{background:#fde8e8;color:#a3262a}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;border-radius:10px;padding:2px 8px;margin-right:4px;background:#efe9ff;color:var(--pri-d)}
+.tag.rep{background:#fff0d6;color:#a0620a}
+.lesson span.s{transition:background .2s;border-radius:4px}.lesson span.cur{background:#ffe9a8}
+.center{text-align:center}.big{font-size:3.5rem}
+.pop{animation:pop .4s}@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.stack{display:flex;flex-direction:column-reverse;align-items:center;min-height:250px;background:linear-gradient(#bfe3ff,#f3e2b8);border-radius:14px;padding-bottom:6px;justify-content:flex-start}
+.blk{height:34px;background:linear-gradient(90deg,#b8656a,#d88f8f,#b8656a);border:1px solid #7d3f44;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.78rem;font-weight:700;border-radius:3px}
+.blk.py{height:44px;background:linear-gradient(#ffe27a,#d4a017);border:0;clip-path:polygon(50% 0,100% 100%,0 100%);color:#5a3d00;align-items:flex-end}
+.tray{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.tray .blk{cursor:pointer}
+.glyphs{font-size:2.4rem;letter-spacing:6px;text-align:center;background:#fff7e0;border-radius:14px;padding:12px;margin:8px 0;min-height:68px}
+.gp{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.gp button{font-size:1.8rem;padding:8px;border-radius:12px;border:2px solid #e3dcf1;background:#fff;cursor:pointer}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:1.1rem;background:#fff;border-radius:12px;padding:8px;text-align:center}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:20px;z-index:20;font-weight:700}
+.row2{display:flex;gap:8px}.row2 .btn{margin-top:10px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="ov"><div class="box" id="box"></div></div>
+<script>

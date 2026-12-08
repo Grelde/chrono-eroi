@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chrono Eroi – Impara la storia giocando</title>
+<meta name="claude:search" content="Gioco educativo in stile Duolingo per imparare la storia. Crei un eroe e lo muovi in un mondo con Roma antica ed Egitto. Personaggi in costume d'epoca ti spiegano le lezioni (con lettura ad alta voce) e ti fanno quiz a difficoltà crescente. Minigiochi: montare un obelisco, completare frasi, decifrare geroglifici. Italiano, grafica semplice.">
+<style>
+:root{--bg:#fdf6e9;--ink:#2b2438;--pri:#7c4dff;--pri-d:#5a35c9;--ok:#2fb344;--bad:#e5484d;--gold:#f5a623;--mut:#8a8499}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;-webkit-tap-highlight-color:transparent}
+#app{max-width:920px;margin:0 auto;padding:10px}
+h1,h2,h3{margin:.3em 0}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:13px 16px;font-size:1.02rem;font-weight:700;color:#fff;background:var(--pri);box-shadow:0 4px 0 var(--pri-d);cursor:pointer;margin-top:10px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--pri-d)}
+.btn.ghost{background:#fff;color:var(--pri);box-shadow:0 4px 0 #ddd;border:2px solid #eee}
+.btn.green{background:var(--ok);box-shadow:0 4px 0 #1f8a33}
+.btn[disabled]{background:#ccc;box-shadow:0 4px 0 #aaa;cursor:not-allowed;color:#fff}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 10px #0001;margin:10px 0}
+input[type=text]{width:100%;font-size:1.2rem;padding:12px;border:2px solid #ddd;border-radius:12px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px;margin:6px 0}
+.sw{height:44px;border-radius:12px;border:3px solid #fff;box-shadow:0 0 0 2px #ddd;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700}
+.sw.sel{box-shadow:0 0 0 3px var(--ink)}
+.chip{background:#fff;border-radius:20px;padding:6px 12px;font-weight:700;box-shadow:0 1px 4px #0001;border:0;font-size:.95rem;color:var(--ink)}
+button.chip{cursor:pointer}
+.top{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap}
+.bar{height:12px;background:#e6e0f2;border-radius:8px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.xpbar>i{background:var(--gold)}
+#wrap{position:relative;width:100%;aspect-ratio:900/520;border-radius:18px;overflow:hidden;box-shadow:0 4px 16px #0003;background:#8ec9f0;touch-action:none}
+canvas#world{width:100%;height:100%;display:block}
+#talk{margin:10px 0 0}
+.hint{text-align:center;color:var(--mut);font-size:.82rem;margin:8px 0}
+#ov{display:none;position:fixed;inset:0;background:#000a;z-index:10;overflow-y:auto;padding:10px}
+#ov .box{max-width:520px;margin:0 auto;background:var(--bg);border-radius:20px;padding:14px;min-height:60vh}
+.npcrow{display:flex;gap:10px;align-items:flex-start}
+div.port,canvas.port{flex:0 0 auto;background:linear-gradient(#cfe8ff,#f3e6c8);border-radius:14px;width:96px;height:112px}
+.bubble{flex:1;background:#fff;border-radius:16px;padding:12px;position:relative;font-size:1.02rem;line-height:1.45;box-shadow:0 2px 8px #0001}
+.bubble:before{content:"";position:absolute;left:-8px;top:22px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+.opt{display:block;width:100%;text-align:left;padding:13px;margin:8px 0;border:2px solid #e3dcf1;border-radius:14px;background:#fff;font-size:1rem;cursor:pointer;color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:#e6f7ea}.opt.bad{border-color:var(--bad);background:#fde8e8}
+.fb{padding:12px;border-radius:14px;margin-top:10px;font-weight:600}
+.fb.ok{background:#e6f7ea;color:#1b7a2c}.fb.bad{background:#fde8e8;color:#a3262a}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;border-radius:10px;padding:2px 8px;margin-right:4px;background:#efe9ff;color:var(--pri-d)}
+.tag.rep{background:#fff0d6;color:#a0620a}
+.lesson span.s{transition:background .2s;border-radius:4px}.lesson span.cur{background:#ffe9a8}
+.center{text-align:center}.big{font-size:3.5rem}
+.pop{animation:pop .4s}@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.stack{display:flex;flex-direction:column-reverse;align-items:center;min-height:250px;background:linear-gradient(#bfe3ff,#f3e2b8);border-radius:14px;padding-bottom:6px;justify-content:flex-start}
+.blk{height:34px;background:linear-gradient(90deg,#b8656a,#d88f8f,#b8656a);border:1px solid #7d3f44;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.78rem;font-weight:700;border-radius:3px}
+.blk.py{height:44px;background:linear-gradient(#ffe27a,#d4a017);border:0;clip-path:polygon(50% 0,100% 100%,0 100%);color:#5a3d00;align-items:flex-end}
+.tray{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.tray .blk{cursor:pointer}
+.glyphs{font-size:2.4rem;letter-spacing:6px;text-align:center;background:#fff7e0;border-radius:14px;padding:12px;margin:8px 0;min-height:68px}
+.gp{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.gp button{font-size:1.8rem;padding:8px;border-radius:12px;border:2px solid #e3dcf1;background:#fff;cursor:pointer}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:1.1rem;background:#fff;border-radius:12px;padding:8px;text-align:center}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:20px;z-index:20;font-weight:700}
+.row2{display:flex;gap:8px}.row2 .btn{margin-top:10px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="ov"><div class="box" id="box"></div></div>
+<script>
+// (contenuti: vedi content.js)
+const CLOZE=[
+ [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`]],
+ [`Secondo la leggenda Roma fu fondata da ___.`,`Romolo`,[`Augusto`,`Cesare`,`Scipione`]],
+ [`La Repubblica era guidata da due ___ eletti ogni anno.`,`consoli`,[`re`,`faraoni`,`gladiatori`]],
+ [`L'ultimo imperatore d'Occidente fu Romolo ___.`,`Augustolo`,[`Superbo`,`Magno`,`Pio`]],
+ [`Giulio Cesare fu ucciso alle ___ di marzo.`,`Idi`,[`Calende`,`None`,`Feste`]],
+ [`I faraoni venivano sepolti nelle ___.`,`piramidi`,[`terme`,`arene`,`catacombe`]],
+ [`Il fiume che dà vita all'Egitto è il ___.`,`Nilo`,[`Tevere`,`Po`,`Danubio`]],
+ [`Gli antichi Egizi scrivevano su fogli di ___.`,`papiro`,[`plastica`,`pergamena`,`stoffa`]],
+ [`Gli obelischi erano dedicati al dio Sole ___.`,`Ra`,[`Zeus`,`Giove`,`Anubi`]],
+ [`Annibale era il generale di ___.`,`Cartagine`,[`Atene`,`Sparta`,`Troia`]],
+ [`Il primo imperatore di Roma fu ___.`,`Augusto`,[`Nerone`,`Traiano`,`Costantino`]],
+ [`La scrittura degli antichi Egizi si chiama ___.`,`geroglifica`,[`cuneiforme`,`alfabetica`,`latina`]]
+];
+const GL=[["🦉","M"],["🌊","N"],["🦅","A"],["🐍","F"],["🦶","B"],["👄","R"],["🏠","H"],["🧺","K"],["🌿","I"]];
+const GWORDS=["RA","MANI","FAMA","RAMI","BRAMA","FIAMMA","BARBA","NAFA","KIRA"];
+const OBE=[
+ {w:200,n:"Basamento",f:`Ogni obelisco poggiava su un solido basamento di pietra.`},
+ {w:168,n:"Blocco 1",f:`Gli obelischi erano scolpiti in un unico blocco di granito rosso di Assuan.`},
+ {w:138,n:"Blocco 2",f:`Il blocco veniva trasportato lungo il Nilo su grandi barche.`},
+ {w:108,n:"Blocco 3",f:`Gli obelischi erano dedicati al dio Sole, Ra.`},
+ {w:78,n:"Blocco 4",f:`Sulle facce venivano incisi i geroglifici con i nomi dei faraoni.`},
+ {w:48,n:"Punta",f:`In cima c'era il pyramidion, spesso rivestito d'oro: brillava ai primi raggi del sole!`}
+];
+
+// ================= PERSONAGGI =================
+const SKINS=["#f2c7a0","#d9a273","#a8693f"],HAIRS=[["#5b3a1e","short"],["#e8c25a","short"],["#1a1a1a","long"],["#b5451b","short"]],TUNICS=["#e5484d","#3b82f6","#2fb344","#f5a623","#7c4dff","#14b8a6"];
+// lezione: {t:titolo, d:difficoltà, txt:[paragrafi], f:[[domanda, corretta, [errate x3], spiegazione]]}
+const GAIO=[
+{t:"Il mito di Romolo e Remo",d:1,txt:[
+`Gli antichi Romani raccontavano che Roma fosse stata fondata da due gemelli, Romolo e Remo. Da neonati furono abbandonati sulle rive del fiume Tevere, ma una lupa li trovò e li allattò. Poi un pastore, Faustolo, li crebbe come figli.`,
+`Da grandi i gemelli decisero di fondare una città. Litigarono su dove costruirla e su chi dovesse comandare: Romolo uccise Remo e diede alla città il suo nome. La data tradizionale della fondazione è il 753 a.C. Questa è una leggenda, non un fatto provato.`],f:[
+[`Chi fondò Roma secondo la leggenda?`,`Romolo`,[`Remo`,`Enea`,`Augusto`],`Secondo la leggenda fu Romolo a fondare Roma.`],
+[`Quale animale allattò i gemelli?`,`Una lupa`,[`Un'orsa`,`Una capra`,`Una leonessa`],`I gemelli furono allattati da una lupa.`],
+[`Come si chiamava il pastore che crebbe i gemelli?`,`Faustolo`,[`Numitore`,`Evandro`,`Tarquinio`],`Il pastore Faustolo li crebbe come figli.`],
+[`Come si chiamava il fratello gemello di Romolo?`,`Remo`,[`Numa`,`Bruto`,`Ascanio`],`Il gemello di Romolo si chiamava Remo.`],
+[`Su quale fiume furono abbandonati i gemelli?`,`Tevere`,[`Nilo`,`Arno`,`Po`],`I gemelli furono abbandonati sul Tevere.`],
+[`In che anno fu fondata Roma secondo la tradizione?`,`753 a.C.`,[`509 a.C.`,`44 a.C.`,`476 d.C.`],`La data tradizionale è il 753 a.C.`],
+[`Che cos'è il racconto di Romolo e Remo?`,`Una leggenda`,[`Una prova storica`,`Una legge`,`Un diario di Cesare`],`Il racconto di Romolo e Remo è una leggenda.`],
+[`Che cosa significa a.C.?`,`Avanti Cristo`,[`Dopo Cristo`,`Anno Corrente`,`Antica Città`],`a.C. significa Avanti Cristo: prima della nascita di Cristo.`]]},
+{t:"I sette colli e il Tevere",d:1,txt:[
+`Roma nacque in una zona di colline vicino al fiume Tevere. I colli più famosi sono sette: Palatino, Campidoglio, Quirinale, Viminale, Esquilino, Celio e Aventino. Secondo la tradizione Romolo costruì il suo primo villaggio sul Palatino.`,
+`Il Tevere era importante perché permetteva di trasportare merci. Vicino a Roma c'era un punto dove si poteva attraversare il fiume con facilità, chiamato guado. Le colline invece erano facili da difendere dai nemici.`],f:[
+[`Quanti sono i colli classici di Roma?`,`Sette`,[`Tre`,`Dodici`,`Cinque`],`I colli classici di Roma sono sette.`],
+[`Su quale colle Romolo costruì il suo villaggio?`,`Palatino`,[`Aventino`,`Celio`,`Quirinale`],`Secondo la tradizione Romolo costruì il villaggio sul Palatino.`],
+[`Quale di questi è uno dei sette colli?`,`Campidoglio`,[`Vesuvio`,`Etna`,`Monte Bianco`],`Il Campidoglio è uno dei sette colli.`],
+[`Perché le colline erano utili ai primi Romani?`,`Erano facili da difendere`,[`Erano piene d'oro`,`Erano vicine al mare aperto`,`Erano senza abitanti`],`Le colline erano facili da difendere.`],
+[`A cosa serviva il Tevere?`,`Al trasporto di merci`,[`A produrre elettricità`,`A fermare i nemici con le onde`,`A scaldare le case`],`Il Tevere serviva al trasporto di merci.`],
+[`Che cos'è un guado?`,`Un punto dove si attraversa un fiume`,[`Una casa sul colle`,`Una nave da guerra`,`Un tipo di tempio`],`Un guado è un punto dove si attraversa un fiume.`],
+[`Quale fiume scorre a Roma?`,`Tevere`,[`Reno`,`Danubio`,`Tamigi`],`A Roma scorre il Tevere.`],
+[`Quale di questi non è un colle di Roma?`,`Monte Rosa`,[`Esquilino`,`Celio`,`Viminale`],`Il Monte Rosa è sulle Alpi: non è un colle di Roma.`]]},
+{t:"I sette re di Roma",d:2,txt:[
+`Secondo la tradizione Roma fu governata per più di due secoli da sette re. Il primo fu Romolo, il secondo Numa Pompilio, ricordato come re saggio e religioso. Poi vennero Tullo Ostilio, Anco Marzio, Tarquinio Prisco, Servio Tullio e Tarquinio il Superbo.`,
+`Servio Tullio è famoso per le prime grandi mura attorno alla città e per aver diviso i cittadini in classi secondo la ricchezza. Il re comandava l'esercito, giudicava e guidava la religione, ma era affiancato dal Senato, un consiglio di anziani.`],f:[
+[`Chi fu il primo re di Roma?`,`Romolo`,[`Numa Pompilio`,`Servio Tullio`,`Anco Marzio`],`Il primo re fu Romolo.`],
+[`Quanti furono i re di Roma secondo la tradizione?`,`Sette`,[`Due`,`Dieci`,`Dodici`],`Secondo la tradizione i re furono sette.`],
+[`Quale re fu ricordato come saggio e religioso?`,`Numa Pompilio`,[`Tullo Ostilio`,`Tarquinio il Superbo`,`Romolo`],`Numa Pompilio fu ricordato come re saggio e religioso.`],
+[`Chi fu l'ultimo re di Roma?`,`Tarquinio il Superbo`,[`Servio Tullio`,`Numa Pompilio`,`Anco Marzio`],`L'ultimo re fu Tarquinio il Superbo.`],
+[`Quale re è legato alle prime grandi mura?`,`Servio Tullio`,[`Romolo`,`Numa Pompilio`,`Tarquinio il Superbo`],`Le prime grandi mura sono attribuite a Servio Tullio.`],
+[`Come furono divisi i cittadini sotto Servio Tullio?`,`In classi secondo la ricchezza`,[`Per colore dei capelli`,`Per città d'origine`,`In ordine alfabetico`],`Servio Tullio divise i cittadini in classi secondo la ricchezza.`],
+[`Chi affiancava il re nel governo?`,`Il Senato`,[`I consoli`,`I tribuni`,`I gladiatori`],`Il re era affiancato dal Senato.`],
+[`Chi comandava l'esercito sotto la monarchia?`,`Il re`,[`Il console`,`Il tribuno`,`Il dittatore`],`L'esercito era comandato dal re.`]]},
+{t:"Gli Etruschi e la fine della monarchia",d:2,txt:[
+`A nord di Roma viveva il popolo degli Etruschi, nella regione chiamata Etruria, in gran parte nell'attuale Toscana. Erano abili artigiani e commercianti. Gli ultimi re di Roma erano di origine etrusca e portarono nuove abitudini e grandi opere.`,
+`Il settimo re, Tarquinio il Superbo, governava in modo duro. I nobili romani si ribellarono e lo cacciarono nel 509 a.C. Da quel momento i Romani giurarono di non avere mai più un re.`],f:[
+[`Da quale popolo erano gli ultimi re di Roma?`,`Etruschi`,[`Greci`,`Egizi`,`Galli`],`Gli ultimi re di Roma erano Etruschi.`],
+[`Dove viveva il popolo etrusco?`,`A nord di Roma, in Etruria`,[`In Egitto`,`In Grecia`,`In Gallia`],`Gli Etruschi vivevano a nord di Roma, in Etruria.`],
+[`In che anno fu cacciato l'ultimo re?`,`509 a.C.`,[`753 a.C.`,`451 a.C.`,`27 a.C.`],`L'ultimo re fu cacciato nel 509 a.C.`],
+[`Come governava Tarquinio il Superbo?`,`In modo duro`,[`In modo molto saggio`,`In modo democratico`,`Senza mai comandare`],`Tarquinio il Superbo governava in modo duro.`],
+[`Chi si ribellò a Tarquinio?`,`I nobili romani`,[`Gli Egizi`,`I gladiatori`,`Gli schiavi stranieri`],`I nobili romani si ribellarono a Tarquinio.`],
+[`Che cosa giurarono i Romani dopo la cacciata?`,`Di non avere più un re`,[`Di andare in guerra con l'Egitto`,`Di costruire il Colosseo`,`Di non pagare le tasse`],`I Romani giurarono di non avere più un re.`],
+[`Per cosa erano abili gli Etruschi?`,`Per il mestiere di artigiani e commercianti`,[`Per costruire piramidi`,`Per navigare con navi vichinghe`,`Per addestrare elefanti da guerra`],`Gli Etruschi erano abili artigiani e commercianti.`],
+[`In quale regione italiana si trova oggi gran parte dell'antica Etruria?`,`Toscana`,[`Sicilia`,`Puglia`,`Piemonte`],`L'antica Etruria era in gran parte nell'attuale Toscana.`]]},
+{t:"Nasce la Repubblica: consoli e Senato",d:2,txt:[
+`Dopo la cacciata dei re nacque la Repubblica, parola che viene dal latino res publica, cioè cosa di tutti. Il potere non era più nelle mani di un solo uomo. Ogni anno venivano eletti due consoli, che guidavano lo Stato e l'esercito.`,
+`Il Senato era formato da cittadini anziani ed esperti e consigliava i consoli su leggi, guerra e tasse. In momenti di grave pericolo si poteva nominare un dittatore, che governava da solo per al massimo sei mesi.`],f:[
+[`Che cosa significa res publica?`,`Cosa di tutti`,[`Cosa del re`,`Città di pietra`,`Legge dei nobili`],`Res publica significa cosa di tutti.`],
+[`Quanti consoli c'erano?`,`Due`,[`Uno`,`Tre`,`Dodici`],`Ogni anno venivano eletti due consoli.`],
+[`Per quanto tempo restava in carica un console?`,`Un anno`,[`Tutta la vita`,`Cinque anni`,`Un mese`],`I consoli restavano in carica un anno.`],
+[`Chi consigliava i consoli?`,`Il Senato`,[`I gladiatori`,`Il faraone`,`I sacerdoti egizi`],`Il Senato consigliava i consoli.`],
+[`Chi poteva governare da solo nei momenti di pericolo?`,`Un dittatore`,[`Un faraone`,`Un re`,`Un tribuno`],`Nei momenti di pericolo si nominava un dittatore.`],
+[`Per quanto tempo al massimo restava in carica il dittatore?`,`Sei mesi`,[`Dieci anni`,`Un giorno`,`Tutta la vita`],`Il dittatore restava in carica al massimo sei mesi.`],
+[`Da quale lingua viene la parola repubblica?`,`Dal latino`,[`Dal greco`,`Dall'etrusco`,`Dall'egizio`],`La parola repubblica viene dal latino.`],
+[`Chi guidava l'esercito durante la Repubblica?`,`I consoli`,[`I re`,`I senatori anziani`,`I plebei`],`I consoli guidavano lo Stato e l'esercito.`]]},
+{t:"Patrizi e plebei",d:2,txt:[
+`La società romana era divisa in due gruppi. I patrizi erano le famiglie nobili e ricche, e solo loro potevano fare i magistrati e i senatori. I plebei erano il popolo comune: contadini, artigiani, commercianti e soldati.`,
+`I plebei lavoravano e combattevano ma non avevano gli stessi diritti. Per protestare, nel 494 a.C. si ritirarono sul Monte Sacro e ottennero i tribuni della plebe, magistrati che potevano bloccare con il veto le decisioni contro il popolo.`],f:[
+[`Chi erano i patrizi?`,`Le famiglie nobili e ricche`,[`I contadini`,`Gli schiavi`,`I soldati semplici`],`I patrizi erano le famiglie nobili e ricche.`],
+[`Chi erano i plebei?`,`Il popolo comune`,[`I nobili`,`I re`,`I sacerdoti`],`I plebei erano il popolo comune.`],
+[`Chi poteva fare i magistrati all'inizio?`,`Solo i patrizi`,[`Solo i plebei`,`Tutti i cittadini`,`Solo gli stranieri`],`All'inizio solo i patrizi potevano fare i magistrati.`],
+[`Come protestarono i plebei nel 494 a.C.?`,`Si ritirarono sul Monte Sacro`,[`Bruciarono il Senato`,`Partirono per Cartagine`,`Fondarono una città in Egitto`],`I plebei protestarono ritirandosi sul Monte Sacro.`],
+[`Chi erano i tribuni della plebe?`,`Magistrati che difendevano i plebei`,[`Generali dell'esercito`,`Re etruschi`,`Sacerdoti di Giove`],`I tribuni della plebe erano magistrati che difendevano i plebei.`],
+[`Che cosa potevano fare i tribuni con il veto?`,`Bloccare le decisioni contro il popolo`,[`Dichiarare guerra`,`Eleggere il re`,`Costruire strade`],`Con il veto i tribuni potevano bloccare le decisioni contro il popolo.`],
+[`Quale di questi mestieri facevano molti plebei?`,`Contadino`,[`Console`,`Senatore`,`Re`],`Molti plebei facevano il contadino, l'artigiano o il commerciante.`],
+[`In che anno i plebei protestarono sul Monte Sacro?`,`494 a.C.`,[`753 a.C.`,`27 a.C.`,`202 a.C.`],`I plebei protestarono nel 494 a.C.`]]},
+{t:"Le Dodici Tavole e le leggi",d:3,txt:[
+`All'inizio le leggi romane non erano scritte e solo i patrizi sapevano interpretarle. I plebei chiesero leggi uguali e conosciute da tutti. Nel 451 a.C. una commissione di dieci uomini, i decemviri, scrisse le leggi su tavole: le Dodici Tavole.`,
+`Le tavole furono esposte nel Foro, la piazza principale di Roma, perché tutti potessero leggerle. Furono la base del diritto romano, che ancora oggi influenza le leggi di molti paesi.`],f:[
+[`Quando furono scritte le Dodici Tavole?`,`451 a.C.`,[`509 a.C.`,`753 a.C.`,`202 a.C.`],`Le Dodici Tavole furono scritte nel 451 a.C.`],
+[`Perché i plebei volevano leggi scritte?`,`Per conoscere le regole ed essere trattati allo stesso modo`,[`Per cambiare lingua`,`Per scrivere romanzi`,`Per pagare meno tasse`],`Le leggi scritte servivano a far conoscere le regole a tutti.`],
+[`Come si chiamavano i dieci uomini che scrissero le leggi?`,`Decemviri`,[`Tribuni`,`Consoli`,`Pretori`],`Gli autori delle leggi si chiamavano decemviri.`],
+[`Su cosa furono scritte le leggi?`,`Su tavole`,[`Su papiro`,`Su pietre tombali`,`Su schermi`],`Le leggi furono scritte su tavole.`],
+[`Dove furono esposte le Dodici Tavole?`,`Nel Foro`,[`Nel Colosseo`,`Nel Tevere`,`Sul Vesuvio`],`Le tavole furono esposte nel Foro.`],
+[`Che cos'era il Foro?`,`La piazza principale di Roma`,[`Un tempio egizio`,`Una nave`,`Una fortezza etrusca`],`Il Foro era la piazza principale di Roma.`],
+[`Quante erano le tavole?`,`Dodici`,[`Dieci`,`Venti`,`Tre`],`Le tavole erano dodici.`],
+[`Perché il diritto romano è importante ancora oggi?`,`È la base di molte leggi moderne`,[`È una lingua parlata`,`È un gioco`,`È un esercito`],`Il diritto romano è la base di molte leggi moderne.`]]},
+{t:"La conquista dell'Italia",d:3,txt:[
+`Nei primi secoli della Repubblica Roma combatté molte guerre contro i popoli vicini: Latini, Etruschi, Sanniti. Nel 390 a.C. i Galli guidati da Brenno saccheggiarono Roma. Secondo la tradizione le oche del Campidoglio diedero l'allarme e salvarono la rocca.`,
+`Dopo le guerre contro i Sanniti e contro Taranto, alleata del re Pirro, Roma nel 272 a.C. conquistò Taranto e dominava quasi tutta l'Italia. Ai popoli sottomessi non toglieva tutto: concedeva alleanze e, a volte, la cittadinanza romana. Costruì anche strade, come la via Appia.`],f:[
+[`Chi saccheggiò Roma nel 390 a.C.?`,`I Galli`,[`Gli Egizi`,`I Cartaginesi`,`I Greci`],`Nel 390 a.C. i Galli saccheggiarono Roma.`],
+[`Come si chiamava il capo dei Galli?`,`Brenno`,[`Annibale`,`Vercingetorige`,`Pirro`],`Il capo dei Galli si chiamava Brenno.`],
+[`Quali animali salvarono il Campidoglio secondo la tradizione?`,`Le oche`,[`I cani`,`I cavalli`,`Gli elefanti`],`Secondo la tradizione le oche diedero l'allarme.`],
+[`Con quale re era alleata Taranto contro Roma?`,`Pirro`,[`Brenno`,`Tarquinio`,`Annibale`],`Taranto era alleata del re Pirro.`],
+[`Quale città conquistò Roma nel 272 a.C.?`,`Taranto`,[`Atene`,`Cartagine`,`Alessandria`],`Nel 272 a.C. Roma conquistò Taranto.`],
+[`Che cosa concedeva Roma a molti popoli sottomessi?`,`Alleanze e a volte la cittadinanza`,[`Nessun diritto`,`Un re romano`,`Solo schiavitù`],`Roma concedeva alleanze e a volte la cittadinanza.`],
+[`Quale famosa strada costruirono i Romani?`,`Via Appia`,[`Via Lattea`,`Via del Mare Nostrum`,`Via Pirro`],`I Romani costruirono la via Appia.`],
+[`Dopo la conquista di Taranto, quale territorio dominava Roma?`,`Quasi tutta l'Italia`,[`Solo il Lazio`,`Tutta l'Africa`,`L'Egitto`],`Roma dominava quasi tutta l'Italia.`]]},
+{t:"Roma contro Cartagine",d:3,txt:[
+`Cartagine era una potente città fenicia sulla costa africana, nell'attuale Tunisia, che dominava il commercio nel Mediterraneo. Roma e Cartagine entrarono in conflitto per il controllo della Sicilia. Le guerre furono tre e si chiamano puniche, perché i Romani chiamavano punici i Cartaginesi.`,
+`La prima guerra punica, dal 264 al 241 a.C., fu vinta da Roma, che costruì una flotta e inventò il corvo, un ponte con un uncino per abbordare le navi nemiche. La Sicilia divenne la prima provincia romana. La terza e ultima guerra si concluse nel 146 a.C. con la distruzione di Cartagine.`],f:[
+[`Dove si trovava Cartagine?`,`In Africa, nell'attuale Tunisia`,[`In Grecia`,`In Egitto`,`In Spagna`],`Cartagine si trovava in Africa, nell'attuale Tunisia.`],
+[`Per cosa si scontrarono Roma e Cartagine nella prima guerra?`,`Per il controllo della Sicilia`,[`Per l'Egitto`,`Per le Alpi`,`Per l'oro dell'Etruria`],`La prima guerra fu combattuta per il controllo della Sicilia.`],
+[`Perché si chiamano guerre puniche?`,`I Romani chiamavano punici i Cartaginesi`,[`Perché erano punizioni`,`Per la città di Punta`,`Perché durarono poco`],`Si chiamano puniche perché i Romani chiamavano punici i Cartaginesi.`],
+[`Quante furono le guerre puniche?`,`Tre`,[`Una`,`Due`,`Dieci`],`Le guerre puniche furono tre.`],
+[`Che cos'era il corvo romano?`,`Un ponte con un uncino per abbordare le navi`,[`Un uccello da guerra`,`Un tipo di spada`,`Una bandiera`],`Il corvo era un ponte con un uncino per abbordare le navi.`],
+[`Quale fu la prima provincia romana?`,`La Sicilia`,[`La Gallia`,`L'Egitto`,`La Spagna`],`La prima provincia romana fu la Sicilia.`],
+[`In che anno finì la terza guerra punica?`,`146 a.C.`,[`264 a.C.`,`202 a.C.`,`44 a.C.`],`La terza guerra finì nel 146 a.C.`],
+[`Che cosa accadde a Cartagine alla fine?`,`Fu distrutta`,[`Fu donata a Roma`,`Diventò la capitale`,`Fu spostata in Italia`],`Alla fine Cartagine fu distrutta.`]]},
+{t:"Annibale e Scipione",d:3,txt:[
+`Nella seconda guerra punica, dal 218 al 202 a.C., il generale cartaginese Annibale partì dalla Spagna, attraversò le Alpi con gli elefanti e invase l'Italia. Vinse grandi battaglie, come quella di Canne nel 216 a.C., ma non riuscì a conquistare Roma.`,
+`I Romani cambiarono strategia: il giovane generale Scipione portò la guerra in Africa, vicino a Cartagine. Annibale tornò a difendere la sua città e a Zama, nel 202 a.C., fu sconfitto. Scipione ricevette il soprannome di Africano.`],f:[
+[`Da dove partì Annibale per invadere l'Italia?`,`Dalla Spagna`,[`Dall'Egitto`,`Dalla Grecia`,`Dalla Sicilia`],`Annibale partì dalla Spagna.`],
+[`Quale catena montuosa attraversò Annibale?`,`Le Alpi`,[`Gli Appennini`,`I Pirenei`,`Le Ande`],`Annibale attraversò le Alpi.`],
+[`Quali animali portò Annibale con sé?`,`Elefanti`,[`Cammelli`,`Tigri`,`Orsi`],`Annibale portò con sé gli elefanti.`],
+[`Dove vinse Annibale nel 216 a.C.?`,`A Canne`,[`A Zama`,`A Roma`,`Ad Atene`],`Nel 216 a.C. Annibale vinse a Canne.`],
+[`Chi portò la guerra in Africa?`,`Scipione`,[`Cesare`,`Romolo`,`Brenno`],`Fu Scipione a portare la guerra in Africa.`],
+[`Dove fu sconfitto Annibale?`,`A Zama`,[`A Canne`,`In Sicilia`,`Sul Tevere`],`Annibale fu sconfitto a Zama.`],
+[`In che anno avvenne la battaglia di Zama?`,`202 a.C.`,[`216 a.C.`,`146 a.C.`,`509 a.C.`],`La battaglia di Zama fu nel 202 a.C.`],
+[`Quale soprannome ricevette Scipione?`,`Africano`,[`Superbo`,`Magnifico`,`Grande`],`Scipione ricevette il soprannome di Africano.`]]}
+];
+// Cesare: una lezione ricavata dai vecchi contenuti
+const CESARE=[{t:"Cesare e la nascita dell'Impero",d:2,txt:[
+`Giulio Cesare conquistò la Gallia, l'attuale Francia, e divenne dittatore di Roma. Nel 44 a.C., alle Idi di marzo, fu ucciso da un gruppo di senatori che temevano volesse farsi re.`,
+`Dopo anni di guerre civili, suo nipote Ottaviano restò solo al potere. Nel 27 a.C. prese il nome di Augusto: era nato l'Impero, e Augusto fu il primo imperatore. Cominciò la Pax Romana, un lungo periodo di pace dentro i confini.`,
+`Il Senato perse peso e il potere si concentrò nelle mani dell'imperatore. L'Impero Romano d'Occidente cadde nel 476 d.C., quando Odoacre depose l'ultimo imperatore, Romolo Augustolo.`],f:[
+[`Quale territorio conquistò Cesare?`,`La Gallia`,[`L'Egitto`,`L'India`,`La Cina`],`Cesare conquistò la Gallia, oggi Francia.`],
+[`Chi fu il primo imperatore di Roma?`,`Augusto`,[`Nerone`,`Traiano`,`Costantino`],`Il primo imperatore fu Augusto.`],
+[`Da chi fu ucciso Cesare?`,`Da un gruppo di senatori`,[`Da Annibale`,`Da un gladiatore`,`Da un faraone`],`Cesare fu ucciso da un gruppo di senatori.`],
+[`In che anno cadde l'Impero Romano d'Occidente?`,`476 d.C.`,[`27 a.C.`,`44 a.C.`,`753 a.C.`],`L'Impero d'Occidente cadde nel 476 d.C.`],
+[`In quale giorno fu ucciso Cesare?`,`Alle Idi di marzo`,[`A Natale`,`Alle Idi di agosto`,`Il primo gennaio`],`Cesare fu ucciso alle Idi di marzo.`],
+[`In che anno fu ucciso Cesare?`,`44 a.C.`,[`27 a.C.`,`509 a.C.`,`476 d.C.`],`Cesare fu ucciso nel 44 a.C.`],
+[`Come si chiamò Ottaviano dopo il 27 a.C.?`,`Augusto`,[`Cesare`,`Scipione`,`Romolo`],`Ottaviano prese il nome di Augusto.`],
+[`Chi depose l'ultimo imperatore d'Occidente?`,`Odoacre`,[`Annibale`,`Tarquinio`,`Scipione`],`L'ultimo imperatore fu deposto da Odoacre.`],
+[`Chi fu l'ultimo imperatore d'Occidente?`,`Romolo Augustolo`,[`Augusto`,`Nerone`,`Romolo il Fondatore`],`L'ultimo imperatore fu Romolo Augustolo.`],
+[`Che cos'è la Pax Romana?`,`Un lungo periodo di pace nell'Impero`,[`Una battaglia contro Cartagine`,`Un tempio di Roma`,`Una legge sui plebei`],`La Pax Romana fu un lungo periodo di pace nell'Impero.`],
+[`Perché i senatori uccisero Cesare?`,`Temevano che volesse farsi re`,[`Perché aveva perso una guerra`,`Perché voleva abolire le strade`,`Perché era straniero`],`I senatori temevano che Cesare volesse farsi re.`],
+[`Cosa cambiò con l'Impero?`,`Il potere passò a un solo imperatore`,[`Tornarono i sette re`,`Roma smise di avere un esercito`,`I consoli diventarono dodici`],`Con l'Impero il potere passò a un solo imperatore.`]]}];
+// ================= MUSEO ISOMETRICO: DATI =================
+const LK=(skin,hair,style,outfit,c1,c2,head)=>({skin,hair,style,outfit,c1,c2,head});
+const L_PROF=LK("#e8b88a","#6b3a1e","long","dress","#3b82f6","#1d4ed8","none"),L_LUCA=LK("#f2c7a0","#3a2a1a","short","tunic","#22c55e","#fff8","none"),L_SOFIA=LK("#d9a273","#1a1a1a","long","tunic","#f59e0b","#fff8","none");
+const NPCS=[
+ {id:"prof",room:"ext",gx:6,gy:6,name:"Prof.ssa Rossi",f:true,chat:"prof",look:L_PROF},
+ {id:"luca",room:"ext",gx:3,gy:9,name:"Luca",chat:["Hai visto che edificio enorme?! Dicono che dentro ci siano intere epoche.","Io spero ci sia l'armatura di un gladiatore!"],look:L_LUCA},
+ {id:"sofia",room:"ext",gx:9,gy:8,name:"Sofia",f:true,chat:["Non vedo l'ora di vedere le mummie!","Ho già ripassato tutto sull'antico Egitto. Chiedimi pure!"],look:L_SOFIA},
+ {id:"luca2",room:"hall",gx:5,gy:8,name:"Luca",chat:["Dicono che nella Sala di Roma ci sia un vero senatore che fa le domande!","Cerca gli oggetti che si illuminano: nascondono curiosità."],look:L_LUCA},
+ {id:"sofia2",room:"hall",gx:9,gy:8,name:"Sofia",f:true,chat:["La porta a destra porta all'Egitto, quella a sinistra a Roma. O forse è il contrario?","Medioevo e Rinascimento sono ancora chiusi: aprono presto!"],look:L_SOFIA},
+ {id:"gaio",room:"roma",gx:6,gy:10,name:"Senatore Gaio",sub:"Dalle origini alla Repubblica",lessons:GAIO,look:LK("#e2b48a","#aaa","short","toga","#f5f3ee","#7b2d8e","laurel")},
+ {id:"lucio",room:"roma",gx:10,gy:6,name:"Centurione Lucio",sub:"L'esercito romano",lessons:[],look:LK("#d9a273","#3a2a1a","short","lorica","#b3282d","#b8c0cc","helmet")},
+ {id:"cesare",room:"roma2",gx:6,gy:10,name:"Giulio Cesare",sub:"Cesare e l'Impero",lessons:CESARE,look:LK("#e2b48a","#777","short","toga","#6a1b9a","#f1c40f","laurel")},
+ {id:"claudia",room:"roma",gx:10,gy:14,name:"Vestale Claudia",f:true,sub:"La religione romana",lessons:[],look:LK("#e8b88a","#5a3a22","long","dress","#f5f3ee","#d4a017","band")},
+ {id:"livia",room:"roma",gx:14,gy:10,name:"Matrona Livia",f:true,sub:"La vita quotidiana",lessons:[],look:LK("#e8b88a","#4a2a1a","long","dress","#b5476b","#f1c40f","band")},
+
+ {id:"augusto",room:"roma2",gx:10,gy:6,name:"Imperatore Augusto",sub:"Il principato di Augusto",lessons:[],look:LK("#e2b48a","#8a6a3a","short","toga","#f5f3ee","#d4a017","laurel")},
+ {id:"spartaco",room:"roma2",gx:10,gy:14,name:"Gladiatore Spartaco",sub:"Gladiatori e Colosseo",lessons:[],look:LK("#d9a273","#2a1a0a","short","lorica","#8b5a2b","#9aa3ae","none")},
+ {id:"galeno",room:"roma2",gx:14,gy:10,name:"Medico Galeno",sub:"Medicina e scienza",lessons:[],look:LK("#e2b48a","#999","short","toga","#efe6d2","#3a7a5a","none")},
+ {id:"marta",room:"roma",gx:9,gy:20.2,name:"Guida Marta",f:true,chat:["Benvenuto a Roma! A sinistra la sala delle origini, a destra quella dell'Impero.","Le lezioni dell'Impero fanno domande anche sulle origini: studia prima con il Senatore Gaio!","Oltre alle teche, guarda anche i quadri e gli stendardi alle pareti: alcuni si possono esaminare."],look:LK("#e8b88a","#6b3a1e","long","dress","#e5484d","#b91c1c","none")},
+ {id:"omar",room:"egitto",gx:9,gy:20.2,name:"Guida Omar",chat:["Benvenuto nell'antico Egitto! A destra la sala della scrittura e degli dei, poi quella dei faraoni.","Alcuni dipinti sui muri nascondono informazioni utili: avvicinati e vedi se si illuminano.","Nel corridoio senti il silenzio? Gli Egizi costruivano tombe per l'eternità!"],look:LK("#a8693f","#1a1a1a","short","tunic","#14b8a6","#fff8","none")},
+ {id:"nefer",room:"egitto",gx:6,gy:10,name:"Scriba Nefer",sub:"La scrittura geroglifica",lessons:[],game:"glyph",look:LK("#c68642","#1a1a1a","bob","kilt","#f4f1ea","#d4a017","none")},
+ {id:"imhotep",room:"egitto2",gx:14,gy:10,name:"Architetto Imhotep",sub:"Piramidi e obelischi",lessons:[],game:"obelisk",look:LK("#c68642","#1a1a1a","bald","kilt","#f4f1ea","#d4a017","nemes")},
+ {id:"meret",room:"egitto",gx:14,gy:10,name:"Sacerdotessa Meret",f:true,sub:"Dei e religione",lessons:[],game:"cloze",look:LK("#c68642","#111","long","dress","#f4f1ea","#d4a017","band")},
+ {id:"hori",room:"egitto",gx:10,gy:6,name:"Sacerdote Hori",sub:"I templi e gli dei",lessons:[],look:LK("#c68642","#111","bald","kilt","#f4f1ea","#d4a017","none")},
+ {id:"isi",room:"egitto",gx:10,gy:14,name:"Isi la contadina",f:true,sub:"La vita lungo il Nilo",lessons:[],look:LK("#c68642","#111","long","dress","#e8d9b0","#2a9d8f","none")},
+ {id:"cleopatra",room:"egitto2",gx:6,gy:10,name:"Cleopatra",f:true,sub:"L'ultima regina d'Egitto",lessons:[],look:LK("#c68642","#111","bob","dress","#f4f1ea","#d4a017","crown")},
+ {id:"amosis",room:"egitto2",gx:10,gy:14,name:"Generale Amosis",sub:"Guerre e carri",lessons:[],look:LK("#c68642","#1a1a1a","short","kilt","#f4f1ea","#b8860b","helmet")},
+ {id:"ramses",room:"egitto2",gx:10,gy:6,name:"Faraone Ramses",sub:"I faraoni",lessons:[],look:LK("#c68642","#1a1a1a","bald","kilt","#f4f1ea","#d4a017","nemes")}
+];
+NPCS.forEach(n=>{n.kind="npc";n.ax=-34;n.hx=n.gx;n.hy=n.gy;n.wr=n.id=="prof"||n.id=="marta"||n.id=="omar"?1.1:2;n.wait=Math.random()*3;n.tx=null;n.mv=false;n.flip=false});
+const OBJ=(id,room,emoji,name,txt)=>({id,room,gx:0,gy:0,emoji,name,txt,kind:"obj",ax:-30,k:"case"});
+const OBJS=[
+ OBJ("armatura","roma","🛡️","Armatura del legionario",`Questa è una lorica segmentata, l'armatura dei legionari romani: strisce di ferro sovrapposte e legate con cuoio, che proteggevano il torace lasciando libertà di movimento. Il legionario portava anche elmo, scudo rettangolare e una spada corta, il gladio. Sapeva anche costruire strade e accampamenti!`),
+ OBJ("anfora","roma","🏺","Anfora romana",`Le anfore servivano a trasportare olio, vino e salse di pesce. Hanno due manici e il fondo a punta, così si potevano impilare sulle navi. Dai cocci di anfora gli archeologi capiscono quali merci viaggiavano nell'Impero.`),
+ OBJ("monete","roma","🪙","Denario d'argento",`Il denario era la moneta d'argento romana. Sulle monete comparivano il volto dei governanti e simboli del potere: erano anche un modo per far conoscere l'imperatore in tutto l'Impero.`),
+ OBJ("tavoletta","roma","📜","Tavoletta cerata",`I Romani scrivevano appunti su tavolette ricoperte di cera, con uno stilo di metallo appuntito. Con l'estremità piatta si cancellava per riscrivere. Per i testi importanti si usavano invece i rotoli di papiro.`),
+ OBJ("lupa","roma","🐺","La Lupa Capitolina",`La lupa che allatta due gemelli è il simbolo di Roma e ricorda la leggenda di Romolo e Remo. La lupa di bronzo è molto antica, mentre i due gemelli furono aggiunti molti secoli dopo.`),
+ OBJ("aquila","roma","🦅","L'aquila legionaria",`Ogni legione aveva la sua aquila, un'insegna dorata portata in battaglia da un soldato speciale, l'aquilifero. Perdere l'aquila era un disonore gravissimo.`),
+ OBJ("sarcofago","egitto","⚰️","Sarcofago decorato",`Gli Egizi credevano nella vita dopo la morte. Il corpo del defunto veniva mummificato e deposto in un sarcofago decorato con immagini e formule magiche, per proteggerlo nel viaggio verso l'aldilà.`),
+ OBJ("papiro","egitto","📜","Rotolo di papiro",`Il papiro è una pianta che cresce lungo il Nilo. Con i suoi steli gli Egizi facevano fogli su cui scrivevano con inchiostro e un pennino di canna. Dal nome papiro deriva la parola carta in molte lingue.`),
+ OBJ("scarabeo","egitto","🪲","Scarabeo sacro",`Lo scarabeo era un simbolo sacro: spingendo la sua palla di terra ricordava il sole che attraversa il cielo. Gli Egizi lo usavano come amuleto di rinascita e protezione.`),
+ OBJ("gatto","egitto","🐈‍⬛","Il gatto sacro",`Per gli Egizi i gatti erano animali sacri, legati alla dea Bastet. Proteggevano i granai dai topi e far del male a un gatto era un reato gravissimo.`),
+ OBJ("canopi","egitto","🏺","Vasi canopi",`Nella mummificazione gli organi interni venivano conservati in quattro vasi, detti canopi, posti accanto al sarcofago del defunto.`),
+ OBJ("bilancia","egitto","⚖️","La pesatura del cuore",`Secondo gli Egizi, nell'aldilà il cuore del defunto veniva pesato su una bilancia contro la piuma della dea Maat, simbolo di verità e giustizia. Se il cuore era leggero come la piuma, il defunto poteva entrare nel regno di Osiride.`),
+ OBJ("busto","roma2","🗿","Busto di Augusto",`Augusto, il primo imperatore, si faceva ritrarre sempre giovane e sereno. I suoi ritratti furono copiati in tutto l'Impero per far sentire a tutti la sua presenza.`),
+ OBJ("pugnale","roma2","🗡️","Il pugnale dei congiurati",`Cesare fu ucciso nel 44 a.C. da un gruppo di senatori, tra cui Bruto e Cassio. Secondo gli storici fu colpito con 23 pugnalate, nella sala dove si riuniva il Senato.`),
+ OBJ("calendario","roma2","📅","Il calendario giuliano",`Giulio Cesare riformò il calendario nel 46 a.C.: l'anno di 365 giorni con un giorno in più ogni quattro anni. Il mese di luglio prende il nome da lui.`),
+ OBJ("colosseo","roma2","🏟️","Plastico del Colosseo",`Il Colosseo fu inaugurato nell'80 d.C. e poteva ospitare circa cinquantamila spettatori. Vi si svolgevano combattimenti di gladiatori e altri spettacoli.`),
+ OBJ("alloro","roma2","🌿","Corona di alloro",`La corona di alloro era il premio dei vincitori e dei generali trionfanti. Cesare ottenne il permesso di indossarla sempre.`),
+ OBJ("acquedotto","roma2","🌉","Modello di acquedotto",`I Romani costruirono acquedotti con lunghe file di archi per portare l'acqua dalle sorgenti alle città. L'acqua scorreva grazie a una leggera pendenza, senza pompe.`),
+ OBJ("maschera","egitto2","🎭","Maschera funeraria",`Sul volto delle mummie dei faraoni si metteva una maschera, spesso d'oro, che ritraeva il defunto in forma ideale. La più famosa è quella di Tutankhamon.`),
+ OBJ("corona","egitto2","👑","La doppia corona",`I faraoni portavano la doppia corona, che univa la corona rossa del Basso Egitto e quella bianca dell'Alto Egitto: simbolo di un Egitto unito.`),
+ OBJ("piramide","egitto2","🔺","Piramide in miniatura",`La piramide di Cheope a Giza era alta in origine circa 146 metri e per quasi quattromila anni fu l'edificio più alto del mondo. Napoleone, nel 1798, disse ai suoi soldati: «Dall'alto di queste piramidi quaranta secoli vi contemplano».`),
+ OBJ("barca","egitto2","⛵","La barca solare",`Gli Egizi credevano che il dio Sole Ra attraversasse il cielo su una barca. Accanto alla piramide di Cheope fu sepolta una vera barca, per accompagnare il faraone nel suo viaggio.`),
+ OBJ("rosetta","egitto2","🪨","La Stele di Rosetta",`Scoperta nel 1799, riporta lo stesso testo in tre scritture: geroglifico, demotico e greco. Grazie a lei Champollion riuscì a decifrare i geroglifici nel 1822.`),
+ OBJ("usekh","egitto2","📿","Collana usekh",`L'usekh era un largo collare di perline e metalli preziosi indossato da faraoni e nobili come ornamento e protezione.`),
+ OBJ("mappa","hall","🗺️","Mappa del museo",`Il museo ha una sala per ogni epoca. Per ora sono aperte Roma e l'Egitto: Medioevo e Rinascimento apriranno presto. In ogni sala parla con le persone per fare le lezioni e cerca gli oggetti che si illuminano!`)
+];
+
+const OBJW=(id,room,wall,wi,emoji,name,txt)=>{const p=2+3.2*wi;return{id,room,wall,wi,p,emoji,name,txt,kind:"obj",k:"wall",gx:wall=="R"?p:1.3,gy:wall=="R"?1.3:p,ax:0}};
+OBJS.push(
+ OBJW("colli","roma","R",1,"🗺️","Mappa dei sette colli",`Questa mappa mostra i sette colli di Roma: Palatino, Campidoglio, Quirinale, Viminale, Esquilino, Celio e Aventino. Le prime case sorsero proprio qui, vicino al Tevere.`),
+ OBJW("fasci","roma","L",1,"🪓","I fasci littori",`I fasci erano fasci di verghe legate intorno a un'ascia, portati dai littori che accompagnavano i magistrati: simbolo del potere di comandare e di punire. Un console era scortato da dodici littori.`),
+ OBJW("mappaimpero","roma2","R",1,"🗺️","Mappa dell'Impero",`Alla sua massima estensione, con l'imperatore Traiano nel 117 d.C., l'Impero Romano si estendeva dalla Britannia al Medio Oriente e circondava tutto il Mediterraneo, che i Romani chiamavano Mare Nostrum.`),
+ OBJW("commentari","roma2","L",1,"📖","I commentari di Cesare",`Cesare fu anche scrittore: nei suoi commentari raccontò la guerra in Gallia. L'opera inizia con la celebre frase: «Gallia est omnis divisa in partes tres», cioè la Gallia è tutta divisa in tre parti.`),
+ OBJW("nilo","egitto","R",1,"🌊","Dipinto del Nilo",`Il Nilo straripava ogni anno e lasciava sulle rive un limo fertile: per questo l'Egitto è chiamato il dono del Nilo: lo scrisse lo storico greco Erodoto. Le piene scandivano il calendario dei contadini.`),
+ OBJW("geroglifici","egitto","L",1,"👁️","Muro di geroglifici",`I geroglifici sono centinaia di segni: alcuni indicano suoni, altri intere parole o idee. Si potevano scrivere in righe o in colonne, in una direzione o nell'altra.`),
+ OBJW("tut","egitto2","R",1,"🎭","Ritratto di Tutankhamon",`Tutankhamon salì al trono ancora bambino, a circa nove anni, e morì giovane. La sua tomba, scoperta nel 1922 da Howard Carter, era quasi intatta.`),
+ OBJW("djoser","egitto2","L",1,"🔺","La piramide a gradoni",`La più antica piramide, a gradoni, fu costruita per il faraone Djoser dall'architetto Imhotep, a Saqqara, circa quattromilaseicento anni fa.`)
+);
+const DOORS=[
+ {id:"d1",room:"hall",wall:"R",p:4,name:"Roma",portal:"roma",emoji:"🏛️"},
+ {id:"d2",room:"hall",wall:"R",p:10,name:"Antico Egitto",portal:"egitto",emoji:"🔺"},
+ {id:"d3b",room:"hall",wall:"L",p:4,name:"Medioevo (presto)",locked:true,emoji:"🏰"},
+ {id:"d4b",room:"hall",wall:"L",p:10,name:"Rinascimento (presto)",locked:true,emoji:"🎨"},
+ {id:"d5",room:"ext",wall:"R",p:6,name:"Ingresso del museo",portal:"hall",emoji:"🏛️",needs:"briefed"},
+ {id:"d6",room:"roma",wall:"L",p:10,name:"Torna all'atrio",portal:"hall",emoji:"🚪"},
+ {id:"d7",room:"egitto",wall:"L",p:10,name:"Torna all'atrio",portal:"hall",emoji:"🚪"}
+];
+DOORS.forEach(d=>{d.kind="door";d.gx=d.wall=="R"?d.p:.8;d.gy=d.wall=="R"?.8:d.p;d.ax=-45});
+const THEMES={
+ ext:{a:"#c9cfc0",b:"#bcc3b2",wr:"#d8cdb8",wl:"#cfc3ac",title:"PIAZZALE DEL MUSEO"},
+ hall:{a:"#d6c9ae",b:"#c9bb9d",wr:"#e3d9c6",wl:"#d9ceb8",title:"ATRIO DEL MUSEO"},
+ roma:{a:"#ece6d8",b:"#ddd5c2",wr:"#f1e3c9",wl:"#e8d6b6",title:"ROMA · LE ORIGINI"},
+ egitto:{a:"#ecd195",b:"#e0c07b",wr:"#e8c887",wl:"#d9b66e",title:"EGITTO · SCRITTURA E DEI"},
+ roma_c:{a:"#e2d9c8",b:"#d3c8b2",wr:"#ece0cc",wl:"#e0d2ba",title:"ROMA · CORRIDOIO"},
+ egitto_c:{a:"#e5cb94",b:"#d8b878",wr:"#e2c280",wl:"#d3b068",title:"EGITTO · CORRIDOIO"},
+ roma2:{a:"#e6d8c8",b:"#d6c6ae",wr:"#ecd5c4",wl:"#dec6b2",title:"ROMA · L'IMPERO"},
+ egitto2:{a:"#e2c487",b:"#d4b06c",wr:"#dcb87a",wl:"#cda660",title:"EGITTO · FARAONI E PIRAMIDI"}
+};
+const BANNER={roma_c:"🚪 Corridoio di Roma",egitto_c:"🚪 Corridoio dell'Egitto",roma:"🏛️ Roma · Le origini",roma2:"🏛️ Roma · L'Impero",egitto:"🔺 Egitto · Scrittura e dei",egitto2:"🔺 Egitto · Faraoni e piramidi",hall:"🏛️ Atrio del museo",ext:"🚌 Piazzale del museo"};
+let room="ext";
+const ents=()=>[...DOORS,...NPCS,...OBJS].filter(e=>e.room==room);
+const lesDone=n=>n.lessons.filter((l,i)=>S.les[n.id+i]).length;
+const lesOpen=(n,i)=>i==0||!!S.les[n.id+(i-1)];
+// ================= PROIEZIONE ISOMETRICA =================
+const W=900,H=520,OX=450,OY=150,WH=115;const cam={x:0,y:0};let NX=12,NY=12;const DIMS={ext:[12,12],hall:[14,14],roma:[18,40.4],egitto:[18,40.4]};const OFF=22.4;const REGS={roma:[[18,"roma"],[22.4,"roma_c"],[99,"roma2"]],egitto:[[18,"egitto"],[22.4,"egitto_c"],[99,"egitto2"]]};
+const regKey=(r,gy)=>{const R=REGS[r];return R?R.find(x=>gy<x[0])[1]:r};const bannerOf=o=>BANNER[regKey(o.room,o.gy)];
+const PART={roma:[[0,6.5,18,22.4],[11.5,18,18,22.4]],egitto:[[0,6.5,18,22.4],[11.5,18,18,22.4]]};
+const fam=()=>room;
+const px=(gx,gy)=>OX+(gx-gy)*32,py=(gx,gy)=>OY+(gx+gy)*16;
+const toGround=(x,y)=>{const a=(x-OX)/32,b=(y-OY)/16;return[(a+b)/2,(b-a)/2]};
+const hero={gx:6,gy:10.5,tx:null,ty:null,flip:false,mv:false};
+const keys=new Set();let pending=null,near=null,hover=null,raf=0,last=0,cv,cx;
+const doorPts=d=>{const g=d.wall=="R"?[[d.p-.75,0],[d.p+.75,0]]:[[0,d.p-.75],[0,d.p+.75]];return g.map(([a,b])=>[px(a,b),py(a,b)])};
+const anchor=e=>{if(e.k=="wall"){const gx=e.wall=="L"?0:e.p,gy=e.wall=="R"?0:e.wall=="P"?OFF:e.p;return[px(gx,gy),py(gx,gy)-(e.wall=="P"?32:68)]}if(e.kind=="door"){const[A,B]=doorPts(e);return[(A[0]+B[0])/2,(A[1]+B[1])/2-45]}return[px(e.gx,e.gy),py(e.gx,e.gy)+e.ax]};
+const radius=e=>e.k=="wall"?44:e.kind=="door"?52:e.kind=="obj"?34:38;
+const unlockedDoor=d=>!d.locked&&(!d.needs||S[d.needs]);
+
+// ================= LAYOUT: DECORI E OGGETTI SELEZIONABILI =================
+const KIND={armatura:["stand",1],anfora:["plinth",3],monete:["case",5],tavoletta:["case",6],lupa:["plinth",8],aquila:["stand",10],
+ busto:["plinth",0],pugnale:["case",2],calendario:["case",4],colosseo:["stand",7],alloro:["case",9],acquedotto:["plinth",11],maschera:["case",1],corona:["plinth",3],piramide:["stand",5],barca:["case",6],rosetta:["plinth",8],usekh:["case",10],sarcofago:["plinth",0],papiro:["case",2],scarabeo:["case",4],gatto:["plinth",7],canopi:["case",9],bilancia:["stand",11],mappa:["plinth",0]};
+const POOL={roma2:["🗿","🏟️","⚔️","🌿","📜","🏺","🪙","🛡️","🦅","⚖️","🔱","📅"],egitto2:["👑","🔺","🪲","🏺","🦅","🗿","⚱️","🐍","👁️","📿","🪙","📜"],roma:["🏺","⚱️","🪙","📜","🗿","🛡️","⚔️","🪖","🐺","🦅","🔱","⚖️"],egitto:["⚱️","🏺","🐈‍⬛","🪲","📜","🗿","⚖️","🐍","🦅","👁️","🔺","🪙"],hall:["🗿","🏺","🖼️"],ext:["🌳","🪴"]};
+const SOLIDS={},DECOR={};
+const slotsFor=()=>{const s=[];[4,8,12,16].forEach(a=>[4,8,12,16].forEach(b=>{if(!(Math.abs(a-10)<3&&Math.abs(b-10)<3))s.push([a,b])}));return s};
+OBJS.forEach(o=>{if(o.k=="wall")return;const[k,i]=KIND[o.id];o.k=k;if(o.room=="hall"){o.gx=7;o.gy=1.6;o.k="stand"}else{const s=slotsFor()[i];o.gx=s[0];o.gy=s[1]}});
+["roma","roma2","egitto","egitto2"].forEach(r=>{const sl=slotsFor(),used=OBJS.filter(o=>o.room==r).map(o=>o.gx+","+o.gy);DECOR[r]=[];
+ sl.forEach(([a,b],i)=>{if(used.includes(a+","+b))return;DECOR[r].push({gx:a,gy:b,k:["case","plinth","case","stand"][i%4],emoji:POOL[r][(i*5+3)%POOL[r].length]})});
+ [[2,2],[2,17],[17,2],[17,17]].forEach(([a,b],i)=>DECOR[r].push({gx:a,gy:b,k:"plant",emoji:"🪴"}));
+ [[6,10],[14,10],[10,6],[10,14]].forEach(([a,b],i)=>{});
+ DECOR[r].push({gx:10,gy:10,k:"bench",emoji:""});
+});
+DECOR.hall=[{gx:3,gy:7,k:"bench",emoji:""},{gx:11,gy:7,k:"bench",emoji:""},{gx:2,gy:12,k:"plant",emoji:"🪴"},{gx:12,gy:12,k:"plant",emoji:"🪴"},{gx:2,gy:2.5,k:"plant",emoji:"🪴"},{gx:12,gy:2.5,k:"plant",emoji:"🪴"},{gx:4,gy:11,k:"plinth",emoji:"🗿"},{gx:10,gy:11,k:"plinth",emoji:"🗿"}];
+DECOR.ext=[{gx:2,gy:3,k:"plant",emoji:"🌳"},{gx:10,gy:3,k:"plant",emoji:"🌳"},{gx:2,gy:11,k:"plant",emoji:"🌳"},{gx:10,gy:11,k:"plant",emoji:"🌳"},{gx:3,gy:6,k:"bench",emoji:""},{gx:9,gy:6,k:"bench",emoji:""}];
+DECOR.roma_c=[];DECOR.egitto_c=[];
+// fusione: le seconde stanze diventano la seconda parte della stessa mappa
+["roma","egitto"].forEach(f=>{
+ NPCS.filter(n=>n.room==f+"2").forEach(n=>{n.room=f;n.gy+=OFF;n.hy+=OFF});
+ OBJS.filter(o=>o.room==f+"2").forEach(o=>{o.room=f;
+  if(o.k=="wall"){if(o.wall=="R"){o.wall="P";o.gy=OFF+1.3}else{o.wi+=7;o.p+=OFF;o.gy=o.p}}else o.gy+=OFF});
+ DECOR[f]=DECOR[f].concat(DECOR[f+"2"].map(d=>({...d,gy:d.gy+OFF})));
+});
+["ext","hall","roma","egitto"].forEach(r=>{SOLIDS[r]=[...(DECOR[r]||[]).map(d=>({gx:d.gx,gy:d.gy,r:d.k=="bench"?.9:d.k=="plant"?.5:.62})),...OBJS.filter(o=>o.room==r&&o.k!="wall").map(o=>({gx:o.gx,gy:o.gy,r:.62}))]});
+const blocked=(gx,gy)=>(SOLIDS[room]||[]).some(s=>Math.hypot(s.gx-gx,s.gy-gy)<s.r)||(PART[room]||[]).some(r=>gx>r[0]-.35&&gx<r[1]+.35&&gy>r[2]-.35&&gy<r[3]+.35);
+// oggetti collegati alle lezioni (domanda che si risolve solo con l'informazione dell'oggetto)
+CESARE[0].fr=["vici","alea"];
+CESARE[0].txt.splice(1,0,`Cesare è rimasto famoso anche per due frasi. Attraversando il fiume Rubicone, nel 49 a.C., disse «Alea iacta est», che significa «il dado è tratto»: ormai non si poteva più tornare indietro. Dopo la rapida vittoria di Zela, nel 47 a.C., scrisse al Senato: «Veni, vidi, vici», cioè «venni, vidi, vinsi».`);
+GAIO[4].txt.push(`Da allora gli atti ufficiali dello Stato portavano la formula «Senatus Populusque Romanus», cioè «il Senato e il popolo romano». In sigla: SPQR.`);
+GAIO[8].txt.push(`A Roma c'era chi non si fidava più di Cartagine: il senatore Catone il Censore concludeva ogni suo discorso con la frase «Carthago delenda est», cioè «Cartagine deve essere distrutta».`);GAIO[4].fr=["spqr"];GAIO[8].fr=["carth"];
+CESARE[0].oq={obj:"pugnale",f:[`Da quante pugnalate, secondo gli storici, fu colpito Cesare?`,`23`,[`3`,`12`,`100`],`Secondo gli storici Cesare fu colpito da 23 pugnalate.`]};
+GAIO[4].oq={obj:"fasci",f:[`Da quanti littori era scortato un console?`,`Dodici`,[`Due`,`Sette`,`Cento`],`Un console era scortato da dodici littori.`]};
+GAIO[0].oq={obj:"lupa",f:[`Nella statua della Lupa Capitolina, quali elementi furono aggiunti molti secoli dopo?`,`I due gemelli`,[`La lupa`,`Il basamento`,`Le mura`],`Nella statua la lupa è molto antica, mentre i due gemelli furono aggiunti molti secoli dopo.`]};
+GAIO[1].oq={obj:"anfora",f:[`Perché le anfore romane avevano il fondo a punta?`,`Per impilarle meglio sulle navi`,[`Per metterle sul fuoco`,`Per farle rotolare`,`Per decorarle`],`Il fondo a punta permetteva di impilare le anfore sulle navi.`]};
+GAIO[6].oq={obj:"tavoletta",f:[`Con quale strumento si scriveva sulle tavolette cerate?`,`Lo stilo`,[`La penna d'oca`,`Il pennello`,`Il carboncino`],`Sulle tavolette cerate si scriveva con uno stilo di metallo.`]};
+GAIO[7].oq={obj:"armatura",f:[`Come si chiamava la spada corta dei legionari romani?`,`Gladio`,[`Sciabola`,`Katana`,`Lancia`],`La spada corta del legionario si chiamava gladio.`]};
+GAIO[8].oq={obj:"aquila",f:[`Come si chiamava il soldato che portava l'aquila della legione?`,`Aquilifero`,[`Centurione`,`Gladiatore`,`Tribuno`],`Il soldato che portava l'aquila si chiamava aquilifero.`]};
+GAIO[9].oq={obj:"monete",f:[`Di quale metallo era il denario romano?`,`Argento`,[`Oro`,`Ferro`,`Piombo`],`Il denario era una moneta d'argento.`]};
+
+// sequenze didattiche per sezione: le persone delle stanze successive ripassano le lezioni precedenti
+const SEQ=[["gaio",GAIO],["cesare",CESARE]];
+function prevLessons(n,i){const flat=[];SEQ.forEach(([pid,ls])=>ls.forEach((l,k)=>flat.push({key:pid+k,les:l,who:NPCS.find(x=>x.id==pid).name})));
+ const idx=flat.findIndex(x=>x.key==n.id+i);return idx<0?[]:flat.slice(0,idx)}
+function person(c,x,y,o,t,mv,s,flip){
+ c.save();c.translate(x,y);c.scale((flip?-1:1)*s,s);
+ c.fillStyle="#0003";c.beginPath();c.ellipse(0,0,16,5,0,0,7);c.fill();
+ const sw=mv?Math.sin(t*12)*4:0,long=o.outfit=="toga"||o.outfit=="dress";
+ if(!long){c.fillStyle=o.skin;c.fillRect(-9+sw,-18,7,16);c.fillRect(2-sw,-18,7,16);c.fillStyle="#5a3d2b";c.fillRect(-10+sw,-3,9,3);c.fillRect(1-sw,-3,9,3)}
+ else{c.fillStyle="#5a3d2b";c.fillRect(-9+sw,-3,8,3);c.fillRect(1-sw,-3,8,3)}
+ const arm=()=>{c.fillStyle=o.skin;c.beginPath();c.arc(-16,-33+sw*.3,4.5,0,7);c.arc(16,-33-sw*.3,4.5,0,7);c.fill()};
+ if(o.outfit=="tunic"){c.fillStyle=o.c1;c.beginPath();c.roundRect(-13,-46,26,30,5);c.fill();c.fillStyle=o.c2||"#fff8";c.fillRect(-13,-28,26,3);arm()}
+ else if(o.outfit=="toga"){c.fillStyle=o.c1;c.beginPath();c.moveTo(-14,-46);c.lineTo(14,-46);c.lineTo(18,-4);c.lineTo(-18,-4);c.fill();c.fillStyle=o.c2;c.beginPath();c.moveTo(-14,-46);c.lineTo(-6,-46);c.lineTo(10,-4);c.lineTo(-2,-4);c.fill();arm()}
+ else if(o.outfit=="lorica"){c.fillStyle=o.c2;c.fillRect(-13,-46,26,22);c.strokeStyle="#7a828f";for(let i=0;i<4;i++){c.beginPath();c.moveTo(-13,-42+i*5);c.lineTo(13,-42+i*5);c.stroke()}
+  for(let i=0;i<5;i++){c.fillStyle=i%2?"#8e1c20":o.c1;c.fillRect(-13+i*5.2,-24,5.2,12)}arm()}
+ else if(o.outfit=="kilt"){c.fillStyle=o.skin;c.fillRect(-12,-46,24,22);c.fillStyle=o.c1;c.beginPath();c.moveTo(-13,-26);c.lineTo(13,-26);c.lineTo(15,-12);c.lineTo(-15,-12);c.fill();c.fillStyle=o.c2;c.beginPath();c.ellipse(0,-44,12,5,0,0,Math.PI);c.fill();arm()}
+ else if(o.outfit=="dress"){c.fillStyle=o.c1;c.beginPath();c.moveTo(-12,-46);c.lineTo(12,-46);c.lineTo(15,-3);c.lineTo(-15,-3);c.fill();c.fillStyle=o.c2;c.fillRect(-15,-8,30,5);c.beginPath();c.ellipse(0,-45,11,5,0,0,Math.PI);c.fill();arm()}
+ c.fillStyle=o.skin;c.beginPath();c.arc(0,-56,11,0,7);c.fill();
+ const st=o.style;c.fillStyle=o.hair;
+ if(st!="bald"&&o.head!="helmet"&&o.head!="nemes"){c.beginPath();c.arc(0,-58,11.5,Math.PI,0);c.fill();
+  if(st=="long")c.fillRect(-12,-58,4,22),c.fillRect(8,-58,4,22);
+  if(st=="bob")c.fillRect(-12,-58,5,14),c.fillRect(7,-58,5,14)}
+ if(o.head=="laurel"){c.strokeStyle=o.c2=="#f1c40f"?"#d4a017":"#3a8a3a";c.lineWidth=3;c.beginPath();c.arc(0,-58,11,Math.PI*1.05,Math.PI*1.95);c.stroke()}
+ if(o.head=="helmet"){c.fillStyle=o.c2;c.beginPath();c.arc(0,-58,12.5,Math.PI,0);c.fill();c.fillRect(-12.5,-58,25,3);c.fillStyle=o.c1;c.beginPath();c.moveTo(-9,-69);c.quadraticCurveTo(0,-84,9,-69);c.fill()}
+ if(o.head=="nemes"){c.fillStyle="#2a6fd6";c.beginPath();c.arc(0,-58,13,Math.PI,0);c.fill();c.fillRect(-13,-58,6,22);c.fillRect(7,-58,6,22);c.fillStyle="#d4a017";for(let i=0;i<4;i++){c.fillRect(-13,-56+i*5,6,2);c.fillRect(7,-56+i*5,6,2);}c.fillRect(-13,-64,26,2)}
+ if(o.head=="band"){c.fillStyle="#d4a017";c.fillRect(-11,-64,22,3)}
+ if(o.head=="crown"){c.fillStyle="#f1c40f";c.beginPath();c.moveTo(-9,-66);c.lineTo(-9,-76);c.lineTo(-4,-70);c.lineTo(0,-78);c.lineTo(4,-70);c.lineTo(9,-76);c.lineTo(9,-66);c.fill()}
+ c.fillStyle="#222";c.beginPath();c.arc(-4,-56,1.6,0,7);c.arc(4,-56,1.6,0,7);c.fill();
+ c.strokeStyle="#7a3b2e";c.lineWidth=1.2;c.beginPath();c.arc(0,-52,3,.2,Math.PI-.2);c.stroke();
+ c.restore();
+}
+// ================= STATO =================
+const LVL_XP=60;
+let S={nome:"",skin:0,hair:0,tunic:0,xp:0,les:{},found:{},unlock:{},intro:false,briefed:false,games:{},voice:true};
+try{const x=JSON.parse(localStorage.getItem("chrono2")||"null");if(x&&x.nome)S=Object.assign(S,x)}catch(e){}
+const save=()=>{try{localStorage.setItem("chrono2",JSON.stringify(S))}catch(e){}};
+const level=()=>Math.floor(S.xp/LVL_XP)+1;
+const ACC=["none","band","helmet","crown"];
+const heroLook=()=>({skin:SKINS[S.skin],hair:HAIRS[S.hair][0],style:HAIRS[S.hair][1],outfit:"tunic",c1:TUNICS[S.tunic],c2:"#fff8",head:ACC[Math.min(level()-1,3)]});
+const $=s=>document.querySelector(s),app=$("#app");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function toast(m){const d=document.createElement("div");d.className="toast pop";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+function addXP(n){const b=level();S.xp+=n;save();hud();if(level()>b)toast(`🎉 Livello ${level()}! ${level()<=4?"Nuovo accessorio!":""}`)}
+// ================= VOCE =================
+const FEM=/elsa|isabella|alice|federica|paola|silvia|chiara|giulia|carla|emma|francesca|google italiano|female|donna|lucia|alessandra|ludovica|aurora|bianca/i,MAL=/cosimo|luca|diego|giorgio|marco|male|uomo|lorenzo|roberto|riccardo|matteo|paolo(?!a)/i,GOOD=/natural|neural|online|premium|enhanced|siri|google|multilingual/i;
+const TTS={ok:typeof speechSynthesis!="undefined"&&typeof SpeechSynthesisUtterance!="undefined",
+ prep(t){return t.replace(/a\.\s?C\./g,"avanti Cristo").replace(/d\.\s?C\./g,"dopo Cristo")},
+ pick(fem){let vs=[];const pref=fem?S.vf:S.vm;try{vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().replace("_","-").startsWith("it"))}catch(e){}
+  if(!vs.length)return null;if(pref){const p=vs.find(v=>v.name==pref);if(p)return p}const sc=v=>(GOOD.test(v.name)?2:0)+((fem?FEM:MAL).test(v.name)?4:0)-((fem?MAL:FEM).test(v.name)?6:0)+(v.localService?0:1);
+  return vs.sort((a,b)=>sc(b)-sc(a))[0]},
+ stop(){this.tok=(this.tok||0)+1;try{if(this.ok)speechSynthesis.cancel()}catch(e){}},
+ say(txt,end,fem){if(!this.ok){end&&end();return false}try{this.stop();const tk=this.tok;
+  const parts=this.prep(txt).split(/(?<=[.!?;:])\s+|(?<=,)\s+/).filter(Boolean),v=this.pick(!!fem);
+  const ok=v&&(fem?FEM:MAL).test(v.name),base=ok||(v&&GOOD.test(v.name))?1:(fem?1.18:.82);let k=0;
+  const go=()=>{if(tk!==this.tok)return;if(k>=parts.length){end&&end();return}const p=parts[k++],u=new SpeechSynthesisUtterance(p);u.lang="it-IT";if(v)u.voice=v;
+   const q=/[?]$/.test(p);u.pitch=base*(q?1.08:/[.]$/.test(p)?.97:1.02);u.rate=/,$/.test(p)?.92:.88;
+   u.onend=()=>setTimeout(go,/[.!?]$/.test(p)?260:90);u.onerror=()=>end&&end();speechSynthesis.speak(u)};go();return true}catch(e){end&&end();return false}}};
+try{speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+// ================= OVERLAY =================
+const ov=$("#ov"),box=$("#box");
+let paused=false;
+function openOv(h){box.innerHTML=h;ov.style.display="block";ov.scrollTop=0;paused=true;drawPorts()}
+function closeOv(){TTS.stop();ov.style.display="none";paused=false;pending=null;keys.clear()}
+function portHTML(id){return `<canvas class="port" width="192" height="224" data-p="${id}"></canvas>`}
+function drawPorts(){document.querySelectorAll("canvas.port").forEach(cv=>{const c=cv.getContext("2d");c.clearRect(0,0,192,224);const id=cv.dataset.p,look=id=="hero"?heroLook():NPCS.find(n=>n.id==id).look;person(c,96,214,look,0,false,2.6)})}
+// ================= CREAZIONE PERSONAGGIO =================
+function screenCreate(){
+ app.innerHTML=`<h1 class="center">⏳ Chrono Eroi</h1><p class="center">Crea il tuo eroe e viaggia nella storia!</p>
+ <div class="card"><div class="center"><canvas id="pv" width="160" height="190"></canvas></div>
+ <b>Nome dell'eroe</b><input type="text" id="nome" maxlength="16" placeholder="Es. Aurelia" value="${S.nome}">
+ <p><b>Pelle</b></p><div class="opts" id="o1"></div><p><b>Capelli</b></p><div class="opts" id="o2"></div><p><b>Tunica</b></p><div class="opts" id="o3"></div></div>
+ <button class="btn" id="go">Inizia l'avventura</button>`;
+ const draw=()=>{
+  const c=$("#pv").getContext("2d");c.clearRect(0,0,160,190);person(c,80,178,heroLook(),0,false,2.3);
+  $("#o1").innerHTML=SKINS.map((s,i)=>`<div class="sw ${i==S.skin?"sel":""}" data-k="skin" data-i="${i}" style="background:${s}"></div>`).join("");
+  $("#o2").innerHTML=HAIRS.map((s,i)=>`<div class="sw ${i==S.hair?"sel":""}" data-k="hair" data-i="${i}" style="background:${s[0]}"></div>`).join("");
+  $("#o3").innerHTML=TUNICS.map((s,i)=>`<div class="sw ${i==S.tunic?"sel":""}" data-k="tunic" data-i="${i}" style="background:${s}"></div>`).join("");
+  document.querySelectorAll(".sw").forEach(e=>e.onclick=()=>{S[e.dataset.k]=+e.dataset.i;draw()});
+ };draw();
+ $("#nome").oninput=e=>{S.nome=e.target.value};
+ $("#go").onclick=()=>{S.nome=$("#nome").value.trim();if(!S.nome){$("#nome").style.borderColor="var(--bad)";$("#nome").focus();return}save();S.intro?screenWorld():story()};
+}
+// ================= MONDO =================
+function hud(){const e=$("#hud");if(!e)return;const l=S.xp%LVL_XP;
+ e.innerHTML=`<span class="chip">🧑 ${S.nome} · Liv. ${level()}</span><div style="flex:1;min-width:80px"><div class="bar xpbar"><i style="width:${l/LVL_XP*100}%"></i></div></div><span class="chip">⭐ ${S.xp}</span><button class="chip" id="vc">${S.voice?"🔊":"🔇"}</button><button class="chip" id="mn">⚙️</button>`;
+ $("#vc").onclick=()=>{S.voice=!S.voice;if(!S.voice)TTS.stop();save();hud()};
+ $("#mn").onclick=menu}
+function menu(){
+ const iv=TTS.ok?speechSynthesis.getVoices().filter(v=>/^it/i.test((v.lang||"").replace("_","-"))):[];
+ const sel=(id,cur)=>`<select id="${id}" style="width:100%;padding:10px;border-radius:10px;font-size:1rem"><option value="">Automatica</option>${iv.map(v=>`<option ${v.name==cur?"selected":""}>${v.name}</option>`).join("")}</select>`;
+ openOv(`<h2>Menu</h2>${iv.length?`<div class="card"><b>🎙️ Voci</b><p style="font-size:.85rem;margin:4px 0">Scegli la voce più naturale tra quelle del tuo dispositivo (cerca nomi con "Natural", "Premium" o "Enhanced").</p>Voce maschile${sel("vm",S.vm)}<div style="height:8px"></div>Voce femminile${sel("vf",S.vf)}<button class="btn ghost" id="tv">▶️ Prova le voci</button></div>`:`<div class="card">Nessuna voce italiana trovata su questo dispositivo.</div>`}<button class="btn ghost" id="a">✏️ Cambia personaggio</button><button class="btn ghost" id="b">🗑️ Ricomincia da zero</button><button class="btn" id="c">Chiudi</button>`);
+ if(iv.length){$("#vm").onchange=e=>{S.vm=e.target.value;save()};$("#vf").onchange=e=>{S.vf=e.target.value;save()};$("#tv").onclick=()=>{TTS.say("Salve, sono un legionario di Roma.",()=>TTS.say("E io sono una sacerdotessa d'Egitto.",null,true),false)}}
+ $("#a").onclick=()=>{closeOv();cancelAnimationFrame(raf);screenCreate()};
+ $("#b").onclick=()=>{closeOv();cancelAnimationFrame(raf);S={nome:"",skin:0,hair:0,tunic:0,xp:0,les:{},found:{},unlock:{},intro:false,briefed:false,games:{},voice:true};save();room="ext";screenCreate()};
+ $("#c").onclick=closeOv}
+function screenWorld(){
+ cancelAnimationFrame(raf);
+ app.innerHTML=`<div class="top" id="hud"></div><div id="wrap"><canvas id="world" width="${W}" height="${H}"></canvas></div><button class="btn" id="talk" style="display:none"></button>
+ <div class="hint">Tocca dove vuoi andare (o usa frecce / WASD). Esplora il museo: alcuni oggetti, anche appesi alle pareti, nascondono informazioni utili per le lezioni. Avvicinati: quando un oggetto si illumina, puoi esaminarlo.</div>`;
+ hud();cv=$("#world");cx=cv.getContext("2d");
+ const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W+cam.x,(e.clientY-r.top)/r.height*H+cam.y]};
+ const hit=(x,y)=>{let b=null,bd=1e9;ents().forEach(n=>{const[ax,ay]=anchor(n),d=Math.hypot(ax-x,ay-y);if(d<radius(n)&&d<bd){bd=d;b=n}});return b};
+ cv.addEventListener("pointermove",e=>{hover=null});
+ cv.addEventListener("pointerleave",()=>hover=null);
+ cv.addEventListener("pointerdown",e=>{if(paused)return;const[x,y]=pos(e),n=hit(x,y);hover=null;
+  if(n){pending=n;setTarget(n.gx,n.gy)}else{pending=null;const[g,h]=toGround(x,y);setTarget(Math.max(.7,Math.min(NX-.7,g)),Math.max(.7,Math.min(NY-.7,h)))}});
+ $("#talk").onclick=()=>near&&interact(near);
+ last=performance.now();raf=requestAnimationFrame(loop);
+}
+addEventListener("keydown",e=>{if(/^(input|textarea|select)$/i.test(e.target.tagName)||!$("#wrap"))return;const k=e.key.toLowerCase();
+ if(["arrowup","arrowdown","arrowleft","arrowright","w","a","s","d"].includes(k)){if(!paused){keys.add(k);e.preventDefault()}}
+ if((k=="e"||k==" "||k=="enter")&&!paused&&near){e.preventDefault();interact(near)}});
+addEventListener("keyup",e=>keys.delete(e.key.toLowerCase()));
+function setTarget(tx,ty){hero.tx=tx;hero.ty=ty;hero.path=planPath(hero.gx,hero.gy,tx,ty)}
+function regIdx(gy){const R=REGS[room];return R?R.findIndex(x=>gy<x[0]):0}
+function planPath(sx,sy,tx,ty){
+ const S=.5,Wc=Math.ceil(NX/S),Hc=Math.ceil(NY/S),ok=(i,j)=>i>=1&&j>=1&&i<Wc-1&&j<Hc-1&&!blocked((i+.5)*S,(j+.5)*S);
+ const cell=(x,y)=>[Math.floor(x/S),Math.floor(y/S)];let[si,sj]=cell(sx,sy),[gi,gj]=cell(tx,ty);
+ if(!ok(gi,gj)){let best=null,bd=1e9;for(let r=1;r<8&&!best;r++)for(let a=-r;a<=r;a++)for(let b=-r;b<=r;b++){if(Math.max(Math.abs(a),Math.abs(b))!=r)continue;const i=gi+a,j=gj+b;if(ok(i,j)){const dd=a*a+b*b;if(dd<bd){bd=dd;best=[i,j]}}}if(!best)return[];[gi,gj]=best}
+ const key=(i,j)=>j*Wc+i,g=new Map(),from=new Map(),open=[[si,sj]];g.set(key(si,sj),0);const closed=new Set();
+ const h=(i,j)=>{const dx=Math.abs(i-gi),dy=Math.abs(j-gj);return Math.max(dx,dy)+.414*Math.min(dx,dy)};
+ let found=false,it=0;
+ while(open.length&&it++<8000){let bi=0,bf=1e9;open.forEach((n,k)=>{const f=g.get(key(n[0],n[1]))+h(n[0],n[1]);if(f<bf){bf=f;bi=k}});
+  const[ci,cj]=open.splice(bi,1)[0];if(ci==gi&&cj==gj){found=true;break}closed.add(key(ci,cj));
+  for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){if(!a&&!b)continue;const ni=ci+a,nj=cj+b;if(!ok(ni,nj)||closed.has(key(ni,nj)))continue;
+   if(a&&b&&(!ok(ci+a,cj)||!ok(ci,cj+b)))continue;
+   const ng=g.get(key(ci,cj))+(a&&b?1.414:1);if(!g.has(key(ni,nj))||ng<g.get(key(ni,nj))){g.set(key(ni,nj),ng);from.set(key(ni,nj),[ci,cj]);if(!open.some(n=>n[0]==ni&&n[1]==nj))open.push([ni,nj])}}}
+ if(!found)return[];
+ let pts=[],cur=[gi,gj];while(cur&&!(cur[0]==si&&cur[1]==sj)){pts.push([(cur[0]+.5)*S,(cur[1]+.5)*S]);cur=from.get(key(cur[0],cur[1]))}
+ pts.reverse();
+ const los=(a,b)=>{const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.2);for(let k=1;k<n;k++){if(blocked(a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n))return false}return true};
+ const out=[];let from0=[sx,sy],idx=0;
+ while(idx<pts.length){let far=idx;for(let k=pts.length-1;k>idx;k--){if(los(from0,pts[k])){far=k;break}}out.push(pts[far]);from0=pts[far];idx=far+1}
+ return out}
+let lastReg="";
+function enterRoom(r){const prev=room;room=r;[NX,NY]=DIMS[r];pending=null;hero.tx=null;hero.path=[];keys.clear();hover=null;
+ const dd=DOORS.find(x=>x.room==r&&x.portal==prev);
+ if(dd){hero.gx=dd.wall=="R"?dd.p:2.4;hero.gy=dd.wall=="R"?2.4:dd.p}else{hero.gx=NX/2;hero.gy=NY-1.5}
+ lastReg=regKey(r,hero.gy);snapCam();toast(BANNER[REGS[r]?regKey(r,hero.gy):r]||BANNER[r])}
+function snapCam(){const t=camTarget();cam.x=t[0];cam.y=t[1]}
+function camTarget(){const x=px(hero.gx,hero.gy)-W/2,y=py(hero.gx,hero.gy)-H*.55;
+ const minX=OX-NY*32-30,maxX=OX+NX*32+30-W,minY=OY-WH-40,maxY=OY+(NX+NY)*16+40-H;
+ return[maxX<minX?(minX+maxX)/2:Math.max(minX,Math.min(maxX,x)),maxY<minY?(minY+maxY)/2:Math.max(minY,Math.min(maxY,y))]}
+function interact(n){
+ if(n.kind=="door"){if(n.locked){toast("🔒 Questa sala aprirà presto!");return}if(n.needs&&!S[n.needs]){toast("📣 Prima ascolta la professoressa!");return}enterRoom(n.portal);return}
+ if(n.kind=="obj"){inspect(n);return}
+ talk(n)}
+function inspect(o){
+ const first=!S.found[o.id];if(first){S.found[o.id]=1;save();addXP(4)}
+ const newPh=PH_OBJ[o.id]&&learnPh(PH_OBJ[o.id]);
+ const here=OBJS.filter(x=>x.room==o.room&&regKey(o.room,x.gy)==regKey(o.room,o.gy)),tot=here.length,got=here.filter(x=>S.found[x.id]).length,mg=MG[o.id]&&UQ[o.id];
+ const done=S.games["og_"+o.id];
+ openOv(`<div class="center big pop">${o.emoji}</div><h2 class="center">${o.name}</h2><div class="card lesson" style="font-size:1.05rem;line-height:1.55"><span class="s">${o.txt}</span></div>
+ <div class="center" style="margin:6px">${first?"🔎 Nuovo oggetto scoperto! +4 XP · ":""}${PH_OBJ[o.id]?"💬 Frase imparata! · ":""}Scoperti in questa sala: ${got}/${tot}</div>
+ ${mg?`<button class="btn green" id="mg">${S.unlock[o.id]?"🎮 Gioca al mini gioco"+(done?" (già completato ✓)":""):"🔒 Sblocca il mini gioco"}</button>`:""}
+ ${TTS.ok?`<button class="btn" id="sp">🔊 Ascolta</button>`:""}<button class="btn ghost" id="x">Chiudi</button>`);
+ $("#x").onclick=closeOv;const sp=$("#sp");if(sp)sp.onclick=()=>TTS.say(o.name+". "+o.txt,null,false);
+ if($("#mg"))$("#mg").onclick=()=>{TTS.stop();S.unlock[o.id]?playObj(o):unlockQuiz(o)};
+ if(S.voice)TTS.say(o.name+". "+o.txt,null,false);
+}
+function moveScreen(sx,sy,dist){const dg=(sx/32+sy/16)/2*dist,dh=(sy/16-sx/32)/2*dist,cl=(v,m)=>Math.max(.5,Math.min(m-.5,v));
+ let ng=cl(hero.gx+dg,NX),nh=cl(hero.gy+dh,NY);
+ if(!blocked(ng,nh)){hero.gx=ng;hero.gy=nh;return true}
+ if(!blocked(ng,hero.gy)){hero.gx=ng;return true}
+ if(!blocked(hero.gx,nh)){hero.gy=nh;return true}
+ return false}
+function npcStep(dt){
+ NPCS.forEach(n=>{if(n.room!=room)return;
+  const dh=Math.hypot(n.gx-hero.gx,n.gy-hero.gy);
+  if(dh<2.4){n.mv=false;n.tx=null;n.wait=1.5;n.flip=px(hero.gx,hero.gy)<px(n.gx,n.gy);return}
+  if(n.tx==null){n.mv=false;n.wait-=dt;if(n.wait<=0){
+    for(let k=0;k<12;k++){const a=n.hx+(Math.random()*2-1)*n.wr,b=n.hy+(Math.random()*2-1)*n.wr;
+     let ok=a>1&&b>1&&a<NX-1&&b<NY-1&&Math.hypot(a-hero.gx,b-hero.gy)>1.6;
+     for(let s=0;ok&&s<=8;s++)if(blocked(n.gx+(a-n.gx)*s/8,n.gy+(b-n.gy)*s/8))ok=false;
+     if(ok){n.tx=a;n.ty=b;break}}
+    if(n.tx==null)n.wait=1}return}
+  const ex=n.tx-n.gx,ey=n.ty-n.gy,sx=(ex-ey)*32,sy=(ex+ey)*16,d=Math.hypot(sx,sy);
+  if(d<6){n.tx=null;n.mv=false;n.wait=2+Math.random()*5;return}
+  const st=Math.min(d,55*dt),ng=n.gx+(sx/d/32+sy/d/16)/2*st,nh=n.gy+(sy/d/16-sx/d/32)/2*st;
+  if(blocked(ng,nh)||Math.hypot(ng-hero.gx,nh-hero.gy)<1.1){n.tx=null;n.mv=false;n.wait=1;return}
+  n.gx=ng;n.gy=nh;n.mv=true;if(Math.abs(sx)>2)n.flip=sx<0})}
+function loop(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(!paused){
+  let dx=0,dy=0;
+  if(keys.has("arrowleft")||keys.has("a"))dx--;if(keys.has("arrowright")||keys.has("d"))dx++;
+  if(keys.has("arrowup")||keys.has("w"))dy--;if(keys.has("arrowdown")||keys.has("s"))dy++;
+  hero.mv=false;
+  if(dx||dy){hero.tx=null;hero.path=[];pending=null;const l=Math.hypot(dx,dy);hero.mv=moveScreen(dx/l,dy/l,170*dt);if(dx)hero.flip=dx<0}
+  else if(hero.tx!=null){const wp=hero.path&&hero.path.length?hero.path[0]:null,tx=wp?wp[0]:hero.tx,ty=wp?wp[1]:hero.ty,ex=tx-hero.gx,ey=ty-hero.gy,sx=(ex-ey)*32,sy=(ex+ey)*16,d=Math.hypot(sx,sy);
+   if(d<8){if(wp)hero.path.shift();else hero.tx=null}else{if(moveScreen(sx/d,sy/d,Math.min(d,170*dt))){hero.mv=true;if(Math.abs(sx)>2)hero.flip=sx<0}else{hero.tx=null;hero.path=[]}}}
+  {const rk=regKey(room,hero.gy);if(REGS[room]&&rk!=lastReg){lastReg=rk;toast(BANNER[rk])}}
+  npcStep(dt);near=null;let bd=1.6;ents().forEach(n=>{const d=Math.hypot(n.gx-hero.gx,n.gy-hero.gy);if(d<bd){bd=d;near=n}});
+  const tb=$("#talk");if(tb){tb.style.display=near?"block":"none";if(near)tb.textContent=near.kind=="door"?(near.locked?"🔒 "+near.name:"🚪 "+near.name):near.kind=="obj"?`🔎 Osserva: ${near.name}`:`💬 Parla con ${near.name}`}
+  if(pending&&near==pending&&!hero.mv){const p=pending;pending=null;interact(p)}
+ }
+ const ct=camTarget();cam.x+=(ct[0]-cam.x)*Math.min(1,dt*6);cam.y+=(ct[1]-cam.y)*Math.min(1,dt*6);
+ if(cx)draw(now/1000);raf=requestAnimationFrame(loop);
+}
+// ---- disegno ----
+const poly=(c,pts,fill,stroke)=>{c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=1;c.stroke()}};
+const shade=(hex,k)=>{const n=parseInt(hex.slice(1),16),r=Math.max(0,Math.min(255,(n>>16)*k|0)),g=Math.max(0,Math.min(255,(n>>8&255)*k|0)),b=Math.max(0,Math.min(255,(n&255)*k|0));return`rgb(${r},${g},${b})`};
+function isoBox(c,gx,gy,w,h,col){
+ const P=(a,b,z)=>[px(a,b),py(a,b)-(z||0)];
+ poly(c,[P(gx-w,gy+w),P(gx+w,gy+w),P(gx+w,gy+w,h),P(gx-w,gy+w,h)],shade(col,.82));
+ poly(c,[P(gx+w,gy-w),P(gx+w,gy+w),P(gx+w,gy+w,h),P(gx+w,gy-w,h)],shade(col,.65));
+ poly(c,[P(gx-w,gy-w,h),P(gx+w,gy-w,h),P(gx+w,gy+w,h),P(gx-w,gy+w,h)],col)}
+const P3=(a,b,z)=>[px(a,b),py(a,b)-(z||0)];
+function wallQuad(c,wall,g,hw,z1,z2,fill,stroke){const A=wall=="R"?[g-hw,0]:wall=="P"?[g-hw,OFF]:[0,g-hw],B=wall=="R"?[g+hw,0]:wall=="P"?[g+hw,OFF]:[0,g+hw];poly(c,[P3(A[0],A[1],z1),P3(B[0],B[1],z1),P3(B[0],B[1],z2),P3(A[0],A[1],z2)],fill,stroke)}
+function paintAt(c,wall,g,i,wo,fm,low){
+ const PAINT=["#8aa7c7","#c79a6a","#7fae8a","#b46d6d","#a79ac7","#d9c27a"],EM={roma:["🏛️","🏺","🗿","⚔️","🌿","🦅"],egitto:["👁️","🐍","🦅","🪲","🔺","🌊"],hall:["🖼️","🌄","🏰","🎨","📜","🌳"],ext:["","","","","",""]};
+ const z1=low?12:38,z2=low?52:98,hw=low?.42:.95;
+ wallQuad(c,wall,g,hw,z1,z2,fm=="egitto"?"#7a5a1f":"#6b4a1f");wallQuad(c,wall,g,hw*.86,z1+4,z2-5,fm=="egitto"?"#e9d9a6":PAINT[i%6]);
+ const gx=wall=="L"?0:g,gy=wall=="R"?0:wall=="P"?OFF:g,x=px(gx,gy),y=py(gx,gy);c.fillStyle="#000";c.font=(low?18:24)+"px serif";c.textAlign="center";c.fillText(wo?wo.emoji:EM[fm][i%6],x,y-(low?26:60)+ (low?8:0));c.textAlign="left"}
+function wallDecor(c){
+ const th0=THEMES[regKey(room,0)],fm=fam(),isMap=!!REGS[room];
+ const lens={R:NX,L:NY};
+ ["R","L"].forEach(wall=>{
+  const dp=DOORS.filter(d=>d.room==room&&d.wall==wall).map(d=>d.p);
+  for(let g=2,i=0;g<lens[wall]-1;g+=3.2,i++){
+   if(dp.some(p=>Math.abs(p-g)<2))continue;
+   if(isMap&&wall=="L"&&g>17&&g<24)continue;
+   const wo=OBJS.find(o=>o.room==room&&o.k=="wall"&&o.wall==wall&&o.wi==i),k=wo?0:(i+(wall=="R"?0:2))%3;
+   if(wo&&(near==wo||hover==wo))wallQuad(c,wall,g,1.15,32,104,"rgba(255,226,120,.9)");
+   if(room=="ext"){wallQuad(c,wall,g,.9,28,88,"#6b5b43");wallQuad(c,wall,g,.78,32,84,"#9bc3e0");continue}
+   if(k==0||fm=="egitto"&&k==1){paintAt(c,wall,g,i,wo,fm,false)}
+   else if(k==1){wallQuad(c,wall,g,.55,24,108,["#7b2d8e","#b3282d","#2a6fd6"][i%3]);wallQuad(c,wall,g,.55,24,32,"#d4a017")}
+   else{const x=px(wall=="L"?0:g,wall=="R"?0:g),y=py(wall=="L"?0:g,wall=="R"?0:g);c.fillStyle="#d4a017";c.beginPath();c.arc(x,y-62,17,0,7);c.fill();c.fillStyle="#000";c.font="22px serif";c.textAlign="center";c.fillText(fm=="egitto"?"☀️":"🛡️",x,y-54);c.textAlign="left"}
+  }});
+ [[0,0,NX,0],[0,0,0,NY]].forEach(([a,b,a2,b2])=>{poly(c,[P3(a,b,0),P3(a2,b2,0),P3(a2,b2,12),P3(a,b,12)],shade(th0.wr,.8));poly(c,[P3(a,b,WH-8),P3(a2,b2,WH-8),P3(a2,b2,WH),P3(a,b,WH)],shade(th0.wr,.85))});
+ const st=fm=="roma"?["#7b2d8e",WH-24,WH-16]:fm=="egitto"?["#2a9d8f",WH-24,WH-14]:null;
+ if(st)[[0,0,NX,0],[0,0,0,NY]].forEach(([a,b,a2,b2])=>poly(c,[P3(a,b,st[1]),P3(a2,b2,st[1]),P3(a2,b2,st[2]),P3(a,b,st[2])],st[0]));
+}
+function isoRect(c,x0,x1,y0,y1,h,col){
+ poly(c,[P3(x0,y1,0),P3(x1,y1,0),P3(x1,y1,h),P3(x0,y1,h)],shade(col,.85));
+ poly(c,[P3(x1,y0,0),P3(x1,y1,0),P3(x1,y1,h),P3(x1,y0,h)],shade(col,.66));
+ poly(c,[P3(x0,y0,h),P3(x1,y0,h),P3(x1,y1,h),P3(x0,y1,h)],shade(col,1.08))}
+function drawSlab(c,x0,x1,y0,y1,fm){
+ const th=THEMES[regKey(room,y1+.5)],h=62;isoRect(c,x0,x1,y0,y1,h,fm=="egitto"?"#d8c08a":"#d9d0c0");
+ const PG=[1.2,2.6,4,5.2,13,14.4,15.8,17];
+ PG.forEach((g,i)=>{if(g<x0||g>=x1)return;const wo=OBJS.find(o=>o.room==room&&o.k=="wall"&&o.wall=="P"&&Math.abs(o.p-g)<.05);
+  if(wo&&(near==wo||hover==wo))wallQuad(c,"P",g,.6,8,56,"rgba(255,226,120,.95)");paintAt(c,"P",g,i,wo,fm,true)})}
+function drawRoom(c,t){
+ const map=!!REGS[room],R=map?REGS[room]:[[NY,room]],th0=THEMES[R[0][1]],fm=fam();
+ let y0=0;R.forEach(r=>{const y1=Math.min(r[0],NY),th=THEMES[r[1]];poly(c,[P3(0,y0,0),P3(0,y1,0),P3(0,y1,WH),P3(0,y0,WH)],th.wl);y0=y1});
+ poly(c,[P3(0,0,0),P3(NX,0,0),P3(NX,0,WH),P3(0,0,WH)],th0.wr);
+ wallDecor(c);
+ c.strokeStyle="#0003";c.lineWidth=2;c.beginPath();c.moveTo(px(0,0),py(0,0));c.lineTo(px(0,0),py(0,0)-WH);c.stroke();
+ if(room=="ext"){c.font="bold 20px Georgia,serif";c.textAlign="center";c.fillStyle="#3b2a1a";c.fillText("MUSEO DELLA STORIA",px(2.6,0),py(2.6,0)-WH+22);c.textAlign="left"}
+ DOORS.filter(d=>d.room==room).forEach(d=>{const[A,B]=doorPts(d),lk=!unlockedDoor(d),hh=88;
+  const mid=[(A[0]+B[0])/2,(A[1]+B[1])/2-hh-18];
+  c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(A[0],A[1]-hh);c.quadraticCurveTo(mid[0],mid[1]-8,B[0],B[1]-hh);c.lineTo(B[0],B[1]);c.closePath();c.fillStyle=lk?"#777":"#5a3a1c";c.fill();
+  c.beginPath();c.moveTo(A[0]+6,A[1]);c.lineTo(A[0]+6,A[1]-hh+4);c.quadraticCurveTo(mid[0],mid[1]+2,B[0]-6,B[1]-hh+4);c.lineTo(B[0]-6,B[1]);c.closePath();c.fillStyle=lk?"#999":"#24150a";c.fill();
+  c.textAlign="center";c.fillStyle="#000";c.font="24px serif";c.fillText(lk?"🔒":d.emoji,mid[0],mid[1]+22);
+  c.font="bold 12px system-ui";const w=c.measureText(d.name).width+14;c.fillStyle="#000b";c.beginPath();c.roundRect(mid[0]-w/2,mid[1]-14,w,19,6);c.fill();c.fillStyle="#fff";c.fillText(d.name,mid[0],mid[1]);c.textAlign="left"});
+ const x0=cam.x-60,x1=cam.x+W+60,y0c=cam.y-40,y1c=cam.y+H+40;
+ for(let i=0;i<NX;i++)for(let j=0;j<NY;j++){const cx0=px(i+.5,j+.5),cy0=py(i+.5,j+.5);if(cx0<x0||cx0>x1||cy0<y0c||cy0>y1c)continue;
+  const key=regKey(room,j+.5),th=THEMES[key];let col=(i+j)%2?th.a:th.b;
+  if(room=="hall"&&i>=5&&i<9)col=(i+j)%2?"#8e2b3a":"#842636";if(room=="ext"&&(i>=5&&i<8))col=(i+j)%2?"#d9d3c3":"#cdc6b4";
+  if(key.endsWith("_c")&&i>=6&&i<12)col=key.startsWith("roma")?((i+j)%2?"#8e2b3a":"#842636"):((i+j)%2?"#2a9d8f":"#248a7e");
+  if((key=="roma"||key=="egitto")&&i>=8&&i<10&&j>=8&&j<10)col=key=="roma"?"#7b2d8e":"#2a9d8f";
+  poly(c,[[px(i,j),py(i,j)],[px(i+1,j),py(i+1,j)],[px(i+1,j+1),py(i+1,j+1)],[px(i,j+1),py(i,j+1)]],col)}
+ const thb=THEMES[regKey(room,NY-.5)];
+ poly(c,[P3(0,NY,0),P3(NX,NY,0),P3(NX,NY,-12),P3(0,NY,-12)],shade(thb.b,.6));
+ poly(c,[P3(NX,0,0),P3(NX,NY,0),P3(NX,NY,-12),P3(NX,0,-12)],shade(thb.b,.45));
+}
+// elementi del museo
+function drawItem(c,k,gx,gy,emoji,t,act){
+ const x=px(gx,gy),y=py(gx,gy);c.fillStyle="#000";c.textAlign="center";
+ if(k=="plant"){c.font="40px serif";c.fillText(emoji||"🪴",x,y-4);return}
+ if(k=="bench"){isoBox(c,gx,gy,.9,14,"#7a5a38");return}
+ if(k=="case"){isoBox(c,gx,gy,.5,20,"#6d5d4b");
+   c.fillStyle="#000";c.font="30px serif";c.fillText(emoji,x,y-26);
+   const P=(a,b,z)=>[px(a,b),py(a,b)-z],w=.5;
+   poly(c,[P(gx-w,gy+w,20),P(gx+w,gy+w,20),P(gx+w,gy+w,64),P(gx-w,gy+w,64)],"rgba(190,230,255,.28)","rgba(255,255,255,.6)");
+   poly(c,[P(gx+w,gy-w,20),P(gx+w,gy+w,20),P(gx+w,gy+w,64),P(gx+w,gy-w,64)],"rgba(150,200,235,.3)","rgba(255,255,255,.5)");
+   poly(c,[P(gx-w,gy-w,64),P(gx+w,gy-w,64),P(gx+w,gy+w,64),P(gx-w,gy+w,64)],"rgba(220,240,255,.35)","rgba(255,255,255,.6)");return}
+ if(k=="plinth"){isoBox(c,gx,gy,.45,30,"#b9ae98");c.fillStyle="#000";c.font="44px serif";c.fillText(emoji,x,y-32);return}
+ // stand
+ isoBox(c,gx,gy,.42,10,"#5a4a38");c.fillStyle="#6b5a45";c.fillRect(x-3,y-62,6,52);c.fillStyle="#000";c.font="46px serif";c.fillText(emoji,x,y-42);
+}
+function draw(t){
+ const c=cx;c.textAlign="left";
+ c.fillStyle=room=="ext"?"#8ec9f0":"#2a2540";c.fillRect(0,0,W,H);
+ c.save();c.translate(-Math.round(cam.x),-Math.round(cam.y));
+ drawRoom(c,t);
+ const L=[];
+ if(room=="ext")L.push({d:5,f:()=>{c.fillStyle="#000";c.font="96px serif";c.fillText("🚌",px(1.4,6.2)-48,py(1.4,6.2)+8)}});
+ (PART[room]||[]).forEach(r=>{for(let x=r[0];x<r[1]-1e-6;x+=1){const xe=Math.min(x+1,r[1]);L.push({d:x+r[2],f:()=>drawSlab(c,x,xe,r[2],r[3],fam())})}});
+ (DECOR[room]||[]).forEach(d=>L.push({d:d.gx+d.gy,f:()=>drawItem(c,d.k,d.gx,d.gy,d.emoji,t)}));
+ ents().forEach(n=>{
+  if(n.kind=="door")return;
+  const x=px(n.gx,n.gy),y=py(n.gx,n.gy),act=near==n||hover==n;
+  if(n.k=="wall")return;
+  if(n.kind=="obj"){L.push({d:n.gx+n.gy,f:()=>{
+    if(act){const pulse=.5+.5*Math.sin(t*4);c.fillStyle=`rgba(255,226,120,${.45+.25*pulse})`;c.beginPath();c.ellipse(x,y-2,44,21,0,0,7);c.fill()}
+    drawItem(c,n.k,n.gx,n.gy,n.emoji,t,act);
+    if(act){c.font="bold 12px system-ui";c.textAlign="center";const lb=`🔎 ${n.name}`,w=c.measureText(lb).width+14;c.fillStyle="#000c";c.beginPath();c.roundRect(x-w/2,y-96,w,20,6);c.fill();c.fillStyle="#fff";c.fillText(lb,x,y-82)}
+    c.textAlign="left"}})}
+  else L.push({d:n.gx+n.gy,f:()=>{
+   if(act&&near==n){c.fillStyle="rgba(255,226,120,.3)";c.beginPath();c.ellipse(x,y,26,11,0,0,7);c.fill()}
+   person(c,x,y,n.look,t+n.hx,n.mv,1,n.flip);
+   c.textAlign="center";c.font="bold 12px system-ui";const w=c.measureText(n.name).width+12;c.fillStyle="#000a";c.fillRect(x-w/2,y+6,w,17);c.fillStyle="#fff";c.fillText(n.name,x,y+18);
+   let m=n.chat?"💬":n.game&&!n.lessons.length?"🎮":!n.lessons.length?"⏳":lesDone(n)==n.lessons.length?"✅":"❗";
+   if(n.id=="prof"&&!S.briefed)m="❗";c.fillStyle="#000";c.font="22px serif";c.fillText(m,x,y-86+Math.sin(t*3+n.hx)*3);c.textAlign="left"}})});
+ L.push({d:hero.gx+hero.gy,f:()=>{const x=px(hero.gx,hero.gy),y=py(hero.gx,hero.gy);person(c,x,y,heroLook(),t,hero.mv,1.05,hero.flip);c.textAlign="center";c.font="bold 12px system-ui";c.fillStyle="#2b2438";c.fillText(S.nome,x,y-86);c.textAlign="left"}});
+ L.sort((a,b)=>a.d-b.d).forEach(o=>o.f());
+ OBJS.filter(o=>o.room==room&&o.k=="wall"&&(near==o||hover==o)).forEach(o=>{const[x,y]=anchor(o);c.font="bold 12px system-ui";c.textAlign="center";const lb=`🔎 ${o.name}`,w=c.measureText(lb).width+14;c.fillStyle="#000c";c.beginPath();c.roundRect(x-w/2,y-62,w,20,6);c.fill();c.fillStyle="#fff";c.fillText(lb,x,y-48);c.textAlign="left"});
+ if(hero.tx!=null&&!pending){c.strokeStyle="#7c4dffcc";c.lineWidth=3;c.beginPath();c.ellipse(px(hero.tx,hero.ty),py(hero.tx,hero.ty),14,7,0,0,7);c.stroke()}
+ c.restore();
+ c.font="bold 15px system-ui";c.fillStyle="#000a";c.textAlign="center";const rk=regKey(room,hero.gy),tt=THEMES[rk].title;const tw=c.measureText(tt).width+20;c.beginPath();c.roundRect(450-tw/2,8,tw,24,8);c.fill();c.fillStyle="#fff";c.fillText(tt,450,25);
+ const here=OBJS.filter(o=>o.room==room&&regKey(room,o.gy)==rk);if(here.length){const s=`🔎 Oggetti scoperti: ${here.filter(o=>S.found[o.id]).length}/${here.length}`;c.font="13px system-ui";const w=c.measureText(s).width+18;c.fillStyle="#000a";c.beginPath();c.roundRect(450-w/2,36,w,22,8);c.fill();c.fillStyle="#fff";c.fillText(s,450,51)}
+ c.textAlign="left";
+}
+// ================= STORIA D'APERTURA =================
+function dialog(lines,onEnd){
+ let i=0;const show=()=>{
+  if(i>=lines.length){TTS.stop();onEnd&&onEnd();return}
+  const l=lines[i++],who=l.who?NPCS.find(n=>n.id==l.who):null;
+  openOv(`<div class="npcrow">${who?portHTML(who.id):`<div class="port" style="display:flex;align-items:center;justify-content:center;font-size:3rem">${l.em||"🚌"}</div>`}<div class="bubble"><b>${who?who.name:"Narratore"}</b><br>${l.txt.replace(/\{n\}/g,S.nome)}</div></div><button class="btn" id="nx">${i<lines.length?"Avanti ▶":"Ok"}</button>`);
+  $("#nx").onclick=show;if(S.voice)TTS.say(l.txt.replace(/\{n\}/g,S.nome),null,who?!!who.f:false)};
+ show()}
+function story(){
+ room="ext";[NX,NY]=DIMS.ext;hero.gx=6;hero.gy=10.5;snapCam();
+ dialog([
+  {em:"🚌",txt:"Oggi è il grande giorno: la gita scolastica al Museo della Storia! Il pullman si ferma davanti all'ingresso e tutta la classe scende nel piazzale."},
+  {who:"prof",txt:"Eccoci arrivati, ragazzi! Scendete con ordine e restate vicini."},
+  {who:"luca",txt:"Ehi {n}, hai visto che edificio enorme? Dicono che dentro ci siano intere epoche!"},
+  {who:"sofia",txt:"Io non vedo l'ora! Andiamo a parlare con la prof, di sicuro ha qualcosa da dirci."}
+ ],()=>{S.intro=true;save();closeOv();screenWorld()});
+}
+function profTalk(n){
+ if(!S.briefed)dialog([
+  {who:"prof",txt:"Bene {n}, ascoltami! Oggi non sarà una visita noiosa: ogni sala del museo è un mondo da esplorare."},
+  {who:"prof",txt:"Nelle sale troverete persone che vi insegneranno la storia con lezioni ed esercizi."},
+  {who:"prof",txt:"Attenzione: tra tutte le teche e i quadri, alcuni oggetti nascondono informazioni importanti. Avvicinatevi o passateci sopra con il mouse: se si illuminano, potete esaminarli. Se non li trovate, potreste non saper rispondere ad alcune domande delle lezioni. Se li trovate, guadagnate punti extra!"},
+  {who:"prof",txt:"Quando avrete finito io vi aspetto qui. Ora entrate pure: l'ingresso è aperto. Buon divertimento!"}
+ ],()=>{S.briefed=true;save();closeOv();toast("🚪 Ora puoi entrare nel museo!")});
+ else dialog([{who:"prof",txt:"Che aspetti, {n}? Entra e divertiti! Ricorda di cercare gli oggetti che brillano."}],closeOv);
+}
+// ================= DIALOGO CON LE PERSONE =================
+function talk(n){
+ keys.clear();hero.tx=null;
+ if(n.chat){if(n.chat=="prof")return profTalk(n);return dialog([{who:n.id,txt:n.chat[Math.random()*n.chat.length|0]}],closeOv)}
+ const L=n.lessons,has=L.length>0,d=lesDone(n);
+ const hi=has?(d==L.length?`Complimenti ${S.nome}, hai superato tutte le mie lezioni!`:d?`Bentornato ${S.nome}! Riprendiamo da dove eravamo.`:`Salve, ${S.nome}! Sono ${n.name}. Ti insegnerò: ${n.sub}.`):n.game?`Salve, ${S.nome}! Sono ${n.name}. Vuoi giocare con me?`:`Salve, ${S.nome}! Sono ${n.name}. Sto ancora preparando le mie lezioni su "${n.sub}": torna presto!`;
+ const gl={glyph:"✍️ Gioco: geroglifici",obelisk:"🗿 Gioco: monta l'obelisco",cloze:"📜 Gioco: parola mancante"};
+ openOv(`<div class="npcrow">${portHTML(n.id)}<div class="bubble"><b>${n.name}</b><br>${hi}</div></div>
+ ${has?`<div class="card"><b>${n.sub}</b><div class="bar" style="margin:6px 0"><i style="width:${d/L.length*100}%"></i></div><small>Lezioni superate: ${d}/${L.length}</small></div><button class="btn green" id="ls">📚 Scegli una lezione</button>`:""}
+ ${n.game?`<button class="btn ${has?"ghost":"green"}" id="gm">${gl[n.game]}</button>`:""}<button class="btn ghost" id="x">Chiudi</button>`);
+ $("#x").onclick=closeOv;if($("#ls"))$("#ls").onclick=()=>lessonList(n);
+ if($("#gm"))$("#gm").onclick=()=>({glyph:gGlyph,obelisk:gObelisk,cloze:gCloze})[n.game](n);
+ if(S.voice&&!n.silent)TTS.say(hi,null,n.f);
+}
+const DL=["","🟢 Facile","🟡 Medio","🔴 Difficile"];
+function lessonList(n){
+ TTS.stop();
+ openOv(`<div class="top"><button class="chip" id="b">←</button><b>${n.sub}</b><span></span></div>
+ ${n.lessons.map((l,i)=>{const st=S.les[n.id+i],ok=lesOpen(n,i);return `<button class="opt" data-i="${i}" ${ok?"":"disabled"} style="${ok?"":"opacity:.5"}"><b>${ok?(st?"✅":"▶️"):"🔒"} Lezione ${i+1}: ${l.t}</b><br><small>${DL[l.d]} · 15 esercizi ${st?"· "+"⭐".repeat(st):""}</small></button>`}).join("")}`);
+ $("#b").onclick=()=>talk(n);
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>lessonIntro(n,+b.dataset.i));
+}
+function lessonIntro(n,i){
+ const l=n.lessons[i];
+ const ob=l.oq?OBJS.find(o=>o.id==l.oq.obj):null;
+ (l.fr||[]).forEach(learnPh);
+ const frc=(l.fr&&l.fr.length)?`<div class="card" style="background:#e8f5ff">💬 <b>Frasi da ricordare</b> (ti serviranno nei mini giochi degli oggetti):<br>${l.fr.map(k=>"«"+PHRASES[k][1].replace("___",PHRASES[k][2])+"»").join("<br>")}</div>`:"";
+ const pl=prevLessons(n,i),und=pl.filter(x=>!S.les[x.key]);
+ const rvn=pl.length&&und.length?`<div class="card" style="background:#fde8e8">⚠️ <b>Attenzione:</b> in questa lezione ${n.name} ti farà anche domande sulle lezioni precedenti di ${[...new Set(und.map(x=>x.who))].join(" e ")}. Quelle che non hai ancora fatto (${und.length}) non potrai saperle: potrai rispondere «Non lo so»; se tiri a indovinare e ci azzecchi, ti farò altre domande su quella lezione.</div>`:pl.length?`<div class="card" style="background:#efe9ff">🧠 Ci saranno anche domande di ripasso sulle lezioni precedenti.</div>`:"";
+ readLesson(n,l.t,l.txt,()=>startLesson(n,i),()=>lessonList(n),"✏️ Inizia i 15 esercizi",frc+rvn+(ob?`<div class="card" style="background:#fff8e1">🔎 <b>Oggetto collegato:</b> ${ob.name} (${bannerOf(ob)}). ${S.found[ob.id]?"✅ L'hai già esaminato: nella domanda dedicata avrai punti extra.":"Non l'hai ancora trovato: cercalo nella sala! Senza, potresti non saper rispondere a una domanda e non avrai i punti extra."}</div>`:""));
+}
+function readLesson(n,title,txt,onGo,onBack,goLabel,extra){
+ const sents=[];const html=txt.map(p=>`<p>${p.split(/(?<=[.!?])\s+/).map(s=>{sents.push(s);return `<span class="s">${s}</span>`}).join(" ")}</p>`).join("");
+ openOv(`<div class="npcrow">${portHTML(n.id)}<div class="bubble"><b>${title}</b><br><small>${TTS.ok?"Premi Ascolta e ti leggo la lezione.":"La lettura vocale non è disponibile su questo dispositivo."}</small></div></div>
+ <div class="card lesson" style="font-size:1.05rem;line-height:1.55">${html}<p style="font-size:.8rem;color:var(--mut)">a.C. = avanti Cristo (prima della nascita di Cristo) · d.C. = dopo Cristo</p></div>${extra||""}
+ ${TTS.ok?`<button class="btn" id="pl">🔊 Ascolta la lezione</button>`:""}<button class="btn green" id="q">${goLabel}</button><button class="btn ghost" id="b">Indietro</button>`);
+ const spans=[...document.querySelectorAll(".lesson .s")];let playing=false,i=0;
+ const stop=()=>{playing=false;TTS.stop();spans.forEach(s=>s.classList.remove("cur"));const b=$("#pl");if(b)b.textContent="🔊 Ascolta la lezione"};
+ const next=()=>{if(!playing)return;if(i>=sents.length){stop();return}spans.forEach(s=>s.classList.remove("cur"));spans[i].classList.add("cur");TTS.say(sents[i],()=>{if(playing){i++;next()}},n.f)};
+ const pl=$("#pl");if(pl)pl.onclick=()=>{if(playing){stop();return}playing=true;i=0;pl.textContent="⏹ Ferma";next()};
+ $("#q").onclick=()=>{stop();onGo()};$("#b").onclick=()=>{stop();onBack()};
+}
+// ================= LEZIONE: 15 ESERCIZI MISTI =================
+const PATTERN=["mc","mc","vf","mc","match","mc","cloze","vf","mc","mc","match","cloze","vf","mc","mc"];
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+function blankIt(f){const m=new RegExp("(?<![\\wàèéìòù])"+esc(f[1].toLowerCase())+"(?![\\wàèéìòù])").exec(f[3].toLowerCase());
+ if(!m)return null;return f[3].slice(0,m.index)+"___"+f[3].slice(m.index+f[1].length)}
+function makeItems(les,n,li){
+ const F=shuffle(les.f);let mi=0,vi=0,ci=0,ma=0;
+ const clz=F.filter(f=>blankIt(f));
+ const items=PATTERN.map(t=>{
+  if(t=="mc")return{t:"mc",f:F[(mi++)%F.length]};
+  if(t=="vf"){const f=F[(F.length-1-vi++)%F.length],tr=Math.random()<.5;return{t:"vf",f,tr,shown:tr?f[1]:shuffle(f[2])[0]}}
+  if(t=="match"){const s=ma++*4;return{t:"match",fs:[0,1,2,3].map(k=>F[(s+k)%F.length])}}
+  if(t=="cloze"){const f=clz.length?clz[(ci++)%clz.length]:null;return f?{t:"cloze",f,s:blankIt(f)}:{t:"mc",f:F[(mi++)%F.length]}}
+ });
+ if(les.oq)items[5]={t:"mc",f:les.oq.f,obj:les.oq.obj,oq:true};
+ const pool=n?prevLessons(n,li):[];
+ if(pool.length)[3,9,14].forEach(pos=>{const L=pool[Math.random()*pool.length|0],f=L.les.f[Math.random()*L.les.f.length|0];items[pos]={t:"mc",f,rev:{key:L.key,title:L.les.t,who:L.who,done:!!S.les[L.key]}}});
+ return items;
+}
+let run=null;
+function startLesson(n,i){const les=n.lessons[i];run={n,i,les,hearts:5,queue:makeItems(les,n,i),total:15,done:0,right:0,rep:0};nextItem()}
+function hdr(){return `<div class="top"><button class="chip" id="x">✕</button><div style="flex:1"><div class="bar"><i style="width:${run.done/run.total*100}%"></i></div></div><span class="chip" id="hh">${"❤️".repeat(Math.max(0,run.hearts))||"💔"}</span></div>`}
+function bubbleHTML(it,body){const kind=it.t=="mc"?"Domanda":it.t=="vf"?"Vero o falso":it.t=="cloze"?"Completa la frase":"Abbina";
+ return `<div class="npcrow">${portHTML(run.n.id)}<div class="bubble"><span class="tag">${DL[run.les.d]}</span><span class="tag">${it.t=="match"||it.t=="cloze"?"🎮 ":""}${kind}</span>${it.oq?`<span class="tag" style="background:#fff3c4;color:#8a6200">🔎 Dall'oggetto</span>`:""}${it.rev?(it.rev.done?`<span class="tag rep">🧠 Ripasso</span>`:`<span class="tag" style="background:#fde8e8;color:#a3262a">🔒 Lezione precedente</span>`):""}${it.rep?`<span class="tag rep">🔁 Ripetizione</span>`:""}<br>${body}</div></div>`}
+function finishItem(ok,msg,gain,it){
+ const st=run;
+ if(ok){st.done++;st.right++;if(gain)addXP(gain)}else{st.hearts--;st.queue.splice(Math.min(3,st.queue.length),0,{...it,rep:true})}
+ $("#hh").textContent="❤️".repeat(Math.max(0,st.hearts))||"💔";
+ $("#fb").innerHTML=`<div class="fb ${ok?"ok":"bad"} pop">${msg}</div>`;
+ if(S.voice)TTS.say(ok?"Giusto!":"Non proprio. "+(it.f?it.f[3]:""),null,st.n.f);
+ const nx=$("#nx");nx.style.display="block";nx.onclick=()=>{TTS.stop();nextItem()};nx.scrollIntoView&&nx.scrollIntoView({block:"nearest"});
+}
+function nextItem(){
+ const {n,les}=run;
+ if(run.hearts<=0){openOv(`<div class="npcrow">${portHTML(n.id)}<div class="bubble"><b>${n.name}</b><br>Hai finito le vite, ${S.nome}. Rileggi la lezione e riprova: ce la farai!</div></div><div class="center big">💔</div><button class="btn" id="a">📖 Rileggi la lezione</button><button class="btn ghost" id="b">Esci</button>`);$("#a").onclick=()=>lessonIntro(n,run.i);$("#b").onclick=()=>lessonList(n);return}
+ if(!run.queue.length)return winLesson();
+ const it=run.queue.shift(),f=it.f;
+ if(it.t=="mc"||it.t=="cloze"){
+  const opts=shuffle([f[1],...f[2]]),q=it.t=="mc"?`<b>${f[0]}</b>`:`<b>${it.s.replace("___","<u>&nbsp;&nbsp;&nbsp;?&nbsp;&nbsp;&nbsp;</u>")}</b>`;
+  const ob=it.oq?OBJS.find(o=>o.id==it.obj):null,on=ob?`<div class="fb" style="background:#fff8e1;color:#7a5a00;margin:6px 0">${S.found[ob.id]?`🔎 Hai esaminato «${ob.name}» nella sala: ricorda cosa diceva! Rispondendo bene ottieni punti extra.`:`🔎 Questa informazione era nell'oggetto «${ob.name}» (${bannerOf(ob)}), che non hai ancora trovato: potresti non saperlo!`}</div>`:"";
+  const rv=it.rev?(it.rev.done?`<div class="fb" style="background:#efe9ff;color:#5a35c9;margin:6px 0">🧠 Ripasso della lezione «${it.rev.title}» (${it.rev.who}).</div>`:`<div class="fb" style="background:#fde8e8;color:#a3262a;margin:6px 0">🔒 Questa domanda riguarda la lezione «${it.rev.title}» di ${it.rev.who}, che non hai ancora fatto: non puoi saperlo! Puoi dire «Non lo so» senza perdere vite, oppure tirare a indovinare.</div>`):"";
+  openOv(hdr()+bubbleHTML(it,q+(TTS.ok&&it.t=="mc"?` <button class="chip" id="sp">🔊</button>`:""))+on+rv+`<div>${opts.map((o,k)=>`<button class="opt" data-o="${k}">${o}</button>`).join("")}${it.rev&&!it.rev.done?`<button class="opt" data-idk="1" style="background:#f3f0fa;text-align:center">🤷 Non lo so</button>`:""}</div><div id="fb"></div><button class="btn" id="nx" style="display:none">Continua</button>`);
+  $("#x").onclick=()=>lessonList(n);const sp=$("#sp");if(sp)sp.onclick=()=>TTS.say(f[0]+". "+opts.join(". "),null,n.f);
+  if(S.voice&&it.t=="mc")TTS.say(f[0],null,n.f);
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{TTS.stop();
+   if(b.dataset.idk){document.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(opts[+o.dataset.o]==f[1])o.classList.add("ok")});run.done++;$("#fb").innerHTML=`<div class="fb bad pop">🤷 Non puoi saperlo: era nella lezione «${it.rev.title}» di ${it.rev.who}. La risposta era «${f[1]}». Vai a farla per rispondere la prossima volta!</div>`;const nx=$("#nx");nx.style.display="block";nx.onclick=()=>{TTS.stop();nextItem()};return}
+   const ok=opts[+b.dataset.o]==f[1],gn=it.rep?3:(it.oq&&S.found[it.obj]?10:it.rev?(it.rev.done?4:5):5);
+   document.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(opts[+o.dataset.o]==f[1])o.classList.add("ok")});if(!ok)b.classList.add("bad","shake");
+   if(ok&&it.rev&&!it.rev.done&&!it.rep){const L=prevLessons(n,run.i).find(x=>x.key==it.rev.key);if(L){const others=shuffle(L.les.f.filter(x=>x!==f)).slice(0,2);others.forEach(x=>run.queue.push({t:"mc",f:x,rev:{key:it.rev.key,title:it.rev.title,who:it.rev.who,done:false},extraRev:true}));run.total+=others.length}}
+   finishItem(ok,ok?`✅ Giusto! +${gn} XP${it.oq&&S.found[it.obj]&&!it.rep?" (con bonus oggetto!)":""}${it.rev&&!it.rev.done&&!it.rep?` Hai indovinato! Ti faccio altre domande su «${it.rev.title}».`:""}. ${f[3]}`:`❌ Non proprio. ${f[3]} Te la rifarò tra poco!`,gn,it)});
+ }else if(it.t=="vf"){
+  openOv(hdr()+bubbleHTML(it,`<b>«${f[0]}»<br>Risposta: ${it.shown}</b>`)+`<button class="opt" data-v="1">✅ Vero</button><button class="opt" data-v="0">❌ Falso</button><div id="fb"></div><button class="btn" id="nx" style="display:none">Continua</button>`);
+  $("#x").onclick=()=>lessonList(n);
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=(b.dataset.v=="1")==it.tr;
+   document.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if((o.dataset.v=="1")==it.tr)o.classList.add("ok")});if(!ok)b.classList.add("bad","shake");
+   finishItem(ok,ok?`✅ Giusto! +${it.rep?3:5} XP. ${f[3]}`:`❌ Non proprio. ${f[3]} Te la rifarò tra poco!`,it.rep?3:5,it)});
+ }else{
+  let sel=null,miss=0,got=0;const R=shuffle(it.fs.map((_,k)=>k));
+  openOv(hdr()+bubbleHTML(it,`<b>Collega ogni domanda alla risposta giusta</b>`)+`<div id="ml">${it.fs.map((x,k)=>`<button class="opt" data-l="${k}" style="padding:10px;font-size:.92rem">${x[0]}</button>`).join("")}</div><div style="text-align:center;margin:4px">⬇️</div><div id="mr">${R.map(k=>`<button class="opt" data-r="${k}" style="padding:10px;font-size:.92rem">${it.fs[k][1]}</button>`).join("")}</div><div id="fb"></div><button class="btn" id="nx" style="display:none">Continua</button>`);
+  $("#x").onclick=()=>lessonList(n);
+  document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{if(b.disabled)return;document.querySelectorAll("[data-l]").forEach(o=>o.style.outline="");sel=b.dataset.l;b.style.outline="3px solid var(--pri)"});
+  document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{if(b.disabled||sel==null)return;
+   if(b.dataset.r==sel){b.classList.add("ok");b.disabled=true;const l=document.querySelector(`[data-l="${sel}"]`);l.classList.add("ok");l.disabled=true;l.style.outline="";sel=null;got++;
+    if(got==4){const good=miss<=1;finishItem(good,good?`✅ Tutte collegate! +${it.rep?3:5} XP`:`❌ Troppi errori. Riproviamo tra poco!`,it.rep?3:5,{...it,f:null})}}
+   else{miss++;run.hearts--;b.classList.add("bad","shake");setTimeout(()=>b.classList.remove("bad","shake"),400);$("#hh").textContent="❤️".repeat(Math.max(0,run.hearts))||"💔";
+    if(run.hearts<=0){run.hearts++;finishItem(false,"❌ Hai finito le vite!",0,{...it,f:null});run.hearts=0;$("#hh").textContent="💔"}}});
+ }
+}
+function winLesson(){
+ const {n,i,les}=run,first=!S.les[n.id+i],stars=run.hearts>=5?3:run.hearts>=3?2:1;
+ const bonus=first?20:5;addXP(bonus);S.les[n.id+i]=Math.max(S.les[n.id+i]||0,stars);save();
+ const nextOpen=i+1<n.lessons.length;
+ openOv(`<div class="npcrow">${portHTML(n.id)}<div class="bubble"><b>${n.name}</b><br>Bravissimo, ${S.nome}! Hai superato la lezione "${les.t}".</div></div>
+ <div class="center big pop">${"⭐".repeat(stars)}</div><div class="card center">Vite rimaste: ${"❤️".repeat(run.hearts)}<br>Bonus lezione: <b>+${bonus} XP</b></div>
+ ${nextOpen?`<button class="btn green" id="a">➡️ Lezione successiva</button>`:`<div class="card center">🏆 Hai finito tutte le lezioni di ${n.name}!</div>`}<button class="btn ghost" id="b">Elenco lezioni</button><button class="btn ghost" id="c">Torna al museo</button>`);
+ if(S.voice)TTS.say("Bravissimo "+S.nome+"! Lezione superata.",null,n.f);
+ if($("#a"))$("#a").onclick=()=>lessonIntro(n,i+1);$("#b").onclick=()=>lessonList(n);$("#c").onclick=closeOv;
+}
+// ================= MINI GIOCHI DEGLI OGGETTI =================
+// sblocco: domanda sull'informazione letta
+const UQ={
+ armatura:[`Come si chiamava l'armatura dei legionari fatta di strisce di ferro?`,`Lorica segmentata`,[`Cotta di maglia`,`Corazza di bronzo`,`Toga`]],
+ anfora:[`Quali merci trasportavano le anfore?`,`Olio, vino e salse di pesce`,[`Oro e gemme`,`Armi`,`Papiri`]],
+ monete:[`Che cosa compariva sulle monete romane?`,`Il volto dei governanti e simboli del potere`,[`Solo numeri`,`Mappe d'Italia`,`Animali domestici`]],
+ tavoletta:[`Come si cancellava ciò che era scritto sulle tavolette cerate?`,`Con l'estremità piatta dello stilo`,[`Con l'acqua`,`Con un panno bagnato`,`Con il fuoco`]],
+ lupa:[`Che cosa ricorda la Lupa Capitolina?`,`La leggenda di Romolo e Remo`,[`La battaglia di Zama`,`La fondazione di Cartagine`,`La caduta di Troia`]],
+ aquila:[`Che cosa era un disonore gravissimo per una legione?`,`Perdere l'aquila`,[`Vincere una battaglia`,`Costruire una strada`,`Cambiare comandante`]],
+ colli:[`Quanti colli mostra la mappa?`,`Sette`,[`Cinque`,`Dieci`,`Dodici`]],
+ fasci:[`Che cosa simboleggiavano i fasci littori?`,`Il potere di comandare e di punire`,[`La pace`,`La ricchezza`,`L'amicizia`]],
+ busto:[`Come si faceva ritrarre Augusto?`,`Sempre giovane e sereno`,[`Vecchio e stanco`,`In armatura da gladiatore`,`Con la barba lunga`]],
+ pugnale:[`Da quante pugnalate fu colpito Cesare, secondo gli storici?`,`23`,[`3`,`12`,`100`]],
+ calendario:[`Quanti giorni aveva l'anno del calendario giuliano?`,`365`,[`300`,`360`,`400`]],
+ colosseo:[`Circa quanti spettatori poteva ospitare il Colosseo?`,`Cinquantamila`,[`Mille`,`Cinquecento`,`Un milione`]],
+ alloro:[`A chi spettava la corona di alloro?`,`Ai vincitori e ai generali trionfanti`,[`Ai poeti ciechi`,`Ai commercianti`,`Ai senatori anziani`]],
+ acquedotto:[`Come scorreva l'acqua negli acquedotti?`,`Grazie a una leggera pendenza`,[`Con pompe elettriche`,`Portata dagli schiavi`,`Con mulini a vento`]],
+ mappaimpero:[`Come chiamavano il Mediterraneo i Romani?`,`Mare Nostrum`,[`Mare Rosso`,`Oceano Atlantico`,`Mare Magnum`]],
+ commentari:[`Quale guerra raccontano i commentari di Cesare?`,`Quella in Gallia`,[`Quella contro Cartagine`,`Quella contro Troia`,`Quella in Egitto`]],
+ sarcofago:[`Che cosa si faceva al corpo del defunto?`,`Veniva mummificato`,[`Veniva bruciato`,`Veniva gettato nel Nilo`,`Veniva lasciato nel deserto`]],
+ papiro:[`Con quale pianta si faceva il papiro?`,`Una pianta che cresce lungo il Nilo`,[`Il cotone`,`L'olivo`,`La palma da datteri`]],
+ scarabeo:[`Che cosa ricordava lo scarabeo che spinge la sua palla?`,`Il sole che attraversa il cielo`,[`La luna piena`,`Il vento del deserto`,`Una piramide`]],
+ gatto:[`A quale dea erano legati i gatti?`,`Bastet`,[`Maat`,`Iside`,`Hathor`]],
+ canopi:[`Quanti vasi canopi si usavano?`,`Quattro`,[`Due`,`Sette`,`Dodici`]],
+ bilancia:[`Contro che cosa veniva pesato il cuore del defunto?`,`La piuma della dea Maat`,[`Una moneta d'oro`,`Un sasso`,`Una spada`]],
+ nilo:[`Perché il Nilo era così importante?`,`Le piene lasciavano un limo fertile`,[`Produceva oro`,`Teneva lontani i nemici`,`Dava il sale`]],
+ geroglifici:[`Che cosa indicano i geroglifici?`,`Suoni, parole o idee`,[`Solo numeri`,`Solo animali`,`Solo nomi di dei`]],
+ maschera:[`Di che materiale era spesso la maschera funeraria dei faraoni?`,`Oro`,[`Carta`,`Argilla`,`Ferro`]],
+ corona:[`Quali due corone univa la doppia corona?`,`Quella rossa del Basso Egitto e quella bianca dell'Alto Egitto`,[`Quella blu e quella verde`,`Quella d'oro e quella d'argento`,`Quella di Roma e quella di Atene`]],
+ piramide:[`Quanto era alta in origine la piramide di Cheope?`,`Circa 146 metri`,[`Circa 20 metri`,`Circa 500 metri`,`Circa 1000 metri`]],
+ barca:[`Su che cosa il dio Ra attraversava il cielo?`,`Su una barca`,[`Su un carro`,`Su un cammello`,`Su un'aquila`]],
+ rosetta:[`In quante scritture è scritto il testo della Stele di Rosetta?`,`Tre`,[`Una`,`Due`,`Cinque`]],
+ usekh:[`Da chi era indossato l'usekh?`,`Da faraoni e nobili`,[`Solo dagli schiavi`,`Solo dai soldati`,`Dai bambini piccoli`]],
+ tut:[`Quando fu scoperta la tomba di Tutankhamon?`,`Nel 1922`,[`Nel 1099`,`Nel 1799`,`Nel 1989`]],
+ djoser:[`Da quale architetto fu progettata la piramide a gradoni di Djoser?`,`Imhotep`,[`Cleopatra`,`Cesare`,`Annibale`]]
+};
+// quale mini gioco per ogni oggetto
+const MG={armatura:["dress","legionario"],anfora:["puzzle"],monete:["phrase"],tavoletta:["phrase"],lupa:["puzzle"],aquila:["phrase"],colli:["puzzle"],fasci:["phrase"],
+ busto:["puzzle"],pugnale:["phrase"],calendario:["puzzle"],colosseo:["puzzle"],alloro:["phrase"],acquedotto:["puzzle"],mappaimpero:["puzzle"],commentari:["phrase"],
+ sarcofago:["puzzle"],papiro:["phrase"],scarabeo:["puzzle"],gatto:["puzzle"],canopi:["puzzle"],bilancia:["phrase"],nilo:["puzzle"],geroglifici:["glyph"],
+ maschera:["puzzle"],corona:["dress","faraone"],piramide:["phrase"],barca:["puzzle"],rosetta:["puzzle"],usekh:["puzzle"],tut:["puzzle"],djoser:["puzzle"]};
+const PHRASES={
+ vici:["roma",`Veni, vidi, ___`,`vici`,[`vinci`,`venti`,`vale`],`«Venni, vidi, vinsi»: la frase di Cesare dopo la rapida vittoria di Zela, nel 47 a.C.`],
+ alea:["roma",`Alea iacta ___`,`est`,[`sunt`,`erat`,`esse`],`«Il dado è tratto»: Cesare la pronunciò attraversando il Rubicone, nel 49 a.C.`],
+ spqr:["roma",`Senatus Populusque ___`,`Romanus`,[`Latinus`,`Etruscus`,`Graecus`],`«Il Senato e il popolo romano»: in sigla SPQR, era la firma ufficiale dello Stato.`],
+ carth:["roma",`Carthago ___ est`,`delenda`,[`magna`,`victa`,`condita`],`«Cartagine deve essere distrutta»: con queste parole Catone chiudeva ogni suo discorso al Senato.`],
+ gallia:["roma",`Gallia est omnis divisa in partes ___`,`tres`,[`duas`,`septem`,`decem`],`«La Gallia è tutta divisa in tre parti»: la frase con cui Cesare apre i suoi commentari.`],
+ nilo:["egitto",`L'Egitto è un dono del ___`,`Nilo`,[`Sole`,`deserto`,`faraone`],`Lo scrisse lo storico greco Erodoto: senza il Nilo l'Egitto sarebbe un deserto.`],
+ secoli:["egitto",`Dall'alto di queste piramidi quaranta ___ vi contemplano`,`secoli`,[`faraoni`,`soldati`,`dei`],`Lo disse Napoleone ai suoi soldati prima della battaglia delle Piramidi, nel 1798.`],
+ piuma:["egitto",`Il cuore del defunto era pesato contro una ___`,`piuma`,[`moneta`,`pietra`,`spada`],`Nel Libro dei Morti il cuore veniva pesato contro la piuma della dea Maat.`]};
+// cosa insegna ogni oggetto (frase imparata quando lo si esamina)
+const PH_OBJ={commentari:"gallia",nilo:"nilo",bilancia:"piuma",piramide:"secoli"};
+function learnPh(id){S.frasi=S.frasi||[];if(!S.frasi.includes(id)){S.frasi.push(id);save();return true}return false}
+const DRESS={
+ legionario:{t:"Vesti il legionario",ok:"Il legionario è pronto per marciare!",look:{skin:"#d9a273",hair:"#3a2a1a",style:"short"},slots:[
+  {n:"Testa",o:[["🪖","Galea, l'elmo romano",1,"helmet"],["👑","Corona d'oro",0,"crown"],["🎩","Cilindro",0,"none"]]},
+  {n:"Corpo",o:[["🦺","Lorica segmentata",1,"lorica"],["🧥","Cappotto di pelliccia",0,"tunic"],["👕","Maglietta",0,"tunic"]]},
+  {n:"Scudo",o:[["🛡️","Scutum, grande scudo rettangolare",1],["🥘","Coperchio di pentola",0],["🏸","Racchetta",0]]},
+  {n:"Arma",o:[["🗡️","Gladio, spada corta",1],["🔫","Pistola ad acqua",0],["🪄","Bacchetta magica",0]]},
+  {n:"Piedi",o:[["🥾","Caligae, sandali chiodati",1],["👟","Scarpe da ginnastica",0],["🩴","Infradito",0]]}]},
+ faraone:{t:"Vesti il faraone",ok:"Il faraone è pronto per governare l'Egitto!",look:{skin:"#c68642",hair:"#111",style:"bald"},slots:[
+  {n:"Testa",o:[["👑","Nemes, il copricapo a righe",1,"nemes"],["👨‍🍳","Cappello da cuoco",0,"none"],["🪖","Elmo da legionario",0,"helmet"]]},
+  {n:"Veste",o:[["🩳","Shendyt, gonnellino di lino",1,"kilt"],["🧥","Giacca di pelle",0,"tunic"],["🥋","Toga romana",0,"toga"]]},
+  {n:"Collo",o:[["📿","Collare usekh",1],["👔","Cravatta",0],["🧣","Sciarpa di lana",0]]},
+  {n:"Insegne",o:[["🌾","Pastorale e flagello",1],["☂️","Ombrello",0],["🏑","Mazza da hockey",0]]},
+  {n:"Piedi",o:[["🩴","Sandali di papiro",1],["⛷️","Scarponi da sci",0],["🧦","Calzini",0]]}]}};
+function ogHeader(title){return `<div class="top"><button class="chip" id="x">✕</button><b>${title}</b><span></span></div>`}
+function unlockQuiz(o){
+ const q=UQ[o.id],opts=shuffle([q[1],...q[2]]);
+ openOv(`${ogHeader("🔒 Sblocca il mini gioco")}<div class="card"><b>${q[0]}</b></div><div>${opts.map((x,k)=>`<button class="opt" data-o="${k}">${x}</button>`).join("")}</div><div id="fb"></div><button class="btn ghost" id="b">📖 Rileggi le informazioni</button>`);
+ $("#x").onclick=closeOv;$("#b").onclick=()=>inspect(o);
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=opts[+b.dataset.o]==q[1];
+  document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(opts[+x.dataset.o]==q[1])x.classList.add("ok")});
+  if(ok){S.unlock[o.id]=1;save();$("#fb").innerHTML=`<div class="fb ok pop">✅ Giusto! Mini gioco sbloccato!</div><button class="btn green" id="go">🎮 Gioca ora</button>`;$("#go").onclick=()=>playObj(o)}
+  else{b.classList.add("bad","shake");$("#fb").innerHTML=`<div class="fb bad pop">❌ Non è la risposta giusta. Rileggi le informazioni sull'oggetto e riprova!</div>`}});
+}
+function playObj(o){const g=MG[o.id];if(g[0]=="puzzle")puzzleGame(o);else if(g[0]=="phrase")phraseGame(o);else if(g[0]=="dress")dressGame(o,g[1]);else glyphFromObj(o)}
+function glyphFromObj(o){gGlyph(NPCS.find(n=>n.id=="nefer"))}
+function ogDone(o,title,msg,xp){
+ const first=!S.games["og_"+o.id];S.games["og_"+o.id]=(S.games["og_"+o.id]||0)+1;save();const g=first?xp:Math.ceil(xp/4);addXP(g);
+ openOv(`<div class="center big pop">🏆</div><h2 class="center">${title}</h2><p class="center">${msg}</p><div class="card center">+${g} XP${first?"":" (ripetizione)"}</div><button class="btn" id="a">🎮 Rigioca</button><button class="btn ghost" id="b">Torna al museo</button>`);
+ $("#a").onclick=()=>playObj(o);$("#b").onclick=closeOv;if(S.voice)TTS.say(msg,null,false)}
+// ---- puzzle: rimetti in ordine l'immagine ----
+function puzzleGame(o){
+ const T=3,SZ=288,TS=SZ/T,src=document.createElement("canvas");src.width=src.height=SZ;const c=src.getContext("2d"),fm=o.room;
+ const g=c.createLinearGradient(0,0,SZ,SZ);if(fm=="egitto"){g.addColorStop(0,"#9fd4f2");g.addColorStop(.55,"#fbe9c6");g.addColorStop(1,"#e0b86a")}else{g.addColorStop(0,"#9fd4f2");g.addColorStop(.55,"#f1e3c9");g.addColorStop(1,"#c9a36a")}
+ c.fillStyle=g;c.fillRect(0,0,SZ,SZ);c.fillStyle="#0002";for(let i=0;i<SZ;i+=24){c.fillRect(0,i,SZ,2)}
+ c.strokeStyle="#7a5a1f";c.lineWidth=8;c.strokeRect(4,4,SZ-8,SZ-8);
+ c.fillStyle="#000";c.textAlign="center";c.font="150px serif";c.fillText(o.emoji,SZ/2,SZ/2+42);
+ c.font="28px serif";["⭐","✦","⭐","✦"].forEach((s,i)=>c.fillText(s,i%2?SZ-32:32,i<2?46:SZ-50));
+ c.fillStyle="#2b2438";c.font="bold 17px system-ui";c.fillText(o.name,SZ/2,SZ-20);
+ let perm=[...Array(9).keys()];do{perm=shuffle(perm)}while(perm.every((v,i)=>v==i));
+ let sel=null,moves=0;
+ openOv(`${ogHeader("🧩 Rimetti in ordine l'immagine")}<p class="center" style="margin:4px">Tocca due pezzi per scambiarli. Mosse: <b id="mv">0</b></p><div class="center"><canvas id="pz" width="${SZ}" height="${SZ}" style="width:100%;max-width:340px;border-radius:12px;touch-action:manipulation"></canvas></div>`);
+ $("#x").onclick=closeOv;const cv2=$("#pz"),cc=cv2.getContext("2d");
+ const draw=()=>{cc.clearRect(0,0,SZ,SZ);perm.forEach((t,p)=>{const dx=(p%T)*TS,dy=(p/T|0)*TS,sx=(t%T)*TS,sy=(t/T|0)*TS;cc.drawImage(src,sx,sy,TS,TS,dx,dy,TS,TS);cc.strokeStyle="#fff";cc.lineWidth=2;cc.strokeRect(dx,dy,TS,TS);
+   if(sel==p){cc.strokeStyle="#7c4dff";cc.lineWidth=5;cc.strokeRect(dx+2,dy+2,TS-4,TS-4)}})};
+ draw();
+ cv2.onclick=e=>{const r=cv2.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*SZ,y=(e.clientY-r.top)/r.height*SZ,p=(y/TS|0)*T+(x/TS|0);
+  if(sel==null)sel=p;else if(sel==p)sel=null;else{[perm[sel],perm[p]]=[perm[p],perm[sel]];sel=null;moves++;$("#mv").textContent=moves}
+  draw();if(perm.every((v,i)=>v==i)){sel=null;draw();setTimeout(()=>ogDone(o,"Immagine ricomposta!",`Hai rimesso in ordine «${o.name}» in ${moves} mosse.`,15),500)}};
+}
+// ---- frasi famose ----
+function phraseGame(o){
+ const mine=(S.frasi||[]).filter(k=>PHRASES[k]&&PHRASES[k][0]==o.room);
+ if(!mine.length){openOv(`${ogHeader("💬 Completa la frase famosa")}<div class="card">📚 Non conosci ancora nessuna frase famosa di questa sezione. Le frasi si imparano ascoltando le persone (nelle loro lezioni) e leggendo le informazioni di alcuni oggetti. Torna quando ne avrai imparata qualcuna!</div><button class="btn" id="x">Chiudi</button>`);$("#x").onclick=closeOv;return}
+ const pool=shuffle(mine).slice(0,3).map(k=>PHRASES[k].slice(1));let i=0,ok=0;
+ const next=()=>{
+  if(i>=pool.length){const xp=ok*5;return ogDone(o,"Frasi completate!",`Frasi giuste: ${ok} su ${pool.length}.`,Math.max(xp,5))}
+  const p=pool[i],opts=shuffle([p[1],...p[2]]);
+  openOv(`${ogHeader("💬 Completa la frase famosa")}<div class="bar" style="margin:6px 0"><i style="width:${i/pool.length*100}%"></i></div><div class="card center" style="font-size:1.25rem"><b>${p[0].replace("___","<u>&nbsp;&nbsp;&nbsp;&nbsp;?&nbsp;&nbsp;&nbsp;&nbsp;</u>")}</b></div><div>${opts.map((x,k)=>`<button class="opt" data-o="${k}">${x}</button>`).join("")}</div><div id="fb"></div><button class="btn" id="nx" style="display:none">Continua</button>`);
+  $("#x").onclick=closeOv;
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const good=opts[+b.dataset.o]==p[1];document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(opts[+x.dataset.o]==p[1])x.classList.add("ok")});
+   if(good)ok++;else b.classList.add("bad","shake");$("#fb").innerHTML=`<div class="fb ${good?"ok":"bad"} pop">${good?"✅ Giusto!":"❌ Non proprio."} ${p[3]}</div>`;
+   if(S.voice)TTS.say(p[0].replace("___",p[1])+". "+p[3],null,false);const nx=$("#nx");nx.style.display="block";nx.onclick=()=>{TTS.stop();i++;next()}});
+ };next();
+}
+// ---- vestire un personaggio ----
+function dressGame(o,which){
+ const D=DRESS[which],pick=D.slots.map(()=>null);
+ const look=()=>{const L={skin:D.look.skin,hair:D.look.hair,style:D.look.style,outfit:"tunic",c1:"#9aa3ae",c2:"#d4a017",head:"none"};
+  D.slots.forEach((s,k)=>{const ch=pick[k]==null?null:s.o[pick[k]];if(!ch||!ch[3])return;
+   if(s.n=="Testa"){L.head=ch[3]==="none"?"none":ch[3];if(L.head=="helmet"){L.c1="#b3282d"}}
+   if(s.n=="Corpo"||s.n=="Veste"){L.outfit=ch[3]}});
+  if(L.outfit=="lorica"){L.c1="#b3282d";L.c2="#b8c0cc"}if(L.outfit=="kilt"){L.c1="#f4f1ea";L.c2="#d4a017"}if(L.outfit=="toga"){L.c1="#f5f3ee";L.c2="#7b2d8e"}
+  if(which=="faraone"&&pick[0]==null)L.style="bald";return L};
+ let checked=false;
+ const render=()=>{
+  openOv(`${ogHeader("👗 "+D.t)}<div class="center"><canvas id="dp" width="220" height="230" style="background:linear-gradient(#cfe8ff,#f3e6c8);border-radius:14px"></canvas></div>
+  ${D.slots.map((s,k)=>`<div class="card" style="padding:8px"><b>${s.n}</b>${s.o.map((x,j)=>`<button class="opt" data-k="${k}" data-j="${j}" style="padding:9px;margin:5px 0;${pick[k]==j?"border-color:var(--pri);background:#efe9ff":""}${checked&&pick[k]==j?(x[2]?";border-color:var(--ok);background:#e6f7ea":";border-color:var(--bad);background:#fde8e8"):""}">${x[0]} ${x[1]}</button>`).join("")}</div>`).join("")}
+  <div id="fb"></div><button class="btn" id="chk" ${pick.includes(null)?"disabled":""}>✔️ Controlla</button>`);
+  $("#x").onclick=closeOv;
+  const c=$("#dp").getContext("2d");person(c,110,200,look(),0,false,2.5);
+  c.font="40px serif";c.textAlign="center";c.fillStyle="#000";
+  D.slots.forEach((s,k)=>{if(pick[k]==null||s.n=="Testa"||s.n=="Corpo"||s.n=="Veste")return;const em=s.o[pick[k]][0],pos={Scudo:[36,120],Arma:[186,120],Piedi:[110,222],Collo:[34,92],Insegne:[186,120]}[s.n]||[40,60];c.fillText(em,pos[0],pos[1])});
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{pick[+b.dataset.k]=+b.dataset.j;checked=false;render()});
+  $("#chk").onclick=()=>{checked=true;const wrong=D.slots.filter((s,k)=>!s.o[pick[k]][2]);
+   if(!wrong.length)return ogDone(o,D.ok,"Tutti i pezzi sono corretti: ottimo lavoro!",15);
+   render();$("#fb").innerHTML=`<div class="fb bad pop">❌ ${wrong.length==1?"C'è un pezzo sbagliato":"Ci sono "+wrong.length+" pezzi sbagliati"} (in rosso). Cambia le scelte e ricontrolla! Rileggi le informazioni sull'oggetto, se ti serve.</div>`;
+   document.querySelector("#chk").scrollIntoView({block:"center"})};
+ };render();
+}
+// ================= MINIGIOCO: OBELISCO =================
+function gObelisk(n){
+ let hearts=3,placed=0;const order=shuffle(OBE.map((_,i)=>i));
+ const render=(info)=>{
+  openOv(`<div class="top"><button class="chip" id="x">✕</button><b>🗿 Monta l'obelisco</b><span class="chip">${"❤️".repeat(hearts)}</span></div>
+  <p class="center" style="margin:4px">Tocca i pezzi dal basso verso l'alto: prima il più largo!</p>
+  <div class="stack" id="st">${OBE.slice(0,placed).map((o,i)=>o.n=="Punta"?`<div class="blk py pop" style="width:${o.w}px">★</div>`:`<div class="blk" style="width:${o.w}px">${o.n}</div>`).join("")}</div>
+  <div class="card" style="min-height:50px">${info||"Quale pezzo va per primo?"}</div>
+  <div class="tray">${order.filter(i=>i>=placed).map(i=>OBE[i].n=="Punta"?`<div class="blk py" data-i="${i}" style="width:${OBE[i].w}px">★</div>`:`<div class="blk" data-i="${i}" style="width:${OBE[i].w}px">${OBE[i].n}</div>`).join("")}</div>`);
+  $("#x").onclick=closeOv;
+  document.querySelectorAll(".tray .blk").forEach(b=>b.onclick=()=>{
+   const i=+b.dataset.i;
+   if(i==placed){placed++;if(placed==OBE.length)return win();render(`✅ ${OBE[i].f}`)}
+   else{hearts--;b.classList.add("shake");if(hearts<=0)return lose();setTimeout(()=>render("❌ No: prima va quello più largo che resta! Hai perso una vita."),300)}});
+ };
+ const win=()=>{S.games.obelisk=(S.games.obelisk||0)+1;const g=S.games.obelisk==1?40:15;addXP(g);
+  openOv(`<div class="stack" style="min-height:300px">${OBE.map(o=>o.n=="Punta"?`<div class="blk py" style="width:${o.w}px">★</div>`:`<div class="blk" style="width:${o.w}px">${o.n}</div>`).join("")}</div><div class="center big pop">🎉</div><h3 class="center">Obelisco completato! +${g} XP</h3><p class="center">${OBE[5].f}</p><button class="btn" id="a">Rigioca</button><button class="btn ghost" id="b">Torna al mondo</button>`);
+  $("#a").onclick=()=>gObelisk(n);$("#b").onclick=closeOv;if(S.voice)TTS.say("Obelisco completato! Bravo "+S.nome,null,n.f)};
+ const lose=()=>{openOv(`<div class="center big">💔</div><h3 class="center">L'obelisco è crollato!</h3><p class="center">Ricorda: si parte dal pezzo più largo.</p><button class="btn" id="a">Riprova</button><button class="btn ghost" id="b">Esci</button>`);$("#a").onclick=()=>gObelisk(n);$("#b").onclick=closeOv};
+ render();
+}
+// ================= MINIGIOCO: PAROLA MANCANTE =================
+function gCloze(n){
+ const qs=shuffle(CLOZE).slice(0,8);let i=0,ok=0,wrong=[],second=false;
+ const next=()=>{
+  if(i>=qs.length){if(!second&&wrong.length){second=true;qs.push(...wrong);wrong=[];return next()}return end()}
+  const q=qs[i],opts=shuffle([q[1],...q[2]]);
+  openOv(`<div class="top"><button class="chip" id="x">✕</button><div style="flex:1"><div class="bar"><i style="width:${i/qs.length*100}%"></i></div></div><span class="chip">📜 ${ok}</span></div>
+  <div class="npcrow">${portHTML(n.id)}<div class="bubble">${second&&i>=8?`<span class="tag rep">🔁 Ripetizione</span><br>`:""}<b style="font-size:1.1rem">${q[0].replace("___",`<u>&nbsp;&nbsp;&nbsp;?&nbsp;&nbsp;&nbsp;</u>`)}</b></div></div>
+  <div>${opts.map((o,k)=>`<button class="opt" data-o="${k}">${o}</button>`).join("")}</div><div id="fb"></div><button class="btn" id="nx" style="display:none">Continua</button>`);
+  $("#x").onclick=closeOv;
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const good=opts[+b.dataset.o]==q[1];
+   document.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(opts[+o.dataset.o]==q[1])o.classList.add("ok")});
+   if(good){ok++;addXP(5)}else{b.classList.add("bad","shake");if(!second&&i<8)wrong.push(q)}
+   $("#fb").innerHTML=`<div class="fb ${good?"ok":"bad"} pop">${good?"✅ Giusto! +5 XP":"❌ Era: "+q[1]}<br><i>${q[0].replace("___",q[1])}</i></div>`;
+   const nx=$("#nx");nx.style.display="block";nx.onclick=()=>{i++;next()}});
+ };
+ const end=()=>{S.games.cloze=(S.games.cloze||0)+1;save();openOv(`<div class="center big pop">📜</div><h3 class="center">Papiro completato!</h3><p class="center">Parole indovinate: ${ok}</p><button class="btn" id="a">Rigioca</button><button class="btn ghost" id="b">Torna al mondo</button>`);$("#a").onclick=()=>gCloze(n);$("#b").onclick=closeOv};
+ next();
+}
+// ================= MINIGIOCO: GEROGLIFICI =================
+function gGlyph(n){
+ const g2=Object.fromEntries(GL.map(([g,l])=>[l,g])),enc=w=>[...w].map(l=>g2[l]).join(" ");
+ openOv(`<div class="top"><button class="chip" id="x">✕</button><b>✍️ Geroglifici</b><span></span></div>
+ <div class="npcrow">${portHTML(n.id)}<div class="bubble">Gli Egizi scrivevano con disegnini chiamati geroglifici. Ecco una versione semplificata: ogni segno è una lettera. Imparali e poi proviamo!</div></div>
+ <div class="legend">${GL.map(([g,l])=>`<div>${g} = <b>${l}</b></div>`).join("")}</div><button class="btn" id="go">Iniziamo!</button>`);
+ $("#x").onclick=closeOv;$("#go").onclick=()=>round(0,0);
+ const ws=shuffle(GWORDS).slice(0,6);
+ function round(r,score){
+  if(r>=ws.length)return end(score);
+  const w=ws[r],decode=r%2==0,showLeg=r<3;
+  const leg=`<details ${showLeg?"open":""} style="margin:8px 0"><summary>Legenda</summary><div class="legend">${GL.map(([g,l])=>`<div>${g}=<b>${l}</b></div>`).join("")}</div></details>`;
+  if(decode){
+   const alts=new Set([w]);const letters=[...w];let tries=0;while(alts.size<4&&tries++<50){const a=shuffle(letters).join("");alts.add(a)}
+   while(alts.size<4)alts.add(shuffle(GWORDS)[0]);
+   const opts=shuffle([...alts]);
+   openOv(`<div class="top"><button class="chip" id="x">✕</button><div style="flex:1"><div class="bar"><i style="width:${r/ws.length*100}%"></i></div></div><span class="chip">⭐ ${score}</span></div>
+   <p class="center"><b>Che parola c'è scritta?</b></p><div class="glyphs">${enc(w)}</div>${leg}
+   <div>${opts.map(o=>`<button class="opt" data-w="${o}">${o}</button>`).join("")}</div><div id="fb"></div><button class="btn" id="nx" style="display:none">Continua</button>`);
+   $("#x").onclick=closeOv;
+   document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=b.dataset.w==w;document.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(o.dataset.w==w)o.classList.add("ok")});
+    if(ok)addXP(8);else b.classList.add("bad","shake");$("#fb").innerHTML=`<div class="fb ${ok?"ok":"bad"} pop">${ok?"✅ Bravo! +8 XP":"❌ Era "+w}</div>`;
+    const nx=$("#nx");nx.style.display="block";nx.onclick=()=>round(r+1,score+(ok?1:0))});
+  }else{
+   let cur=[];
+   const draw=()=>{$("#cur").textContent=cur.map(l=>g2[l]).join(" ")||"…"};
+   openOv(`<div class="top"><button class="chip" id="x">✕</button><div style="flex:1"><div class="bar"><i style="width:${r/ws.length*100}%"></i></div></div><span class="chip">⭐ ${score}</span></div>
+   <p class="center"><b>Scrivi in geroglifici la parola:</b></p><div class="glyphs" style="font-family:inherit;letter-spacing:4px;font-weight:800">${w}</div>
+   <div class="glyphs" id="cur">…</div>${leg}<div class="gp">${GL.map(([g,l])=>`<button data-l="${l}">${g}</button>`).join("")}</div>
+   <div class="row2"><button class="btn ghost" id="del">⌫ Cancella</button><button class="btn" id="chk">Controlla</button></div><div id="fb"></div><button class="btn" id="nx" style="display:none">Continua</button>`);
+   $("#x").onclick=closeOv;
+   document.querySelectorAll(".gp button").forEach(b=>b.onclick=()=>{if(cur.length<w.length+2){cur.push(b.dataset.l);draw()}});
+   $("#del").onclick=()=>{cur.pop();draw()};
+   $("#chk").onclick=()=>{const ok=cur.join("")==w;if(ok)addXP(8);$("#fb").innerHTML=`<div class="fb ${ok?"ok":"bad"} pop">${ok?"✅ Perfetto! +8 XP":"❌ La risposta giusta era: "+enc(w)}</div>`;
+    $("#chk").style.display="none";$("#del").style.display="none";document.querySelectorAll(".gp button").forEach(b=>b.disabled=true);
+    const nx=$("#nx");nx.style.display="block";nx.onclick=()=>round(r+1,score+(ok?1:0))};
+  }
+ }
+ function end(score){S.games.glyph=(S.games.glyph||0)+1;save();openOv(`<div class="center big pop">✍️</div><h3 class="center">Ottimo scriba, ${S.nome}!</h3><p class="center">Parole giuste: ${score}/${ws.length}</p><button class="btn" id="a">Rigioca</button><button class="btn ghost" id="b">Torna al mondo</button>`);$("#a").onclick=()=>gGlyph(n);$("#b").onclick=closeOv}
+}
+if(S.nome){room=S.briefed?"hall":"ext";[NX,NY]=DIMS[room];hero.gx=room=="hall"?7:6;hero.gy=room=="hall"?12.5:10.5;snapCam();S.intro?screenWorld():story()}else screenCreate();
+</script></body></html>

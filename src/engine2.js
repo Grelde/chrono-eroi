@@ -1,0 +1,214 @@
+// ================= MONDO =================
+const W=900,H=520;
+const hero={x:450,y:440,tx:null,ty:null,flip:false,mv:false};
+const keys=new Set();let pending=null,near=null,raf=0,last=0,cv,cx;
+function hud(){const e=$("#hud");if(!e)return;const l=S.xp%LVL_XP;
+ e.innerHTML=`<span class="chip">🧑 ${S.nome} · Liv. ${level()}</span><div style="flex:1;min-width:80px"><div class="bar xpbar"><i style="width:${l/LVL_XP*100}%"></i></div></div><span class="chip">⭐ ${S.xp}</span><button class="chip" id="vc">${S.voice?"🔊":"🔇"}</button><button class="chip" id="mn">⚙️</button>`;
+ $("#vc").onclick=()=>{S.voice=!S.voice;if(!S.voice)TTS.stop();save();hud()};
+ $("#mn").onclick=menu}
+function menu(){
+ const iv=TTS.ok?speechSynthesis.getVoices().filter(v=>/^it/i.test((v.lang||"").replace("_","-"))):[];
+ const sel=(id,cur)=>`<select id="${id}" style="width:100%;padding:10px;border-radius:10px;font-size:1rem"><option value="">Automatica</option>${iv.map(v=>`<option ${v.name==cur?"selected":""}>${v.name}</option>`).join("")}</select>`;
+ openOv(`<h2>Menu</h2>${iv.length?`<div class="card"><b>🎙️ Voci</b><p style="font-size:.85rem;margin:4px 0">Scegli la voce più naturale tra quelle del tuo dispositivo (cerca nomi con "Natural", "Premium" o "Enhanced").</p>Voce maschile${sel("vm",S.vm)}<div style="height:8px"></div>Voce femminile${sel("vf",S.vf)}<button class="btn ghost" id="tv">▶️ Prova le voci</button></div>`:`<div class="card">Nessuna voce italiana trovata su questo dispositivo.</div>`}<button class="btn ghost" id="a">✏️ Cambia personaggio</button><button class="btn ghost" id="b">🗑️ Ricomincia da zero</button><button class="btn" id="c">Chiudi</button>`);
+ if(iv.length){$("#vm").onchange=e=>{S.vm=e.target.value;save()};$("#vf").onchange=e=>{S.vf=e.target.value;save()};$("#tv").onclick=()=>{TTS.say("Salve, sono un legionario di Roma.",()=>TTS.say("E io sono una sacerdotessa d'Egitto.",null,true),false)}}
+ $("#a").onclick=()=>{closeOv();cancelAnimationFrame(raf);screenCreate()};
+ $("#b").onclick=()=>{closeOv();cancelAnimationFrame(raf);S={nome:"",skin:0,hair:0,tunic:0,xp:0,les:{},games:{},voice:true};save();room="hall";screenCreate()};
+ $("#c").onclick=closeOv}
+function screenWorld(){
+ cancelAnimationFrame(raf);
+ app.innerHTML=`<div class="top" id="hud"></div><div id="wrap"><canvas id="world" width="${W}" height="${H}"></canvas></div><button class="btn" id="talk" style="display:none"></button>
+ <div class="hint">Tocca dove vuoi andare (o usa frecce / WASD). Entra nelle porte per visitare le sale; avvicinati alle persone per parlare.</div>`;
+ hud();cv=$("#world");cx=cv.getContext("2d");
+ cv.addEventListener("pointerdown",e=>{if(paused)return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;
+  const n=ents().find(n=>Math.abs(n.x-x)<(n.portal?55:35)&&y>n.y-(n.portal?100:92)&&y<n.y+28);
+  if(n){pending=n;hero.tx=n.x;hero.ty=Math.min(500,n.y+34)}else{pending=null;hero.tx=x;hero.ty=Math.max(185,Math.min(500,y))}});
+ $("#talk").onclick=()=>near&&interact(near);
+ last=performance.now();raf=requestAnimationFrame(loop);
+}
+addEventListener("keydown",e=>{if(/^(input|textarea|select)$/i.test(e.target.tagName)||!$("#wrap"))return;const k=e.key.toLowerCase();
+ if(["arrowup","arrowdown","arrowleft","arrowright","w","a","s","d"].includes(k)){if(!paused){keys.add(k);e.preventDefault()}}
+ if((k=="e"||k==" "||k=="enter")&&!paused&&near){e.preventDefault();interact(near)}});
+addEventListener("keyup",e=>keys.delete(e.key.toLowerCase()));
+function enterRoom(r,from){room=r;pending=null;hero.tx=null;keys.clear();
+ if(r=="hall"){const d=DOORS.find(d=>d.portal==from);hero.x=d?d.x:450;hero.y=275}else{hero.x=130;hero.y=455}
+ toast(r=="hall"?"🏛️ Atrio del museo":r=="roma"?"🏛️ Sala di Roma antica":"🔺 Sala dell'Antico Egitto")}
+function interact(n){
+ if(n.portal){if(n.locked){toast("🔒 Questa sala aprirà presto!");return}enterRoom(n.portal,room=="hall"?null:room);return}
+ talk(n)}
+function loop(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(!paused){
+  let dx=0,dy=0;
+  if(keys.has("arrowleft")||keys.has("a"))dx--;if(keys.has("arrowright")||keys.has("d"))dx++;
+  if(keys.has("arrowup")||keys.has("w"))dy--;if(keys.has("arrowdown")||keys.has("s"))dy++;
+  if(dx||dy){hero.tx=null;pending=null;const l=Math.hypot(dx,dy);dx/=l;dy/=l}
+  else if(hero.tx!=null){const ex=hero.tx-hero.x,ey=hero.ty-hero.y,d=Math.hypot(ex,ey);if(d<6){hero.tx=null}else{dx=ex/d;dy=ey/d}}
+  hero.mv=!!(dx||dy);
+  if(hero.mv){hero.x=Math.max(20,Math.min(880,hero.x+dx*150*dt));hero.y=Math.max(185,Math.min(500,hero.y+dy*150*dt));if(dx)hero.flip=dx<0}
+  near=null;let bd=62;ents().forEach(n=>{const d=Math.hypot(n.x-hero.x,(n.y+(n.portal?20:0))-hero.y);if(d<bd){bd=d;near=n}});
+  const tb=$("#talk");if(tb){tb.style.display=near?"block":"none";if(near)tb.textContent=near.portal?(near.locked?"🔒 "+near.name:"🚪 "+(near.id=="back"?near.name:"Entra: "+near.name)):`💬 Parla con ${near.name}`}
+  if(pending&&near==pending&&!hero.mv){const p=pending;pending=null;interact(p)}
+ }
+ if(cx)draw(now/1000);raf=requestAnimationFrame(loop);
+}
+function drawColumns(c,x0,x1,y,h){c.fillStyle="#fff";for(let x=x0;x<x1;x+=48){c.fillRect(x,y,18,h);c.fillStyle="#d9d3c4";c.fillRect(x+14,y,4,h);c.fillStyle="#fff"}}
+function bgHall(c,t){
+ c.fillStyle="#d9cfbf";c.fillRect(0,0,W,170);c.fillStyle="#b9ab94";c.fillRect(0,160,W,14);
+ c.fillStyle="#cdbfa6";c.fillRect(0,170,W,350);
+ c.fillStyle="#0000000f";for(let x=0;x<W;x+=60)for(let y=170;y<H;y+=60)if(((x+y)/60)%2==0)c.fillRect(x,y,60,60);
+ c.fillStyle="#8e2b3a";c.fillRect(380,170,140,350);c.fillStyle="#d4a017";c.fillRect(380,170,5,350);c.fillRect(515,170,5,350);
+ c.fillStyle="#3b2a1a";c.font="bold 26px Georgia,serif";c.textAlign="center";c.fillText("MUSEO DELLA STORIA",450,48);c.font="14px system-ui";c.fillText("Scegli una sala e entra dalla porta",450,70);c.textAlign="left";
+ DOORS.forEach(d=>{const lk=d.locked;c.fillStyle=lk?"#6b6b6b":"#5a3a1c";c.beginPath();c.moveTo(d.x-38,172);c.lineTo(d.x-38,100);c.arc(d.x,100,38,Math.PI,0);c.lineTo(d.x+38,172);c.fill();
+  c.fillStyle=lk?"#888":"#2a1a0c";c.beginPath();c.moveTo(d.x-28,172);c.lineTo(d.x-28,102);c.arc(d.x,102,28,Math.PI,0);c.lineTo(d.x+28,172);c.fill();
+  c.font="26px serif";c.textAlign="center";c.fillText(lk?"🔒":d.emoji,d.x,92);
+  c.font="bold 13px system-ui";const w=c.measureText(d.name).width+14;c.fillStyle="#000a";c.fillRect(d.x-w/2,d.y-30,w,20);c.fillStyle="#fff";c.fillText(d.name,d.x,d.y-15);c.textAlign="left"})
+}
+function bgRoma(c){
+ let g=c.createLinearGradient(0,0,0,170);g.addColorStop(0,"#7ec4ee");g.addColorStop(1,"#d6eefc");c.fillStyle=g;c.fillRect(0,0,W,170);
+ c.fillStyle="#e7e1d3";c.fillRect(0,170,W,350);c.strokeStyle="#0001";c.lineWidth=1;for(let x=0;x<W;x+=50){c.beginPath();c.moveTo(x,170);c.lineTo(x,520);c.stroke()}for(let y=170;y<520;y+=50){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}
+ c.fillStyle="#f4f0e6";c.beginPath();c.moveTo(150,62);c.lineTo(450,8);c.lineTo(750,62);c.lineTo(750,72);c.lineTo(150,72);c.fill();c.fillRect(160,72,580,88);drawColumns(c,170,740,72,88);c.fillStyle="#cfc8b5";c.fillRect(150,158,600,14);
+ c.font="38px serif";c.fillText("🌳",20,200);c.fillText("🌳",850,200);
+ c.font="bold 16px system-ui";c.textAlign="center";c.fillStyle="#7b2d8e";c.fillText("SALA DI ROMA ANTICA",450,198);c.textAlign="left";
+}
+function bgEgitto(c){
+ let g=c.createLinearGradient(0,0,0,170);g.addColorStop(0,"#8fd0f5");g.addColorStop(1,"#fbe9c6");c.fillStyle=g;c.fillRect(0,0,W,170);
+ c.fillStyle="#eac98a";c.fillRect(0,170,W,350);
+ c.fillStyle="#d9a95a";c.beginPath();c.moveTo(120,170);c.lineTo(260,30);c.lineTo(400,170);c.fill();c.fillStyle="#b88a40";c.beginPath();c.moveTo(260,30);c.lineTo(400,170);c.lineTo(260,170);c.fill();
+ c.fillStyle="#d9a95a";c.beginPath();c.moveTo(380,170);c.lineTo(500,70);c.lineTo(620,170);c.fill();c.beginPath();c.moveTo(600,170);c.lineTo(740,20);c.lineTo(880,170);c.fill();c.fillStyle="#b88a40";c.beginPath();c.moveTo(740,20);c.lineTo(880,170);c.lineTo(740,170);c.fill();
+ c.font="38px serif";c.fillText("🌴",20,175);c.fillText("🌴",860,200);c.fillText("🏺",420,205);
+ c.fillStyle="#c9a35f";c.fillRect(0,170,W,6);
+ c.font="bold 16px system-ui";c.textAlign="center";c.fillStyle="#8a5a10";c.fillText("SALA DELL'ANTICO EGITTO",450,198);c.textAlign="left";
+}
+function draw(t){
+ const c=cx;c.textAlign="left";
+ (room=="hall"?bgHall:room=="roma"?bgRoma:bgEgitto)(c,t);
+ const L=[];
+ if(room!="hall")ents().forEach(n=>{
+  if(n.portal){L.push({y:n.y,f:()=>{c.fillStyle="#5a3a1c";c.beginPath();c.moveTo(n.x-30,n.y+6);c.lineTo(n.x-30,n.y-36);c.arc(n.x,n.y-36,30,Math.PI,0);c.lineTo(n.x+30,n.y+6);c.fill();c.font="20px serif";c.textAlign="center";c.fillText("🚪",n.x,n.y-18);c.font="bold 12px system-ui";c.fillStyle="#000a";c.fillRect(n.x-52,n.y+8,104,18);c.fillStyle="#fff";c.fillText(n.name,n.x,n.y+21);c.textAlign="left"}});return}
+  L.push({y:n.y,f:()=>{person(c,n.x,n.y,n.look,t,false,1);
+   c.textAlign="center";c.font="bold 13px system-ui";const w=c.measureText(n.name).width+12;c.fillStyle="#000a";c.fillRect(n.x-w/2,n.y+6,w,18);c.fillStyle="#fff";c.fillText(n.name,n.x,n.y+19);
+   let m=n.game&&!n.lessons.length?"🎮":!n.lessons.length?"⏳":lesDone(n)==n.lessons.length?"✅":"❗";
+   c.font="22px serif";c.fillText(m,n.x,n.y-84+Math.sin(t*3+n.x)*3);c.textAlign="left"}})});
+ L.push({y:hero.y,f:()=>{person(c,hero.x,hero.y,heroLook(),t,hero.mv,1.05,hero.flip);c.textAlign="center";c.font="bold 12px system-ui";c.fillStyle="#2b2438";c.fillText(S.nome,hero.x,hero.y-86);c.textAlign="left"}});
+ L.sort((a,b)=>a.y-b.y).forEach(o=>o.f());
+ if(hero.tx!=null&&!pending){c.strokeStyle="#7c4dffaa";c.lineWidth=3;c.beginPath();c.ellipse(hero.tx,hero.ty,10,5,0,0,7);c.stroke()}
+}
+// ================= DIALOGO CON LE PERSONE =================
+function talk(n){
+ keys.clear();hero.tx=null;
+ const L=n.lessons,has=L.length>0,d=lesDone(n);
+ const hi=has?(d==L.length?`Complimenti ${S.nome}, hai superato tutte le mie lezioni!`:d?`Bentornato ${S.nome}! Riprendiamo da dove eravamo.`:`Salve, ${S.nome}! Sono ${n.name}. Ti insegnerò: ${n.sub}.`):n.game?`Salve, ${S.nome}! Sono ${n.name}. Vuoi giocare con me?`:`Salve, ${S.nome}! Sono ${n.name}. Sto ancora preparando le mie lezioni su "${n.sub}": torna presto!`;
+ const gl={glyph:"✍️ Gioco: geroglifici",obelisk:"🗿 Gioco: monta l'obelisco",cloze:"📜 Gioco: parola mancante"};
+ openOv(`<div class="npcrow">${portHTML(n.id)}<div class="bubble"><b>${n.name}</b><br>${hi}</div></div>
+ ${has?`<div class="card"><b>${n.sub}</b><div class="bar" style="margin:6px 0"><i style="width:${d/L.length*100}%"></i></div><small>Lezioni superate: ${d}/${L.length}</small></div><button class="btn green" id="ls">📚 Scegli una lezione</button>`:""}
+ ${n.game?`<button class="btn ${has?"ghost":"green"}" id="gm">${gl[n.game]}</button>`:""}<button class="btn ghost" id="x">Chiudi</button>`);
+ $("#x").onclick=closeOv;if($("#ls"))$("#ls").onclick=()=>lessonList(n);
+ if($("#gm"))$("#gm").onclick=()=>({glyph:gGlyph,obelisk:gObelisk,cloze:gCloze})[n.game](n);
+ if(S.voice&&!n.silent)TTS.say(hi,null,n.f);
+}
+const DL=["","🟢 Facile","🟡 Medio","🔴 Difficile"];
+function lessonList(n){
+ TTS.stop();
+ openOv(`<div class="top"><button class="chip" id="b">←</button><b>${n.sub}</b><span></span></div>
+ ${n.lessons.map((l,i)=>{const st=S.les[n.id+i],ok=lesOpen(n,i);return `<button class="opt" data-i="${i}" ${ok?"":"disabled"} style="${ok?"":"opacity:.5"}"><b>${ok?(st?"✅":"▶️"):"🔒"} Lezione ${i+1}: ${l.t}</b><br><small>${DL[l.d]} · 15 esercizi ${st?"· "+"⭐".repeat(st):""}</small></button>`}).join("")}`);
+ $("#b").onclick=()=>talk(n);
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>lessonIntro(n,+b.dataset.i));
+}
+function lessonIntro(n,i){
+ const l=n.lessons[i];
+ const ob=l.oq?OBJS.find(o=>o.id==l.oq.obj):null;
+ (l.fr||[]).forEach(learnPh);
+ const frc=(l.fr&&l.fr.length)?`<div class="card" style="background:#e8f5ff">💬 <b>Frasi da ricordare</b> (ti serviranno nei mini giochi degli oggetti):<br>${l.fr.map(k=>"«"+PHRASES[k][1].replace("___",PHRASES[k][2])+"»").join("<br>")}</div>`:"";
+ const pl=prevLessons(n,i),und=pl.filter(x=>!S.les[x.key]);
+ const rvn=pl.length&&und.length?`<div class="card" style="background:#fde8e8">⚠️ <b>Attenzione:</b> in questa lezione ${n.name} ti farà anche domande sulle lezioni precedenti di ${[...new Set(und.map(x=>x.who))].join(" e ")}. Quelle che non hai ancora fatto (${und.length}) non potrai saperle: potrai rispondere «Non lo so»; se tiri a indovinare e ci azzecchi, ti farò altre domande su quella lezione.</div>`:pl.length?`<div class="card" style="background:#efe9ff">🧠 Ci saranno anche domande di ripasso sulle lezioni precedenti.</div>`:"";
+ readLesson(n,l.t,l.txt,()=>startLesson(n,i),()=>lessonList(n),"✏️ Inizia i 15 esercizi",frc+rvn+(ob?`<div class="card" style="background:#fff8e1">🔎 <b>Oggetto collegato:</b> ${ob.name} (${bannerOf(ob)}). ${S.found[ob.id]?"✅ L'hai già esaminato: nella domanda dedicata avrai punti extra.":"Non l'hai ancora trovato: cercalo nella sala! Senza, potresti non saper rispondere a una domanda e non avrai i punti extra."}</div>`:""));
+}
+function readLesson(n,title,txt,onGo,onBack,goLabel,extra){
+ const sents=[];const html=txt.map(p=>`<p>${p.split(/(?<=[.!?])\s+/).map(s=>{sents.push(s);return `<span class="s">${s}</span>`}).join(" ")}</p>`).join("");
+ openOv(`<div class="npcrow">${portHTML(n.id)}<div class="bubble"><b>${title}</b><br><small>${TTS.ok?"Premi Ascolta e ti leggo la lezione.":"La lettura vocale non è disponibile su questo dispositivo."}</small></div></div>
+ <div class="card lesson" style="font-size:1.05rem;line-height:1.55">${html}<p style="font-size:.8rem;color:var(--mut)">a.C. = avanti Cristo (prima della nascita di Cristo) · d.C. = dopo Cristo</p></div>${extra||""}
+ ${TTS.ok?`<button class="btn" id="pl">🔊 Ascolta la lezione</button>`:""}<button class="btn green" id="q">${goLabel}</button><button class="btn ghost" id="b">Indietro</button>`);
+ const spans=[...document.querySelectorAll(".lesson .s")];let playing=false,i=0;
+ const stop=()=>{playing=false;TTS.stop();spans.forEach(s=>s.classList.remove("cur"));const b=$("#pl");if(b)b.textContent="🔊 Ascolta la lezione"};
+ const next=()=>{if(!playing)return;if(i>=sents.length){stop();return}spans.forEach(s=>s.classList.remove("cur"));spans[i].classList.add("cur");TTS.say(sents[i],()=>{if(playing){i++;next()}},n.f)};
+ const pl=$("#pl");if(pl)pl.onclick=()=>{if(playing){stop();return}playing=true;i=0;pl.textContent="⏹ Ferma";next()};
+ $("#q").onclick=()=>{stop();onGo()};$("#b").onclick=()=>{stop();onBack()};
+}
+// ================= LEZIONE: 15 ESERCIZI MISTI =================
+const PATTERN=["mc","mc","vf","mc","match","mc","cloze","vf","mc","mc","match","cloze","vf","mc","mc"];
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+function blankIt(f){const m=new RegExp("(?<![\\wàèéìòù])"+esc(f[1].toLowerCase())+"(?![\\wàèéìòù])").exec(f[3].toLowerCase());
+ if(!m)return null;return f[3].slice(0,m.index)+"___"+f[3].slice(m.index+f[1].length)}
+function makeItems(les,n,li){
+ const F=shuffle(les.f);let mi=0,vi=0,ci=0,ma=0;
+ const clz=F.filter(f=>blankIt(f));
+ const items=PATTERN.map(t=>{
+  if(t=="mc")return{t:"mc",f:F[(mi++)%F.length]};
+  if(t=="vf"){const f=F[(F.length-1-vi++)%F.length],tr=Math.random()<.5;return{t:"vf",f,tr,shown:tr?f[1]:shuffle(f[2])[0]}}
+  if(t=="match"){const s=ma++*4;return{t:"match",fs:[0,1,2,3].map(k=>F[(s+k)%F.length])}}
+  if(t=="cloze"){const f=clz.length?clz[(ci++)%clz.length]:null;return f?{t:"cloze",f,s:blankIt(f)}:{t:"mc",f:F[(mi++)%F.length]}}
+ });
+ if(les.oq)items[5]={t:"mc",f:les.oq.f,obj:les.oq.obj,oq:true};
+ const pool=n?prevLessons(n,li):[];
+ if(pool.length)[3,9,14].forEach(pos=>{const L=pool[Math.random()*pool.length|0],f=L.les.f[Math.random()*L.les.f.length|0];items[pos]={t:"mc",f,rev:{key:L.key,title:L.les.t,who:L.who,done:!!S.les[L.key]}}});
+ return items;
+}
+let run=null;
+function startLesson(n,i){const les=n.lessons[i];run={n,i,les,hearts:5,queue:makeItems(les,n,i),total:15,done:0,right:0,rep:0};nextItem()}
+function hdr(){return `<div class="top"><button class="chip" id="x">✕</button><div style="flex:1"><div class="bar"><i style="width:${run.done/run.total*100}%"></i></div></div><span class="chip" id="hh">${"❤️".repeat(Math.max(0,run.hearts))||"💔"}</span></div>`}
+function bubbleHTML(it,body){const kind=it.t=="mc"?"Domanda":it.t=="vf"?"Vero o falso":it.t=="cloze"?"Completa la frase":"Abbina";
+ return `<div class="npcrow">${portHTML(run.n.id)}<div class="bubble"><span class="tag">${DL[run.les.d]}</span><span class="tag">${it.t=="match"||it.t=="cloze"?"🎮 ":""}${kind}</span>${it.oq?`<span class="tag" style="background:#fff3c4;color:#8a6200">🔎 Dall'oggetto</span>`:""}${it.rev?(it.rev.done?`<span class="tag rep">🧠 Ripasso</span>`:`<span class="tag" style="background:#fde8e8;color:#a3262a">🔒 Lezione precedente</span>`):""}${it.rep?`<span class="tag rep">🔁 Ripetizione</span>`:""}<br>${body}</div></div>`}
+function finishItem(ok,msg,gain,it){
+ const st=run;
+ if(ok){st.done++;st.right++;if(gain)addXP(gain)}else{st.hearts--;st.queue.splice(Math.min(3,st.queue.length),0,{...it,rep:true})}
+ $("#hh").textContent="❤️".repeat(Math.max(0,st.hearts))||"💔";
+ $("#fb").innerHTML=`<div class="fb ${ok?"ok":"bad"} pop">${msg}</div>`;
+ if(S.voice)TTS.say(ok?"Giusto!":"Non proprio. "+(it.f?it.f[3]:""),null,st.n.f);
+ const nx=$("#nx");nx.style.display="block";nx.onclick=()=>{TTS.stop();nextItem()};nx.scrollIntoView&&nx.scrollIntoView({block:"nearest"});
+}
+function nextItem(){
+ const {n,les}=run;
+ if(run.hearts<=0){openOv(`<div class="npcrow">${portHTML(n.id)}<div class="bubble"><b>${n.name}</b><br>Hai finito le vite, ${S.nome}. Rileggi la lezione e riprova: ce la farai!</div></div><div class="center big">💔</div><button class="btn" id="a">📖 Rileggi la lezione</button><button class="btn ghost" id="b">Esci</button>`);$("#a").onclick=()=>lessonIntro(n,run.i);$("#b").onclick=()=>lessonList(n);return}
+ if(!run.queue.length)return winLesson();
+ const it=run.queue.shift(),f=it.f;
+ if(it.t=="mc"||it.t=="cloze"){
+  const opts=shuffle([f[1],...f[2]]),q=it.t=="mc"?`<b>${f[0]}</b>`:`<b>${it.s.replace("___","<u>&nbsp;&nbsp;&nbsp;?&nbsp;&nbsp;&nbsp;</u>")}</b>`;
+  const ob=it.oq?OBJS.find(o=>o.id==it.obj):null,on=ob?`<div class="fb" style="background:#fff8e1;color:#7a5a00;margin:6px 0">${S.found[ob.id]?`🔎 Hai esaminato «${ob.name}» nella sala: ricorda cosa diceva! Rispondendo bene ottieni punti extra.`:`🔎 Questa informazione era nell'oggetto «${ob.name}» (${bannerOf(ob)}), che non hai ancora trovato: potresti non saperlo!`}</div>`:"";
+  const rv=it.rev?(it.rev.done?`<div class="fb" style="background:#efe9ff;color:#5a35c9;margin:6px 0">🧠 Ripasso della lezione «${it.rev.title}» (${it.rev.who}).</div>`:`<div class="fb" style="background:#fde8e8;color:#a3262a;margin:6px 0">🔒 Questa domanda riguarda la lezione «${it.rev.title}» di ${it.rev.who}, che non hai ancora fatto: non puoi saperlo! Puoi dire «Non lo so» senza perdere vite, oppure tirare a indovinare.</div>`):"";
+  openOv(hdr()+bubbleHTML(it,q+(TTS.ok&&it.t=="mc"?` <button class="chip" id="sp">🔊</button>`:""))+on+rv+`<div>${opts.map((o,k)=>`<button class="opt" data-o="${k}">${o}</button>`).join("")}${it.rev&&!it.rev.done?`<button class="opt" data-idk="1" style="background:#f3f0fa;text-align:center">🤷 Non lo so</button>`:""}</div><div id="fb"></div><button class="btn" id="nx" style="display:none">Continua</button>`);
+  $("#x").onclick=()=>lessonList(n);const sp=$("#sp");if(sp)sp.onclick=()=>TTS.say(f[0]+". "+opts.join(". "),null,n.f);
+  if(S.voice&&it.t=="mc")TTS.say(f[0],null,n.f);
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{TTS.stop();
+   if(b.dataset.idk){document.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(opts[+o.dataset.o]==f[1])o.classList.add("ok")});run.done++;$("#fb").innerHTML=`<div class="fb bad pop">🤷 Non puoi saperlo: era nella lezione «${it.rev.title}» di ${it.rev.who}. La risposta era «${f[1]}». Vai a farla per rispondere la prossima volta!</div>`;const nx=$("#nx");nx.style.display="block";nx.onclick=()=>{TTS.stop();nextItem()};return}
+   const ok=opts[+b.dataset.o]==f[1],gn=it.rep?3:(it.oq&&S.found[it.obj]?10:it.rev?(it.rev.done?4:5):5);
+   document.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(opts[+o.dataset.o]==f[1])o.classList.add("ok")});if(!ok)b.classList.add("bad","shake");
+   if(ok&&it.rev&&!it.rev.done&&!it.rep){const L=prevLessons(n,run.i).find(x=>x.key==it.rev.key);if(L){const others=shuffle(L.les.f.filter(x=>x!==f)).slice(0,2);others.forEach(x=>run.queue.push({t:"mc",f:x,rev:{key:it.rev.key,title:it.rev.title,who:it.rev.who,done:false},extraRev:true}));run.total+=others.length}}
+   finishItem(ok,ok?`✅ Giusto! +${gn} XP${it.oq&&S.found[it.obj]&&!it.rep?" (con bonus oggetto!)":""}${it.rev&&!it.rev.done&&!it.rep?` Hai indovinato! Ti faccio altre domande su «${it.rev.title}».`:""}. ${f[3]}`:`❌ Non proprio. ${f[3]} Te la rifarò tra poco!`,gn,it)});
+ }else if(it.t=="vf"){
+  openOv(hdr()+bubbleHTML(it,`<b>«${f[0]}»<br>Risposta: ${it.shown}</b>`)+`<button class="opt" data-v="1">✅ Vero</button><button class="opt" data-v="0">❌ Falso</button><div id="fb"></div><button class="btn" id="nx" style="display:none">Continua</button>`);
+  $("#x").onclick=()=>lessonList(n);
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=(b.dataset.v=="1")==it.tr;
+   document.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if((o.dataset.v=="1")==it.tr)o.classList.add("ok")});if(!ok)b.classList.add("bad","shake");
+   finishItem(ok,ok?`✅ Giusto! +${it.rep?3:5} XP. ${f[3]}`:`❌ Non proprio. ${f[3]} Te la rifarò tra poco!`,it.rep?3:5,it)});
+ }else{
+  let sel=null,miss=0,got=0;const R=shuffle(it.fs.map((_,k)=>k));
+  openOv(hdr()+bubbleHTML(it,`<b>Collega ogni domanda alla risposta giusta</b>`)+`<div id="ml">${it.fs.map((x,k)=>`<button class="opt" data-l="${k}" style="padding:10px;font-size:.92rem">${x[0]}</button>`).join("")}</div><div style="text-align:center;margin:4px">⬇️</div><div id="mr">${R.map(k=>`<button class="opt" data-r="${k}" style="padding:10px;font-size:.92rem">${it.fs[k][1]}</button>`).join("")}</div><div id="fb"></div><button class="btn" id="nx" style="display:none">Continua</button>`);
+  $("#x").onclick=()=>lessonList(n);
+  document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{if(b.disabled)return;document.querySelectorAll("[data-l]").forEach(o=>o.style.outline="");sel=b.dataset.l;b.style.outline="3px solid var(--pri)"});
+  document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{if(b.disabled||sel==null)return;
+   if(b.dataset.r==sel){b.classList.add("ok");b.disabled=true;const l=document.querySelector(`[data-l="${sel}"]`);l.classList.add("ok");l.disabled=true;l.style.outline="";sel=null;got++;
+    if(got==4){const good=miss<=1;finishItem(good,good?`✅ Tutte collegate! +${it.rep?3:5} XP`:`❌ Troppi errori. Riproviamo tra poco!`,it.rep?3:5,{...it,f:null})}}
+   else{miss++;run.hearts--;b.classList.add("bad","shake");setTimeout(()=>b.classList.remove("bad","shake"),400);$("#hh").textContent="❤️".repeat(Math.max(0,run.hearts))||"💔";
+    if(run.hearts<=0){run.hearts++;finishItem(false,"❌ Hai finito le vite!",0,{...it,f:null});run.hearts=0;$("#hh").textContent="💔"}}});
+ }
+}
+function winLesson(){
+ const {n,i,les}=run,first=!S.les[n.id+i],stars=run.hearts>=5?3:run.hearts>=3?2:1;
+ const bonus=first?20:5;addXP(bonus);S.les[n.id+i]=Math.max(S.les[n.id+i]||0,stars);save();
+ const nextOpen=i+1<n.lessons.length;
+ openOv(`<div class="npcrow">${portHTML(n.id)}<div class="bubble"><b>${n.name}</b><br>Bravissimo, ${S.nome}! Hai superato la lezione "${les.t}".</div></div>
+ <div class="center big pop">${"⭐".repeat(stars)}</div><div class="card center">Vite rimaste: ${"❤️".repeat(run.hearts)}<br>Bonus lezione: <b>+${bonus} XP</b></div>
+ ${nextOpen?`<button class="btn green" id="a">➡️ Lezione successiva</button>`:`<div class="card center">🏆 Hai finito tutte le lezioni di ${n.name}!</div>`}<button class="btn ghost" id="b">Elenco lezioni</button><button class="btn ghost" id="c">Torna al museo</button>`);
+ if(S.voice)TTS.say("Bravissimo "+S.nome+"! Lezione superata.",null,n.f);
+ if($("#a"))$("#a").onclick=()=>lessonIntro(n,i+1);$("#b").onclick=()=>lessonList(n);$("#c").onclick=closeOv;
+}

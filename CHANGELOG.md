@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.34.1
+- Controllo storico della Preistoria (date, misure, nomi): corretto l'anno del ritrovamento di Ciro (1981), l'età e l'altezza del ragazzo del Turkana (circa 1,5 milioni di anni, 1,5 metri), le date delle case a trapezio di Lepenski Vir (circa 8.300-8.000 anni fa), l'altezza delle pareti dei templi di Malta (circa 6 metri), la struttura di Star Carr (larga 3,5 metri, forma incerta, nessuna misura della piattaforma), il peso del T. rex a 18 anni (affermazione rimossa) e il fuoco (circa un milione di anni fa, forse prima)
+
 ## v0.34.0
 - Roma passa allo schema della Preistoria: 5 sale da 3 persone (origini e Repubblica, conquiste, crisi della Repubblica, Impero, tarda antichità), mappa unica, 15 livelli verde/giallo/rosso (7 nuovi personaggi segnaposto), 15 visitatori con curiosità, oggetti spostati nelle sale giuste. Le lezioni dei nuovi livelli arriveranno sala per sala
 

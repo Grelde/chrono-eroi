@@ -102,7 +102,7 @@ xs:[{k:"ind",c:[`Sono un ominino «abile».`,`Fui descritto nel 1964.`,`Vivevo a
 
 {t:"Homo erectus e il ragazzo del Turkana",d:3,nOld:6,txt:[
 `Homo erectus, «uomo eretto», comparve circa 1,9 milioni di anni fa e sopravvisse per più di un milione di anni, molto più a lungo di noi. Aveva corpo alto e snello, gambe lunghe, cervello di circa 900 cc, ed era adatto a camminare a lungo.`,
-`Nel 1984, nel Kenya, vicino al lago Turkana, fu trovato un quasi completo scheletro di un ragazzino di circa 8-12 anni, vissuto 1,6 milioni di anni fa. È chiamato «ragazzo del Turkana», o del Nariokotome. Era già alto circa 1,6 metri e sarebbe diventato un adulto alto e forte.`,
+`Nel 1984, nel Kenya, vicino al lago Turkana, fu trovato un quasi completo scheletro di un ragazzino di circa 8-12 anni, vissuto circa 1,5 milioni di anni fa. È chiamato «ragazzo del Turkana», o del Nariokotome. Era già alto circa 1,5 metri e sarebbe diventato un adulto alto e forte.`,
 `Homo erectus fu il primo ominino a uscire dall'Africa. A Dmanisi, in Georgia, sono stati trovati resti di circa 1,8 milioni di anni fa, e poi in Asia, in Cina e a Giava. Costruì utensili più raffinati, come i bifacciali, e forse imparò a usare il fuoco.`],
 f:[
 Q(`Che cosa significa Homo erectus?`,`Uomo eretto`,`Uomo abile|Uomo forte|Uomo antico`,`Significa «uomo eretto».`),
@@ -113,7 +113,7 @@ Q(`Quanto era il suo cervello circa?`,`900 cc`,`90 cc|9.000 cc|400 cc`,`Circa 90
 Q(`Dove fu trovato il ragazzo del Turkana?`,`In Kenya`,`In Egitto|In Italia|In Cina`,`In Kenya.`),
 Q(`Quando fu trovato?`,`Nel 1984`,`Nel 1784|Nel 2084|Nel 1284`,`Nel 1984.`),
 Q(`Quanti anni aveva circa?`,`8-12 anni`,`80-120|3 anni|50 anni`,`Aveva 8-12 anni.`),
-Q(`Quanti anni fa visse?`,`1,6 milioni`,`16.000|160 milioni|160`,`1,6 milioni di anni fa.`),
+Q(`Quanti anni fa visse?`,`1,5 milioni`,`15.000|150 milioni|150`,`Circa 1,5 milioni di anni fa.`),
 Q(`Fu il primo ominino a...`,`Uscire dall'Africa`,`Volare|Costruire città|Scrivere`,`Fu il primo a uscire dall'Africa.`),
 Q(`Dove sono resti di 1,8 milioni di anni fuori Africa?`,`A Dmanisi, in Georgia`,`In Egitto|A Roma|In Brasile`,`A Dmanisi, in Georgia.`),
 Q(`Che cosa sono i bifacciali?`,`Utensili di pietra più raffinati`,`Strumenti musicali|Gioielli|Armi di metallo`,`Sono utensili di pietra più raffinati.`)],

@@ -27,7 +27,7 @@ xs:[{k:"ind",c:[`Sono il primo animale addomesticato.`,`Discendo da un antico lu
 
 {t:"Star Carr, un villaggio sul lago",d:3,nOld:6,txt:[
 `Star Carr, nello Yorkshire, in Inghilterra, è uno dei siti più importanti del Mesolitico europeo. Circa 11.000 anni fa, sulla riva di un lago oggi scomparso, il lago Flixton, viveva una comunità di cacciatori e pescatori. Fu scavato negli anni Quaranta e Cinquanta dall'archeologo Grahame Clark, e poi di nuovo, con tecniche moderne, dagli anni Duemila.`,
-`Il suolo di torba, umido e privo di ossigeno, ha conservato materiali che di solito spariscono: una piattaforma di legno, forse la più antica falegnameria della Gran Bretagna, e una capanna circolare di circa 3,5 metri di diametro, tra le case più antiche conosciute del Paese. Ci sono anche punte di arpione di corno, perle d'ambra e una pagaia di legno.`,
+`Il suolo di torba, umido e privo di ossigeno, ha conservato materiali che di solito spariscono: una piattaforma di legno, forse la più antica falegnameria della Gran Bretagna, e una struttura larga circa 3,5 metri, forse una capanna, tra le costruzioni più antiche conosciute del Paese. Ci sono anche punte di arpione di corno, perle d'ambra e una pagaia di legno.`,
 `La scoperta più famosa sono i frontali di cervo, crani con le corna, forati e rifiniti, forse usati come copricapo in cerimonie o per avvicinarsi ai cervi durante la caccia. Ne sono stati trovati ventuno. Non sappiamo con certezza che cosa fossero: è un enigma ancora aperto, come tanti nella preistoria.`],
 f:[
 Q(`Dove si trova Star Carr?`,`Nello Yorkshire, in Inghilterra`,`In Francia|In Italia|In Spagna`,`Nello Yorkshire.`),
@@ -36,19 +36,19 @@ Q(`Su quale lago si affacciava?`,`Il lago Flixton`,`Il lago di Garda|Il lago Nes
 Q(`Chi lo scavò negli anni Quaranta-Cinquanta?`,`Grahame Clark`,`Howard Carter|Raymond Dart|Mary Leakey`,`Grahame Clark.`),
 Q(`Perché si sono conservati materiali organici?`,`Perché il suolo di torba è umido e senza ossigeno`,`Perché era secco|Perché c'era il fuoco|Perché era sabbia`,`Per la torba umida e senza ossigeno.`),
 Q(`Che cosa è stato trovato di legno?`,`Una piattaforma e una pagaia`,`Una nave|Un tempio|Un aratro`,`Una piattaforma e una pagaia.`),
-Q(`Quanto è largo circa il diametro della capanna?`,`3,5 metri`,`35 metri|35 centimetri|350 metri`,`Circa 3,5 metri.`),
+Q(`Quanto è larga circa la struttura simile a una capanna?`,`3,5 metri`,`35 metri|35 centimetri|350 metri`,`Circa 3,5 metri.`),
 Q(`Che cosa sono i frontali di cervo?`,`Crani con le corna, forati e rifiniti`,`Gioielli d'oro|Maschere di pietra|Armature`,`Sono crani con le corna lavorati.`),
 Q(`Quanti ne sono stati trovati?`,`Ventuno`,`Uno|Mille|Nessuno`,`Ne sono stati trovati ventuno.`),
 Q(`A che cosa servivano forse?`,`A cerimonie o ad avvicinarsi ai cervi`,`A giocare|A cuocere|A pescare`,`Forse a cerimonie o alla caccia.`),
 Q(`Sappiamo con certezza a che cosa servivano?`,`No, è un enigma aperto`,`Sì, esattamente|Sì, erano elmi|Sì, erano vasi`,`Non lo sappiamo.`),
 Q(`Che cosa è stato trovato oltre alle punte di arpione?`,`Perle d'ambra`,`Monete d'oro|Vetri colorati|Perle di plastica`,`Perle d'ambra.`)],
 mid:{t:"La torba racconta",txt:[`Star Carr ci dà una visione rara della vita quotidiana nel Mesolitico: case, attrezzi di legno, ornamenti.`,`Senza il lago e la torba, non ne sapremmo quasi nulla.`]},
-cur:[`I frontali di cervo di Star Carr sono stati esposti in molti musei britannici.`,`Gli scavi recenti hanno trovato anche una piattaforma lunga oltre 40 metri e migliaia di oggetti.`],
+cur:[`I frontali di cervo di Star Carr sono stati esposti in molti musei britannici.`,`Il sito è stato occupato per circa 800 anni, forse in modo discontinuo.`],
 ord:{items:[`I cacciatori si stabiliscono sul lago`,`Costruiscono capanne e piattaforme`,`Il lago si interra e forma la torba`,`Gli archeologi scavano il sito`],ex:`La storia del sito.`},
 sc:{q:`Perché a Star Carr si sono conservati oggetti di legno?`,ok:`Perché la torba umida e senza ossigeno li protegge`,bad:[`Perché erano di pietra`,`Perché erano bruciati`,`Perché erano nuovi`],ex:`La torba umida preserva il legno.`},
 xs:[{k:"ind",c:[`Sono un sito dello Yorkshire di 11.000 anni fa.`,`Ho frontali di cervo e una piattaforma di legno.`,`Fui scavato da Grahame Clark.`],ok:`Star Carr`,bad:[`Stonehenge`,`Lascaux`,`Schöningen`],ex:`Era Star Carr.`},
  LEG([[`Star Carr è in Inghilterra.`,"S"],[`A Star Carr furono trovati ventuno frontali di cervo.`,"S"],[`A Star Carr non si è conservato alcun oggetto di legno.`,"L"]],`Star Carr è in Inghilterra, ha ventuno frontali di cervo e conserva anche oggetti di legno.`),
- MEM([[`Star Carr`,`Yorkshire, 11.000 anni fa`],[`Grahame Clark`,`Lo scavò`],[`Frontali di cervo`,`21, usi incerti`],[`Torba`,`Conserva il legno`],[`Capanna`,`3,5 m di diametro`]])]},
+ MEM([[`Star Carr`,`Yorkshire, 11.000 anni fa`],[`Grahame Clark`,`Lo scavò`],[`Frontali di cervo`,`21, usi incerti`],[`Torba`,`Conserva il legno`],[`Struttura`,`Larga 3,5 m`]])]},
 
 {t:"L'uomo di Mondeval",d:3,nOld:6,txt:[
 `Anche in Italia ci sono grandi tracce del Mesolitico. Sulle Dolomiti, nel Veneto, a più di 2.000 metri di quota, nella zona di Mondeval de Sora, vicino a Selva di Cadore, nel 1987 fu trovata una sepoltura di circa 7.500 anni fa: un cacciatore sepolto sotto un grande masso, con un corredo di strumenti e ornamenti.`,
@@ -127,7 +127,7 @@ xs:[{k:"ind",c:[`Sono un cimitero svedese di circa 7.000 anni fa.`,`Ho più di o
 
 {t:"Verso la vita sedentaria",d:3,nOld:6,txt:[
 `Dove il cibo era abbondante tutto l'anno, per esempio sulle rive di un grande fiume o del mare, i gruppi non avevano bisogno di spostarsi sempre. Cominciarono così i primi villaggi stabili, anche tra cacciatori-raccoglitori. Questo avvenne prima dell'agricoltura, e non è una conseguenza di essa.`,
-`Un esempio è Lepenski Vir, in Serbia, sul Danubio, nella zona delle Porte di Ferro: circa 9.500-8.000 anni fa, un villaggio di case a forma di trapezio e di sculture di pietra con volti simili a pesci. Gli abitanti vivevano di pesca e di caccia, e seppellivano i morti vicino alle case.`,
+`Un esempio è Lepenski Vir, in Serbia, sul Danubio, nella zona delle Porte di Ferro: circa 8.300-8.000 anni fa (la fase delle case a trapezio), un villaggio di case a forma di trapezio e di sculture di pietra con volti simili a pesci. Gli abitanti vivevano di pesca e di caccia, e seppellivano i morti vicino alle case.`,
 `Più a sud, nel Vicino Oriente, la cultura natufiana, 14.500-11.500 anni fa, aveva villaggi semistabili, come Ain Mallaha, in Israele. I Natufiani raccoglievano cereali selvatici con falci a microliti e li macinavano. Fu un passo verso l'agricoltura, che vedremo con la dott.ssa Yara: la vita sedentaria venne prima, e poi i campi.`],
 f:[
 Q(`Dove i gruppi potevano restare fermi?`,`Dove il cibo era abbondante tutto l'anno`,`Nei deserti|Sulle montagne|Sui ghiacciai`,`Dove il cibo era abbondante.`),
@@ -143,12 +143,12 @@ Q(`Che cosa raccoglievano?`,`Cereali selvatici`,`Mammut|Pesci|Funghi`,`Cereali s
 Q(`Con che cosa li raccoglievano?`,`Con falci a microliti`,`Con aratri|Con trattori|Con carri`,`Con falci a microliti.`),
 Q(`Che cosa venne prima?`,`La vita sedentaria`,`I campi coltivati|Le città|La scrittura`,`Prima la vita sedentaria.`)],
 mid:{t:"Fermarsi per scelta",txt:[`Si pensa spesso che l'agricoltura abbia reso gli uomini sedentari. In realtà, in alcuni luoghi fu il contrario: prima ci si fermò, poi si cominciò a coltivare.`,`La storia procede in modo meno lineare di quanto sembri.`]},
-cur:[`Le sculture di Lepenski Vir sono tra le più antiche opere monumentali d'Europa.`,`Ain Mallaha ha anche una tomba con un cane sepolto con una persona anziana.`],
+cur:[`Le sculture di pietra di Lepenski Vir hanno volti con tratti simili a quelli dei pesci.`,`Ain Mallaha ha anche una tomba con un cane sepolto con una persona anziana.`],
 ord:{items:[`Natufiani: villaggi semistabili`,`Lepenski Vir: villaggio di pescatori`,`Arrivo dell'agricoltura in Europa`,`Primi contadini nel Danubio`],ex:`In ordine approssimato di tempo.`},
 sc:{q:`Uno dice: «Si diventò sedentari solo con l'agricoltura». Che cosa rispondi?`,ok:`No: alcuni cacciatori-raccoglitori avevano già villaggi stabili`,bad:[`Ha ragione`,`I mammut costruirono villaggi`,`Era il Medioevo`],ex:`Lepenski Vir e i Natufiani lo dimostrano.`},
 xs:[{k:"ind",c:[`Sono un villaggio serbo sul Danubio.`,`Le mie case hanno forma di trapezio.`,`Ho sculture con volti di pesce.`],ok:`Lepenski Vir`,bad:[`Star Carr`,`Çatalhöyük`,`Stonehenge`],ex:`Era Lepenski Vir.`},
  LEG([[`Lepenski Vir è un villaggio di pescatori.`,"S"],[`Prima nacque l'agricoltura, poi i villaggi.`,"L"],[`I Natufiani raccoglievano cereali selvatici.`,"S"]],`Lepenski Vir è di pescatori, i villaggi stabili esistono anche prima dell'agricoltura e i Natufiani raccoglievano cereali selvatici.`),
- MEM([[`Lepenski Vir`,`Serbia, 9.500 anni`],[`Natufiani`,`Villaggi semistabili`],[`Ain Mallaha`,`Israele`],[`Sedentarietà`,`Prima dell'agricoltura`],[`Falce`,`Con microliti`]])]},
+ MEM([[`Lepenski Vir`,`Serbia, 8.000 anni`],[`Natufiani`,`Villaggi semistabili`],[`Ain Mallaha`,`Israele`],[`Sedentarietà`,`Prima dell'agricoltura`],[`Falce`,`Con microliti`]])]},
 
 {t:"La grande sfida di Dag",d:3,nOld:12,txt:[
 `Ripassiamo il livello. Circa 11.700 anni fa finì l'ultima glaciazione e cominciò l'Olocene. I ghiacciai si ritirarono, il mare salì di circa 120 metri e sommerse Doggerland, le steppe diventarono foreste e i mammut quasi scomparvero. Il Mesolitico è il periodo di adattamento dopo il ghiaccio.`,

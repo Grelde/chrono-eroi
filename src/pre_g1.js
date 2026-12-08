@@ -134,14 +134,14 @@ null,["Il raggio nel buio",`Newgrange mostra che la luce del Sole era sacra per 
 
 MK("I templi di Malta",3,6,[
 `L'isola di Malta, nel Mediterraneo, ha alcuni dei più antichi edifici di pietra del mondo ancora in piedi: i templi megalitici. Ġgantija, sull'isola di Gozo, ha circa 5.500 anni. Il nome vuol dire «dei giganti»: si credeva che li avessero costruiti i giganti.`,
-`I templi hanno una pianta con stanze a forma di trifoglio, absidi arrotondate, e blocchi di calcare enormi, alcuni alti più di 5 metri. Dentro sono state trovate statue di donne con forme ampie, vasi e blocchi per le offerte. Per questo si pensa fossero luoghi di culto, forse legati alla fertilità e alla terra.`,
+`I templi hanno una pianta con stanze a forma di trifoglio, absidi arrotondate, e blocchi di calcare enormi, con pareti alte fino a circa 6 metri. Dentro sono state trovate statue di donne con forme ampie, vasi e blocchi per le offerte. Per questo si pensa fossero luoghi di culto, forse legati alla fertilità e alla terra.`,
 `Gli abitanti dell'isola erano contadini e allevatori, senza ferro e senza ruote. Eppure per secoli costruirono e ampliarono i templi. Poi, intorno a 4.500 anni fa, la civiltà dei templi scomparve per ragioni che non conosciamo bene.`],
 [["Dove si trova Ġgantija?","A Gozo, a Malta","In Spagna|In Irlanda|In Egitto"],
 ["Quanti anni ha circa?","Circa 5.500 anni","Circa 55|Circa 550|Circa 55 milioni"],
 ["Che cosa vuol dire Ġgantija?","Dei giganti","Del Sole|Della luna|Dei re"],
 ["Con che pietra sono costruiti?","Calcare","Ferro|Oro|Vetro"],
 ["Che forma hanno le stanze?","Di trifoglio, arrotondate","Quadrate|A T|Triangolari"],
-["Quanto sono alti i blocchi più grandi?","Più di 5 metri","Circa 5 centimetri|Circa 50 cm|Circa 1 metro"],
+["Quanto sono alte al massimo le pareti dei templi?","Circa 6 metri","Circa 6 centimetri|Circa 60 cm|Circa 60 metri"],
 ["Che cosa si è trovato dentro?","Statue, vasi e blocchi per le offerte","Auto|Monete moderne|Telefoni"],
 ["Perché si pensa fossero luoghi di culto?","Per le statue e i blocchi per le offerte","Per le torri|Per i cannoni|Per i mercati"],
 ["Che lavoro facevano gli abitanti?","Contadini e allevatori","Solo cacciatori|Marinai di professione|Soldati"],

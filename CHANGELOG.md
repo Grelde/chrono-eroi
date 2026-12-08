@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.26.0
+- Preistoria, livello 11: Marek con 15 lezioni sugli animali addomesticati (archeozoologia, cosa vuol dire addomesticare, capra e pecora, maiale, mucca e uro, pollo, gatto, latte e formaggio, cavallo, asino/cammello/lama, api e seta, transumanza, volpi di Belyaev, animali non addomesticabili, sfida finale)
+
 ## v0.25.0
 - Preistoria, livello 10: la Dott.ssa Yara con 15 lezioni sulle prime coltivazioni (archeobotanica, rivoluzione neolitica, Mezzaluna fertile, pane selvatico, domesticazione, Göbekli Tepe, attrezzi, altre culle in Cina/Americhe/Nuova Guinea/Africa, mais e teosinte, riso e miglio, pane e birra, il prezzo dell'agricoltura, l'arrivo in Europa, sfida finale)
 

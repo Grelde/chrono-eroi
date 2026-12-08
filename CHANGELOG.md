@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.30.0
+- Sala 3 della Preistoria: domande più difficili nei livelli di Lia (giallo, 4 per lezione) e Dag (rosso, 6 per lezione); Tok (verde) resta semplice
+
 ## v0.29.0
 - Sala 2 della Preistoria: domande più difficili nei livelli di Tadesse (giallo, 4 per lezione) e Amina (rosso, 6 per lezione); Paolo (verde) resta semplice. Le domande difficili chiedono calcoli, cause e deduzioni basate sulle lezioni
 

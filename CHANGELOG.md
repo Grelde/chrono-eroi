@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.31.0
+- Sala 4 della Preistoria: Marek (giallo) con 4 domande difficili per lezione; nuovo livello 12 Nuria, la ceramista (rosso): 15 lezioni su villaggi, ceramica, tessitura e riti, con 6 domande difficili per lezione; Yara (verde) invariata
+
 ## v0.30.0
 - Sala 3 della Preistoria: domande più difficili nei livelli di Lia (giallo, 4 per lezione) e Dag (rosso, 6 per lezione); Tok (verde) resta semplice
 

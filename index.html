@@ -64,7 +64,7 @@ div.port,canvas.port{flex:0 0 auto;background:linear-gradient(#cfe8ff,#f3e6c8);b
 <div id="app"></div>
 <div id="ov"><div class="box" id="box"></div></div>
 <script>
-const VERSION="0.30.0";
+const VERSION="0.31.0";
 // (contenuti: vedi content.js)
 const CLOZE=[
  [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`],"r"],
@@ -4643,6 +4643,494 @@ xs:[{k:"tl",q:`Metti in ordine dal più antico al più recente.`,items:[`Cane`,`
  LEG([[`Il cane fu il primo animale domestico.`,"S"],[`Il lama vive in Africa.`,"L"],[`La transumanza segue le stagioni.`,"S"]],`Il cane fu il primo, il lama vive sulle Ande e la transumanza segue le stagioni.`),
  MEM([[`Archeozoologia`,`Ossa degli animali`],[`Uro`,`Antenato della mucca`],[`Botai`,`Cavalli, 5.500 anni`],[`Belyaev`,`Volpi docili`],[`Transumanza`,`Greggi e stagioni`]])]}
 );
+// ===== Preistoria · livello 12: Nuria, la ceramista, villaggi e ceramica (lezioni 1-8) =====
+const NURIA=[
+{t:"Che cos'è un villaggio neolitico",d:3,nOld:6,txt:[
+`Io sono Nuria, una ceramista. Il mio mondo è il villaggio neolitico. Per migliaia di anni i cacciatori-raccoglitori vivevano in accampamenti che si spostavano con le stagioni. Con l'agricoltura nacquero villaggi dove si resta tutto l'anno, accanto ai campi e ai pascoli.`,
+`Un villaggio non è solo un gruppo di case. Aveva spazi per dormire, per cucinare, per tenere gli animali e per conservare il raccolto in silos e magazzini. Aveva sentieri, un focolare in ogni casa e spesso una zona per i riti e per i morti. Le case erano fatte con ciò che c'era: legno, argilla, paglia, pietra.`,
+`La vita stabile cambiò molte cose. Si poteva avere più cose, perché non bisognava trasportarle: vasi pesanti, macine, attrezzi. I bambini nascevano più numerosi e i gruppi crescevano. Ma i villaggi portarono anche problemi: rifiuti, malattie, liti per la terra e per le scorte. Chi vive vicino ha bisogno di regole per vivere insieme.`],
+f:[
+Q(`Che cosa cambiò con i villaggi rispetto agli accampamenti stagionali?`,`Si resta tutto l'anno nello stesso luogo`,`Si cambia luogo ogni giorno|Non si ha più cibo|Non ci sono più case`,`Vicino ai campi e ai pascoli.`),
+Q(`Dove si conservava il raccolto in un villaggio?`,`In silos e magazzini`,`In frigoriferi|Nei fiumi|Sugli alberi`,`Per le scorte dell'inverno.`),
+Q(`Con quali materiali si costruivano le case?`,`Con ciò che c'era: legno, argilla, paglia, pietra`,`Solo con il ferro|Solo con il vetro|Solo con il cemento`,`Dipendeva dal luogo.`),
+Q(`Perché in un villaggio si potevano avere più oggetti?`,`Perché non bisognava trasportarli`,`Perché c'erano i negozi|Perché si compravano|Perché erano più leggeri`,`Vasi pesanti e macine.`),
+Q(`Che cosa è un silo?`,`Un deposito per conservare cereali`,`Un forno|Un recinto|Una tomba`,`Si trova nei villaggi.`),
+Q(`Quale problema nacque con i villaggi?`,`Rifiuti, malattie e liti per terra e scorte`,`Mancanza di acqua|Mancanza di legno|Mancanza di sole`,`Vivere vicini richiede regole.`),
+Q(`Che cosa c'era in ogni casa?`,`Un focolare`,`Una televisione|Una piscina|Un forno elettrico`,`Per cucinare e scaldarsi.`),
+Q(`Dove si seppellivano spesso i morti?`,`Nel villaggio o vicino ad esso`,`Solo lontano|In mare|Sugli alberi`,`Una zona per i riti e per i morti.`),
+Q(`Che cosa si faceva nello spazio vicino alle case?`,`Si tenevano gli animali e si lavorava`,`Si giocava a calcio|Si dipingeva solo|Si scavavano miniere`,`Spazi comuni.`),
+Q(`Che cosa significa neolitico?`,`Pietra nuova`,`Pietra antica|Pietra di mezzo|Metallo`,`L'età dell'agricoltura.`),
+Q(`Quale periodo precede il Neolitico?`,`Il Mesolitico`,`Il Cambriano|Il Triassico|L'Età del Ferro`,`Dopo l'era glaciale.`),
+Q(`Perché i bambini nascevano più numerosi nei villaggi?`,`Perché c'era più cibo e meno spostamenti`,`Perché c'erano più medici|Perché c'erano le scuole|Perché non c'erano malattie`,`I gruppi crescevano.`)],
+h:[
+Q(`Perché in un villaggio servono regole che un accampamento mobile conosceva meno?`,`Perché si vive vicini tutto l'anno e si dividono terra e scorte`,`Perché c'è meno cibo|Perché non ci sono liti|Perché non ci sono capi`,`Liti per terra e scorte.`),
+Q(`Perché vasi e macine pesanti sono tipici dei villaggi e non degli accampamenti mobili?`,`Perché in un luogo fisso non bisogna trasportarli`,`Perché sono più leggeri|Perché non servono|Perché sono di metallo`,`Il trasporto pesava.`),
+Q(`Quale svantaggio può avere vivere vicino agli animali e ai rifiuti?`,`Più malattie`,`Più caldo|Più cibo|Meno liti`,`Le malattie passano dagli animali agli uomini.`),
+Q(`Che cosa mostrano silos e magazzini sulla vita nel villaggio?`,`Che si pianificava e si accumulava cibo per l'inverno`,`Che non si mangiava|Che si cacciava ogni giorno|Che si viveva nelle grotte`,`Le scorte danno sicurezza.`),
+Q(`Perché i gruppi crescevano di numero nei villaggi?`,`Più cibo sicuro e vita stabile`,`Meno cibo|Perché si spostavano molto|Perché c'erano più predatori`,`Un effetto dell'agricoltura.`),
+Q(`Che cosa distingue un villaggio da un gruppo di case isolate?`,`Spazi comuni, scorte e regole per vivere insieme`,`Solo la dimensione|Solo il nome|Solo il colore`,`Una comunità organizzata.`)],
+mid:{t:"Dal campo al villaggio",txt:[`Il villaggio è un'invenzione quasi quanto l'agricoltura: nasce dalla scelta di restare. Da qui cominciano le storie di case, vasi e stoffe.`,`Nelle prossime lezioni vedremo come vivevano e che cosa facevano.`]},
+cur:[`Il villaggio neolitico più antico di cui sappiamo molto ha circa 11.000 anni.`,`In un villaggio neolitico potevano vivere da qualche decina a molte centinaia di persone.`],
+ord:{items:[`Accampamento stagionale`,`Primi villaggi stabili`,`Villaggi con silos e campi`,`Grandi villaggi di migliaia di persone`],ex:`Dal nomadismo ai grandi villaggi.`},
+sc:{q:`In un sito si trovano silos, fondamenta di case e focolari in ogni casa. Che cosa suggerisce?`,ok:`Un villaggio stabile`,bad:[`Un accampamento di una notte`,`Un cimitero`,`Una grotta di caccia`],ex:`Sono segni di vita stabile.`},
+xs:[{k:"ind",c:[`Ho case, silos e focolari.`,`Ci vive una comunità tutto l'anno.`,`Sono nato con l'agricoltura.`],ok:`Il villaggio neolitico`,bad:[`L'accampamento di caccia`,`La grotta dipinta`,`La città romana`],ex:`Era il villaggio neolitico.`},
+ LEG([[`Nel villaggio neolitico si vive tutto l'anno.`,"S"],[`Nei villaggi non c'erano mai problemi.`,"L"],[`I silos conservavano il raccolto.`,"S"]],`Nel villaggio si vive tutto l'anno, c'erano anche problemi e i silos conservavano il raccolto.`),
+ MEM([[`Villaggio`,`Vita stabile`],[`Silos`,`Per i cereali`],[`Focolare`,`In ogni casa`],[`Neolitico`,`Pietra nuova`],[`Regole`,`Per vivere vicini`]])]},
+
+{t:"Gerico, le mura più antiche",d:3,nOld:6,txt:[
+`Gerico, nella valle del Giordano, in Palestina, è una delle città più antiche del mondo. Il sito si chiama Tell es-Sultan: una collina artificiale formata da strati di case sovrapposte. Vi è abitato da circa 11.000 anni, accanto a una sorgente d'acqua che non si secca mai.`,
+`Circa 10.000 anni fa, quando c'era ancora poca ceramica e si coltivavano cereali, a Gerico fu costruito un grande muro di pietra, spesso circa 1,8 metri, con un fossato. Dentro il muro c'era una torre alta circa 8,5 metri, con una scala interna di 22 gradini, anch'essa di pietra. Fu scavata dall'archeologa britannica Kathleen Kenyon negli anni Cinquanta.`,
+`A che cosa serviva? Non lo sappiamo con certezza. Forse a difendere il villaggio da nemici; forse a proteggerlo dalle alluvioni e dal fango che scendeva dalle colline; forse era un segno di prestigio, che univa gli abitanti nella costruzione. Costruire un muro così richiede lavoro di molte persone: segno di un'organizzazione.`],
+f:[
+Q(`Dove si trova Gerico?`,`Nella valle del Giordano, in Palestina`,`In Egitto|In Italia|In Cina`,`Una delle città più antiche.`),
+Q(`Come si chiama il sito archeologico?`,`Tell es-Sultan`,`Çatalhöyük|Skara Brae|Lepenski Vir`,`Una collina artificiale.`),
+Q(`Che cos'è un tell?`,`Una collina formata dagli strati di case sovrapposte`,`Una montagna|Un lago|Un deserto`,`Si forma nei millenni.`),
+Q(`Da quanto tempo è abitato Gerico, circa?`,`11.000 anni`,`1.100 anni|110.000 anni|110 milioni di anni`,`Accanto a una sorgente.`),
+Q(`Che cosa fu costruito circa 10.000 anni fa?`,`Un grande muro di pietra con una torre`,`Una piramide|Un tempio di marmo|Un ponte`,`Con un fossato.`),
+Q(`Quanto era alta circa la torre?`,`8,5 metri`,`85 centimetri|85 metri|850 metri`,`Con 22 gradini.`),
+Q(`Quanti gradini aveva la scala interna?`,`22`,`2|220|2.200`,`Di pietra.`),
+Q(`Chi scavò Gerico negli anni Cinquanta?`,`Kathleen Kenyon`,`Mary Leakey|Howard Carter|Grahame Clark`,`Un'archeologa britannica.`),
+Q(`Sappiamo con certezza a che cosa servivano le mura?`,`No, ci sono diverse ipotesi`,`Sì, a difendersi dai nemici|Sì, a fermare gli animali|Sì, a decorare`,`Difesa, alluvioni, prestigio.`),
+Q(`Che cosa mostra la costruzione del muro?`,`Lavoro organizzato di molte persone`,`Un lavoro individuale|Nessun lavoro|Un fenomeno naturale`,`Segno di organizzazione.`),
+Q(`In quale periodo fu costruito il muro?`,`Quando si coltivavano cereali e c'era poca ceramica`,`Durante il Mesozoico|Con i Romani|Con la scrittura`,`Neolitico antico.`),
+Q(`Perché la sorgente è importante per Gerico?`,`Fornisce acqua che non si secca mai`,`Fornisce legna|Fornisce sale|Fornisce pietre`,`Per questo si abitò lì.`)],
+h:[
+Q(`Perché il muro di Gerico richiese un'organizzazione sociale?`,`Costruirlo richiede il lavoro coordinato di molte persone`,`Perché era piccolo|Perché si costruì da soli|Perché era di legno`,`Cave, trasporto e posa.`),
+Q(`Perché i tell si formano in luoghi abitati a lungo?`,`Perché case di mattoni crudi crollano e si ricostruiscono sopra`,`Perché cadono meteoriti|Perché sono vulcani|Perché si accumula la neve`,`Strati di case sovrapposte.`),
+Q(`Quale ipotesi sulle mura non riguarda i nemici?`,`Che proteggessero da alluvioni e fango`,`Che servissero da stalla|Che servissero da tempio|Che servissero da mercato`,`Una delle tre ipotesi.`),
+Q(`Che cosa suggerisce un fossato accanto al muro?`,`Un sistema di difesa o di protezione dall'acqua`,`Un campo|Un cimitero|Un laghetto di pesca`,`Parte dell'opera.`),
+Q(`Perché si dice che Gerico è tra le città più antiche, anche se non era una città moderna?`,`Perché era un grande insediamento stabile con opere collettive`,`Perché aveva strade asfaltate|Perché aveva re|Perché aveva scrittura`,`Una comunità organizzata.`),
+Q(`Quanto tempo passò tra le mura di Gerico (10.000 anni fa) e l'arrivo dell'agricoltura in Italia (8.000 anni fa)?`,`Circa 2.000 anni`,`Circa 200 anni|Circa 20.000 anni|Circa 20 anni`,`10.000 meno 8.000.`)],
+mid:{t:"Una torre di 10.000 anni",txt:[`A Gerico si vedono ancora i resti della torre: sono tra le più antiche opere monumentali di muratura.`,`Chi le costruì non conosceva ancora il metallo né la scrittura.`]},
+cur:[`Gerico è spesso detta la città più antica del mondo, ma altri siti contendono il primato.`,`Il Giordano e il Mar Morto sono vicinissimi a Gerico.`],
+ord:{items:[`Si abita presso la sorgente`,`Si costruisce il muro`,`Si costruisce la torre`,`Si accumulano strati sopra il tell`],ex:`La storia di Gerico.`},
+sc:{q:`Un villaggio costruisce un grande muro di pietra con un fossato. Che cosa mostra?`,ok:`Che sa organizzare molte persone`,bad:[`Che è nomade`,`Che non ha pietre`,`Che vive in grotta`],ex:`Era una società organizzata.`},
+xs:[{k:"ind",c:[`Sono una collina fatta di strati di case.`,`Ho un muro di pietra e una torre di 8,5 metri.`,`Sono vicino a una sorgente nella valle del Giordano.`],ok:`Gerico`,bad:[`Göbekli Tepe`,`Star Carr`,`Skara Brae`],ex:`Era Gerico.`},
+ LEG([[`A Gerico c'è una torre di pietra di circa 10.000 anni.`,"S"],[`Sappiamo con certezza che il muro serviva solo a difendersi.`,"L"],[`Un tell è una collina di strati di case.`,"S"]],`Gerico ha una torre antica, il muro è un'ipotesi e il tell è fatto di strati.`),
+ MEM([[`Gerico`,`Valle del Giordano`],[`Tell`,`Collina di strati`],[`Torre`,`8,5 metri`],[`Kenyon`,`Archeologa`],[`Sorgente`,`Acqua costante`]])]},
+
+{t:"Çatalhöyük, la città senza strade",d:3,nOld:6,txt:[
+`Çatalhöyük, in Anatolia centrale, in Turchia, è una grande collina artificiale. Fu abitata da circa 9.500 a circa 7.700 anni fa. Scoperta nel 1958 da James Mellaart, è uno dei siti neolitici più famosi. Divenne Patrimonio dell'Umanità nel 2012.`,
+`La cosa più sorprendente è che non ci sono strade. Le case, fatte di mattoni di fango seccati al sole, sono attaccate le une alle altre come un alveare. Si entrava dal tetto, scendendo con una scala di legno, e si camminava sui tetti come su piazze. Ogni casa aveva una stanza principale con un focolare, un forno e piattaforme per dormire.`,
+`Quante persone vivevano a Çatalhöyük? Gli studiosi parlano di alcune migliaia, forse fino a 5.000-8.000 al momento di massimo sviluppo, ma il numero è discusso. Vivevano di agricoltura e di allevamento, di caccia e di raccolta. Una collina di mattoni di fango, con tetti piatti: un luogo molto diverso dalle nostre città.`],
+f:[
+Q(`Dove si trova Çatalhöyük?`,`In Anatolia centrale, in Turchia`,`In Egitto|In Grecia|In Spagna`,`Una grande collina artificiale.`),
+Q(`Quando fu abitata?`,`Da circa 9.500 a circa 7.700 anni fa`,`Da circa 950 a 770 anni fa|Da 95.000 a 77.000 anni fa|Da 9,5 a 7,7 milioni di anni fa`,`Un lungo periodo.`),
+Q(`Chi la scoprì nel 1958?`,`James Mellaart`,`Kathleen Kenyon|Klaus Schmidt|Howard Carter`,`Un archeologo britannico.`),
+Q(`Quando divenne Patrimonio dell'Umanità?`,`Nel 2012`,`Nel 1912|Nel 2112|Nel 1612`,`UNESCO.`),
+Q(`Che cosa sorprende di Çatalhöyük?`,`Non ci sono strade`,`Ci sono troppe strade|Ha una piramide|Ha mura altissime`,`Le case sono attaccate.`),
+Q(`Con che cosa erano fatte le case?`,`Mattoni di fango seccati al sole`,`Pietra squadrata|Mattoni cotti|Metallo`,`Argilla essiccata.`),
+Q(`Da dove si entrava nelle case?`,`Dal tetto, con una scala di legno`,`Da una porta|Da una finestra|Da un tunnel`,`Si camminava sui tetti.`),
+Q(`Che cosa c'era nella stanza principale?`,`Un focolare, un forno e piattaforme per dormire`,`Un letto di piume|Un camino di marmo|Un pozzo`,`La vita si svolgeva lì.`),
+Q(`Quante persone potevano viverci, secondo gli studiosi?`,`Alcune migliaia`,`Poche decine|Un milione|Una sola famiglia`,`Il numero è discusso.`),
+Q(`Di che cosa vivevano gli abitanti?`,`Di agricoltura, allevamento, caccia e raccolta`,`Solo di pesca|Solo di caccia|Solo di commercio`,`Un'economia mista.`),
+Q(`Come camminavano da una casa all'altra?`,`Sui tetti piatti`,`Nelle strade|Con le barche|Sotto terra`,`Come su piazze.`),
+Q(`Che tipo di sito è Çatalhöyük?`,`Una grande collina artificiale`,`Una grotta|Un'isola|Un deserto`,`Un tell.`)],
+h:[
+Q(`Perché in una città senza strade si entra dal tetto?`,`Perché le case sono attaccate e non c'è spazio tra una e l'altra`,`Perché i tetti erano di vetro|Perché c'erano le porte laterali|Perché c'erano i fossati`,`Il tetto fa da strada.`),
+Q(`Quale vantaggio può avere entrare dal tetto, secondo gli studiosi?`,`Meno aperture nelle pareti e forse più difesa`,`Più luce|Più rumore|Più vento`,`È un'ipotesi: pareti senza porte.`),
+Q(`Che cosa significa che il numero degli abitanti è «discusso»?`,`Gli studiosi non sono d'accordo sulle stime`,`Che nessuno ci ha abitato|Che erano milioni|Che non si può contare`,`Da 3.500 a 8.000 persone.`),
+Q(`Perché i mattoni di fango sono adatti a Çatalhöyük?`,`Perché il fango è comune e si secca al sole`,`Perché la pietra manca|Perché non piove mai|Perché costa poco`,`Materiale facile da trovare.`),
+Q(`Quanto durò l'abitato di Çatalhöyük?`,`Circa 1.800 anni`,`Circa 180 anni|Circa 18.000 anni|Circa 18 anni`,`9.500 meno 7.700.`),
+Q(`Che cosa mostrano le case attaccate?`,`Una forte vita comunitaria`,`Una vita isolata|Una vita nomade|Una vita solitaria`,`Come un alveare.`)],
+mid:{t:"Una città di tetti",txt:[`A Çatalhöyük non si vedevano piazze né strade: bastava salire sul tetto. Uno spazio comune e privato nello stesso tempo.`,`Nessuna città moderna somiglia a questa, ed è per questo che affascina gli studiosi.`]},
+cur:[`I tetti di Çatalhöyük erano anche luoghi di lavoro: si macinava e si cucinava all'aperto.`,`Le case venivano spesso ricostruite sopra le vecchie, creando la collina.`],
+ord:{items:[`Si fabbricano mattoni di fango`,`Si costruiscono pareti`,`Si fa il tetto con travi e canne`,`Si entra dal tetto con la scala`],ex:`Come si faceva una casa.`},
+sc:{q:`In una collina turca ci sono case senza porte laterali e senza strade. Come si entra?`,ok:`Dal tetto, con una scala`,bad:[`Da un tunnel`,`Con una barca`,`Da una porta d'oro`],ex:`Si entrava dal tetto.`},
+xs:[{k:"ind",c:[`Sono una collina della Turchia.`,`Ho case senza strade e si entra dal tetto.`,`Mi scoprì James Mellaart nel 1958.`],ok:`Çatalhöyük`,bad:[`Gerico`,`Lepenski Vir`,`Göbekli Tepe`],ex:`Era Çatalhöyük.`},
+ LEG([[`A Çatalhöyük le case si entravano dal tetto.`,"S"],[`A Çatalhöyük c'erano grandi strade lastricate.`,"L"],[`Fu abitata per circa 1.800 anni.`,"S"]],`Si entrava dal tetto, non c'erano strade e fu abitata per circa 1.800 anni.`),
+ MEM([[`Çatalhöyük`,`Turchia`],[`Mellaart`,`Scoprì il sito`],[`Tetti`,`Come strade`],[`Mattoni di fango`,`Seccati al sole`],[`UNESCO`,`Dal 2012`]])]},
+
+{t:"La vita in casa a Çatalhöyük",d:3,nOld:6,txt:[
+`Le case di Çatalhöyük avevano pareti intonacate di bianco, spesso dipinte. Le pitture murali mostrano tori, cervi, uomini che cacciano, mani e disegni geometrici. In alcune case ci sono teste di toro con le corna incastonate nei muri o sulle piattaforme, i cosiddetti bucrani, che forse avevano un valore simbolico.`,
+`Sotto i pavimenti, e in particolare sotto le piattaforme per dormire, gli abitanti seppellivano i loro morti, spesso avvolti in stuoie o in pelli. Così i defunti restavano nella casa, con la famiglia. Alcune case furono ricostruite con più sepolture rispetto ad altre: forse erano le case di famiglie più importanti, ma non possiamo esserne certi.`,
+`Dagli anni Novanta gli scavi sono guidati dall'archeologo Ian Hodder, che ha usato tecniche moderne: setacci, analisi dei semi e delle ossa. Hanno trovato statuette di argilla, tra cui una famosa donna seduta tra due felini, ma il suo significato è discusso. Nessun re, nessun palazzo: Çatalhöyük sembra un villaggio di eguali.`],
+f:[
+Q(`Come erano le pareti delle case di Çatalhöyük?`,`Intonacate di bianco, spesso dipinte`,`Di pietra nuda|Di marmo|Di vetro`,`Pitture murali.`),
+Q(`Che cosa mostrano le pitture murali?`,`Tori, cervi, uomini che cacciano, mani e disegni geometrici`,`Navi e carri|Re e regine|Città romane`,`Scene di vita e di caccia.`),
+Q(`Che cosa sono i bucrani?`,`Teste di toro con le corna, incastonate nei muri`,`Vasi|Bastoni|Statue di cane`,`Forse simbolici.`),
+Q(`Dove venivano seppelliti i morti?`,`Sotto i pavimenti delle case`,`In un cimitero lontano|In mare|Sugli alberi`,`Sotto le piattaforme.`),
+Q(`Come erano avvolti i morti?`,`In stuoie o pelli`,`In seta|In bende|In vetro`,`Seppelliti con la famiglia.`),
+Q(`Che cosa significa che i morti restavano con la famiglia?`,`Che erano sepolti nella stessa casa`,`Che erano lontani|Che erano cremati|Che erano in un tempio`,`Un legame con i defunti.`),
+Q(`Chi guida gli scavi dagli anni Novanta?`,`Ian Hodder`,`James Mellaart|Mary Leakey|Grahame Clark`,`Con tecniche moderne.`),
+Q(`Quali tecniche moderne usano?`,`Setacci e analisi di semi e ossa`,`Solo martelli|Solo pale|Solo foto`,`Per capire la vita quotidiana.`),
+Q(`Che cosa famosa è stata trovata tra le statuette?`,`Una donna seduta tra due felini`,`Un cavallo|Un re|Un cane`,`Il suo significato è discusso.`),
+Q(`C'erano palazzi e re a Çatalhöyük?`,`No, sembra un villaggio di eguali`,`Sì, un palazzo reale|Sì, un tempio|Sì, un faraone`,`Nessun edificio dominante.`),
+Q(`Che cosa suggeriscono le case con più sepolture?`,`Forse famiglie più importanti, ma non è certo`,`Case di re|Case abbandonate|Case nuove`,`Ipotesi.`),
+Q(`Dopo molti anni le case venivano...?`,`Ricostruite sopra le precedenti`,`Abbandonate e lasciate crollare|Distrutte con il fuoco|Spostate`,`Si formò la collina.`)],
+h:[
+Q(`Perché si può pensare che Çatalhöyük fosse una società relativamente egualitaria?`,`Perché non ci sono palazzi né tombe di re`,`Perché c'erano molti re|Perché c'erano mura|Perché c'erano eserciti`,`Ma è un'ipotesi.`),
+Q(`Che cosa suggerisce seppellire i morti sotto le piattaforme per dormire?`,`Un legame stretto tra vivi, morti e casa`,`Che i morti erano dimenticati|Che c'erano cimiteri|Che c'era paura dei morti`,`I defunti restano in famiglia.`),
+Q(`Perché i bucrani sono considerati forse simbolici?`,`Perché le teste di toro con le corna sono incastonate nei muri e sulle piattaforme`,`Perché sono tristi|Perché sono d'oro|Perché sono di cane`,`Non sappiamo il loro significato.`),
+Q(`Come si possono studiare la dieta e l'ambiente a Çatalhöyük?`,`Con l'analisi di semi e ossa`,`Con i libri|Con le monete|Con i dipinti`,`Tecniche moderne di scavo.`),
+Q(`Perché il significato della statuetta della donna tra due felini è discusso?`,`Non ci sono testi che lo spieghino`,`Perché è moderna|Perché è falsa|Perché è piccola`,`Si tratta di interpretazioni.`),
+Q(`Che cosa mostrano le pitture di caccia nel villaggio agricolo?`,`Che la caccia e i tori restavano importanti per il simbolismo`,`Che non si cacciava|Che si coltivava solo|Che c'erano i dinosauri`,`L'economia era mista.`)],
+mid:{t:"Case con i morti dentro",txt:[`Sembra strano, ma per gli abitanti di Çatalhöyük i morti restavano parte della casa. Un modo di sentirsi uniti attraverso le generazioni.`,`Non sappiamo che cosa pensassero, ma i gesti ce ne parlano.`]},
+cur:[`Alcuni tori dipinti a Çatalhöyük erano enormi, più grandi delle figure umane.`,`Çatalhöyük significa «collina a forcella» in turco.`],
+ord:{items:[`Si intonaca la parete`,`Si dipinge un toro`,`Si seppellisce sotto il pavimento`,`Si ricostruisce sopra la casa`],ex:`La vita in casa.`},
+sc:{q:`In una casa neolitica ci sono scheletri sotto il pavimento. Che cosa suggerisce?`,ok:`Che i morti erano seppelliti in casa`,bad:[`Che c'era un cimitero fuori`,`Che era una battaglia`,`Che era un'alluvione`],ex:`Sepolture sotto i pavimenti.`},
+xs:[{k:"ind",c:[`Ho pareti dipinte con tori e mani.`,`Sotto i miei pavimenti ci sono i morti.`,`Ian Hodder mi scava da trent'anni.`],ok:`Çatalhöyük`,bad:[`Gerico`,`Lascaux`,`Star Carr`],ex:`Era Çatalhöyük.`},
+ LEG([[`A Çatalhöyük i morti erano sepolti sotto i pavimenti.`,"S"],[`A Çatalhöyük c'era un palazzo reale.`,"L"],[`I bucrani sono teste di toro con le corna.`,"S"]],`I morti erano sepolti sotto i pavimenti, non c'era un palazzo e i bucrani sono teste di toro.`),
+ MEM([[`Bucrani`,`Teste di toro`],[`Hodder`,`Scavi dal 1993`],[`Sepolture`,`Sotto i pavimenti`],[`Pitture`,`Tori e mani`],[`Intonaco`,`Bianco`]])]},
+
+{t:"Le case: dal fango alla pietra",d:3,nOld:6,txt:[
+`Le case dei villaggi neolitici dipendevano dai materiali disponibili. Dove c'era legno si usavano pali, canne e argilla, con tetti di paglia. Dove c'era pietra si costruivano muri a secco, cioè senza malta. Dove c'era soprattutto fango, si facevano mattoni crudi, seccati al sole.`,
+`Il mattone crudo è una delle prime invenzioni dell'edilizia: si impasta argilla, acqua e paglia, si mette in uno stampo di legno e si lascia asciugare al sole. Dura a lungo se è protetto dalla pioggia. Le prime case di mattoni crudi risalgono a più di 10.000 anni fa. Si intonacava con fango o gesso per renderle impermeabili.`,
+`Le forme cambiavano. Le prime case erano rotonde o ovali, spesso semisotterranee; poi, più tardi, si diffusero le case rettangolari, più facili da collegare e da ampliare. Il tetto era sostenuto da travi. Un focolare in mezzo, un'apertura per il fumo: la casa era anche cucina e laboratorio.`],
+f:[
+Q(`Da che cosa dipendevano le case dei villaggi?`,`Dai materiali disponibili`,`Dalla moda|Dal clima di un altro paese|Dal colore`,`Legno, pietra, fango.`),
+Q(`Che cos'è un muro a secco?`,`Un muro di pietra senza malta`,`Un muro di fango|Un muro di legno|Un muro di mattoni cotti`,`Pietre incastrate.`),
+Q(`Con che cosa si fa un mattone crudo?`,`Con argilla, acqua e paglia`,`Con pietra e sabbia|Con cemento|Con ferro`,`Seccato al sole.`),
+Q(`Dove si lasciano asciugare i mattoni crudi?`,`Al sole`,`In un forno|In acqua|Nel ghiaccio`,`In uno stampo di legno.`),
+Q(`Quanto sono antiche le prime case di mattoni crudi?`,`Più di 10.000 anni`,`Circa 100 anni|Circa 1.000 anni|Circa 100.000 anni`,`Una delle prime invenzioni edilizie.`),
+Q(`Che cosa fa durare a lungo il mattone crudo?`,`La protezione dalla pioggia`,`Il fuoco|Il ghiaccio|Il vento`,`Con intonaco.`),
+Q(`Con che cosa si intonacava?`,`Con fango o gesso`,`Con vernice|Con latte|Con sabbia pura`,`Per renderle impermeabili.`),
+Q(`Come erano le prime case?`,`Rotonde o ovali, spesso semisotterranee`,`Alte e rettangolari|A più piani|Piramidali`,`Poi rettangolari.`),
+Q(`Perché si diffusero le case rettangolari?`,`Erano più facili da collegare e ampliare`,`Erano più belle|Erano più basse|Erano più calde`,`Si possono affiancare.`),
+Q(`Che cosa sosteneva il tetto?`,`Le travi`,`Le colonne di marmo|Le funi|I vetri`,`Di legno.`),
+Q(`A che cosa serviva l'apertura nel tetto?`,`A far uscire il fumo`,`A guardare le stelle|A far entrare la pioggia|A entrare`,`Il focolare era in mezzo.`),
+Q(`Che funzione aveva la casa oltre a quella di abitazione?`,`Cucina e laboratorio`,`Tempio|Mercato|Scuola`,`Si cucinava e si lavorava.`)],
+h:[
+Q(`Perché i mattoni crudi non andrebbero bene in una regione molto piovosa senza protezione?`,`Perché l'acqua scioglie l'argilla`,`Perché il fango è troppo duro|Perché il fango brucia|Perché la paglia si ingrandisce`,`Solo con intonaco durano.`),
+Q(`Perché una casa semisotterranea è più calda d'inverno?`,`Perché la terra isola dal freddo`,`Perché ha più finestre|Perché c'è il fuoco|Perché è più alta`,`Il terreno protegge.`),
+Q(`Quale vantaggio dà un muro a secco rispetto a uno con malta?`,`Si costruisce senza dover preparare un legante`,`È più solido|È impermeabile|Dura per sempre`,`Pietre incastrate.`),
+Q(`Perché le case rettangolari permettono villaggi più compatti?`,`Si possono affiancare senza spazi vuoti`,`Sono più piccole|Sono più alte|Sono rotonde`,`Come a Çatalhöyük.`),
+Q(`Perché la paglia si mescola all'argilla nei mattoni?`,`Per renderli più resistenti`,`Per farli profumare|Per farli bruciare|Per farli leggeri come aria`,`Evita le crepe.`),
+Q(`Che cosa dice l'uso dei materiali locali?`,`Che gli abitanti si adattavano all'ambiente`,`Che commerciavano solo|Che non costruivano|Che usavano il metallo`,`Legno, pietra o fango.`)],
+mid:{t:"Costruire con quello che c'è",txt:[`Il Neolitico non ebbe un solo tipo di casa, ma tanti tipi, ognuno legato all'ambiente. Un buon costruttore usava ciò che aveva intorno.`,`Per questo le case raccontano dove e come si viveva.`]},
+cur:[`In molte regioni del mondo si costruiscono ancora case di mattoni crudi.`,`Le case rotonde mantengono il calore intorno a un focolare centrale.`],
+ord:{items:[`Si impasta argilla, acqua e paglia`,`Si versa nello stampo`,`Si lascia asciugare al sole`,`Si costruisce il muro`],ex:`Come si fa un mattone crudo.`},
+sc:{q:`In un luogo senza legno e senza pietre ma con tanta argilla, come si costruisce?`,ok:`Con mattoni di fango seccati al sole`,bad:[`Con il marmo`,`Con il ferro`,`Con il vetro`],ex:`Con ciò che c'è.`},
+xs:[{k:"ind",c:[`Sono fatto di argilla, acqua e paglia.`,`Mi asciugo al sole.`,`Con me si costruivano le case di fango.`],ok:`Il mattone crudo`,bad:[`Il mattone cotto`,`Il marmo`,`Il cemento`],ex:`Era il mattone crudo.`},
+ LEG([[`Il mattone crudo si asciuga al sole.`,"S"],[`Le prime case erano sempre rettangolari.`,"L"],[`Il muro a secco è senza malta.`,"S"]],`Il mattone crudo si asciuga al sole, le prime case erano ovali e il muro a secco è senza malta.`),
+ MEM([[`Mattone crudo`,`Argilla, acqua, paglia`],[`Muro a secco`,`Senza malta`],[`Case ovali`,`Le prime`],[`Intonaco`,`Impermeabile`],[`Travi`,`Sostengono il tetto`]])]},
+
+{t:"Che cos'è la ceramica",d:3,nOld:6,txt:[
+`Io sono Nuria, una ceramista, e ti parlo del mio mestiere. La ceramica è fatta di argilla, una terra fine che, se bagnata, si può modellare e, se cotta ad alta temperatura, diventa dura come pietra. Questo cambiamento chimico è irreversibile: un vaso cotto non torna argilla se lo si bagna.`,
+`La cottura avviene intorno a 600-900 gradi, in un fuoco aperto coperto da rami o in una fossa, e più tardi in forni. Per evitare che il vaso si spacchi, nell'argilla si mescolano materiali che si chiamano degrassanti: sabbia, paglia, conchiglie pestate, schegge di pietra. Così la pasta si secca meglio e resiste al calore.`,
+`La ceramica è molto importante per gli archeologi. I vasi si rompono ma i cocci, detti frammenti, non si distruggono: durano migliaia di anni. Cambiano forma e decorazione col tempo e con il luogo, quindi servono a datare gli scavi e a capire quali popoli si incontrarono. Un frammento di vaso può raccontare molto.`],
+f:[
+Q(`Di che cosa è fatta la ceramica?`,`Di argilla cotta`,`Di legno|Di pietra|Di metallo`,`Una terra fine modellabile.`),
+Q(`Che cosa succede all'argilla cotta ad alta temperatura?`,`Diventa dura come pietra`,`Diventa liquida|Diventa polvere|Diventa trasparente`,`Un cambiamento irreversibile.`),
+Q(`Un vaso cotto torna argilla se lo si bagna?`,`No, il cambiamento è irreversibile`,`Sì, sempre|Sì, dopo un giorno|Sì, se è caldo`,`Questo è il vantaggio.`),
+Q(`A quale temperatura circa si cuoceva?`,`600-900 gradi`,`60 gradi|6.000 gradi|10.000 gradi`,`Nei fuochi aperti.`),
+Q(`Dove si cuocevano i primi vasi?`,`In fuochi aperti o in fosse`,`In forni elettrici|Nel mare|Nei ghiacciai`,`Più tardi nei forni.`),
+Q(`Che cosa sono i degrassanti?`,`Materiali mescolati all'argilla come sabbia e paglia`,`Grassi animali|Colori|Smalti`,`Evitano le crepe.`),
+Q(`Perché si mescolano i degrassanti?`,`Perché la pasta si secca meglio e resiste al calore`,`Per colorarla|Per profumarla|Per renderla liquida`,`Il vaso non si spacca.`),
+Q(`Che cosa restano dopo che un vaso si rompe?`,`I frammenti, o cocci`,`Niente|Cenere|Polvere`,`Durano migliaia di anni.`),
+Q(`Perché i cocci sono importanti per gli archeologi?`,`Cambiano nel tempo e nei luoghi e servono a datare`,`Perché sono belli|Perché sono rari|Perché sono d'oro`,`Anche a capire gli incontri tra popoli.`),
+Q(`Che cosa significa che un frammento racconta molto?`,`Che dalla forma e dalla decorazione si ricavano informazioni`,`Che parla|Che è magico|Che è un libro`,`Informazioni su tempo e luogo.`),
+Q(`In quale periodo si diffuse la ceramica?`,`Soprattutto nel Neolitico`,`Nel Cambriano|Nel Triassico|Nell'Ottocento`,`Con i villaggi.`),
+Q(`Perché la ceramica era utile nei villaggi?`,`Per conservare e cucinare`,`Per scrivere|Per volare|Per costruire navi`,`Vasi per cibo.`)],
+h:[
+Q(`Perché la ceramica è così utile per datare i siti?`,`Perché stile e forma dei vasi cambiano nel tempo e nei luoghi`,`Perché è sempre uguale|Perché contiene carbonio|Perché è molto antica`,`Si confrontano i frammenti.`),
+Q(`Perché i frammenti di ceramica si trovano in grandi quantità negli scavi?`,`Perché i cocci non si decompongono e durano migliaia di anni`,`Perché si trovano solo in fiumi|Perché sono preziosi|Perché sono leggeri`,`Pietra e ceramica restano.`),
+Q(`Perché i vasi di terracotta si rompono ma restano archeologicamente utili?`,`Perché anche un coccio conserva forma, impasto e decorazione`,`Perché si ricompongono da soli|Perché sono magici|Perché sono d'oro`,`Un coccio racconta molto.`),
+Q(`Perché la cottura rende l'argilla impermeabile e resistente?`,`Perché cambia la sua struttura chimica in modo irreversibile`,`Perché si scioglie|Perché si asciuga solo|Perché si dipinge`,`Una trasformazione del materiale.`),
+Q(`Quale effetto ha una cattiva cottura senza degrassante?`,`Il vaso può spaccarsi`,`Il vaso diventa trasparente|Il vaso si colora|Il vaso diventa più leggero`,`Il degrassante lo protegge.`),
+Q(`Che cosa suggerisce la presenza di ceramica in un sito?`,`Una vita stabile, perché i vasi sono pesanti e fragili`,`Una vita nomade|Una vita senza cibo|Una vita in mare`,`Tipica dei villaggi.`)],
+mid:{t:"L'arte del fuoco e della terra",txt:[`La ceramica unisce terra, acqua e fuoco: tre elementi comuni, trasformati in qualcosa di nuovo e durevole.`,`Dalle prime pentole sono nati cibo cotto in modo diverso, conservazione e commercio.`]},
+cur:[`Si stima che nel mondo esistano miliardi di frammenti di ceramica antica ancora sotto terra.`,`La parola «ceramica» viene dal greco «keramos», che significa argilla.`],
+ord:{items:[`Si raccoglie l'argilla`,`Si impasta con acqua e degrassante`,`Si modella il vaso`,`Si cuoce nel fuoco`],ex:`Come si fa un vaso.`},
+sc:{q:`In un sito si trovano molti frammenti di ceramica di forma diversa. A che cosa servono agli archeologi?`,ok:`A datare gli strati e capire le culture`,bad:[`A fare un puzzle`,`A scrivere`,`A comprare`],ex:`Sono come un archivio.`},
+xs:[{k:"ind",c:[`Sono fatta di argilla cotta.`,`Il mio frammento dura migliaia di anni.`,`Servo a datare gli scavi.`],ok:`La ceramica`,bad:[`La pietra`,`Il legno`,`Il metallo`],ex:`Era la ceramica.`},
+ LEG([[`La ceramica si cuoce a 600-900 gradi.`,"S"],[`Un vaso cotto torna argilla con l'acqua.`,"L"],[`I degrassanti evitano le crepe.`,"S"]],`La ceramica si cuoce a 600-900 gradi, il vaso cotto non torna argilla e i degrassanti evitano le crepe.`),
+ MEM([[`Argilla`,`Terra fine modellabile`],[`Cottura`,`600-900 gradi`],[`Degrassante`,`Sabbia, paglia`],[`Coccio`,`Frammento`],[`Keramos`,`Argilla in greco`]])]},
+
+{t:"Come si fa un vaso",d:3,nOld:6,txt:[
+`I primi vasi si facevano a mano. Il metodo più semplice è il «colombino»: si formano lunghi rotoli di argilla, i colombini, e si avvolgono uno sopra l'altro a spirale, saldandoli con le dita. Poi si lisciano le pareti con un pezzo di legno o un ciottolo bagnato. Un vaso di dimensione media richiedeva molte ore di lavoro.`,
+`Si lasciava asciugare lentamente all'ombra, poi si decorava: con impronte di dita, di conchiglie, di corde, con linee incise o con colori di ocra. Infine si cuoceva. Ogni passaggio richiede esperienza: se l'argilla è troppo umida si deforma, se troppo secca si spacca, se il fuoco sale troppo in fretta il vaso scoppia.`,
+`La ruota del vasaio, che permette di fare vasi perfettamente rotondi molto in fretta, non esisteva ancora: fu inventata più tardi, circa 5.500 anni fa, in Mesopotamia, e ne parleremo nel loro periodo. I vasi neolitici sono fatti a mano, e per questo ognuno è un po' diverso, con le impronte di chi lo ha fatto.`],
+f:[
+Q(`Come si facevano i primi vasi?`,`A mano`,`Con la ruota|Con macchine|Con stampi di metallo`,`Senza ruota del vasaio.`),
+Q(`Che cos'è il colombino?`,`Un rotolo di argilla avvolto a spirale`,`Un uccello|Un attrezzo|Un forno`,`Tecnica di costruzione.`),
+Q(`Come si saldano i colombini?`,`Con le dita`,`Con la colla|Con chiodi|Con fuoco`,`Si lisciano le pareti.`),
+Q(`Con che cosa si lisciavano le pareti?`,`Con un pezzo di legno o un ciottolo bagnato`,`Con carta vetrata|Con un coltello di metallo|Con un panno`,`Per pulire il vaso.`),
+Q(`Dove si lasciava asciugare il vaso?`,`Lentamente all'ombra`,`Al sole forte|Nel fuoco|In acqua`,`Per evitare crepe.`),
+Q(`Come si decorava un vaso?`,`Con impronte, incisioni, corde e ocra`,`Con vernici moderne|Con adesivi|Con vetro`,`Con ciò che c'era.`),
+Q(`Che cosa succede se l'argilla è troppo umida?`,`Il vaso si deforma`,`Si spacca|Brucia|Si ingrandisce`,`Serve il giusto grado.`),
+Q(`Che cosa succede se il fuoco sale troppo in fretta?`,`Il vaso scoppia`,`Diventa blu|Diventa più leggero|Diventa liquido`,`Bisogna scaldare piano.`),
+Q(`Esisteva la ruota del vasaio nel Neolitico?`,`No, fu inventata dopo, in Mesopotamia`,`Sì, da sempre|Sì, in Egitto|Sì, in Italia`,`Circa 5.500 anni fa.`),
+Q(`Che cosa permette la ruota del vasaio?`,`Vasi rotondi molto in fretta`,`Vasi quadrati|Vasi di metallo|Vasi più grandi`,`Più tardi.`),
+Q(`Perché ogni vaso neolitico è un po' diverso?`,`È fatto a mano, con le impronte di chi lo ha fatto`,`Perché ha colori diversi|Perché ha misure uguali|Perché usa stampi`,`Fatto a mano.`),
+Q(`Quante ore richiedeva un vaso di dimensione media?`,`Molte ore di lavoro`,`Pochi minuti|Un secondo|Mai`,`Un lavoro paziente.`)],
+h:[
+Q(`Perché i vasi a colombino hanno spesso spessore irregolare?`,`Perché sono modellati a mano, senza la ruota`,`Perché sono di metallo|Perché sono colorati|Perché sono stampati`,`Ogni rotolo è un po' diverso.`),
+Q(`Perché l'impronta di un dito su un vaso è preziosa per gli archeologi?`,`Perché indica chi e come lo ha fatto`,`Perché è decorativa|Perché è rara|Perché è d'oro`,`Un indizio sul vasaio.`),
+Q(`Perché è utile asciugare lentamente all'ombra un vaso prima della cottura?`,`Perché si evitano crepe da asciugatura troppo rapida`,`Perché si colora|Perché si indurisce|Perché diventa più leggero`,`Evita le tensioni.`),
+Q(`Che cosa distingue un vaso a ruota da uno a colombino?`,`Il primo è molto regolare e rotondo, l'altro conserva le irregolarità della mano`,`Il primo è più antico|Il secondo è di metallo|Non c'è differenza`,`La ruota arrivò dopo.`),
+Q(`Perché le decorazioni a impressione (con conchiglie o corde) sono usate per datare?`,`Perché cambiano nel tempo e nel luogo`,`Perché sono rare|Perché sono scritte|Perché sono d'oro`,`Come la ceramica cardiale.`),
+Q(`Perché serve esperienza per cuocere un vaso?`,`Troppo fuoco o troppa umidità possono rovinarlo`,`Perché è pericoloso|Perché costa|Perché è lento`,`Bisogna saper dosare.`)],
+mid:{t:"Mani sapienti",txt:[`Fare un vaso è un'arte che si impara guardando e provando. Tramandata di madre in figlia o di maestro in allievo, è una delle prime vere tradizioni artigianali.`,`Ogni frammento è la firma di una mano di 8.000 anni fa.`]},
+cur:[`Alcuni archeologi sono riusciti a identificare le impronte digitali dei vasai su vasi antichi.`,`In molte culture il vasaio era un mestiere femminile.`],
+ord:{items:[`Si formano i colombini`,`Si avvolgono a spirale`,`Si liscia e si decora`,`Si lascia asciugare e si cuoce`],ex:`Le fasi del vaso a colombino.`},
+sc:{q:`Un vaso antico ha impronte di dita e pareti irregolari. Come fu fatto?`,ok:`A mano, con la tecnica del colombino`,bad:[`Con la ruota del vasaio`,`In uno stampo`,`In una fabbrica`],ex:`Fatto a mano.`},
+xs:[{k:"ind",c:[`Sono un rotolo di argilla.`,`Mi avvolgono a spirale per fare un vaso.`,`Non serve la ruota.`],ok:`Il colombino`,bad:[`Il fuso`,`Il telaio`,`La macina`],ex:`Era il colombino.`},
+ LEG([[`I vasi neolitici erano fatti a mano.`,"S"],[`La ruota del vasaio esisteva già nel Neolitico.`,"L"],[`Se il fuoco sale troppo in fretta il vaso scoppia.`,"S"]],`I vasi erano a mano, la ruota venne dopo e un fuoco troppo veloce può farli scoppiare.`),
+ MEM([[`Colombino`,`Rotolo di argilla`],[`Ruota del vasaio`,`Dopo, Mesopotamia`],[`Decorazione`,`Impronte, incisioni`],[`Asciugatura`,`Lenta, all'ombra`],[`Cottura`,`Fuoco graduale`]])]},
+
+{t:"I primi vasi del mondo",d:3,nOld:6,txt:[
+`Quando fu inventata la ceramica? La risposta sorprende: prima dell'agricoltura! In Cina, nella grotta di Xianrendong, sono stati trovati frammenti di vasi di circa 20.000 anni fa, fatti da cacciatori-raccoglitori. In Giappone, la cultura Jōmon produsse vasi con decorazioni a corda già oltre 15.000 anni fa.`,
+`Questi vasi servivano per cucinare: zuppe di pesce, molluschi e piante. Cuocere in acqua rendeva commestibili cibi duri e ricchi di fibre. Nel Vicino Oriente, invece, la ceramica comparve più tardi, circa 9.000-8.500 anni fa, quando l'agricoltura era già diffusa. Nelle prime fasi lì si usavano vasi di pietra e di gesso.`,
+`Quindi non c'è un'unica invenzione della ceramica: nacque più volte, in luoghi diversi e per motivi diversi. In Africa, nel Sahara, i cacciatori-raccoglitori facevano ceramica già circa 10.000 anni fa. L'idea che l'agricoltura abbia portato la ceramica non è vera ovunque: spesso fu la vita stabile e la raccolta di cibo abbondante a renderla utile.`],
+f:[
+Q(`Quando fu inventata la ceramica?`,`Prima dell'agricoltura, in Asia orientale`,`Dopo i Romani|Con la scrittura|Con il ferro`,`Circa 20.000 anni fa.`),
+Q(`Dove, in Cina, sono stati trovati i frammenti più antichi?`,`Nella grotta di Xianrendong`,`A Lascaux|A Çatalhöyük|A Gerico`,`Circa 20.000 anni fa.`),
+Q(`Chi fabbricò quei primi vasi?`,`Cacciatori-raccoglitori`,`Contadini|Romani|Faraoni`,`Prima dell'agricoltura.`),
+Q(`Quale cultura giapponese produsse vasi con decorazioni a corda?`,`La cultura Jōmon`,`I Natufiani|I Maya|Gli Etruschi`,`Oltre 15.000 anni fa.`),
+Q(`A che cosa servivano i primi vasi?`,`A cucinare zuppe di pesce, molluschi e piante`,`A conservare monete|A scrivere|A pescare`,`Cuocere in acqua.`),
+Q(`Che cosa rendeva commestibili la cottura in acqua?`,`Cibi duri e ricchi di fibre`,`Solo il pane|Solo la carne cruda|Solo i frutti`,`Aumentava le risorse.`),
+Q(`Quando comparve la ceramica nel Vicino Oriente?`,`Circa 9.000-8.500 anni fa`,`Circa 900-850 anni fa|Circa 90.000 anni fa|Circa 9 milioni di anni fa`,`Più tardi.`),
+Q(`Che cosa si usava prima della ceramica nel Vicino Oriente?`,`Vasi di pietra e di gesso`,`Vasi di vetro|Vasi di bronzo|Vasi di plastica`,`Nelle prime fasi.`),
+Q(`La ceramica nacque in un solo luogo?`,`No, più volte in luoghi diversi`,`Sì, in Egitto|Sì, a Roma|Sì, in Spagna`,`Per motivi diversi.`),
+Q(`Che cosa facevano i cacciatori-raccoglitori del Sahara circa 10.000 anni fa?`,`Facevano ceramica`,`Costruivano piramidi|Scrivevano|Cavalcavano`,`Prima dell'agricoltura.`),
+Q(`È vero che l'agricoltura portò ovunque la ceramica?`,`No, non ovunque`,`Sì, sempre|Sì, in Cina|Sì, in Africa`,`Spesso la vita stabile.`),
+Q(`Perché fu utile la ceramica a gruppi con cibo abbondante?`,`Per cucinare e conservare`,`Per giocare|Per dipingere|Per scrivere`,`Vita stabile.`)],
+h:[
+Q(`Perché la scoperta dei vasi di 20.000 anni fa cambia l'idea sulla ceramica?`,`Perché mostra che esisteva prima dell'agricoltura`,`Perché è falsa|Perché è moderna|Perché è romana`,`I cacciatori-raccoglitori la usavano.`),
+Q(`Quanti anni separano i vasi di Xianrendong (20.000) dai primi vasi del Vicino Oriente (circa 9.000)?`,`Circa 11.000 anni`,`Circa 1.100 anni|Circa 110.000 anni|Circa 110 anni`,`20.000 meno 9.000.`),
+Q(`Perché cuocere in acqua è un vantaggio per chi vive di pesci e molluschi?`,`Permette di fare zuppe e rende digeribili cibi duri`,`Perché si mangia crudo|Perché non serve il fuoco|Perché si risparmia sale`,`Più risorse alimentari.`),
+Q(`Che cosa suggerisce l'invenzione indipendente della ceramica in luoghi diversi?`,`Che bisogni simili portano a soluzioni simili`,`Che le culture si conoscevano|Che c'era un solo inventore|Che viene dai Romani`,`Come per l'agricoltura.`),
+Q(`Perché il Vicino Oriente usava vasi di pietra e gesso prima della ceramica?`,`Si conoscevano materiali lavorabili ma non ancora la cottura dell'argilla`,`Perché non c'erano vasi|Perché c'era il vetro|Perché c'era la ruota`,`Altre tecniche.`),
+Q(`Che cosa mostra la ceramica del Sahara di 10.000 anni fa?`,`Che era usata da cacciatori-raccoglitori di un Sahara verde`,`Che si coltivava il riso|Che c'erano le città|Che c'era il ferro`,`Prima dell'agricoltura.`)],
+mid:{t:"Prima dei campi, già i vasi",txt:[`Un'altra scoperta che ribalta un'idea: la ceramica non è figlia dell'agricoltura. Qualcuno volle cuocere, e inventò il vaso.`,`Come il pane: anch'esso prima dell'agricoltura.`]},
+cur:[`Jōmon significa «segno di corda» in giapponese.`,`Alcuni vasi Jōmon sono decorati con forme molto elaborate e fantasiose.`],
+ord:{items:[`Vasi di Xianrendong`,`Vasi Jōmon`,`Ceramica del Sahara`,`Ceramica del Vicino Oriente`],ex:`In ordine di tempo (approssimato).`},
+sc:{q:`In un sito di cacciatori-raccoglitori ci sono vasi cotti ma nessun campo. Che cosa mostra?`,ok:`Che la ceramica nacque prima dell'agricoltura`,bad:[`Che erano contadini`,`Che era moderno`,`Che era romano`],ex:`Come in Cina e Giappone.`},
+xs:[{k:"ind",c:[`Sono una grotta cinese.`,`Ho frammenti di vasi di 20.000 anni fa.`,`Li fecero dei cacciatori.`],ok:`Xianrendong`,bad:[`Lascaux`,`Çatalhöyük`,`Gerico`],ex:`Era Xianrendong.`},
+ LEG([[`La ceramica nacque prima dell'agricoltura in Asia orientale.`,"S"],[`La ceramica nacque in un solo luogo.`,"L"],[`Il Vicino Oriente usò vasi di pietra prima della ceramica.`,"S"]],`La ceramica nacque prima dell'agricoltura, in più luoghi, e il Vicino Oriente usò prima vasi di pietra.`),
+ MEM([[`Xianrendong`,`Cina, 20.000 anni`],[`Jōmon`,`Giappone`],[`Sahara`,`10.000 anni`],[`Vicino Oriente`,`9.000 anni`],[`Zuppe`,`Uso dei primi vasi`]])]},
+
+{t:"Cucinare, conservare, bere",d:3,nOld:6,txt:[
+`Che cosa si faceva con i vasi? Prima di tutto si cucinava. Bollire in acqua permette di preparare zuppe, minestre di cereali e legumi, di cuocere carne e pesce a lungo e di estrarre il grasso dalle ossa. Chi non ha denti forti, come i bambini e gli anziani, mangia meglio cibo morbido: la ceramica rese il cibo accessibile a tutti.`,
+`Poi si conservava. Vasi grandi chiusi con un coperchio custodivano cereali, legumi, semi e acqua. Vasi più piccoli contenevano grasso, miele e latte. Sul fondo o sulle pareti restano tracce chimiche: gli archeologi analizzano questi residui e scoprono che cosa c'era dentro, come il latte, il vino, la birra o la carne.`,
+`Nei vasi si preparavano anche bevande fermentate. In Cina, a Jiahu, circa 9.000 anni fa, sono stati trovati residui di una bevanda fatta di riso, miele e frutti. In Georgia, a Gadachrili Gora, circa 8.000 anni fa, residui di vino. Alcuni vasi erano usati nei banchetti e nei riti. Mangiare e bere insieme univa le comunità.`],
+f:[
+Q(`A che cosa serviva prima di tutto un vaso?`,`A cucinare`,`A scrivere|A pescare|A volare`,`Bollire in acqua.`),
+Q(`Che cosa si prepara bollendo in acqua?`,`Zuppe, minestre e cibi cotti a lungo`,`Soltanto pane|Solo carne cruda|Soltanto frutta`,`Più cibo morbido.`),
+Q(`Chi si avvantaggia di più del cibo morbido?`,`Bambini e anziani`,`Soltanto i guerrieri|Soltanto gli adulti|Nessuno`,`La ceramica rese il cibo accessibile.`),
+Q(`Che cosa si conservava nei vasi grandi?`,`Cereali, legumi, semi e acqua`,`Gioielli|Armi|Libri`,`Con un coperchio.`),
+Q(`Che cosa conteneva un vaso piccolo?`,`Grasso, miele o latte`,`Pietre|Armi|Sabbia`,`Sostanze preziose.`),
+Q(`Che cosa analizzano gli archeologi sui vasi?`,`I residui chimici`,`Il colore|Il suono|Il peso`,`Scoprono il contenuto.`),
+Q(`Che cosa si può scoprire dai residui?`,`Latte, vino, birra o carne`,`Nomi|Date|Libri`,`Dal contenuto.`),
+Q(`Dove, in Cina, si trovarono residui di bevanda fermentata?`,`A Jiahu`,`A Gerico|A Lascaux|A Skara Brae`,`Circa 9.000 anni fa.`),
+Q(`Che cosa conteneva la bevanda di Jiahu?`,`Riso, miele e frutti`,`Orzo e luppolo|Uva|Mais`,`Una bevanda fermentata.`),
+Q(`Dove è stato trovato il più antico vino?`,`A Gadachrili Gora, in Georgia`,`In Egitto|In Italia|In Cina`,`Circa 8.000 anni fa.`),
+Q(`Perché mangiare e bere insieme univa le comunità?`,`Creava legami e riti condivisi`,`Perché c'erano meno liti|Perché si mangiava poco|Perché non c'erano capi`,`Banchetti e riti.`),
+Q(`Che cosa si può dire dei banchetti?`,`Che erano momenti di vita comune`,`Che erano vietati|Che erano segreti|Che non esistevano`,`Con vasi speciali.`)],
+h:[
+Q(`Perché la ceramica aumentò le risorse alimentari?`,`Perché permise di cuocere cibi prima non commestibili`,`Perché dà più sapore|Perché è più bella|Perché è più leggera`,`Cuocere in acqua è un grande passo.`),
+Q(`Come fanno gli archeologi a sapere che un vaso conteneva latte?`,`Analizzano i grassi rimasti nei pori della ceramica`,`Leggono l'etichetta|Guardano il disegno|Assaggiano`,`Analisi chimiche dei residui.`),
+Q(`Perché i residui restano nelle pareti dei vasi?`,`Perché la ceramica è porosa e assorbe i grassi`,`Perché è liscia come il vetro|Perché è colorata|Perché è bagnata`,`Le tracce si conservano.`),
+Q(`Perché le bevande fermentate hanno potuto avere un ruolo sociale?`,`Perché si condividevano nei banchetti e nei riti`,`Perché erano rare|Perché si bevevano da soli|Perché erano pericolose`,`Mangiare e bere insieme univa.`),
+Q(`Quanto tempo passò tra la bevanda di Jiahu (9.000 anni) e il vino di Gadachrili Gora (8.000)?`,`Circa 1.000 anni`,`Circa 100 anni|Circa 10.000 anni|Circa 10 anni`,`9.000 meno 8.000.`),
+Q(`Perché conservare cereali in vasi chiusi è un vantaggio?`,`Protegge da umidità, topi e insetti`,`Fa crescere i cereali|Li rende più dolci|Li trasforma`,`Si conservano più a lungo.`)],
+mid:{t:"Tutto in un vaso",txt:[`Cucinare, conservare, fermentare: il vaso è un piccolo laboratorio. La cucina neolitica non era povera: usava le piante, la carne, il latte e le bevande fermentate.`,`Ogni vaso racconta che cosa mangiavano e come stavano insieme.`]},
+cur:[`I residui di grasso nella ceramica possono rimanere per migliaia di anni.`,`In alcuni vasi sono stati trovati resti di formaggio.`],
+ord:{items:[`Si mette l'acqua nel vaso`,`Si aggiungono cereali e carne`,`Si scalda sul fuoco`,`Si mangia insieme`],ex:`Una zuppa neolitica.`},
+sc:{q:`Nei pori di un vaso antico si trovano grassi di latte. Che cosa si deduce?`,ok:`Che nel vaso si metteva il latte`,bad:[`Che era una barca`,`Che era un tamburo`,`Che era un gioiello`],ex:`I residui raccontano il contenuto.`},
+xs:[{k:"ind",c:[`Resto nei pori dei vasi.`,`Dico che cosa c'era dentro.`,`Gli archeologi mi analizzano in laboratorio.`],ok:`Il residuo chimico`,bad:[`Il colore`,`Il disegno`,`La forma`],ex:`Era il residuo chimico.`},
+ LEG([[`Nei vasi si preparavano bevande fermentate.`,"S"],[`Il vino più antico viene dall'Egitto.`,"L"],[`I residui rivelano il contenuto dei vasi.`,"S"]],`Si preparavano bevande fermentate, il vino antico viene dalla Georgia e i residui rivelano il contenuto.`),
+ MEM([[`Zuppe`,`Cottura in acqua`],[`Residui`,`Dicono il contenuto`],[`Jiahu`,`Riso, miele, frutti`],[`Georgia`,`Vino, 8.000 anni`],[`Banchetti`,`Uniscono la comunità`]])]}
+];
+// ===== Preistoria · livello 12: Nuria, la ceramista (lezioni 10-15) =====
+NURIA.push(
+{t:"Filare e tessere",d:3,nOld:6,txt:[
+`I vestiti non sono sempre stati di tessuto. Per decine di migliaia di anni gli uomini si coprivano con pelli. Ma le fibre sono molto antiche: in una grotta della Georgia, a Dzudzuana, sono state trovate fibre di lino di circa 30.000 anni fa, torte e perfino colorate. Erano forse usate per cordicelle e cesti.`,
+`Con i villaggi la tessitura diventò un mestiere importante. Si ricavava la fibra dal lino, coltivato nel Vicino Oriente, e più tardi dalla lana delle pecore. Con il fuso, un bastoncino con un peso chiamato fusaiolo, di pietra o di argilla, si torce la fibra e si ottiene un filo. I fusaioli si trovano spesso negli scavi: sono il segno della filatura.`,
+`Il filo si intrecciava sul telaio. I telai neolitici erano verticali: i fili dell'ordito pendevano e venivano tesi da pesi di terracotta, i pesi da telaio, anche questi molto frequenti negli scavi. I tessuti si conservano raramente, perché marciscono; ma restano le impronte su vasi di argilla, e in siti umidi, come i villaggi su palafitte, qualche frammento sopravvive.`],
+f:[
+Q(`Con che cosa si coprivano per decine di migliaia di anni?`,`Con pelli`,`Con tessuti di cotone|Con plastica|Con seta`,`Prima dei tessuti.`),
+Q(`Dove sono state trovate fibre di lino di 30.000 anni fa?`,`A Dzudzuana, in Georgia`,`A Gerico|A Lascaux|A Skara Brae`,`Torte e colorate.`),
+Q(`Che cosa è il fusaiolo?`,`Un peso di pietra o argilla del fuso`,`Un telaio|Un ago|Un vaso`,`Aiuta a torcere la fibra.`),
+Q(`Come si ottiene il filo con il fuso?`,`Torcendo la fibra`,`Tagliandola|Bruciandola|Bagnandola`,`Con il fusaiolo.`),
+Q(`Da quale pianta si ricavava la fibra?`,`Dal lino`,`Dal grano|Dal mais|Dal riso`,`Coltivato nel Vicino Oriente.`),
+Q(`Quale animale dà la lana?`,`La pecora`,`Il cane|Il maiale|Il gatto`,`Selezionata nel tempo.`),
+Q(`Che cosa sono i pesi da telaio?`,`Pesi di terracotta che tendono i fili dell'ordito`,`Pesi di bronzo|Pesi per pescare|Pesi per cuocere`,`Frequenti negli scavi.`),
+Q(`Come erano i telai neolitici?`,`Verticali`,`Orizzontali|Meccanici|Elettrici`,`I fili pendevano.`),
+Q(`Come si chiamano i fili tesi nel telaio?`,`Ordito`,`Trama|Fuso|Ago`,`Fissi e tesi.`),
+Q(`Perché i tessuti si conservano raramente?`,`Perché marciscono`,`Perché sono di pietra|Perché sono preziosi|Perché sono bruciati`,`Pietra e ceramica restano.`),
+Q(`Dove restano tracce dei tessuti?`,`Nelle impronte sui vasi e in siti umidi`,`Nei deserti caldi|Sulla luna|Sulla neve`,`Come nei villaggi su palafitte.`),
+Q(`Che cosa fu la tessitura nei villaggi neolitici?`,`Un mestiere importante`,`Un gioco|Un rito|Un lusso inutile`,`Veste e commercio.`)],
+h:[
+Q(`Perché i fusaioli e i pesi da telaio sono importanti per gli archeologi?`,`Perché indicano che si filava e si tesseva, anche se il tessuto è scomparso`,`Perché sono d'oro|Perché sono rari|Perché sono scritti`,`Sono oggetti di pietra e argilla che si conservano.`),
+Q(`Perché le fibre di Dzudzuana sono una scoperta importante?`,`Mostrano che si lavoravano fibre già circa 30.000 anni fa`,`Mostrano che c'erano i villaggi|Mostrano che c'era l'agricoltura|Mostrano che c'era la ruota`,`Molto prima del Neolitico.`),
+Q(`Perché in un telaio verticale si usano pesi?`,`Per tenere tesi i fili dell'ordito`,`Per farlo restare fermo|Per colorarlo|Per scaldarlo`,`Senza pesi i fili si allentano.`),
+Q(`Perché la lana divenne importante più tardi del lino?`,`Perché le pecore selvatiche avevano pelo duro e la lana fu selezionata nel tempo`,`Perché non c'erano pecore|Perché il lino era vietato|Perché la lana era rara`,`Come nella lezione di Marek.`),
+Q(`Perché un'impronta di tessuto su un vaso è utile?`,`Mostra com'era il tessuto, che altrimenti sarebbe scomparso`,`Mostra il nome del tessitore|Mostra il colore del vaso|Mostra l'età del vaso`,`Un indizio indiretto.`),
+Q(`Quanto tempo separa le fibre di Dzudzuana (30.000 anni fa) dai villaggi neolitici (circa 10.000 anni fa)?`,`Circa 20.000 anni`,`Circa 2.000 anni|Circa 200.000 anni|Circa 200 anni`,`30.000 meno 10.000.`)],
+mid:{t:"Dal filo al vestito",txt:[`Il filo è una delle invenzioni più discrete e importanti: serve per vestiti, reti, corde, cesti.`,`Quasi tutto ciò che portiamo oggi nasce da quel gesto di torcere una fibra.`]},
+cur:[`Con le fibre si fecero anche le reti da pesca e le corde per le barche.`,`Il filo di lino si ricava dallo stelo della pianta, non dai semi.`],
+ord:{items:[`Si raccoglie il lino`,`Si fila con il fuso`,`Si tende l'ordito sul telaio`,`Si tesse il tessuto`],ex:`Dal lino al tessuto.`},
+sc:{q:`Uno scavo ha tanti pesi di terracotta ma nessun tessuto. Che cosa suggerisce?`,ok:`Che si tesseva su telai verticali`,bad:[`Che si pescava`,`Che si cacciava`,`Che si costruiva`],ex:`I pesi indicano un telaio.`},
+xs:[{k:"ind",c:[`Sono un peso del fuso.`,`Servo a torcere la fibra.`,`Mi trovo spesso negli scavi.`],ok:`Il fusaiolo`,bad:[`Il colombino`,`Il percussore`,`Il pettine`],ex:`Era il fusaiolo.`},
+ LEG([[`Il fusaiolo serve a filare.`,"S"],[`I tessuti neolitici si conservano benissimo.`,"L"],[`I pesi da telaio tendono l'ordito.`,"S"]],`Il fusaiolo serve a filare, i tessuti si conservano poco e i pesi tendono l'ordito.`),
+ MEM([[`Fusaiolo`,`Peso del fuso`],[`Ordito`,`Fili tesi`],[`Lino`,`Fibra vegetale`],[`Dzudzuana`,`Fibre di 30.000 anni`],[`Peso da telaio`,`Terracotta`]])]},
+
+{t:"Le palafitte delle Alpi",d:3,nOld:6,txt:[
+`Intorno ai laghi delle Alpi, in Italia, Svizzera, Francia, Germania, Austria e Slovenia, ci sono i resti di villaggi su pali di legno, le palafitte, risalenti a un periodo che va da circa 6.800 a 2.500 anni fa. Dal 2011 sono Patrimonio dell'Umanità, con 111 siti in sei paesi: 19 in Italia, per esempio nel lago di Garda, di Ledro e di Varese.`,
+`I pali di legno, piantati nel fondo del lago o nella torba, sono rimasti sott'acqua, in un ambiente senza ossigeno che li ha conservati. Con la dendrocronologia, cioè la lettura degli anelli degli alberi, si può datare il legno al singolo anno in cui l'albero fu abbattuto. Così sappiamo quando fu costruito un villaggio con una precisione impressionante.`,
+`Nel fango sono rimasti anche oggetti che di solito marciscono: tessuti, corde, cesti, utensili di legno, resti di cibo. Sono una finestra sulla vita quotidiana. Quando furono scoperte nell'Ottocento, si pensò che le case fossero costruite sopra l'acqua. Oggi molti studiosi pensano che fossero spesso sulle rive, su pali per proteggersi dalle piene: se ne discute ancora.`],
+f:[
+Q(`Che cosa sono le palafitte?`,`Villaggi su pali di legno`,`Case di pietra|Castelli|Grotte`,`Intorno ai laghi.`),
+Q(`In quali paesi si trovano le palafitte alpine?`,`In sei: Italia, Svizzera, Francia, Germania, Austria, Slovenia`,`Solo in Italia|Solo in Svizzera|In tutta Europa`,`Un sito UNESCO.`),
+Q(`Quando divennero Patrimonio dell'Umanità?`,`Nel 2011`,`Nel 1911|Nel 2111|Nel 1611`,`111 siti.`),
+Q(`Quanti siti ci sono in totale?`,`111`,`11|1.111|1`,`In sei paesi.`),
+Q(`Quanti sono in Italia?`,`19`,`1|91|119`,`Per esempio Garda e Ledro.`),
+Q(`In che periodo furono costruite?`,`Da circa 6.800 a 2.500 anni fa`,`Da circa 680 a 250 anni fa|Da 68.000 a 25.000 anni fa|Da 6,8 a 2,5 milioni di anni fa`,`Neolitico, Età del Bronzo.`),
+Q(`Perché i pali si sono conservati?`,`Perché sono rimasti sott'acqua senza ossigeno`,`Perché sono di pietra|Perché sono stati bruciati|Perché sono stati coperti di terra secca`,`Un ambiente speciale.`),
+Q(`Che cos'è la dendrocronologia?`,`La lettura degli anelli degli alberi per datare il legno`,`Lo studio dei fossili|La misura del carbonio|L'analisi della ceramica`,`Anno per anno.`),
+Q(`Che precisione dà la dendrocronologia?`,`Si può datare il singolo anno di abbattimento`,`Solo il secolo|Solo il millennio|Nessuna`,`Impressionante.`),
+Q(`Che cosa sopravvive nel fango dei laghi?`,`Tessuti, corde, cesti, utensili di legno, cibo`,`Solo ossa|Solo metalli|Solo pietre`,`Una finestra sulla vita.`),
+Q(`Che cosa si pensò all'Ottocento?`,`Che le case fossero sopra l'acqua`,`Che fossero sott'acqua|Che fossero sugli alberi|Che fossero sul ghiaccio`,`Oggi se ne discute.`),
+Q(`Dove erano spesso le case, secondo molti studiosi?`,`Sulle rive, su pali per proteggersi dalle piene`,`In mezzo ai laghi|Sott'acqua|In montagna`,`È un'ipotesi.`)],
+h:[
+Q(`Perché i siti su palafitte sono così preziosi per gli archeologi?`,`Perché il fango conserva oggetti organici che altrove marciscono`,`Perché sono nuovi|Perché sono belli|Perché sono vicini a casa`,`Tessuti e legno.`),
+Q(`Come fa la dendrocronologia a datare un palo al singolo anno?`,`Gli anelli dell'albero variano ogni anno e si confrontano con serie note`,`Con i fossili guida|Con il carbonio|Con la pietra`,`Ogni anello è un anno.`),
+Q(`Perché un ambiente senza ossigeno conserva il legno?`,`Perché senza ossigeno i microrganismi che lo decompongono non vivono`,`Perché il legno è duro|Perché è freddo|Perché è bagnato`,`Non marcisce.`),
+Q(`Perché si pensa oggi che molte case fossero sulle rive?`,`I pali servivano anche a proteggere dalle piene e dall'umidità`,`Perché non c'era acqua|Perché i laghi erano ghiacciati|Perché erano sugli alberi`,`Ipotesi.`),
+Q(`Quanto durò l'epoca delle palafitte (6.800-2.500 anni fa)?`,`Circa 4.300 anni`,`Circa 430 anni|Circa 43.000 anni|Circa 43 anni`,`6.800 meno 2.500.`),
+Q(`Perché le palafitte sono un sito UNESCO in sei paesi?`,`Perché il fenomeno riguarda tutto l'arco alpino`,`Perché c'è un solo lago|Perché c'è un re|Perché c'è una città`,`Un patrimonio condiviso.`)],
+mid:{t:"Il tempo conservato nel fango",txt:[`Sul fondo dei laghi alpini il tempo si è fermato: pali, corde, cesti e semi sono ancora lì, migliaia di anni dopo.`,`Gli archeologi li chiamano «archivi del passato».`]},
+cur:[`Nel lago di Ledro, vicino a Trento, c'è una ricostruzione di un villaggio di palafitte.`,`I pali delle palafitte possono avere oltre 5.000 anni e sono ancora di legno.`],
+ord:{items:[`Si piantano i pali`,`Si costruiscono le case`,`Il villaggio viene abbandonato`,`I pali restano sepolti nel fango`],ex:`La storia di una palafitta.`},
+sc:{q:`In un lago alpino si trovano pali di legno con anelli leggibili. Che cosa si può fare?`,ok:`Datarli con la dendrocronologia`,bad:[`Datarli con il radiocarbonio solo`,`Non datarli`,`Mangiarli`],ex:`Si legge ogni anello.`},
+xs:[{k:"ind",c:[`Sono un villaggio su pali di legno.`,`Mi trovo nei laghi alpini.`,`Sono Patrimonio dell'Umanità dal 2011.`],ok:`Le palafitte`,bad:[`Gerico`,`Çatalhöyük`,`Skara Brae`],ex:`Erano le palafitte.`},
+ LEG([[`Le palafitte alpine sono 111 siti in sei paesi.`,"S"],[`I pali sono di pietra.`,"L"],[`La dendrocronologia data il legno anno per anno.`,"S"]],`Le palafitte sono 111 siti, i pali sono di legno e la dendrocronologia data anno per anno.`),
+ MEM([[`Palafitte`,`Villaggi su pali`],[`UNESCO 2011`,`111 siti`],[`Dendrocronologia`,`Anelli degli alberi`],[`Fango`,`Conserva il legno`],[`Ledro`,`Lago in Trentino`]])]},
+
+{t:"Skara Brae, il villaggio di pietra",d:3,nOld:6,txt:[
+`Nelle isole Orcadi, a nord della Scozia, c'è un villaggio di circa 5.200 anni fa che si è conservato in modo eccezionale: Skara Brae. Fu scoperto nel 1850 quando una tempesta spazzò via la sabbia che lo copriva e fece comparire i muri. Le case sono costruite con lastre di pietra, e per questo si sono conservate fino a oggi.`,
+`Qui non c'era legno: nelle Orcadi gli alberi sono rari. Gli abitanti usarono la pietra non solo per i muri ma anche per i mobili. In ogni casa si vedono letti di pietra, credenze con scaffali a vista e vasche per tenere a bagno le esche o per conservare cibo. Le case sono interrate nei rifiuti del villaggio per isolarle dal freddo, e sono collegate da passaggi coperti.`,
+`Il villaggio fu abitato per circa 600 anni, da una comunità di agricoltori e allevatori, che coltivavano orzo e allevavano pecore, maiali e bovini, e raccoglievano molluschi e pesci. Si pensa che ci vivessero poche decine di persone in otto o dieci case. Abbandonarono il villaggio senza che ne conosciamo il motivo preciso.`],
+f:[
+Q(`Dove si trova Skara Brae?`,`Nelle isole Orcadi, in Scozia`,`In Spagna|In Egitto|In Grecia`,`A nord della Scozia.`),
+Q(`Quanti anni ha circa?`,`5.200`,`520|52.000|52 milioni`,`Neolitico.`),
+Q(`Come fu scoperto nel 1850?`,`Una tempesta spazzò via la sabbia che lo copriva`,`Fu scavato di proposito|Lo trovò un re|Lo trovò un cane`,`Comparvero i muri.`),
+Q(`Con che cosa sono costruite le case?`,`Con lastre di pietra`,`Con legno|Con mattoni di fango|Con metallo`,`Il legno scarseggia.`),
+Q(`Perché non si usava il legno?`,`Perché nelle Orcadi gli alberi sono rari`,`Perché era vietato|Perché marciva|Perché era troppo pesante`,`Si usò la pietra.`),
+Q(`Che cosa c'era in ogni casa?`,`Letti di pietra, credenze e vasche`,`Letti di legno|Camini di marmo|Armi`,`Mobili di pietra.`),
+Q(`A che cosa servivano le vasche?`,`A tenere a bagno le esche o conservare cibo`,`A lavarsi|A cuocere il pane|A fare il vino`,`Ipotesi.`),
+Q(`Perché le case erano interrate nei rifiuti?`,`Per isolarle dal freddo`,`Per nasconderle|Per difenderle|Per decorarle`,`Un buon isolante.`),
+Q(`Come erano collegate le case?`,`Da passaggi coperti`,`Da ponti|Da strade|Da gallerie di legno`,`Per muoversi al coperto.`),
+Q(`Per quanto tempo fu abitato?`,`Per circa 600 anni`,`Per circa 6 anni|Per circa 60 anni|Per circa 6.000 anni`,`Una lunga storia.`),
+Q(`Di che cosa vivevano gli abitanti?`,`Di agricoltura, allevamento, molluschi e pesca`,`Solo di caccia|Solo di commercio|Solo di miniera`,`Orzo, pecore, maiali.`),
+Q(`Quante persone vivevano a Skara Brae, circa?`,`Poche decine`,`Migliaia|Milioni|Una sola`,`In otto o dieci case.`)],
+h:[
+Q(`Perché a Skara Brae i mobili sono di pietra?`,`Perché il legno scarseggia nelle isole Orcadi`,`Perché la pietra è più bella|Perché i mobili di legno erano vietati|Perché c'era troppa pietra`,`Si usa ciò che c'è.`),
+Q(`Perché la tempesta del 1850 è stata una fortuna per gli archeologi?`,`Perché scoprì il villaggio, rimasto conservato sotto la sabbia`,`Perché lo distrusse|Perché lo coprì|Perché lo spostò`,`Il villaggio era sepolto.`),
+Q(`Perché i passaggi coperti sono utili alle Orcadi?`,`Perché proteggono dal vento e dal freddo`,`Perché fanno caldo|Perché fanno ombra|Perché sono eleganti`,`Clima rigido.`),
+Q(`Quanto tempo passò tra l'abbandono di Skara Brae (circa 4.500 anni fa) e la sua scoperta (1850)?`,`Oltre 4.000 anni`,`Circa 400 anni|Circa 40.000 anni|Circa 40 anni`,`Il villaggio dormì a lungo sotto la sabbia.`),
+Q(`Che cosa dice la presenza di mobili fissi di pietra?`,`Che la vita era stabile e organizzata`,`Che si viveva da nomadi|Che c'erano le città|Che c'erano i re`,`Un villaggio duraturo.`),
+Q(`Sappiamo perché abbandonarono Skara Brae?`,`No, non ne conosciamo il motivo preciso`,`Sì, per una guerra|Sì, per un'epidemia|Sì, per un incendio`,`Restano solo ipotesi.`)],
+mid:{t:"Una casa di pietra con i mobili",txt:[`A Skara Brae sembra di entrare in una casa vera: il letto, la credenza, il focolare. Un'immagine rara di vita quotidiana di 5.000 anni fa.`,`La pietra ha conservato ciò che il legno avrebbe perso.`]},
+cur:[`Skara Brae è più antico delle piramidi di Giza e di Stonehenge.`,`Le Orcadi hanno altri siti neolitici, come il grande cerchio di pietre di Brodgar.`],
+ord:{items:[`Si abita il villaggio`,`Il villaggio viene abbandonato`,`La sabbia lo ricopre`,`Una tempesta lo scopre nel 1850`],ex:`La storia di Skara Brae.`},
+sc:{q:`In un'isola senza alberi si trova un villaggio con mobili di pietra. Perché?`,ok:`Perché non c'era legno e si usò la pietra`,bad:[`Perché i mobili di legno erano vietati`,`Perché erano giganti`,`Per scherzo`],ex:`Si usa ciò che c'è.`},
+xs:[{k:"ind",c:[`Sono un villaggio delle Orcadi.`,`Ho letti e credenze di pietra.`,`Una tempesta mi scoprì nel 1850.`],ok:`Skara Brae`,bad:[`Gerico`,`Çatalhöyük`,`Lepenski Vir`],ex:`Era Skara Brae.`},
+ LEG([[`A Skara Brae i mobili sono di pietra.`,"S"],[`A Skara Brae c'erano le palafitte.`,"L"],[`Fu scoperto da una tempesta nel 1850.`,"S"]],`I mobili sono di pietra, non c'erano palafitte e fu scoperto da una tempesta.`),
+ MEM([[`Skara Brae`,`Orcadi, 5.200 anni`],[`Mobili`,`Di pietra`],[`1850`,`La tempesta`],[`600 anni`,`Durata`],[`Orzo`,`Coltivato`]])]},
+
+{t:"Mestieri e scambi",d:3,nOld:6,txt:[
+`Nel villaggio neolitico non tutti facevano tutto. Con il cibo garantito dai campi, alcune persone potevano dedicare più tempo a un mestiere: costruire case, fare ceramica, tessere, scheggiare la selce, lavorare l'osso. È la specializzazione, uno dei grandi cambiamenti portati dai villaggi. Non sappiamo se ci fossero professionisti a tempo pieno, ma i prodotti diventano sempre più abili.`,
+`Insieme ai mestieri nacquero gli scambi. Gli oggetti viaggiavano a centinaia di chilometri. L'ossidiana, il vetro vulcanico che taglia benissimo, veniva dai vulcani della Cappadocia, in Turchia, e a Çatalhöyük se ne trovano molti. Conchiglie come lo Spondylus, un mollusco del Mediterraneo, arrivavano fino all'Europa centrale, lungo il Danubio, per fare braccialetti e ornamenti.`,
+`Si scambiavano anche sale, selce di buona qualità, pietre per le asce, ceramica e ornamenti. Gli archeologi riconoscono la provenienza dell'ossidiana con analisi chimiche, perché ogni vulcano ha una sua «impronta». Gli scambi non portavano solo oggetti: portavano idee, e rendevano le comunità più connesse tra loro.`],
+f:[
+Q(`Che cosa è la specializzazione?`,`Dedicarsi a un mestiere particolare`,`Fare tutto da soli|Non lavorare|Cacciare`,`Un cambiamento dei villaggi.`),
+Q(`Perché alcune persone potevano dedicarsi a un mestiere?`,`Perché il cibo era garantito dai campi`,`Perché c'era meno cibo|Perché c'erano le fabbriche|Perché c'erano i re`,`Più tempo disponibile.`),
+Q(`Quali mestieri c'erano nel villaggio?`,`Costruttore, vasaio, tessitore, scheggiatore`,`Avvocato|Pilota|Programmatore`,`Più abili con il tempo.`),
+Q(`Che cosa sono gli scambi?`,`Il trasferimento di oggetti tra comunità`,`Un tipo di caccia|Un gioco|Un'invenzione`,`Anche a centinaia di chilometri.`),
+Q(`Da dove veniva l'ossidiana di Çatalhöyük?`,`Dai vulcani della Cappadocia`,`Dall'Egitto|Dall'Italia|Dalla Cina`,`Dalla Turchia.`),
+Q(`Che cos'è l'ossidiana?`,`Un vetro vulcanico che taglia benissimo`,`Un metallo|Una pianta|Una roccia tenera`,`Molto tagliente.`),
+Q(`Che cos'è lo Spondylus?`,`Un mollusco del Mediterraneo`,`Un pesce|Un uccello|Un fossile`,`Per ornamenti.`),
+Q(`Fino a dove arrivava lo Spondylus?`,`Fino all'Europa centrale, lungo il Danubio`,`Fino all'America|Fino alla Cina|Fino all'Antartide`,`Per braccialetti.`),
+Q(`Che cos'altro si scambiava?`,`Sale, selce, pietre per asce, ceramica`,`Monete|Libri|Telefoni`,`Prodotti utili.`),
+Q(`Come riconoscono gli archeologi la provenienza dell'ossidiana?`,`Con analisi chimiche`,`Dal colore|Dalla forma|Dall'odore`,`Ogni vulcano ha la sua impronta.`),
+Q(`Che cosa portavano gli scambi oltre agli oggetti?`,`Idee e connessioni tra comunità`,`Solo cibo|Solo guerre|Solo malattie`,`Rete di contatti.`),
+Q(`I mestieri a tempo pieno sono certi?`,`No, non lo sappiamo`,`Sì, sicuri|Sì, in ogni villaggio|Sì, dal Paleolitico`,`Ma i prodotti diventano più abili.`)],
+h:[
+Q(`Perché l'ossidiana trovata lontano dai vulcani è una prova di scambi?`,`Perché non può essere locale: ha un'impronta chimica diversa`,`Perché è bella|Perché è rara|Perché è pesante`,`Provenienza lontana.`),
+Q(`Perché la specializzazione dipende dal cibo garantito?`,`Perché chi non coltiva può dedicarsi ad altro grazie alle scorte`,`Perché non c'è cibo|Perché tutti cacciano|Perché si compra`,`Il surplus.`),
+Q(`Che cosa mostra uno Spondylus trovato in Germania?`,`Che oggetti viaggiarono per migliaia di chilometri`,`Che c'era il mare lì|Che era un fossile|Che era locale`,`Una rete di scambi.`),
+Q(`Perché gli scambi connettono le comunità?`,`Portano idee e tecniche, non solo oggetti`,`Isolano i villaggi|Portano solo guerre|Fanno sparire i mestieri`,`Un flusso di conoscenze.`),
+Q(`Perché la selce di buona qualità poteva essere scambiata?`,`Perché non era presente ovunque e serviva a fare utensili`,`Perché era un gioiello|Perché era un cibo|Perché era sacra`,`Pietra da lavorare.`),
+Q(`Che cosa suggerisce l'aumento dell'abilità dei prodotti?`,`Che alcune persone si specializzavano e facevano pratica`,`Che si copiava dai libri|Che c'erano macchine|Che si usava il metallo`,`Esperienza.`)],
+mid:{t:"Un mondo connesso",txt:[`I villaggi neolitici non erano isolati: oggetti, conchiglie e idee viaggiavano su lunghe distanze.`,`Così si preparò il terreno per i commerci delle prime grandi civiltà.`]},
+cur:[`L'ossidiana della Cappadocia fu trovata fino a 800 chilometri di distanza.`,`Anche il sale, preziosissimo, era oggetto di scambio.`],
+ord:{items:[`Il villaggio produce un surplus`,`Alcuni si specializzano`,`Si scambiano oggetti`,`Le idee viaggiano`],ex:`Dal surplus alle reti di scambi.`},
+sc:{q:`In un villaggio dell'Europa centrale si trovano braccialetti di Spondylus del Mediterraneo. Che cosa significa?`,ok:`Che c'erano scambi a lunga distanza`,bad:[`Che il mare era lì`,`Che erano moderni`,`Che erano falsi`],ex:`Reti di scambio.`},
+xs:[{k:"ind",c:[`Sono un vetro vulcanico.`,`Vengo dalla Cappadocia.`,`Taglio benissimo e viaggiai lontano.`],ok:`L'ossidiana`,bad:[`La selce`,`L'argilla`,`Il bronzo`],ex:`Era l'ossidiana.`},
+ LEG([[`I villaggi neolitici scambiavano oggetti a lunga distanza.`,"S"],[`Nel Neolitico tutti facevano tutto.`,"L"],[`L'ossidiana si riconosce con analisi chimiche.`,"S"]],`I villaggi scambiavano a lunga distanza, c'era specializzazione e l'ossidiana si riconosce con analisi chimiche.`),
+ MEM([[`Specializzazione`,`Mestieri diversi`],[`Ossidiana`,`Dalla Cappadocia`],[`Spondylus`,`Conchiglia`],[`Scambi`,`Lunga distanza`],[`Analisi`,`Provenienza chimica`]])]},
+
+{t:"Riti, teschi e statue",d:3,nOld:6,txt:[
+`Nei villaggi neolitici i vivi e i morti restavano vicini. A Gerico, circa 9.500 anni fa, gli abitanti staccavano il cranio dei defunti, lo riempivano di fango e modellavano il volto con gesso, mettendo conchiglie al posto degli occhi. Questi teschi con i volti ricostruiti si chiamano teschi intonacati. Erano conservati nelle case.`,
+`Ad Ain Ghazal, in Giordania, circa 9.000-8.500 anni fa, furono sepolte in fosse decine di statue di gesso e giunco, alte fino a circa 90 centimetri, con grandi occhi dipinti con bitume. Sono tra le più antiche statue umane di grandi dimensioni. Nessuno sa con certezza chi rappresentassero: antenati, spiriti, divinità?`,
+`Si trovano anche statuette di argilla: donne con forme accentuate, animali, uomini. Il loro significato è discusso: fertilità, antenati, giocattoli, ritratti. Non ci sono testi che lo spieghino. Si può dire solo che le comunità neolitiche avevano riti, simboli e luoghi per i morti. Il villaggio non era solo economia: era anche credenza.`],
+f:[
+Q(`Che cosa facevano a Gerico con i crani dei defunti?`,`Li riempivano di fango e modellavano il volto con il gesso`,`Li bruciavano|Li gettavano|Li dipingevano d'oro`,`Teschi intonacati.`),
+Q(`Che cosa mettevano al posto degli occhi?`,`Conchiglie`,`Pietre preziose|Monete|Vetro`,`Sui teschi intonacati.`),
+Q(`Quanti anni hanno i teschi di Gerico?`,`Circa 9.500`,`Circa 950|Circa 95.000|Circa 95 milioni`,`Neolitico antico.`),
+Q(`Dove erano conservati?`,`Nelle case`,`In un cimitero|In un tempio|In una grotta`,`I vivi e i morti vicini.`),
+Q(`Dove sono state trovate le statue di gesso e giunco?`,`Ad Ain Ghazal, in Giordania`,`A Gerico|A Çatalhöyük|A Skara Brae`,`Fosse con decine di statue.`),
+Q(`Quanto sono alte?`,`Fino a circa 90 centimetri`,`Circa 9 centimetri|Circa 9 metri|Circa 90 metri`,`Di gesso e giunco.`),
+Q(`Con che cosa erano dipinti gli occhi?`,`Con bitume`,`Con ocra|Con vernice|Con oro`,`Grandi occhi.`),
+Q(`Che cosa rappresentavano le statue?`,`Non lo sappiamo con certezza`,`I re|Gli dei greci|Gli animali`,`Antenati, spiriti, divinità?`),
+Q(`Che cosa sono le statuette di argilla?`,`Donne, animali e uomini modellati in argilla`,`Armi|Gioielli|Vasi`,`Il significato è discusso.`),
+Q(`Perché il significato delle statuette è incerto?`,`Perché non ci sono testi che lo spieghino`,`Perché sono nuove|Perché sono false|Perché sono rotte`,`Solo ipotesi.`),
+Q(`Che cosa mostrano riti e simboli?`,`Che le comunità neolitiche avevano credenze`,`Che erano povere|Che non avevano idee|Che erano nomadi`,`Il villaggio non era solo economia.`),
+Q(`Quale parola indica i teschi con il volto ricostruito?`,`Intonacati`,`Dipinti|Scheggiati|Bruciati`,`Con gesso.`)],
+h:[
+Q(`Perché un teschio intonacato suggerisce un legame con gli antenati?`,`Perché si ricostruiva il volto del defunto e lo si teneva in casa`,`Perché si distruggeva|Perché si vendeva|Perché si bruciava`,`I vivi e i morti restavano vicini.`),
+Q(`Perché le statue di Ain Ghazal sono importanti?`,`Sono tra le più antiche statue umane di grandi dimensioni`,`Sono le più recenti|Sono moderne|Sono di bronzo`,`Circa 9.000 anni fa.`),
+Q(`Perché non si può dire con certezza che le statuette femminili siano dee?`,`Perché non ci sono testi e le interpretazioni sono diverse`,`Perché sono maschili|Perché sono rotte|Perché sono recenti`,`Fertilità, antenati, giocattoli.`),
+Q(`Che cosa unisce Gerico, Ain Ghazal e Çatalhöyük riguardo ai morti?`,`Un forte legame tra vivi e morti, con riti nelle case e nei villaggi`,`L'assenza di riti|Cimiteri lontani|Tombe di re`,`Pratiche diverse ma simili.`),
+Q(`Quanto prima delle statue di Ain Ghazal furono fatti i teschi di Gerico?`,`Circa 500 anni prima`,`Circa 50 anni prima|Circa 5.000 anni prima|Nello stesso anno`,`9.500 meno 9.000.`),
+Q(`Perché i riti dei villaggi mostrano un mondo non solo economico?`,`Perché esprimono credenze e simboli`,`Perché mostrano il commercio|Perché mostrano la guerra|Perché mostrano il clima`,`Una dimensione spirituale.`)],
+mid:{t:"Volti dal passato",txt:[`Un teschio con il volto di gesso e occhi di conchiglia ci guarda ancora, a 9.500 anni di distanza.`,`Ci ricorda che il passato è fatto di persone che amavano, ricordavano e credevano.`]},
+cur:[`I teschi intonacati di Gerico furono scoperti da Kathleen Kenyon negli anni Cinquanta.`,`Ad Ain Ghazal sono state trovate anche statue a due teste.`],
+ord:{items:[`Si staccano i crani`,`Si riempiono di fango`,`Si modella il volto con il gesso`,`Si mettono conchiglie negli occhi`],ex:`Come si faceva un teschio intonacato.`},
+sc:{q:`In una casa neolitica c'è un teschio con volto di gesso e occhi di conchiglia. Che cosa suggerisce?`,ok:`Un culto degli antenati`,bad:[`Un gioco di bambini`,`Un oggetto di caccia`,`Una maschera moderna`],ex:`Un rito legato ai defunti.`},
+xs:[{k:"ind",c:[`Sono fatto di gesso e giunco.`,`Ho grandi occhi di bitume.`,`Mi trovo ad Ain Ghazal.`],ok:`La statua di Ain Ghazal`,bad:[`Il bucranio`,`Il fusaiolo`,`Il colombino`],ex:`Era la statua di Ain Ghazal.`},
+ LEG([[`A Gerico i crani dei defunti avevano il volto di gesso.`,"S"],[`Le statue di Ain Ghazal sono di bronzo.`,"L"],[`Non sappiamo con certezza chi rappresentassero.`,"S"]],`I crani avevano il volto di gesso, le statue sono di gesso e giunco e il significato è incerto.`),
+ MEM([[`Teschi intonacati`,`Gerico`],[`Ain Ghazal`,`Statue di gesso`],[`Occhi`,`Conchiglie o bitume`],[`Antenati`,`Culto possibile`],[`Statuette`,`Significato discusso`]])]},
+
+{t:"La grande sfida di Nuria",d:3,nOld:12,txt:[
+`Ripassiamo il livello. Nei villaggi neolitici si vive tutto l'anno, con case, silos e focolari. Gerico, circa 10.000 anni fa, ha un muro e una torre di pietra. Çatalhöyük, in Turchia, era una città senza strade, con case di mattoni di fango, tetti come strade, pitture e sepolture sotto i pavimenti.`,
+`La ceramica nacque prima dell'agricoltura, in Cina e in Giappone, e si fa a mano con la tecnica del colombino; la ruota del vasaio arriverà dopo. I vasi servivano per cucinare, conservare e fermentare bevande; i frammenti servono per datare gli scavi. Si filava con il fuso e si tesseva con telai verticali.`,
+`Le palafitte alpine, datate con la dendrocronologia, e Skara Brae, con i suoi mobili di pietra, mostrano la vita quotidiana. Mestieri e scambi, come l'ossidiana della Cappadocia, connettevano le comunità. Teschi intonacati e statue di gesso mostrano riti e credenze.`],
+f:[
+Q(`Che cosa distingue un villaggio da un accampamento stagionale?`,`Si vive tutto l'anno nello stesso luogo`,`Non ci sono case|Non c'è cibo|Non ci sono animali`,`Con case, silos e focolari.`),
+Q(`Che cosa ha di speciale Gerico?`,`Un muro e una torre di pietra di circa 10.000 anni fa`,`Una piramide|Un tempio di marmo|Un porto`,`Nella valle del Giordano.`),
+Q(`Che cos'è un tell?`,`Una collina formata da strati di case sovrapposte`,`Un lago|Un vulcano|Una montagna di ghiaccio`,`Come Gerico e Çatalhöyük.`),
+Q(`Come si entrava nelle case di Çatalhöyük?`,`Dal tetto`,`Da una porta laterale|Da un tunnel|Da una finestra`,`Con una scala.`),
+Q(`Dove venivano seppelliti i morti a Çatalhöyük?`,`Sotto i pavimenti`,`In un cimitero|In mare|Sugli alberi`,`Sotto le piattaforme.`),
+Q(`Come si fa un mattone crudo?`,`Argilla, acqua e paglia seccati al sole`,`Pietra e cemento|Argilla cotta nel forno|Legno e colla`,`Mattone di fango.`),
+Q(`Che cosa sono i degrassanti?`,`Sabbia, paglia o conchiglie mescolate all'argilla`,`Colori|Grassi|Smalti`,`Evitano le crepe.`),
+Q(`Quale tecnica si usava per fare un vaso a mano?`,`Il colombino`,`La ruota|Lo stampo|Il tornio`,`Rotoli di argilla a spirale.`),
+Q(`Dove fu inventata la ceramica?`,`In più luoghi, la più antica in Cina circa 20.000 anni fa`,`Solo in Egitto|Solo a Roma|Solo in Italia`,`Prima dell'agricoltura.`),
+Q(`Che cosa mostrano i residui nei vasi?`,`Il contenuto: latte, vino, birra o carne`,`Il nome del vasaio|La data esatta|Il peso`,`Analisi chimiche.`),
+Q(`Dove sono stati trovati i più antichi residui di vino?`,`In Georgia, a Gadachrili Gora`,`In Egitto|In Italia|In Cina`,`Circa 8.000 anni fa.`),
+Q(`Che cos'è il fusaiolo?`,`Il peso del fuso per filare`,`Un telaio|Un ago|Un vaso`,`Si trova negli scavi.`),
+Q(`Che cosa tendono i pesi da telaio?`,`I fili dell'ordito`,`I fili della trama|Le corde|Le reti`,`Telai verticali.`),
+Q(`Come si datano i pali delle palafitte?`,`Con la dendrocronologia`,`Con il carbonio|Con la pietra|Con il vetro`,`Anelli degli alberi.`),
+Q(`Perché Skara Brae ha mobili di pietra?`,`Perché nelle Orcadi gli alberi sono rari`,`Perché era vietato il legno|Perché era un tempio|Perché era un museo`,`Si usò la pietra.`),
+Q(`Da dove veniva l'ossidiana di Çatalhöyük?`,`Dai vulcani della Cappadocia`,`Dall'Egitto|Dall'Italia|Dalla Cina`,`Scambi a lunga distanza.`)],
+h:[
+Q(`Che cosa mostra la ceramica più antica della Cina?`,`Che la ceramica nacque prima dell'agricoltura`,`Che nacque con i Romani|Che nacque con la scrittura|Che nacque con il ferro`,`Circa 20.000 anni fa.`),
+Q(`Che cosa suggeriscono teschi intonacati e sepolture sotto i pavimenti?`,`Un forte legame tra vivi e morti`,`Un disprezzo dei morti|La paura dei morti|L'assenza di riti`,`Antenati in casa.`),
+Q(`Perché fusaioli e pesi da telaio sono importanti per gli archeologi?`,`Mostrano che si filava e si tesseva anche se il tessuto è scomparso`,`Sono d'oro|Sono scritti|Sono rari`,`Oggetti che si conservano.`),
+Q(`Perché le palafitte conservano oggetti di legno e tessuto?`,`Il fango senza ossigeno ferma la decomposizione`,`Il legno è di pietra|C'è molto sole|C'è il ghiaccio`,`Un ambiente particolare.`),
+Q(`Perché gli scambi di ossidiana mostrano contatti tra villaggi lontani?`,`La provenienza si riconosce con analisi chimiche`,`L'ossidiana si trova ovunque|L'ossidiana è locale|L'ossidiana è leggera`,`Impronta del vulcano.`),
+Q(`Quale aspetto dei villaggi neolitici NON è solo economico?`,`I riti e le credenze`,`I silos|I campi|Le macine`,`Teschi e statue.`)],
+mid:{t:"Vasaia di storie",txt:[`Hai attraversato villaggi di fango, di pietra e di pali: Gerico, Çatalhöyük, le palafitte, Skara Brae. Ognuno ti ha insegnato un pezzo di vita quotidiana.`,`Le ultime domande ripassano il livello. Chi arriva fin qui è pronto per il livello successivo.`]},
+cur:[`Alcuni vasi neolitici hanno ancora impronte di dita di 8.000 anni fa.`,`Con il Neolitico nasce anche il concetto di casa come luogo stabile.`],
+ord:{items:[`Ceramica di Xianrendong`,`Teschi intonacati di Gerico`,`Çatalhöyük`,`Skara Brae`],ex:`In ordine di tempo (approssimato).`},
+sc:{q:`In uno scavo ci sono vasi, fusaioli, silos e case di mattoni. Che cosa suggerisce?`,ok:`Un villaggio neolitico stabile`,bad:[`Un accampamento di caccia`,`Una grotta dipinta`,`Una nave`],ex:`Vita stabile e mestieri.`},
+xs:[{k:"tl",q:`Metti in ordine dal più antico al più recente.`,items:[`20.000 anni fa – Vasi di Xianrendong`,`10.000 anni fa – Torre di Gerico`,`9.500 anni fa – Inizio di Çatalhöyük`,`5.200 anni fa – Skara Brae`],ex:`Dal più antico al più recente.`},
+ LEG([[`Çatalhöyük aveva strade larghe.`,"L"],[`A Gerico c'era una torre di pietra.`,"S"],[`La ceramica nacque dopo l'agricoltura ovunque.`,"L"]],`Çatalhöyük non aveva strade, a Gerico c'era una torre e la ceramica nacque anche prima dell'agricoltura.`),
+ MEM([[`Gerico`,`Muro e torre`],[`Çatalhöyük`,`Città senza strade`],[`Colombino`,`Vaso a mano`],[`Palafitte`,`Dendrocronologia`],[`Skara Brae`,`Mobili di pietra`]])]}
+);
 // ===== Domande difficili (h) per il livello 2: Prof. Bruni =====
 const HQ=(L,i,qs)=>{L[i].h=qs};
 HQ(BRUNI,0,[
@@ -5190,6 +5678,82 @@ Q(`Di quanto salì il mare e che cosa sommerse?`,`Di circa 120 metri, sommerse D
 Q(`Che cosa mostrano Lepenski Vir e i Natufiani?`,`Villaggi stabili prima dell'agricoltura`,`Il primo grano|Le prime città|La scrittura`,`Vennero prima dei campi.`),
 Q(`Qual è stato il primo animale addomesticato?`,`Il cane`,`La mucca|La capra|Il cavallo`,`Ben prima del Mesolitico.`),
 Q(`Qual è la più antica barca europea conosciuta?`,`La canoa di Pesse`,`La canoa di Dufuna|La nave di Cheope|Il Titanic`,`Circa 10.000 anni fa.`)]);
+// ===== Domande difficili (h) per il livello 11: Marek, il pastore =====
+HQ(MAREK,0,[
+Q(`Uno scavo ha tante ossa di capre giovani maschi e poche femmine adulte. Che cosa suggerisce?`,`Che gli uomini sceglievano quali animali tenere`,`Che era una caccia ai mammut|Che era un cimitero di cani|Che era un sito moderno`,`Le femmine si tengono per i piccoli e il latte.`),
+Q(`Perché i denti degli animali sono utili all'archeozoologo?`,`Mostrano le stagioni in cui l'animale è nato e morto`,`Mostrano il nome|Mostrano la voce|Mostrano il colore del pelo`,`Raccontano il ciclo dell'anno.`),
+Q(`Che cosa dicono gli isotopi su un animale?`,`Che cosa mangiava`,`Quanti anni ha il sito|Che nome aveva|Dove è sepolto`,`Come il DNA antico, sono strumenti moderni.`),
+Q(`Come si capisce che un animale era domestico?`,`Dalla taglia più piccola dei selvatici e dall'età di abbattimento`,`Dal colore degli occhi|Dalla lingua|Dalle impronte nel fango`,`Più indizi insieme.`)]);
+HQ(MAREK,1,[
+Q(`Un leone tranquillo in uno zoo è domestico?`,`No, perché non è cambiato nel corpo e nel comportamento in molte generazioni`,`Sì, perché è tranquillo|Sì, perché mangia in cattività|Sì, perché ha un nome`,`Ammansire non basta.`),
+Q(`Che cosa fanno gli uomini per addomesticare un animale?`,`Scelgono i più docili e li fanno riprodurre per molte generazioni`,`Li catturano adulti e li lasciano liberi|Li dipingono|Li cacciano`,`È un processo lento.`),
+Q(`Quanto dura il processo di addomesticamento?`,`Centinaia o migliaia di anni`,`Un solo giorno|Un solo mese|Pochi secondi`,`Dipende da specie e luogo.`),
+Q(`Che cosa formarono insieme le piante e gli animali domestici?`,`La base dell'economia dei villaggi neolitici`,`La scrittura|Le città romane|I musei`,`Cibo, pelli, lana, trasporto.`)]);
+HQ(MAREK,2,[
+Q(`Perché capre e pecore erano ideali per i primi pastori?`,`Mangiano erba e cespugli, si adattano ai monti e danno carne, latte e pelli`,`Perché non mangiano|Perché sono veloci come cavalli|Perché non fanno rumore`,`Adatte a molti ambienti.`),
+Q(`Da quale animale discende la pecora e dove vive?`,`Dal muflone asiatico, in Anatolia e sui monti dello Zagros`,`Dal cinghiale, in Africa|Dal lupo, in Siberia|Dalla capra, in Cina`,`Mentre la capra discende dalla capra bezoar.`),
+Q(`Quando e con chi arrivarono in Italia le prime pecore e capre?`,`Circa 8.000 anni fa, con i primi agricoltori`,`Con i Romani, 2.000 anni fa|Con gli Etruschi|Circa 80.000 anni fa, con i Neanderthal`,`Passando anche da Cipro.`),
+Q(`Come era all'inizio il mantello delle pecore?`,`Di peli duri; la lana vera fu selezionata più tardi`,`Di lana finissima|Di piume|Di squame`,`Selezione nel tempo.`)]);
+HQ(MAREK,3,[
+Q(`Perché i maiali europei e quelli asiatici non sono gli stessi?`,`Perché il maiale fu addomesticato in modo indipendente in Anatolia e in Cina`,`Perché vivono in climi diversi|Perché sono stati incrociati con le capre|Perché uno è un cinghiale`,`Due origini diverse.`),
+Q(`Perché il maiale era utile nei villaggi?`,`Mangia di tutto, ripulisce dai rifiuti e ha molti piccoli`,`Dà molta lana|Dà latte|Porta pesi`,`Dava carne e grasso in poco tempo.`),
+Q(`Che cosa non dà il maiale?`,`Latte da raccogliere, lana e trasporto`,`Carne|Grasso|Cuoio`,`Serve soprattutto per la carne.`),
+Q(`Come cambiano muso e denti del maiale domestico?`,`Muso più corto e denti più piccoli`,`Muso più lungo e denti più grandi|Non cambiano|Muso con proboscide`,`Segni di addomesticamento.`)]);
+HQ(MAREK,4,[
+Q(`Perché la parola «pecunia» ricorda l'allevamento?`,`Deriva da «pecus», il bestiame, che era ricchezza`,`Perché i bovini erano di bronzo|Perché le mucche portavano monete|Perché si pagava con le uova`,`Possedere bovini era ricchezza.`),
+Q(`Come fu addomesticato indipendentemente lo zebù?`,`In India, dall'uro indiano, con la caratteristica gobba`,`In Egitto|In Brasile|In Cina`,`Un'altra storia di addomesticamento.`),
+Q(`Perché il bue era importante per i contadini?`,`Tirava l'aratro e i carri e il suo letame concimava i campi`,`Dava lana|Volava|Pescava`,`Il bue è il maschio castrato.`),
+Q(`Che cosa si cerca di fare oggi con l'uro?`,`Far rivivere animali che gli somigliano incrociando razze antiche`,`Ricreare dinosauri|Cacciarlo|Venderlo`,`L'ultimo uro morì nel 1627.`)]);
+HQ(MAREK,5,[
+Q(`Perché la data di addomesticamento del pollo è incerta?`,`Perché le prove sono poche: forse 8.000 anni fa, ma le date certe sono più tarde`,`Perché non esiste il pollo|Perché è un uccello moderno|Perché nessuno l'ha studiato`,`Circa 3.500 anni fa sono certe.`),
+Q(`Perché forse il pollo fu allevato all'inizio per i combattimenti dei galli e per riti?`,`Perché carne e uova diventarono importanti solo in seguito`,`Perché non si mangiava|Perché non si conosceva il fuoco|Perché era sacro ovunque`,`Un'ipotesi.`),
+Q(`Quale leggenda racconta il ruolo delle oche?`,`Le oche del Campidoglio salvarono Roma con i loro strilli nel 390 a.C.`,`Le oche volavano fino a Roma|Le oche aprirono le porte|Le oche portavano lettere`,`Sono ottime guardiane.`),
+Q(`Che cosa dà un cortile con polli, oche e anatre?`,`Cibo sempre a portata di mano`,`Lana e latte|Carne di mammut|Nulla`,`Anche ai villaggi più piccoli.`)]);
+HQ(MAREK,6,[
+Q(`Perché il gatto è considerato addomesticato in modo meno profondo del cane?`,`Perché è cambiato poco dal gatto selvatico`,`Perché è più grande|Perché è più antico|Perché non vive con gli uomini`,`Quasi si addomesticò da solo.`),
+Q(`Come la tomba di Shillourokambos prova che i gatti arrivarono a Cipro con gli uomini?`,`A Cipro non c'erano gatti selvatici, quindi furono portati via mare`,`Perché i gatti nuotano|Perché erano sacri|Perché la tomba è egizia`,`Un uomo e un gatto sepolti vicini.`),
+Q(`Perché i gatti si avvicinarono ai villaggi neolitici?`,`Perché il grano conservato attirò i topi, e i gatti li cacciavano`,`Perché cercavano latte|Perché cercavano lana|Perché cercavano fuoco`,`Gli uomini li tollerarono.`),
+Q(`Che cosa significava in Egitto uccidere un gatto?`,`Un reato grave: i gatti erano sacri, legati alla dea Bastet`,`Un gioco|Un sacrificio normale|Nulla di particolare`,`I gatti furono imbalsamati a migliaia.`)]);
+HQ(MAREK,7,[
+Q(`Perché i bambini digeriscono il latte e molti adulti no?`,`Producono lattasi da piccoli, ma di solito la perdono da adulti`,`Perché il latte cambia|Perché il latte è velenoso|Perché non hanno denti`,`Lattasi è l'enzima.`),
+Q(`Perché formaggio e yogurt si digeriscono meglio del latte fresco?`,`Hanno meno lattosio e si conservano più a lungo`,`Hanno più zucchero|Sono più caldi|Sono più dolci`,`La fermentazione li trasforma.`),
+Q(`Come sappiamo che si mungeva già 7.000-8.000 anni fa?`,`Dai grassi del latte rimasti nei frammenti di ceramica`,`Dai libri|Dai dipinti|Dalle monete`,`Analisi chimiche.`),
+Q(`Che cosa permise ad alcune popolazioni di digerire il latte da adulti?`,`Una mutazione genetica che si diffuse perché vantaggiosa`,`Un medicinale|Il fuoco|Il pane`,`La cultura cambiò anche la biologia.`)]);
+HQ(MAREK,8,[
+Q(`Perché i cavalli di Botai non sono gli antenati dei cavalli di oggi?`,`Il DNA mostra che discendono dal cavallo di Przewalski; i moderni derivano da una popolazione tra Volga e Don`,`Perché erano giganti|Perché erano estinti da prima|Perché erano di un'altra specie di zebra`,`Una scoperta sorprendente.`),
+Q(`Quali tracce a Botai suggeriscono che i cavalli fossero allevati?`,`Moltissime ossa, tracce di latte di cavalla e segni di morso sui denti`,`Pitture di cavalli|Statue di cavalli|Ferri di cavallo`,`Probabilmente si cavalcava.`),
+Q(`In che modo il cavallo cambiò la storia?`,`Rese più veloci viaggi, trasporti e guerre`,`Rese più lenti i viaggi|Servì solo per mangiare|Non cambiò nulla`,`Le steppe diventarono un'autostrada.`),
+Q(`Quanto passò tra Botai (5.500 anni fa) e i cavalli del Volga-Don (4.200 anni fa)?`,`Circa 1.300 anni`,`Circa 130 anni|Circa 13.000 anni|Circa 13 anni`,`5.500 meno 4.200 fa 1.300.`)]);
+HQ(MAREK,9,[
+Q(`Perché l'asino fu importante per il trasporto in Egitto e Vicino Oriente?`,`Era resistente e sobrio, adatto a terreni aridi, prima che il cavallo fosse comune`,`Era velocissimo|Mangiava carne|Volava`,`Fu addomesticato nell'Africa nord-orientale.`),
+Q(`Perché i cammelli resero possibili le carovane nel deserto?`,`Possono stare giorni senza bere e portano carichi pesanti`,`Sono velocissimi|Fanno ombra|Non mangiano`,`Il dromedario ha una gobba, il battriano due.`),
+Q(`Perché sulle Ande servivano il lama e l'alpaca?`,`Perché lì non c'erano cavalli né asini`,`Perché erano più forti|Perché erano più grandi|Perché erano sacri`,`Ogni regione ebbe il suo aiutante.`),
+Q(`Che cosa distingue l'alpaca dal lama?`,`L'alpaca dà una lana finissima, il lama porta pesi`,`L'alpaca porta pesi, il lama dà lana|Sono la stessa cosa|L'alpaca dà latte`,`Discendono da guanaco e vicuña.`)]);
+HQ(MAREK,10,[
+Q(`Che cosa mostra il dipinto della Cueva de la Araña?`,`Una persona su una corda che raccoglie il miele da un alveare, circa 8.000 anni fa`,`Un'ape gigante|Un cacciatore di mammut|Un cavallo`,`In Spagna.`),
+Q(`Che cosa mostra la cera d'api sulla ceramica di 9.000 anni fa?`,`Che già allora si usavano i prodotti delle api`,`Che si facevano candele moderne|Che c'erano le arnie|Che si faceva il pane`,`In Anatolia.`),
+Q(`Che differenza c'è tra raccogliere il miele e allevare le api?`,`L'apicoltura vera alleva le api in arnie e nacque più tardi`,`Nessuna|Allevare è più antico|Si raccoglie solo con arnie`,`Gli Egizi la praticavano già 4.500 anni fa.`),
+Q(`Perché per secoli la seta cinese restò un prodotto raro in Europa?`,`I cinesi tennero segreto il procedimento e il baco`,`Perché era vietata|Perché non c'erano strade|Perché si rompeva`,`Viaggiò sulla Via della seta.`)]);
+HQ(MAREK,11,[
+Q(`Che cos'è la transumanza?`,`Lo spostamento stagionale delle greggi: in alto d'estate, a valle d'inverno`,`Un tipo di pesca|Un rito religioso|Un pane`,`Su percorsi fissi.`),
+Q(`Perché in inverno i pastori scendono a valle?`,`Perché in alta quota l'erba è sotto la neve e fa troppo freddo`,`Perché ci sono più lupi|Perché finisce l'acqua|Perché è festa`,`In estate invece salgono dove l'erba è fresca.`),
+Q(`Che cosa sono i tratturi?`,`Antiche strade erbose usate per la transumanza`,`Montagne|Fiumi|Palazzi`,`Per esempio tra Abruzzo e Puglia.`),
+Q(`Che cosa proteggevano i cani da pastore?`,`Il gregge dai lupi`,`Il villaggio dai mammut|I campi dalle formiche|Il fuoco`,`Erano guardiani.`)]);
+HQ(MAREK,12,[
+Q(`Che cosa fece Belyaev con le volpi?`,`Scelse e fece riprodurre solo le più docili`,`Scelse le più grandi|Scelse le più veloci|Le catturò selvatiche`,`Dal 1959 a Novosibirsk.`),
+Q(`Che cosa comparve nelle volpi senza essere scelto?`,`Orecchie flosce, code arricciate e macchie bianche`,`Ali|Corna|Zanne`,`Segni della sindrome della domesticazione.`),
+Q(`Perché questa sindrome compare in animali diversi?`,`Forse perché selezionare la docilità influenza anche altri caratteri`,`Perché è una moda|Perché la scelgono gli uomini|Perché è casuale`,`Cellule della cresta neurale, ipotesi.`),
+Q(`Che cosa mostra l'esperimento?`,`Che si può addomesticare un animale in pochi decenni`,`Che servono 100.000 anni|Che è impossibile|Che le volpi diventano cani`,`Ma l'ipotesi biologica è ancora discussa.`)]);
+HQ(MAREK,13,[
+Q(`Perché la zebra non è stata addomesticata?`,`È molto aggressiva e sfugge ai lacci`,`Perché è troppo piccola|Perché non mangia|Perché è troppo rara`,`Ogni specie ha i suoi difetti.`),
+Q(`Perché gli elefanti addomesticati non sono davvero domestici?`,`Sono quasi sempre selvatici catturati, perché si riproducono lentamente`,`Perché sono troppo piccoli|Perché non mangiano|Perché sono carnivori`,`Non si riproducono bene in cattività.`),
+Q(`Quali requisiti serve avere a un animale addomesticabile?`,`Cibo facile, crescita rapida, riproduzione in cattività, carattere non troppo aggressivo`,`Essere grande e feroce|Essere raro|Essere veloce`,`Una sola mancanza basta per escluderlo.`),
+Q(`Che cosa disse Jared Diamond?`,`Gli animali non addomesticabili lo sono ciascuno a modo suo`,`Tutti sono addomesticabili|Nessuno lo è|Solo i cani lo sono`,`Bastava un solo difetto.`)]);
+HQ(MAREK,14,[
+Q(`Che cosa distingue la domesticazione dall'ammansimento?`,`Il cambiamento del corpo e del comportamento in molte generazioni`,`Il nome dato all'animale|Il colore|La dimensione della gabbia`,`Serve la riproduzione controllata.`),
+Q(`Perché il gatto arrivò a Cipro?`,`Fu portato dagli uomini via mare`,`Nuotò dalla Turchia|Era già lì|Volò`,`Non c'erano gatti selvatici sull'isola.`),
+Q(`Che cosa mostra il fatto che i cavalli di Botai non sono gli antenati dei moderni?`,`Che l'addomesticamento può avvenire più volte e non sempre ha successo`,`Che il DNA non serve|Che i cavalli non esistono|Che Botai è falso`,`Il DNA ha cambiato l'idea.`),
+Q(`Perché l'esperimento di Belyaev è importante?`,`Mostra come scegliere la docilità cambi anche altri caratteri`,`Mostra che le volpi sono feroci|Mostra che il cane viene dalla volpe|Mostra che serve il DNA`,`Una sindrome comune.`)]);
 // ===== Preistoria: persone, oggetti, layout =====
 const PRE_NPCS=LK=>[
  {id:"elena",room:"preistoria",gx:6,gy:10,name:"Paleontologa Elena",f:true,sub:"Fossili e dinosauri",lessons:ELENA,look:LK("#e8b88a","#5a3a22","bob","tunic","#f5f5f5","#9ca3af","none")},
@@ -5203,7 +5767,7 @@ const PRE_NPCS=LK=>[
  {id:"dag",room:"preistoria3",gx:10,gy:14,name:"Dag, il pescatore",sub:"Dopo l'era glaciale",lessons:DAG,look:LK("#e0b08a","#c9a15a","short","tunic","#0e7490","#6b4a2b","none")},
  {id:"yara",room:"preistoria4",gx:6,gy:10,name:"Dott.ssa Yara",f:true,sub:"Le prime coltivazioni",lessons:YARA,look:LK("#b9794f","#222","long","dress","#65a30d","#fff8","band")},
  {id:"marek",room:"preistoria4",gx:10,gy:6,name:"Marek, il pastore",sub:"Gli animali addomesticati",lessons:MAREK,look:LK("#d9a273","#5a3a22","short","kilt","#a16207","#6b4a2b","none")},
- {id:"nuria",room:"preistoria4",gx:10,gy:14,name:"Nuria, la ceramista",f:true,sub:"Villaggi e ceramica",lessons:[],look:LK("#c68642","#3a2a1a","bob","dress","#b45309","#fff8","none")},
+ {id:"nuria",room:"preistoria4",gx:10,gy:14,name:"Nuria, la ceramista",f:true,sub:"Villaggi e ceramica",lessons:NURIA,look:LK("#c68642","#3a2a1a","bob","dress","#b45309","#fff8","none")},
  {id:"bran",room:"preistoria5",gx:6,gy:10,name:"Bran, il costruttore",sub:"Menhir e megaliti",lessons:[],look:LK("#e2b48a","#8a5a2b","long","tunic","#78716c","#fff8","none")},
  {id:"otzi",room:"preistoria5",gx:10,gy:6,name:"Ötzi, l'uomo dei ghiacci",sub:"L'Età del Rame",lessons:[],look:LK("#c9966b","#4a3220","long","kilt","#7c5a35","#6b4a2b","none")},
  {id:"kemal",room:"preistoria5",gx:10,gy:14,name:"Prof. Kemal",sub:"Il grande viaggio",lessons:[],look:LK("#a8693f","#111","short","tunic","#1d4ed8","#fff8","none")},
@@ -5402,7 +5966,7 @@ GAIO[8].oq={obj:"aquila",f:[`Come si chiamava il soldato che portava l'aquila de
 GAIO[9].oq={obj:"monete",f:[`Di quale metallo era il denario romano?`,`Argento`,[`Oro`,`Ferro`,`Piombo`],`Il denario era una moneta d'argento.`]};
 
 // sequenze didattiche per sezione: le persone delle stanze successive ripassano le lezioni precedenti
-const SEQ=[["gaio",GAIO],["cesare",CESARE],["elena",ELENA],["bruni",BRUNI],["noor",NOOR],["paolo",PAOLO],["tadesse",TADESSE],["amina",AMINA],["tok",TOK],["lia",LIA],["dag",DAG],["yara",YARA],["marek",MAREK]];
+const SEQ=[["gaio",GAIO],["cesare",CESARE],["elena",ELENA],["bruni",BRUNI],["noor",NOOR],["paolo",PAOLO],["tadesse",TADESSE],["amina",AMINA],["tok",TOK],["lia",LIA],["dag",DAG],["yara",YARA],["marek",MAREK],["nuria",NURIA]];
 function prevLessons(n,i){const flat=[];SEQ.forEach(([pid,ls])=>ls.forEach((l,k)=>flat.push({key:pid+k,les:l,who:NPCS.find(x=>x.id==pid).name,room:NPCS.find(x=>x.id==pid).rm0})));
  const idx=flat.findIndex(x=>x.key==n.id+i);return idx<0?[]:flat.slice(0,idx).filter(x=>x.room==flat[idx].room)}
 function person(c,x,y,o,t,mv,s,flip){

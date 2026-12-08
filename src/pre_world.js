@@ -11,7 +11,7 @@ const PRE_NPCS=LK=>[
  {id:"dag",room:"preistoria3",gx:10,gy:14,name:"Dag, il pescatore",sub:"Dopo l'era glaciale",lessons:DAG,look:LK("#e0b08a","#c9a15a","short","tunic","#0e7490","#6b4a2b","none")},
  {id:"yara",room:"preistoria4",gx:6,gy:10,name:"Dott.ssa Yara",f:true,sub:"Le prime coltivazioni",lessons:YARA,look:LK("#b9794f","#222","long","dress","#65a30d","#fff8","band")},
  {id:"marek",room:"preistoria4",gx:10,gy:6,name:"Marek, il pastore",sub:"Gli animali addomesticati",lessons:MAREK,look:LK("#d9a273","#5a3a22","short","kilt","#a16207","#6b4a2b","none")},
- {id:"nuria",room:"preistoria4",gx:10,gy:14,name:"Nuria, la ceramista",f:true,sub:"Villaggi e ceramica",lessons:[],look:LK("#c68642","#3a2a1a","bob","dress","#b45309","#fff8","none")},
+ {id:"nuria",room:"preistoria4",gx:10,gy:14,name:"Nuria, la ceramista",f:true,sub:"Villaggi e ceramica",lessons:NURIA,look:LK("#c68642","#3a2a1a","bob","dress","#b45309","#fff8","none")},
  {id:"bran",room:"preistoria5",gx:6,gy:10,name:"Bran, il costruttore",sub:"Menhir e megaliti",lessons:[],look:LK("#e2b48a","#8a5a2b","long","tunic","#78716c","#fff8","none")},
  {id:"otzi",room:"preistoria5",gx:10,gy:6,name:"Ötzi, l'uomo dei ghiacci",sub:"L'Età del Rame",lessons:[],look:LK("#c9966b","#4a3220","long","kilt","#7c5a35","#6b4a2b","none")},
  {id:"kemal",room:"preistoria5",gx:10,gy:14,name:"Prof. Kemal",sub:"Il grande viaggio",lessons:[],look:LK("#a8693f","#111","short","tunic","#1d4ed8","#fff8","none")},

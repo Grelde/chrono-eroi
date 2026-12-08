@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.10.1
+- «Metti in ordine gli eventi»: ora si trascinano le caselle (mouse e dito) e poi si controlla
+
 ## v0.10.0
 - Lezioni di Gaio: 17 domande per lezione (prima 8), più un paragrafo di approfondimento ciascuna; i 15 esercizi non ripetono più le stesse domande
 - Nuovi tipi di esercizio: «Metti in ordine gli eventi» e «Cosa avresti fatto?» (scenario)

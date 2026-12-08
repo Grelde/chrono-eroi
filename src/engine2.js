@@ -199,14 +199,19 @@ function nextItem(){
    document.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if((o.dataset.v=="1")==it.tr)o.classList.add("ok")});if(!ok)b.classList.add("bad","shake");
    finishItem(ok,ok?`✅ Giusto! +${it.rep?3:5} XP. ${f[3]}`:`❌ Non proprio. ${f[3]} Te la rifarò tra poco!`,it.rep?3:5,it)});
 }else if(it.t=="ord"){
-  const O=it.o,R=shuffle(O.items.map((_,k)=>k));let nxt=0,miss=0;
-  openOv(hdr()+bubbleHTML(it,`<b>${O.q||"Metti in ordine gli eventi"}</b><br><small>Tocca gli eventi nell'ordine giusto: il primo è il più antico.</small>`)+`<div>${R.map(k=>`<button class="opt" data-k="${k}">${O.items[k]}</button>`).join("")}</div><div id="fb"></div><button class="btn" id="nx" style="display:none">Continua</button>`);
+  const O=it.o;let tries=0;const cur=shuffle(O.items.map((_,k)=>k));
+  openOv(hdr()+bubbleHTML(it,`<b>${O.q||"Metti in ordine gli eventi"}</b><br><small>Trascina le caselle (tieni premuto e sposta) in ordine: in alto il più antico.</small>`)+`<div id="ol" style="touch-action:none">${cur.map(k=>`<div class="opt ordi" data-k="${k}" style="display:flex;align-items:center;gap:10px;cursor:grab;touch-action:none;user-select:none"><span style="font-size:1.3rem">☰</span><span>${O.items[k]}</span></div>`).join("")}</div><div id="fb"></div><button class="btn" id="chk">✔️ Controlla l'ordine</button><button class="btn" id="nx" style="display:none">Continua</button>`);
   $("#x").onclick=()=>lessonList(n);
-  document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{if(b.disabled)return;
-   if(+b.dataset.k==nxt){b.classList.add("ok");b.disabled=true;b.innerHTML=`<b>${nxt+1}.</b> `+b.innerHTML;nxt++;
-    if(nxt==O.items.length){const good=miss<=1;document.querySelectorAll("[data-k]").forEach(o=>o.disabled=true);finishItem(good,good?`✅ Ordine giusto! +${it.rep?3:5} XP. ${O.ex||""}`:`❌ Troppi errori. L'ordine giusto era: ${O.items.join(" → ")}. Te lo rifarò tra poco!`,it.rep?3:5,{...it,f:null})}}
-   else{miss++;run.hearts--;b.classList.add("bad","shake");setTimeout(()=>b.classList.remove("bad","shake"),400);$("#hh").textContent="❤️".repeat(Math.max(0,run.hearts))||"💔";
-    if(run.hearts<=0){run.hearts++;finishItem(false,"❌ Hai finito le vite!",0,{...it,f:null});run.hearts=0;$("#hh").textContent="💔"}}});
+  const ol=$("#ol");let drag=null;
+  ol.addEventListener("pointerdown",ev=>{const t=ev.target.closest(".ordi");if(!t||t.dataset.lock)return;drag=t;t.setPointerCapture(ev.pointerId);t.style.opacity=".7";t.style.boxShadow="0 6px 14px #0004";ev.preventDefault()});
+  ol.addEventListener("pointermove",ev=>{if(!drag)return;const sib=[...ol.children];for(const s of sib){if(s===drag)continue;const r=s.getBoundingClientRect();if(ev.clientY>r.top&&ev.clientY<r.bottom){const before=sib.indexOf(drag)>sib.indexOf(s);ol.insertBefore(drag,before?s:s.nextSibling);break}}});
+  const up=()=>{if(drag){drag.style.opacity="";drag.style.boxShadow="";drag=null}};ol.addEventListener("pointerup",up);ol.addEventListener("pointercancel",up);
+  $("#chk").onclick=()=>{const els=[...ol.children];let bad=0;els.forEach((el,pos)=>{el.classList.remove("ok","bad");if(+el.dataset.k==pos)el.classList.add("ok");else{el.classList.add("bad");bad++}});
+   if(!bad){els.forEach(el=>el.dataset.lock=1);$("#chk").style.display="none";finishItem(tries==0,tries==0?`✅ Ordine giusto! +${it.rep?3:5} XP. ${O.ex||""}`:`✅ Ci sei arrivato! ${O.ex||""} Te lo riproporrò per esercizio.`,tries==0?(it.rep?3:5):0,{...it,f:null});return}
+   tries++;run.hearts--;$("#hh").textContent="❤️".repeat(Math.max(0,run.hearts))||"💔";
+   if(run.hearts<=0){els.forEach(el=>el.dataset.lock=1);$("#chk").style.display="none";run.hearts++;finishItem(false,"❌ Hai finito le vite!",0,{...it,f:null});run.hearts=0;$("#hh").textContent="💔";return}
+   if(tries>=2){els.forEach(el=>el.dataset.lock=1);$("#chk").style.display="none";O.items.forEach((_,k)=>{});[...ol.children].forEach(el=>el.remove());O.items.forEach((t,k)=>{const d=document.createElement("div");d.className="opt ok";d.innerHTML=`<b>${k+1}.</b> ${t}`;ol.appendChild(d)});finishItem(false,`❌ L'ordine giusto è questo. ${O.ex||""} Te lo rifarò tra poco!`,0,{...it,f:null});return}
+   $("#fb").innerHTML=`<div class="fb bad pop">❌ ${bad==1?"Una casella è":"Alcune caselle sono"} fuori posto (in rosso). Spostale e ricontrolla!</div>`};
  }else{
   let sel=null,miss=0,got=0;const R=shuffle(it.fs.map((_,k)=>k));
   openOv(hdr()+bubbleHTML(it,`<b>Collega ogni domanda alla risposta giusta</b>`)+`<div id="ml">${it.fs.map((x,k)=>`<button class="opt" data-l="${k}" style="padding:10px;font-size:.92rem">${x[0]}</button>`).join("")}</div><div style="text-align:center;margin:4px">⬇️</div><div id="mr">${R.map(k=>`<button class="opt" data-r="${k}" style="padding:10px;font-size:.92rem">${it.fs[k][1]}</button>`).join("")}</div><div id="fb"></div><button class="btn" id="nx" style="display:none">Continua</button>`);

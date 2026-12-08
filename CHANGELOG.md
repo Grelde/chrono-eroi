@@ -1,4 +1,8 @@
 # Cambiamenti
+## v0.27.0
+- Preistoria riorganizzata in 5 sale da 3 persone (sezioni): Prima dell'uomo, Le origini umane, I cacciatori dell'era glaciale, Agricoltura e allevamento, Villaggi/metalli/grande viaggio. In ogni sala i 3 livelli hanno pallino verde, giallo e rosso (difficoltà crescente nella stessa fascia di tempo). Nuova sala e corridoio, oggetti spostati nelle sale giuste
+- Dieci visitatori del museo (2 per sala): avvicinandosi raccontano curiosità sul periodo
+
 ## v0.26.0
 - Preistoria, livello 11: Marek con 15 lezioni sugli animali addomesticati (archeozoologia, cosa vuol dire addomesticare, capra e pecora, maiale, mucca e uro, pollo, gatto, latte e formaggio, cavallo, asino/cammello/lama, api e seta, transumanza, volpi di Belyaev, animali non addomesticabili, sfida finale)
 

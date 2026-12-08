@@ -93,20 +93,21 @@ const THEMES={
  roma2:{a:"#e6d8c8",b:"#d6c6ae",wr:"#ecd5c4",wl:"#dec6b2",title:"ROMA · L'IMPERO"},
  preistoria:{a:"#b9a58a",b:"#a8937a",wr:"#8f7a62",wl:"#816d57",title:"PREISTORIA · PRIMA DELL'UOMO"},
  preistoria_c:{a:"#a89478",b:"#9a8669",wr:"#85715a",wl:"#786550",title:"PREISTORIA · CORRIDOIO"},
- preistoria3:{a:"#b3a57e",b:"#a2966f",wr:"#85785a",wl:"#766a4e",title:"PREISTORIA · DOPO IL GHIACCIO"},
- preistoria4:{a:"#b0a089",b:"#9f8f78",wr:"#85735f",wl:"#74644f",title:"PREISTORIA · VILLAGGI E METALLI"},
- preistoria2:{a:"#b5a07f",b:"#a58f6e",wr:"#8a7357",wl:"#7a654c",title:"PREISTORIA · I PRIMI UOMINI"},
+ preistoria3:{a:"#a9a38a",b:"#98927a",wr:"#7e7a62",wl:"#6f6b55",title:"PREISTORIA · I CACCIATORI DELL'ERA GLACIALE"},
+ preistoria4:{a:"#b3a57e",b:"#a2966f",wr:"#85785a",wl:"#766a4e",title:"PREISTORIA · AGRICOLTURA E ALLEVAMENTO"},
+ preistoria5:{a:"#b0a089",b:"#9f8f78",wr:"#85735f",wl:"#74644f",title:"PREISTORIA · VILLAGGI, METALLI E GRANDE VIAGGIO"},
+ preistoria2:{a:"#b5a07f",b:"#a58f6e",wr:"#8a7357",wl:"#7a654c",title:"PREISTORIA · LE ORIGINI UMANE"},
  egitto2:{a:"#e2c487",b:"#d4b06c",wr:"#dcb87a",wl:"#cda660",title:"EGITTO · FARAONI E PIRAMIDI"}
 };
-const BANNER={preistoria_c:"🚪 Corridoio della Preistoria",preistoria:"🦴 Preistoria · Prima dell'uomo",preistoria2:"🔥 Preistoria · I primi uomini",preistoria3:"🌾 Preistoria · Dopo il ghiaccio",preistoria4:"🏺 Preistoria · Villaggi e metalli",roma_c:"🚪 Corridoio di Roma",egitto_c:"🚪 Corridoio dell'Egitto",roma:"🏛️ Roma · Le origini",roma2:"🏛️ Roma · L'Impero",egitto:"🔺 Egitto · Scrittura e dei",egitto2:"🔺 Egitto · Faraoni e piramidi",hall:"🏛️ Atrio del museo",ext:"🚌 Piazzale del museo"};
+const BANNER={preistoria_c:"🚪 Corridoio della Preistoria",preistoria:"🦴 Preistoria · Prima dell'uomo",preistoria2:"🔥 Preistoria · Le origini umane",preistoria3:"🏹 Preistoria · I cacciatori dell'era glaciale",preistoria4:"🌾 Preistoria · Agricoltura e allevamento",preistoria5:"🏺 Preistoria · Villaggi, metalli e grande viaggio",roma_c:"🚪 Corridoio di Roma",egitto_c:"🚪 Corridoio dell'Egitto",roma:"🏛️ Roma · Le origini",roma2:"🏛️ Roma · L'Impero",egitto:"🔺 Egitto · Scrittura e dei",egitto2:"🔺 Egitto · Faraoni e piramidi",hall:"🏛️ Atrio del museo",ext:"🚌 Piazzale del museo"};
 let room="ext";
 const ents=()=>[...DOORS,...NPCS,...OBJS].filter(e=>e.room==room);
 const lesDone=n=>n.lessons.filter((l,i)=>S.les[n.id+i]).length;
 const lesOpen=(n,i)=>i==0||!!S.les[n.id+(i-1)];
 // ================= PROIEZIONE ISOMETRICA =================
-const W=900,H=520,OX=450,OY=150,WH=115;const cam={x:0,y:0};let NX=12,NY=12;const DIMS={ext:[12,12],hall:[14,14],roma:[18,40.4],egitto:[18,40.4],preistoria:[18,85.2]};const OFF=22.4;const REGS={roma:[[18,"roma"],[22.4,"roma_c"],[99,"roma2"]],egitto:[[18,"egitto"],[22.4,"egitto_c"],[99,"egitto2"]],preistoria:[[18,"preistoria"],[22.4,"preistoria_c"],[40.4,"preistoria2"],[44.8,"preistoria_c"],[62.8,"preistoria3"],[67.2,"preistoria_c"],[99,"preistoria4"]]};
+const W=900,H=520,OX=450,OY=150,WH=115;const cam={x:0,y:0};let NX=12,NY=12;const DIMS={ext:[12,12],hall:[14,14],roma:[18,40.4],egitto:[18,40.4],preistoria:[18,107.6]};const OFF=22.4;const REGS={roma:[[18,"roma"],[22.4,"roma_c"],[99,"roma2"]],egitto:[[18,"egitto"],[22.4,"egitto_c"],[99,"egitto2"]],preistoria:[[18,"preistoria"],[22.4,"preistoria_c"],[40.4,"preistoria2"],[44.8,"preistoria_c"],[62.8,"preistoria3"],[67.2,"preistoria_c"],[85.2,"preistoria4"],[89.6,"preistoria_c"],[999,"preistoria5"]]};
 const regKey=(r,gy)=>{const R=REGS[r];return R?R.find(x=>gy<x[0])[1]:r};const bannerOf=o=>BANNER[regKey(o.room,o.gy)];
-const PART={roma:[[0,6.5,18,22.4],[11.5,18,18,22.4]],egitto:[[0,6.5,18,22.4],[11.5,18,18,22.4]],preistoria:[0,22.4,44.8].flatMap(o=>[[0,6.5,18+o,22.4+o],[11.5,18,18+o,22.4+o]])};
+const PART={roma:[[0,6.5,18,22.4],[11.5,18,18,22.4]],egitto:[[0,6.5,18,22.4],[11.5,18,18,22.4]],preistoria:[0,22.4,44.8,67.2].flatMap(o=>[[0,6.5,18+o,22.4+o],[11.5,18,18+o,22.4+o]])};
 const fam=()=>room;
 const px=(gx,gy)=>OX+(gx-gy)*32,py=(gx,gy)=>OY+(gx+gy)*16;
 const toGround=(x,y)=>{const a=(x-OX)/32,b=(y-OY)/16;return[(a+b)/2,(b-a)/2]};
@@ -121,11 +122,11 @@ const unlockedDoor=d=>!d.locked&&(!d.needs||S[d.needs]);
 const KIND={armatura:["stand",1],anfora:["plinth",3],monete:["case",5],tavoletta:["case",6],lupa:["plinth",8],aquila:["stand",10],
  busto:["plinth",0],pugnale:["case",2],calendario:["case",4],colosseo:["stand",7],alloro:["case",9],acquedotto:["plinth",11],maschera:["case",1],corona:["plinth",3],piramide:["stand",5],barca:["case",6],rosetta:["plinth",8],usekh:["case",10],sarcofago:["plinth",0],papiro:["case",2],scarabeo:["case",4],gatto:["plinth",7],canopi:["case",9],bilancia:["stand",11],mappa:["plinth",0]};
 Object.assign(KIND,PRE_KIND);
-const POOL={preistoria:["🦴","🐚","🪨","🌿","🥚","🦕","🪶","🌋","🍃","🐾","🔶","🌴"],preistoria2:["🦴","🪨","🔥","🏹","🐘","🪶","🎨","🌿","🐾","🦌","🍖","💀"],preistoria3:["🌾","🐑","🐐","🛶","🎣","🌱","🥣","🐕","🏹","🌿","🪓","🦌"],preistoria4:["🏺","🪨","⚒️","🧵","🛖","🪙","🐂","🌾","🪵","🔨","🌿","🧶"],roma2:["🗿","🏟️","⚔️","🌿","📜","🏺","🪙","🛡️","🦅","⚖️","🔱","📅"],egitto2:["👑","🔺","🪲","🏺","🦅","🗿","⚱️","🐍","👁️","📿","🪙","📜"],roma:["🏺","⚱️","🪙","📜","🗿","🛡️","⚔️","🪖","🐺","🦅","🔱","⚖️"],egitto:["⚱️","🏺","🐈‍⬛","🪲","📜","🗿","⚖️","🐍","🦅","👁️","🔺","🪙"],hall:["🗿","🏺","🖼️"],ext:["🌳","🪴"]};
+const POOL={preistoria:["🦴","🐚","🪨","🌿","🥚","🦕","🪶","🌋","🍃","🐾","🔶","🌴"],preistoria2:["🦴","🪨","🔥","🏹","🐘","🪶","🎨","🌿","🐾","🦌","🍖","💀"],preistoria3:["🌾","🐑","🐐","🛶","🎣","🌱","🥣","🐕","🏹","🌿","🪓","🦌"],preistoria4:["🏺","🪨","⚒️","🧵","🛖","🪙","🐂","🌾","🪵","🔨","🌿","🧶"],preistoria5:["🏺","🪨","⚒️","🧭","🛖","🪙","🛶","🌾","🪵","🔨","🌿","🗿"],roma2:["🗿","🏟️","⚔️","🌿","📜","🏺","🪙","🛡️","🦅","⚖️","🔱","📅"],egitto2:["👑","🔺","🪲","🏺","🦅","🗿","⚱️","🐍","👁️","📿","🪙","📜"],roma:["🏺","⚱️","🪙","📜","🗿","🛡️","⚔️","🪖","🐺","🦅","🔱","⚖️"],egitto:["⚱️","🏺","🐈‍⬛","🪲","📜","🗿","⚖️","🐍","🦅","👁️","🔺","🪙"],hall:["🗿","🏺","🖼️"],ext:["🌳","🪴"]};
 const SOLIDS={},DECOR={};
 const slotsFor=()=>{const s=[];[4,8,12,16].forEach(a=>[4,8,12,16].forEach(b=>{if(!(Math.abs(a-10)<3&&Math.abs(b-10)<3))s.push([a,b])}));return s};
 OBJS.forEach(o=>{if(o.k=="wall")return;const[k,i]=KIND[o.id];o.k=k;if(o.room=="hall"){o.gx=7;o.gy=1.6;o.k="stand"}else{const s=slotsFor()[i];o.gx=s[0];o.gy=s[1]}});
-["roma","roma2","egitto","egitto2","preistoria","preistoria2","preistoria3","preistoria4"].forEach(r=>{const sl=slotsFor(),used=OBJS.filter(o=>o.room==r).map(o=>o.gx+","+o.gy);DECOR[r]=[];
+["roma","roma2","egitto","egitto2","preistoria","preistoria2","preistoria3","preistoria4","preistoria5"].forEach(r=>{const sl=slotsFor(),used=OBJS.filter(o=>o.room==r).map(o=>o.gx+","+o.gy);DECOR[r]=[];
  sl.forEach(([a,b],i)=>{if(used.includes(a+","+b))return;DECOR[r].push({gx:a,gy:b,k:["case","plinth","case","stand"][i%4],emoji:POOL[r][(i*5+3)%POOL[r].length]})});
  [[2,2],[2,17],[17,2],[17,17]].forEach(([a,b],i)=>DECOR[r].push({gx:a,gy:b,k:"plant",emoji:"🪴"}));
  [[6,10],[14,10],[10,6],[10,14]].forEach(([a,b],i)=>{});
@@ -137,7 +138,7 @@ DECOR.roma_c=[];DECOR.egitto_c=[];DECOR.preistoria_c=[];
 // fusione: le seconde stanze diventano la seconda parte della stessa mappa
 NPCS.forEach(n=>{n.rm0=n.room});
 ["roma","egitto","preistoria"].forEach(f=>{
- (f=="preistoria"?[["2",OFF],["3",2*OFF],["4",3*OFF]]:[["2",OFF]]).forEach(([sfx,off])=>{
+ (f=="preistoria"?[["2",OFF],["3",2*OFF],["4",3*OFF],["5",4*OFF]]:[["2",OFF]]).forEach(([sfx,off])=>{
   NPCS.filter(n=>n.room==f+sfx).forEach(n=>{n.room=f;n.gy+=off;n.hy+=off});
   OBJS.filter(o=>o.room==f+sfx).forEach(o=>{o.room=f;
    if(o.k=="wall"){if(o.wall=="R"){o.wall="P";o.po=off;o.gy=off+1.3}else{o.wi+=7*(off/OFF);o.p+=off;o.gy=o.p}}else o.gy+=off});

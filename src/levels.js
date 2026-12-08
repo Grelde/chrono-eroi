@@ -3,10 +3,11 @@ const LV_ORDER={
  roma:["gaio","lucio","claudia","livia","cesare","augusto","spartaco","galeno"],
  egitto:["nefer","hori","meret","isi","imhotep","cleopatra","amosis","ramses"],
  preistoria:["elena","bruni","noor","paolo","tadesse","amina","tok","lia","dag","yara","marek","nuria","bran","otzi","kemal"]};
-Object.values(LV_ORDER).forEach(ids=>ids.forEach((id,i)=>{const n=NPCS.find(x=>x.id==id);if(n){n.lv=i+1;n.sect=n.room}}));
-const lvCol=l=>l<=5?"#22c55e":l<=10?"#eab308":"#ef4444";
-const lvName=l=>l<=5?"verde":l<=10?"giallo":"rosso";
-const lvChip=n=>n.lv?`<span class="tag" style="background:${lvCol(n.lv)};color:${n.lv>5&&n.lv<=10?"#3a2a00":"#fff"}">Livello ${n.lv} · ${lvName(n.lv)}</span> `:"";
+Object.entries(LV_ORDER).forEach(([sec,ids])=>ids.forEach((id,i)=>{const n=NPCS.find(x=>x.id==id);if(n){n.lv=i+1;n.sect=n.room;n.tier=sec=="preistoria"?i%3:(i<5?0:i<10?1:2)}}));
+// il colore indica la difficoltà: nella Preistoria ogni sezione (sala) ha 3 livelli verde, giallo, rosso
+const lvCol=n=>["#22c55e","#eab308","#ef4444"][n.tier||0];
+const lvName=n=>["verde","giallo","rosso"][n.tier||0];
+const lvChip=n=>n.lv?`<span class="tag" style="background:${lvCol(n)};color:${n.tier==1?"#3a2a00":"#fff"}">Livello ${n.lv} · ${lvName(n)}</span> `:"";
 // livello precedente con lezioni (nella stessa sezione)
 function prevLevel(n){if(!n.lv)return null;for(let k=n.lv-2;k>=0;k--){const p=NPCS.find(x=>x.id==LV_ORDER[n.sect][k]);if(p&&p.lessons.length)return p}return null}
 function gateNeeded(n){if(!n.lv||!n.lessons||!n.lessons.length)return false;S.gate=S.gate||{};if(S.gate[n.id])return false;

@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.32.0
+- Sala 5 della Preistoria completata: livello 13 Bran, il costruttore (megaliti, 15 lezioni, verde), livello 14 Ötzi, l'uomo dei ghiacci (Età del Rame, 15 lezioni con 4 domande difficili, giallo), livello 15 Kemal, «Il grande viaggio» (Africa, Australia, Beringia, Americhe, Pacifico: 15 lezioni con 6 domande difficili, rosso). La Preistoria ha ora 15 livelli e 225 lezioni
+
 ## v0.31.0
 - Sala 4 della Preistoria: Marek (giallo) con 4 domande difficili per lezione; nuovo livello 12 Nuria, la ceramista (rosso): 15 lezioni su villaggi, ceramica, tessitura e riti, con 6 domande difficili per lezione; Yara (verde) invariata
 

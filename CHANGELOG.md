@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.25.0
+- Preistoria, livello 10: la Dott.ssa Yara con 15 lezioni sulle prime coltivazioni (archeobotanica, rivoluzione neolitica, Mezzaluna fertile, pane selvatico, domesticazione, Göbekli Tepe, attrezzi, altre culle in Cina/Americhe/Nuova Guinea/Africa, mais e teosinte, riso e miglio, pane e birra, il prezzo dell'agricoltura, l'arrivo in Europa, sfida finale)
+
 ## v0.24.0
 - Preistoria, livello 9: Dag, il pescatore con 15 lezioni sul Mesolitico (fine dell'era glaciale, mare che sale, nuovi boschi, arco, microliti, pesca e conchiglieri, canoe, cane, Star Carr, uomo di Mondeval, cibo, cimiteri, verso i villaggi stabili, sfida finale). Il livello 15 diventa «Il grande viaggio» (popolamento del mondo): bronzo e scrittura restano a Mesopotamia ed Egitto
 

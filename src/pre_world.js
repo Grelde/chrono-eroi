@@ -9,7 +9,7 @@ const PRE_NPCS=LK=>[
  {id:"tok",room:"preistoria2",gx:10,gy:14,name:"Tok, il Neanderthal",sub:"La vita dei Neanderthal",lessons:TOK,look:LK("#e0b08a","#4a2a1a","long","kilt","#8b5a2b","#6b4a2b","none")},
  {id:"lia",room:"preistoria2",gx:14,gy:10,name:"Lia, artista rupestre",f:true,sub:"Le pitture nelle grotte",lessons:LIA,look:LK("#e8b88a","#a0522d","long","dress","#d4a373","#8b5a2b","band")},
  {id:"dag",room:"preistoria3",gx:6,gy:10,name:"Dag, il pescatore",sub:"Dopo l'era glaciale",lessons:DAG,look:LK("#e0b08a","#c9a15a","short","tunic","#0e7490","#6b4a2b","none")},
- {id:"yara",room:"preistoria3",gx:10,gy:6,name:"Dott.ssa Yara",f:true,sub:"Le prime coltivazioni",lessons:[],look:LK("#b9794f","#222","long","dress","#65a30d","#fff8","band")},
+ {id:"yara",room:"preistoria3",gx:10,gy:6,name:"Dott.ssa Yara",f:true,sub:"Le prime coltivazioni",lessons:YARA,look:LK("#b9794f","#222","long","dress","#65a30d","#fff8","band")},
  {id:"marek",room:"preistoria3",gx:10,gy:14,name:"Marek, il pastore",sub:"Gli animali addomesticati",lessons:[],look:LK("#d9a273","#5a3a22","short","kilt","#a16207","#6b4a2b","none")},
  {id:"nuria",room:"preistoria3",gx:14,gy:10,name:"Nuria, la ceramista",f:true,sub:"Villaggi e ceramica",lessons:[],look:LK("#c68642","#3a2a1a","bob","dress","#b45309","#fff8","none")},
  {id:"bran",room:"preistoria4",gx:6,gy:10,name:"Bran, il costruttore",sub:"Menhir e megaliti",lessons:[],look:LK("#e2b48a","#8a5a2b","long","tunic","#78716c","#fff8","none")},

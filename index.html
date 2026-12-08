@@ -506,8 +506,8 @@ function accountScreen(after){
    catch(e){$("#ago").disabled=false;$("#afb").innerHTML=`<div class="fb bad">${e.message=="lettura"?"Accesso riuscito, ma non riesco a leggere i progressi. Riprova.":e.message}</div>`}}};
  draw()}
 if(cloudOn()&&sess)cloudPull().then(ch=>{if(ch&&getComputedStyle($("#ov")).display=="none")location.reload()}).catch(()=>{});
-// Impostazioni pubbliche di Supabase (la chiave "anon/publishable" è pensata per stare nel browser).
-SB.url="";SB.key="";
+// Impostazioni pubbliche di Supabase (la chiave "publishable" è pensata per stare nel browser).
+SB.url="https://llswrigpjwzjktdphgaf.supabase.co";SB.key="sb_publishable_Hvt4LYTYVTt29KfLuTvlew_5xBdncBD";
 // ================= MONDO =================
 function hud(){const e=$("#hud");if(!e)return;const l=S.xp%LVL_XP;
  e.innerHTML=`<span class="chip">🧑 ${S.nome} · Liv. ${level()}</span><div style="flex:1;min-width:80px"><div class="bar xpbar"><i style="width:${l/LVL_XP*100}%"></i></div></div><span class="chip">⭐ ${S.xp}</span><button class="chip" id="vc">${S.voice?"🔊":"🔇"}</button><button class="chip" id="mn">⚙️</button>`;

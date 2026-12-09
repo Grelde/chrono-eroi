@@ -1,4 +1,11 @@
 # Cambiamenti
+## v0.52.0
+- Roma, sala 3 «La crisi della Repubblica» completa: 3 livelli da 15 lezioni sullo stesso periodo (133–43 a.C.), con difficoltà crescente.
+  - Livello 1 (verde) Gladiatore Spartaco: gladiatori, schiavi, la fuga da Capua e la rivolta, Crasso, i Gracchi, Mario, Silla, Pompeo, il primo triumvirato, la Gallia, il Rubicone, le Idi di marzo.
+  - Livello 2 (giallo) Giulio Cesare: 15 lezioni nuove sulla sua vita, dalla giovinezza e i pirati alla Gallia (Elvezi, Reno, Britannia, Gergovia, Alesia), alla guerra civile (Farsalo, Cleopatra, Zela, Munda), alle riforme e alla congiura, con 4 domande di ragionamento per lezione. Sostituiscono la vecchia lezione unica.
+  - Livello 3 (rosso) Cicerone: 15 lezioni sulla crisi della Repubblica (Gaio Gracco, Giugurta, Cimbri e Teutoni, guerra sociale, Silla e Mario, Mitridate, Verre, Pompeo, Catilina, Clodio, Carre, le opere di Cicerone, le Filippiche), con 6 domande difficili per lezione.
+- Due nuovi tipi di mini gioco negli oggetti: «Scova l'intruso» (4 turni: tre voci vanno d'accordo, una no, con spiegazione) e «Trova le differenze» (due quadri, le differenze si toccano nella copia).
+- 4 nuovi oggetti: elefante da guerra e cesto di fichi di Catone (sala 2), catene di uno schiavo e rostro di una nave (sala 3). Roma passa da 16 a 20 oggetti.
 ## v0.51.0
 - Schermate delle lezioni e dei dialoghi rinnovate:
   - i personaggi sono gli stessi modelli 3D del museo (in 2D, se il 3D non c'è, resta il disegno di prima);

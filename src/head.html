@@ -95,6 +95,14 @@ div.port,canvas.port{flex:0 0 auto;background:linear-gradient(#cfe8ff,#f3e6c8);b
 #ov .fb{border-radius:18px;box-shadow:0 4px 14px #0001}
 #ov .btn{border-radius:18px}
 #ov .card{background:#ffffffeb;border-radius:22px}
+.igrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+#ov .opt.icard{margin:0;text-align:center;padding:22px 10px;font-weight:700;min-height:84px;display:flex;align-items:center;justify-content:center}
+.dwrap{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.dframe{flex:1 1 200px;max-width:240px;background:linear-gradient(135deg,#c79a4a,#8a5a24);padding:8px;border-radius:14px;box-shadow:0 6px 16px #0003}
+.dlab{color:#fff;font-weight:800;font-size:.78rem;text-align:center;margin-bottom:5px;letter-spacing:.5px;text-transform:uppercase}
+.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:#fdf3dc;border-radius:8px;padding:4px}
+.dcell{aspect-ratio:1;border:0;background:#fffaf0;border-radius:6px;font-size:1.6rem;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+.dcell[data-a]{cursor:default}.dcell.dfound,.dcell.dmark{box-shadow:0 0 0 3px var(--ok) inset;background:#e9fbef}
 .row2{display:flex;gap:8px}.row2 .btn{margin-top:10px}
 @media (max-height:500px){.hint{display:none}.top{margin-bottom:3px}#app{padding-top:4px;padding-bottom:4px}}
 </style>

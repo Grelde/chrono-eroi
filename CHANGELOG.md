@@ -1,4 +1,10 @@
 # Cambiamenti
+## v0.48.0
+- Mappa 🗺️ rifatta come la pianta di un vero museo (stile pianta del Louvre): un'unica pianta con l'atrio al centro, i corridoi e le ali dei periodi collegate, ognuna col suo colore (Preistoria arancio, Egitto oro, Roma rosso; i periodi in arrivo in grigio).
+- Le sale sono disposte come nel gioco e numerate (101-105 Preistoria, 301-302 Egitto, 501-505 Roma); dentro si vedono insegnanti, visitatori e teche.
+- Didascalie con immagine per ogni sala (allestimento o oggetto principale), nome e % completata, collegate alla sala con una linea; titolo di ogni ala con la % del periodo; legenda dei colori.
+- Zoom ➕/➖, scorrimento trascinando, la vista parte da dove ti trovi 📍. Tocca una sala, una didascalia, l'atrio o l'ingresso per andarci.
+
 ## v0.47.0
 - Nuova mappa 🗺️ vista dall'alto: per ogni periodo mostra la pianta vera delle 5 sale con i corridoi e le svolte, come sono disposte nel museo, con il nome della sala, la % completata, gli insegnanti (pallini verde/giallo/rosso), i visitatori, gli oggetti (gialli se già scoperti), le grandi installazioni e la tua posizione 📍.
 - Tocca una sala per andarci subito; tocca «🚪 Atrio» per tornare all'atrio.

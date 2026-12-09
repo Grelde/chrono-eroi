@@ -1,4 +1,9 @@
 # Cambiamenti
+## v0.53.0
+- Roma, sala 4 (l'Impero, 44 a.C.-138 d.C.) completa: Imperatore Augusto (livello verde, 15 lezioni: da Ottaviano ad Adriano), Matrona Livia (livello giallo, 15 lezioni sulla vita quotidiana con 4 domande difficili ciascuna), Architetto Vitruvio (livello rosso, 15 lezioni su strade, acquedotti, città e grandi opere con 6 domande difficili ciascuna).
+- Nuovo mini gioco «Metti al posto giusto»: in ogni scena si sistemano 2-3 figure nel luogo dove stavano (toccando o trascinando). Primo oggetto: Plastico di una città romana (Foro, terme, Colosseo, domus).
+- Nuovo oggetto in sala 4: Mosaico «Cave canem» con il gioco «Trova le differenze». Roma ora ha 22 oggetti.
+
 ## v0.52.0
 - Roma, sala 3 «La crisi della Repubblica» completa: 3 livelli da 15 lezioni sullo stesso periodo (133–43 a.C.), con difficoltà crescente.
   - Livello 1 (verde) Gladiatore Spartaco: gladiatori, schiavi, la fuga da Capua e la rivolta, Crasso, i Gracchi, Mario, Silla, Pompeo, il primo triumvirato, la Gallia, il Rubicone, le Idi di marzo.

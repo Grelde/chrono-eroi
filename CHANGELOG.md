@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.45.5
+- Il personaggio e le persone non entrano più dentro teche, piedistalli, panche e banconi: gli ingombri hanno la misura vera dei mobili (rettangolari per teche, panche e reception). Gli oggetti si possono ancora osservare avvicinandosi.
+
 ## v0.45.4
 - Le decorazioni delle pareti davanti (quadri, stendardi, scudi) sono sul lato interno della sala: da fuori si vedono solo muro e finestre; si scoprono quando la parete diventa trasparente.
 

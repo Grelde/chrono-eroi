@@ -189,9 +189,11 @@ NPCS.forEach(n=>{n.rm0=n.room});
  // le guide nel primo corridoio, accostate alla parete per non bloccare il passaggio
  {const c=LAY[f].cors[0];NPCS.filter(n=>n.room==f&&n.rm0==f&&n.gy>18&&n.gy<22.4&&n.gx>5&&n.gx<13).forEach(n=>{if(c.ax=="z"){n.gx=n.hx=c.x0+1;n.gy=n.hy=(c.z0+c.z1)/2}else{n.gx=n.hx=(c.x0+c.x1)/2;n.gy=n.hy=c.z0+1}n.wr=Math.min(n.wr||1,.6)})}
 });
-["ext","hall","roma","egitto","preistoria"].forEach(r=>{SOLIDS[r]=[...(DECOR[r]||[]).map(d=>({gx:d.gx,gy:d.gy,r:d.k=="desk"?1.1:d.k=="bench"?.9:d.k=="plant"?.5:.62})),...OBJS.filter(o=>o.room==r&&o.k!="wall").map(o=>({gx:o.gx,gy:o.gy,r:.62}))]});
+// ingombri alla misura vera dei mobili 3D (+0,4 per il corpo della persona)
+const solidOf=(k,gx,gy)=>k=="case"||k=="plinth"?{gx,gy,hw:1.15,hh:1.15}:k=="bench"?{gx,gy,hw:1.5,hh:.8}:k=="desk"?{gx,gy,hw:1.15,hh:1.25}:k=="plant"?{gx,gy,r:.75}:{gx,gy,r:.8};
+["ext","hall","roma","egitto","preistoria"].forEach(r=>{SOLIDS[r]=[...(DECOR[r]||[]).map(d=>r=="ext"&&d.k=="plant"?{gx:d.gx,gy:d.gy,r:.6}:solidOf(d.k,d.gx,d.gy)),...OBJS.filter(o=>o.room==r&&o.k!="wall").map(o=>solidOf(o.k,o.gx,o.gy))]});
 {const F=SOLIDS.ext;[5.3,6,6.7].forEach(g=>F.push({gx:g,gy:.9,r:.5}));for(let j=.3;j<11.3;j+=.7){F.push({gx:.1,gy:j,r:.55});F.push({gx:13.9,gy:j,r:.55})}for(let i=.3;i<14;i+=.7){if(i<5.4||i>8.6)F.push({gx:i,gy:11.1,r:.55})}}
-const blocked=(gx,gy)=>!walkLay(gx,gy)||(SOLIDS[room]||[]).some(s=>Math.hypot(s.gx-gx,s.gy-gy)<s.r)||(PART[room]||[]).some(r=>gx>r[0]-.35&&gx<r[1]+.35&&gy>r[2]-.35&&gy<r[3]+.35);
+const blocked=(gx,gy)=>!walkLay(gx,gy)||(SOLIDS[room]||[]).some(s=>s.hw?Math.abs(s.gx-gx)<s.hw&&Math.abs(s.gy-gy)<s.hh:Math.hypot(s.gx-gx,s.gy-gy)<s.r)||(PART[room]||[]).some(r=>gx>r[0]-.35&&gx<r[1]+.35&&gy>r[2]-.35&&gy<r[3]+.35);
 // oggetti collegati alle lezioni (domanda che si risolve solo con l'informazione dell'oggetto)
 CESARE[0].fr=["vici","alea"];
 CESARE[0].txt.splice(1,0,`Cesare è rimasto famoso anche per due frasi. Attraversando il fiume Rubicone, nel 49 a.C., disse «Alea iacta est», che significa «il dado è tratto»: ormai non si poteva più tornare indietro. Dopo la rapida vittoria di Zela, nel 47 a.C., scrisse al Senato: «Veni, vidi, vici», cioè «venni, vidi, vinsi».`);

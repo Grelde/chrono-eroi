@@ -110,7 +110,7 @@ function loop(now){
   else if(hero.tx!=null){const wp=hero.path&&hero.path.length?hero.path[0]:null,tx=wp?wp[0]:hero.tx,ty=wp?wp[1]:hero.ty,ex=tx-hero.gx,ey=ty-hero.gy,sx=(ex-ey)*32,sy=(ex+ey)*16,d=Math.hypot(sx,sy);
    if(d<8){if(wp)hero.path.shift();else hero.tx=null}else{const ox=hero.gx,oy=hero.gy,want=Math.min(d,170*dt);if(moveScreen(sx/d,sy/d,want)){hero.mv=true;if(Math.abs(sx)>2)hero.flip=sx<0;const got=Math.hypot(hero.gx-ox,hero.gy-oy)*30;if(got<want*.35){if(++hero.stk>12){hero.stk=0;if((hero.rp=(hero.rp||0)+1)<=3)hero.path=planPath(hero.gx,hero.gy,hero.tx,hero.ty);else{hero.tx=null;hero.path=[];hero.rp=0}}}else{hero.stk=0;hero.rp=0}}else if((hero.rp=(hero.rp||0)+1)<=3){hero.path=planPath(hero.gx,hero.gy,hero.tx,hero.ty)}else{hero.tx=null;hero.path=[];hero.rp=0}}}
   {const rk=regKey(room,hero.gx,hero.gy);if(rk!=lastReg)lastReg=rk}
-  npcStep(dt);near=null;let bd=1.6;ents().forEach(n=>{const d=Math.hypot(n.gx-hero.gx,n.gy-hero.gy);if(d<bd){bd=d;near=n}});
+  npcStep(dt);near=null;let bd=1.6;ents().forEach(n=>{const d=Math.hypot(n.gx-hero.gx,n.gy-hero.gy)-(n.kind=="obj"&&n.k!="wall"?.6:0);if(d<bd){bd=d;near=n}});
   const tb=$("#talk");if(tb){tb.style.display=near?"block":"none";if(near)tb.textContent=near.kind=="door"?(near.locked?"🔒 "+near.name:"🚪 "+near.name):near.kind=="obj"?`🔎 Osserva: ${near.name}`:`💬 Parla con ${near.name}`}
   if(pending&&near==pending&&!hero.mv){const p=pending;pending=null;interact(p)}
  }

@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.35.0
+- App mobile: installabile come PWA (manifest, icone, funzionamento offline con service worker), vista verticale più grande su telefono con il mondo ingrandito, adattamento allo schermo in orizzontale, aree sicure e niente zoom/rimbalzo indesiderati
+
 ## v0.34.1
 - Controllo storico della Preistoria (date, misure, nomi): corretto l'anno del ritrovamento di Ciro (1981), l'età e l'altezza del ragazzo del Turkana (circa 1,5 milioni di anni, 1,5 metri), le date delle case a trapezio di Lepenski Vir (circa 8.300-8.000 anni fa), l'altezza delle pareti dei templi di Malta (circa 6 metri), la struttura di Star Carr (larga 3,5 metri, forma incerta, nessuna misura della piattaforma), il peso del T. rex a 18 anni (affermazione rimossa) e il fuoco (circa un milione di anni fa, forse prima)
 

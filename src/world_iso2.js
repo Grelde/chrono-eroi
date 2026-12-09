@@ -1,6 +1,10 @@
+function viewSize(){const p=innerWidth<720&&innerHeight>innerWidth;return p?[600,760]:innerHeight<500?[680,400]:[900,520]}
+function wrapStyle(){const r=innerHeight<500?80:130;return `aspect-ratio:${W}/${H};width:min(100%,calc((100vh - ${r}px)*${W/H}));width:min(100%,calc((100dvh - ${r}px)*${W/H}))`}
+function setView(){const[w,h]=viewSize();if(w==W&&h==H)return;W=w;H=h;const wr=document.getElementById("wrap"),c=document.getElementById("world");if(wr)wr.setAttribute("style",wrapStyle());if(c){c.width=W;c.height=H}if(c)snapCam()}
+addEventListener("resize",setView);addEventListener("orientationchange",()=>setTimeout(setView,200));
 function screenWorld(){
- cancelAnimationFrame(raf);
- app.innerHTML=`<div class="top" id="hud"></div><div id="wrap"><canvas id="world" width="${W}" height="${H}"></canvas></div><button class="btn" id="talk" style="display:none"></button>
+ cancelAnimationFrame(raf);[W,H]=viewSize();
+ app.innerHTML=`<div class="top" id="hud"></div><div id="wrap" style="${wrapStyle()}"><canvas id="world" width="${W}" height="${H}"></canvas></div><button class="btn" id="talk" style="display:none"></button>
  <div class="hint">Tocca dove vuoi andare (o usa frecce / WASD). Esplora il museo: alcuni oggetti, anche appesi alle pareti, nascondono informazioni utili per le lezioni. Avvicinati: quando un oggetto si illumina, puoi esaminarlo.</div>`;
  hud();cv=$("#world");cx=cv.getContext("2d");
  const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W+cam.x,(e.clientY-r.top)/r.height*H+cam.y]};

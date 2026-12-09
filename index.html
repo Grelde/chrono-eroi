@@ -2,14 +2,24 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7c4dff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Chrono Eroi">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <title>Chrono Eroi – Impara la storia giocando</title>
 <meta name="claude:search" content="Gioco educativo in stile Duolingo per imparare la storia. Crei un eroe e lo muovi in un mondo con Roma antica ed Egitto. Personaggi in costume d'epoca ti spiegano le lezioni (con lettura ad alta voce) e ti fanno quiz a difficoltà crescente. Minigiochi: montare un obelisco, completare frasi, decifrare geroglifici. Italiano, grafica semplice.">
 <style>
 :root{--bg:#fdf6e9;--ink:#2b2438;--pri:#7c4dff;--pri-d:#5a35c9;--ok:#2fb344;--bad:#e5484d;--gold:#f5a623;--mut:#8a8499}
 *{box-sizing:border-box}
+html{overscroll-behavior:none;-webkit-text-size-adjust:100%;touch-action:manipulation}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;-webkit-tap-highlight-color:transparent}
-#app{max-width:920px;margin:0 auto;padding:10px}
+#app{max-width:920px;margin:0 auto;padding:10px;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right));padding-bottom:max(10px,env(safe-area-inset-bottom))}
 h1,h2,h3{margin:.3em 0}
 .btn{display:block;width:100%;border:0;border-radius:14px;padding:13px 16px;font-size:1.02rem;font-weight:700;color:#fff;background:var(--pri);box-shadow:0 4px 0 var(--pri-d);cursor:pointer;margin-top:10px}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--pri-d)}
@@ -27,7 +37,7 @@ button.chip{cursor:pointer}
 .bar{height:12px;background:#e6e0f2;border-radius:8px;overflow:hidden}
 .bar>i{display:block;height:100%;background:var(--ok);transition:width .3s}
 .xpbar>i{background:var(--gold)}
-#wrap{position:relative;width:100%;aspect-ratio:900/520;border-radius:18px;overflow:hidden;box-shadow:0 4px 16px #0003;background:#8ec9f0;touch-action:none}
+#wrap{position:relative;width:100%;aspect-ratio:900/520;margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 4px 16px #0003;background:#8ec9f0;touch-action:none}
 canvas#world{width:100%;height:100%;display:block}
 #talk{margin:10px 0 0}
 .hint{text-align:center;color:var(--mut);font-size:.82rem;margin:8px 0}
@@ -58,13 +68,14 @@ div.port,canvas.port{flex:0 0 auto;background:linear-gradient(#cfe8ff,#f3e6c8);b
 .legend{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:1.1rem;background:#fff;border-radius:12px;padding:8px;text-align:center}
 .toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:20px;z-index:20;font-weight:700}
 .row2{display:flex;gap:8px}.row2 .btn{margin-top:10px}
+@media (max-height:500px){.hint{display:none}.top{margin-bottom:3px}#app{padding-top:4px;padding-bottom:4px}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="ov"><div class="box" id="box"></div></div>
 <script>
-const VERSION="0.34.1";
+const VERSION="0.35.0";
 // (contenuti: vedi content.js)
 const CLOZE=[
  [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`],"r"],
@@ -7122,7 +7133,7 @@ const ents=()=>[...DOORS,...NPCS,...OBJS].filter(e=>e.room==room);
 const lesDone=n=>n.lessons.filter((l,i)=>S.les[n.id+i]).length;
 const lesOpen=(n,i)=>i==0||!!S.les[n.id+(i-1)];
 // ================= PROIEZIONE ISOMETRICA =================
-const W=900,H=520,OX=450,OY=150,WH=115;const cam={x:0,y:0};let NX=12,NY=12;const DIMS={ext:[12,12],hall:[14,14],roma:[18,107.6],egitto:[18,40.4],preistoria:[18,107.6]};const OFF=22.4;const REGS={roma:[[18,"roma"],[22.4,"roma_c"],[40.4,"roma2"],[44.8,"roma_c"],[62.8,"roma3"],[67.2,"roma_c"],[85.2,"roma4"],[89.6,"roma_c"],[999,"roma5"]],egitto:[[18,"egitto"],[22.4,"egitto_c"],[99,"egitto2"]],preistoria:[[18,"preistoria"],[22.4,"preistoria_c"],[40.4,"preistoria2"],[44.8,"preistoria_c"],[62.8,"preistoria3"],[67.2,"preistoria_c"],[85.2,"preistoria4"],[89.6,"preistoria_c"],[999,"preistoria5"]]};
+let W=900,H=520;const OX=450,OY=150,WH=115;const cam={x:0,y:0};let NX=12,NY=12;const DIMS={ext:[12,12],hall:[14,14],roma:[18,107.6],egitto:[18,40.4],preistoria:[18,107.6]};const OFF=22.4;const REGS={roma:[[18,"roma"],[22.4,"roma_c"],[40.4,"roma2"],[44.8,"roma_c"],[62.8,"roma3"],[67.2,"roma_c"],[85.2,"roma4"],[89.6,"roma_c"],[999,"roma5"]],egitto:[[18,"egitto"],[22.4,"egitto_c"],[99,"egitto2"]],preistoria:[[18,"preistoria"],[22.4,"preistoria_c"],[40.4,"preistoria2"],[44.8,"preistoria_c"],[62.8,"preistoria3"],[67.2,"preistoria_c"],[85.2,"preistoria4"],[89.6,"preistoria_c"],[999,"preistoria5"]]};
 const regKey=(r,gy)=>{const R=REGS[r];return R?R.find(x=>gy<x[0])[1]:r};const bannerOf=o=>BANNER[regKey(o.room,o.gy)];
 const PART={roma:[0,22.4,44.8,67.2].flatMap(o=>[[0,6.5,18+o,22.4+o],[11.5,18,18+o,22.4+o]]),egitto:[[0,6.5,18,22.4],[11.5,18,18,22.4]],preistoria:[0,22.4,44.8,67.2].flatMap(o=>[[0,6.5,18+o,22.4+o],[11.5,18,18+o,22.4+o]])};
 const fam=()=>room;
@@ -7347,9 +7358,13 @@ function menu(){
  $("#a").onclick=()=>{closeOv();cancelAnimationFrame(raf);screenCreate()};
  $("#pg").onclick=()=>charsScreen(menu);
  $("#c").onclick=closeOv}
+function viewSize(){const p=innerWidth<720&&innerHeight>innerWidth;return p?[600,760]:innerHeight<500?[680,400]:[900,520]}
+function wrapStyle(){const r=innerHeight<500?80:130;return `aspect-ratio:${W}/${H};width:min(100%,calc((100vh - ${r}px)*${W/H}));width:min(100%,calc((100dvh - ${r}px)*${W/H}))`}
+function setView(){const[w,h]=viewSize();if(w==W&&h==H)return;W=w;H=h;const wr=document.getElementById("wrap"),c=document.getElementById("world");if(wr)wr.setAttribute("style",wrapStyle());if(c){c.width=W;c.height=H}if(c)snapCam()}
+addEventListener("resize",setView);addEventListener("orientationchange",()=>setTimeout(setView,200));
 function screenWorld(){
- cancelAnimationFrame(raf);
- app.innerHTML=`<div class="top" id="hud"></div><div id="wrap"><canvas id="world" width="${W}" height="${H}"></canvas></div><button class="btn" id="talk" style="display:none"></button>
+ cancelAnimationFrame(raf);[W,H]=viewSize();
+ app.innerHTML=`<div class="top" id="hud"></div><div id="wrap" style="${wrapStyle()}"><canvas id="world" width="${W}" height="${H}"></canvas></div><button class="btn" id="talk" style="display:none"></button>
  <div class="hint">Tocca dove vuoi andare (o usa frecce / WASD). Esplora il museo: alcuni oggetti, anche appesi alle pareti, nascondono informazioni utili per le lezioni. Avvicinati: quando un oggetto si illumina, puoi esaminarlo.</div>`;
  hud();cv=$("#world");cx=cv.getContext("2d");
  const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W+cam.x,(e.clientY-r.top)/r.height*H+cam.y]};

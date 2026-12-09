@@ -1,0 +1,17 @@
+{
+  "name": "Chrono Eroi – Impara la storia giocando",
+  "short_name": "Chrono Eroi",
+  "description": "Gioco educativo in stile Duolingo: esplora un museo isometrico e impara la storia.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fdf6e9",
+  "theme_color": "#7c4dff",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

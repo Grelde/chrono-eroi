@@ -1,10 +1,4 @@
 # Cambiamenti
-## v0.37.0
-- Nuova struttura: ogni periodo ha una grande galleria (26x26, con tappeto e panchine) con le porte delle sale sui due lati, alternate a sinistra e a destra. Ogni sala è una stanza a sé (non più una lunga fila), con porta per tornare alla galleria.
-- Le porte mostrano il nome della sala e la % di completamento; il titolo mostra la % della sala o della galleria.
-- Mappa aggiornata per le singole sale.
-- Via il messaggio doppio col nome della sala.
-
 ## v0.36.0
 - Esterno: prato con alberi, fiori e cordolo di pietra attorno all'edificio (verde per Roma/Preistoria, sabbia e palme per l'Egitto), cielo sullo sfondo.
 - Finestre sulle pareti di tutte le sale (con vista sul giardino).

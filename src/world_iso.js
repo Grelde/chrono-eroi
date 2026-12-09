@@ -93,16 +93,17 @@ OBJS.push(
  OBJW("djoser","egitto2","L",1,"🔺","La piramide a gradoni",`La più antica piramide, a gradoni, fu costruita per il faraone Djoser dall'architetto Imhotep, a Saqqara, circa quattromilaseicento anni fa.`)
 );
 const DOORS=[
- {id:"d0",room:"hall",wall:"R",p:5.5,name:"① Preistoria",portal:"preistoria_g",sec:"preistoria",emoji:"🦴"},
+ {id:"d0",room:"hall",wall:"R",p:5.5,name:"① Preistoria",portal:"preistoria",emoji:"🦴"},
  {id:"h2",room:"hall",wall:"R",p:8.5,name:"② Mesopotamia e Fenici (presto)",locked:true,emoji:"🏺"},
- {id:"d2",room:"hall",wall:"R",p:11.5,name:"③ Antico Egitto",portal:"egitto_g",sec:"egitto",emoji:"🔺"},
+ {id:"d2",room:"hall",wall:"R",p:11.5,name:"③ Antico Egitto",portal:"egitto",emoji:"🔺"},
  {id:"h4",room:"hall",wall:"L",p:5.5,name:"④ Grecia e Persia (presto)",locked:true,emoji:"🏺"},
- {id:"d1",room:"hall",wall:"L",p:8.5,name:"⑤ Roma",portal:"roma_g",sec:"roma",emoji:"🏛️"},
+ {id:"d1",room:"hall",wall:"L",p:8.5,name:"⑤ Roma",portal:"roma",emoji:"🏛️"},
  {id:"h6",room:"hall",wall:"L",p:11.5,name:"⑥ Medioevo e Rinascimento (presto)",locked:true,emoji:"🏰"},
- {id:"d5",room:"ext",wall:"R",p:6,name:"Ingresso del museo",portal:"hall",emoji:"🏛️",needs:"briefed"}
+ {id:"d5",room:"ext",wall:"R",p:6,name:"Ingresso del museo",portal:"hall",emoji:"🏛️",needs:"briefed"},
+ {id:"d6",room:"roma",wall:"L",p:10,name:"Torna all'atrio",portal:"hall",emoji:"🚪"},
+ {id:"d7",room:"egitto",wall:"L",p:10,name:"Torna all'atrio",portal:"hall",emoji:"🚪"},
+ {id:"d8",room:"preistoria",wall:"L",p:10,name:"Torna all'atrio",portal:"hall",emoji:"🚪"}
 ];
-const SALE={roma:["Le origini e la Repubblica","Le conquiste","La crisi della Repubblica","L'Impero","La tarda antichità"],preistoria:["Prima dell'uomo","Le origini umane","I cacciatori dell'era glaciale","Agricoltura e allevamento","Villaggi, metalli e grande viaggio"],egitto:["Scrittura e dei","Faraoni e piramidi"]};
-Object.entries(SALE).forEach(([f,L])=>{const g=f+"_g",rp=[6,13,20],lp=[7,14];L.forEach((nm,k)=>{const r=f+(k?k+1:"");DOORS.push({id:"g_"+r,room:g,wall:k%2?"L":"R",p:(k%2?lp:rp)[k>>1],name:(k+1)+". "+nm,portal:r,sec:f,emoji:{roma:"🏛️",egitto:"🔺",preistoria:"🦴"}[f]});DOORS.push({id:"b_"+r,room:r,wall:"L",p:10,name:"Torna alla galleria",portal:g,emoji:"🚪"})});DOORS.push({id:"gh_"+f,room:g,wall:"L",p:21,name:"Torna all'atrio",portal:"hall",emoji:"🚪"})});
 DOORS.forEach(d=>{d.kind="door";d.gx=d.wall=="R"?d.p:.8;d.gy=d.wall=="R"?.8:d.p;d.ax=-45});
 const THEMES={
  ext:{a:"#c9cfc0",b:"#bcc3b2",wr:"#d8cdb8",wl:"#cfc3ac",title:"PIAZZALE DEL MUSEO"},
@@ -121,21 +122,18 @@ const THEMES={
  preistoria4:{a:"#b3a57e",b:"#a2966f",wr:"#85785a",wl:"#766a4e",title:"PREISTORIA · AGRICOLTURA E ALLEVAMENTO"},
  preistoria5:{a:"#b0a089",b:"#9f8f78",wr:"#85735f",wl:"#74644f",title:"PREISTORIA · VILLAGGI, METALLI E GRANDE VIAGGIO"},
  preistoria2:{a:"#b5a07f",b:"#a58f6e",wr:"#8a7357",wl:"#7a654c",title:"PREISTORIA · LE ORIGINI UMANE"},
- roma_g:{a:"#e9e1d0",b:"#ddd3bf",wr:"#f1e3c9",wl:"#e8d6b6",title:"ROMA · GALLERIA"},
- egitto_g:{a:"#ecd195",b:"#e0c07b",wr:"#e8c887",wl:"#d9b66e",title:"EGITTO · GALLERIA"},
- preistoria_g:{a:"#b9a58a",b:"#a8937a",wr:"#8f7a62",wl:"#816d57",title:"PREISTORIA · GALLERIA"},
  egitto2:{a:"#e2c487",b:"#d4b06c",wr:"#dcb87a",wl:"#cda660",title:"EGITTO · FARAONI E PIRAMIDI"}
 };
-const BANNER={roma_g:"🏛️ Galleria di Roma",egitto_g:"🔺 Galleria dell'Egitto",preistoria_g:"🦴 Galleria della Preistoria",preistoria_c:"🚪 Corridoio della Preistoria",preistoria:"🦴 Preistoria · Prima dell'uomo",preistoria2:"🔥 Preistoria · Le origini umane",preistoria3:"🏹 Preistoria · I cacciatori dell'era glaciale",preistoria4:"🌾 Preistoria · Agricoltura e allevamento",preistoria5:"🏺 Preistoria · Villaggi, metalli e grande viaggio",roma_c:"🚪 Corridoio di Roma",egitto_c:"🚪 Corridoio dell'Egitto",roma:"🏛️ Roma · Le origini e la Repubblica",roma2:"🏛️ Roma · Le conquiste",roma3:"🏛️ Roma · La crisi della Repubblica",roma4:"🏛️ Roma · L'Impero",roma5:"🏛️ Roma · La tarda antichità",egitto:"🔺 Egitto · Scrittura e dei",egitto2:"🔺 Egitto · Faraoni e piramidi",hall:"🏛️ Atrio del museo",ext:"🚌 Piazzale del museo"};
+const BANNER={preistoria_c:"🚪 Corridoio della Preistoria",preistoria:"🦴 Preistoria · Prima dell'uomo",preistoria2:"🔥 Preistoria · Le origini umane",preistoria3:"🏹 Preistoria · I cacciatori dell'era glaciale",preistoria4:"🌾 Preistoria · Agricoltura e allevamento",preistoria5:"🏺 Preistoria · Villaggi, metalli e grande viaggio",roma_c:"🚪 Corridoio di Roma",egitto_c:"🚪 Corridoio dell'Egitto",roma:"🏛️ Roma · Le origini e la Repubblica",roma2:"🏛️ Roma · Le conquiste",roma3:"🏛️ Roma · La crisi della Repubblica",roma4:"🏛️ Roma · L'Impero",roma5:"🏛️ Roma · La tarda antichità",egitto:"🔺 Egitto · Scrittura e dei",egitto2:"🔺 Egitto · Faraoni e piramidi",hall:"🏛️ Atrio del museo",ext:"🚌 Piazzale del museo"};
 let room="ext";
 const ents=()=>[...DOORS,...NPCS,...OBJS].filter(e=>e.room==room);
 const lesDone=n=>n.lessons.filter((l,i)=>S.les[n.id+i]).length;
 const lesOpen=(n,i)=>i==0||!!S.les[n.id+(i-1)];
 // ================= PROIEZIONE ISOMETRICA =================
-let W=900,H=520;const OX=450,OY=150,WH=115;const cam={x:0,y:0};let NX=12,NY=12;const DIMS={ext:[12,12],hall:[14,14],roma_g:[26,26],egitto_g:[26,26],preistoria_g:[26,26]};["roma","preistoria"].forEach(f=>[0,2,3,4,5].forEach(k=>DIMS[f+(k||"")]=[18,18]));["egitto","egitto2"].forEach(r=>DIMS[r]=[18,18]);DIMS.roma2=[18,18];const OFF=22.4;const REGS={};
+let W=900,H=520;const OX=450,OY=150,WH=115;const cam={x:0,y:0};let NX=12,NY=12;const DIMS={ext:[12,12],hall:[14,14],roma:[18,107.6],egitto:[18,40.4],preistoria:[18,107.6]};const OFF=22.4;const REGS={roma:[[18,"roma"],[22.4,"roma_c"],[40.4,"roma2"],[44.8,"roma_c"],[62.8,"roma3"],[67.2,"roma_c"],[85.2,"roma4"],[89.6,"roma_c"],[999,"roma5"]],egitto:[[18,"egitto"],[22.4,"egitto_c"],[99,"egitto2"]],preistoria:[[18,"preistoria"],[22.4,"preistoria_c"],[40.4,"preistoria2"],[44.8,"preistoria_c"],[62.8,"preistoria3"],[67.2,"preistoria_c"],[85.2,"preistoria4"],[89.6,"preistoria_c"],[999,"preistoria5"]]};
 const regKey=(r,gy)=>{const R=REGS[r];return R?R.find(x=>gy<x[0])[1]:r};const bannerOf=o=>BANNER[regKey(o.room,o.gy)];
-const PART={};
-const fam=()=>room.replace(/(\d|_g)$/,"");
+const PART={roma:[0,22.4,44.8,67.2].flatMap(o=>[[0,6.5,18+o,22.4+o],[11.5,18,18+o,22.4+o]]),egitto:[[0,6.5,18,22.4],[11.5,18,18,22.4]],preistoria:[0,22.4,44.8,67.2].flatMap(o=>[[0,6.5,18+o,22.4+o],[11.5,18,18+o,22.4+o]])};
+const fam=()=>room;
 const px=(gx,gy)=>OX+(gx-gy)*32,py=(gx,gy)=>OY+(gx+gy)*16;
 const toGround=(x,y)=>{const a=(x-OX)/32,b=(y-OY)/16;return[(a+b)/2,(b-a)/2]};
 const hero={gx:6,gy:10.5,tx:null,ty:null,flip:false,mv:false};
@@ -161,9 +159,17 @@ OBJS.forEach(o=>{if(o.k=="wall")return;const[k,i]=KIND[o.id];o.k=k;if(o.room=="h
 });
 DECOR.hall=[{gx:3,gy:7,k:"bench",emoji:""},{gx:11,gy:7,k:"bench",emoji:""},{gx:2,gy:12,k:"plant",emoji:"🪴"},{gx:12,gy:12,k:"plant",emoji:"🪴"},{gx:2,gy:2.5,k:"plant",emoji:"🪴"},{gx:12,gy:2.5,k:"plant",emoji:"🪴"},{gx:4,gy:11,k:"plinth",emoji:"🗿"},{gx:10,gy:11,k:"plinth",emoji:"🗿"}];
 DECOR.ext=[{gx:2,gy:3,k:"plant",emoji:"🌳"},{gx:10,gy:3,k:"plant",emoji:"🌳"},{gx:2,gy:11,k:"plant",emoji:"🌳"},{gx:10,gy:11,k:"plant",emoji:"🌳"},{gx:3,gy:6,k:"bench",emoji:""},{gx:9,gy:6,k:"bench",emoji:""}];
-["roma","egitto","preistoria"].forEach(f=>{const e={roma:"🗿",egitto:"👑",preistoria:"🦴"}[f];DECOR[f+"_g"]=[{gx:13,gy:13,k:"plinth",emoji:e},{gx:9,gy:13,k:"bench",emoji:""},{gx:17,gy:13,k:"bench",emoji:""},{gx:13,gy:9,k:"bench",emoji:""},{gx:13,gy:17,k:"bench",emoji:""},{gx:3,gy:3,k:"plant",emoji:"🪴"},{gx:23,gy:3,k:"plant",emoji:"🪴"},{gx:3,gy:23,k:"plant",emoji:"🪴"},{gx:23,gy:23,k:"plant",emoji:"🪴"},{gx:5,gy:13,k:"plant",emoji:"🪴"},{gx:21,gy:13,k:"plant",emoji:"🪴"}]});
+DECOR.roma_c=[];DECOR.egitto_c=[];DECOR.preistoria_c=[];
+// fusione: le seconde stanze diventano la seconda parte della stessa mappa
 NPCS.forEach(n=>{n.rm0=n.room});
-["ext","hall","roma","roma2","roma3","roma4","roma5","egitto","egitto2","preistoria","preistoria2","preistoria3","preistoria4","preistoria5","roma_g","egitto_g","preistoria_g"].forEach(r=>{SOLIDS[r]=[...(DECOR[r]||[]).map(d=>({gx:d.gx,gy:d.gy,r:d.k=="bench"?.9:d.k=="plant"?.5:.62})),...OBJS.filter(o=>o.room==r&&o.k!="wall").map(o=>({gx:o.gx,gy:o.gy,r:.62}))]});
+["roma","egitto","preistoria"].forEach(f=>{
+ (f!="egitto"?[["2",OFF],["3",2*OFF],["4",3*OFF],["5",4*OFF]]:[["2",OFF]]).forEach(([sfx,off])=>{
+  NPCS.filter(n=>n.room==f+sfx).forEach(n=>{n.room=f;n.gy+=off;n.hy+=off});
+  OBJS.filter(o=>o.room==f+sfx).forEach(o=>{o.room=f;
+   if(o.k=="wall"){if(o.wall=="R"){o.wall="P";o.po=off;o.gy=off+1.3}else{o.wi+=7*(off/OFF);o.p+=off;o.gy=o.p}}else o.gy+=off});
+  DECOR[f]=DECOR[f].concat(DECOR[f+sfx].map(d=>({...d,gy:d.gy+off})))})
+});
+["ext","hall","roma","egitto","preistoria"].forEach(r=>{SOLIDS[r]=[...(DECOR[r]||[]).map(d=>({gx:d.gx,gy:d.gy,r:d.k=="bench"?.9:d.k=="plant"?.5:.62})),...OBJS.filter(o=>o.room==r&&o.k!="wall").map(o=>({gx:o.gx,gy:o.gy,r:.62}))]});
 const blocked=(gx,gy)=>(SOLIDS[room]||[]).some(s=>Math.hypot(s.gx-gx,s.gy-gy)<s.r)||(PART[room]||[]).some(r=>gx>r[0]-.35&&gx<r[1]+.35&&gy>r[2]-.35&&gy<r[3]+.35);
 // oggetti collegati alle lezioni (domanda che si risolve solo con l'informazione dell'oggetto)
 CESARE[0].fr=["vici","alea"];

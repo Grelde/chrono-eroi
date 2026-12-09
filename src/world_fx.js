@@ -29,7 +29,8 @@ function drawWindows(c){
   const dp=DOORS.filter(d=>d.room==room&&d.wall==wall).map(d=>d.p);
   for(let g=3.6;g<lens[wall]-1;g+=3.2){
    if(dp.some(p=>Math.abs(p-g)<1.8))continue;
-      if(room=="ext")continue;
+   if(isMap&&wall=="L"&&[0,1,2,3].some(k=>g>16+OFF*k&&g<25+OFF*k))continue;
+   if(room=="ext")continue;
    wallQuad(c,wall,g,.64,30,104,"#5a3f1f");
    wallQuad(c,wall,g,.52,35,99,"#9fd3f2");
    wallQuad(c,wall,g,.52,35,52,gardenPal().a);
@@ -40,15 +41,11 @@ function drawWindows(c){
 // ----- completamento per argomento -----
 const SECS=[{id:"preistoria",name:"Preistoria",emoji:"🦴",n:1},{id:"mesopotamia",name:"Mesopotamia e Fenici",emoji:"🏺",n:2},{id:"egitto",name:"Antico Egitto",emoji:"🔺",n:3},{id:"grecia",name:"Grecia e Persia",emoji:"🏺",n:4},{id:"roma",name:"Roma",emoji:"🏛️",n:5},{id:"medioevo",name:"Medioevo e Rinascimento",emoji:"🏰",n:6}];
 function lvPct(ids){let d=0,t=0;ids.forEach(id=>{const n=NPCS.find(x=>x.id==id);if(n){d+=lesDone(n);t+=Math.max(n.lessons.length,15)}else t+=15});return t?Math.round(d/t*100):0}
-const secOf=r=>{const f=r.replace(/(\d|_g)$/,"");return LV_ORDER[f]?f:null};
-const saleIds=(sec,r)=>LV_ORDER[sec].filter(id=>{const n=NPCS.find(x=>x.id==id);return n&&n.rm0==r});
-function roomPct(){const s=secOf(room);if(!s)return null;return room.endsWith("_g")?secPct(s):lvPct(saleIds(s,room))}
-function doorLabel(d){if(!d.sec||!LV_ORDER[d.sec])return d.name;const p=d.name.startsWith("Torna")?null:(d.portal.endsWith("_g")?secPct(d.sec):lvPct(saleIds(d.sec,d.portal)));return p==null?d.name:d.name+" · "+p+"%"}
 const secPct=s=>LV_ORDER[s]?lvPct(LV_ORDER[s]):0;
 function mapScreen(back){
- const cur=secOf(room);
+ const cur=LV_ORDER[room]?room:null;
  const card=s=>{const open=!!LV_ORDER[s.id],p=open?secPct(s.id):0,here=cur==s.id;
-  const sale=open?[0,1,2,3,4].map(k=>{const ids=saleIds(s.id,s.id+(k?k+1:""));if(!ids.length)return"";const q=lvPct(ids);return `<i title="Sala ${k+1}: ${q}%" style="flex:1;height:10px;border-radius:3px;background:linear-gradient(90deg,#22c55e ${q}%,#e5e0d4 ${q}%)"></i>`}).join(""):"";
+  const sale=open?[0,1,2,3,4].map(k=>{const ids=LV_ORDER[s.id].slice(k*3,k*3+3);if(!ids.length)return"";const q=lvPct(ids);return `<i title="Sala ${k+1}: ${q}%" style="flex:1;height:10px;border-radius:3px;background:linear-gradient(90deg,#22c55e ${q}%,#e5e0d4 ${q}%)"></i>`}).join(""):"";
   return `<div style="background:${open?"#fff8e8":"#e9e6df"};border:2px solid ${here?"#7c4dff":"#c9b98f"};border-radius:12px;padding:8px;opacity:${open?1:.7}">
   <div style="font-size:1.5rem">${s.emoji}${here?" 📍":""}</div><b style="font-size:.85rem">${s.n}. ${s.name}</b>
   ${open?`<div class="bar" style="margin:6px 0"><i style="width:${p}%"></i></div><small>${p}% completato</small><div style="display:flex;gap:3px;margin-top:5px">${sale}</div>`:`<div><small>🔒 in arrivo</small></div>`}</div>`};

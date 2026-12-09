@@ -63,12 +63,35 @@ function mapScreen(back){
 
 function drawRoad(c){for(let i=-24;i<NX+24;i+=2){const A=[[i,13.45],[i+1,13.45],[i+1,13.6],[i,13.6]];poly(c,A.map(p=>P3(p[0],p[1],0)),"#f2d64b")}}
 function drawFacade(c){
- poly(c,[0,1].map(k=>0).length?[P3(0,0,WH),P3(NX,0,WH),P3(NX,0,WH+13),P3(0,0,WH+13)]:[],"#b8a98a","rgba(0,0,0,.2)");
- poly(c,[P3(0,0,WH+13),P3(NX,0,WH+13),P3(NX,0,WH+19),P3(0,0,WH+19)],"#8a7b5e");
- // colonne
+ const D=14,X0=-4,X1=NX+4,top=WH+13,col="#e3d9c3";
+ // l'edificio ha un volume: facciata allargata, lato destro e tetto
+ poly(c,[P3(X0,0,0),P3(0,0,0),P3(0,0,top),P3(X0,0,top)],col);poly(c,[P3(NX,0,0),P3(X1,0,0),P3(X1,0,top),P3(NX,0,top)],col);
+ poly(c,[P3(X1,-D,0),P3(X1,0,0),P3(X1,0,top),P3(X1,-D,top)],shade(col,.72),"rgba(0,0,0,.2)");
+ for(let k=0;k<4;k++){const y=-2.5-k*3,a=P3(X1,y-.9,28),b=P3(X1,y+.9,28),d=P3(X1,y+.9,62),e=P3(X1,y-.9,62);poly(c,[a,b,d,e],"#7aa8c9","#5a3f1f")}
+ [[-3.5,-1],[NX+1,NX+3.5]].forEach(([a,b])=>{poly(c,[P3(a,0,28),P3(b,0,28),P3(b,0,62),P3(a,0,62)],"#9bc3e0","#5a3f1f")});
+ poly(c,[P3(X0,0,top),P3(X1,0,top),P3(X1,0,top+8),P3(X0,0,top+8)],"#b8a98a","rgba(0,0,0,.2)");
+ poly(c,[P3(X1,-D,top),P3(X1,0,top),P3(X1,0,top+8),P3(X1,-D,top+8)],shade("#b8a98a",.72));
+ poly(c,[P3(X0,-D,top+8),P3(X1,-D,top+8),P3(X1,0,top+8),P3(X0,0,top+8)],"#b9553d","rgba(0,0,0,.25)");
+ for(let k=1;k<6;k++){const y=-D*k/6;poly(c,[P3(X0,y,top+8),P3(X1,y,top+8)],null,"rgba(0,0,0,.18)");c.beginPath();c.moveTo(...P3(X0,y,top+8));c.lineTo(...P3(X1,y,top+8));c.strokeStyle="rgba(0,0,0,.18)";c.stroke()}
+ // timpano sopra l'ingresso
+ poly(c,[P3(3.3,0,top+8),P3(8.7,0,top+8),P3(6,0,top+30)],"#efe8d6","#8a7b5e");
  [2.2,3.6,8.4,9.8,12.4].forEach(g=>{poly(c,[P3(g-.25,0,0),P3(g+.25,0,0),P3(g+.25,0,WH),P3(g-.25,0,WH)],"#efe8d6","rgba(0,0,0,.18)")});
- // scalini davanti all'ingresso
  isoRect(c,4.6,7.4,0,1.2,5,"#e2dacb");isoRect(c,4.9,7.1,0,.6,10,"#d6cdbb");
- // insegna
- const x=px(6,0),y=py(6,0)-WH-9;c.font="bold 17px Georgia,serif";c.textAlign="center";const w=c.measureText("MUSEO DELLA STORIA").width+22;
- c.fillStyle="#3b2a1a";c.beginPath();c.roundRect(x-w/2,y-17,w,26,6);c.fill();c.fillStyle="#f1c40f";c.fillText("MUSEO DELLA STORIA",x,y+2);c.textAlign="left"}
+ const x=px(6,0),y=py(6,0)-top-34;c.font="bold 15px Georgia,serif";c.textAlign="center";const w=c.measureText("MUSEO DELLA STORIA").width+22;
+ c.fillStyle="#3b2a1a";c.beginPath();c.roundRect(x-w/2,y-15,w,24,6);c.fill();c.fillStyle="#f1c40f";c.fillText("MUSEO DELLA STORIA",x,y+2);c.textAlign="left"}
+// recinto del piazzale, bus e taxi con proporzioni credibili rispetto alle persone
+function extItems(c,L){
+ const post=(gx,gy)=>L.push({d:gx+gy,f:()=>isoBox(c,gx,gy,.28,26,"#d8d0c0")});
+ const wall=(gx,gy,ax)=>L.push({d:gx+gy,f:()=>ax?isoRect(c,gx-.35,gx+.35,gy-.12,gy+.12,13,"#cfc7b6"):isoRect(c,gx-.12,gx+.12,gy-.35,gy+.35,13,"#cfc7b6")});
+ for(let j=.5;j<11;j+=.7)wall(.1,j,0),wall(13.9,j,0);
+ for(let i=.5;i<14;i+=.7){if(i<5.2||i>8.8)wall(i,11.1,1)}
+ [0,3.5,7,10.5].forEach(j=>{post(.1,j+.2);post(13.9,j+.2)});[0,2.8,5.4,8.6,11.2,14].forEach(i=>post(i,11.1));
+ const car=(x0,x1,y0,y1,h,col,glass,roof)=>L.push({d:x1+y1,f:()=>{
+  c.fillStyle="rgba(0,0,0,.2)";c.beginPath();c.ellipse(px((x0+x1)/2,(y0+y1)/2),py((x0+x1)/2,(y0+y1)/2),(x1-x0)*30,(y1-y0)*14,0,0,7);c.fill();
+  isoRect(c,x0,x1,y0,y1,h,col);
+  poly(c,[P3(x0+.2,y1,h*.45),P3(x1-.2,y1,h*.45),P3(x1-.2,y1,h*.85),P3(x0+.2,y1,h*.85)],glass);
+  poly(c,[P3(x1,y0+.15,h*.45),P3(x1,y1-.15,h*.45),P3(x1,y1-.15,h*.85),P3(x1,y0+.15,h*.85)],shade(glass,.75));
+  [x0+.7,x1-.7].forEach(wx=>{c.fillStyle="#222";c.beginPath();c.ellipse(px(wx,y1),py(wx,y1),9,6,0,0,7);c.fill()})}});
+ car(2.2,5.6,14,15.5,48,"#f5c542","#bfe3f7");
+ car(9,11.2,12.2,13.3,22,"#f1d12e","#bfe3f7");
+ L.push({d:11.2+13.3+.1,f:()=>{c.fillStyle="#111";c.font="bold 9px system-ui";c.textAlign="center";c.fillText("TAXI",px(10.1,13.3),py(10.1,13.3)-26);c.textAlign="left"}})}

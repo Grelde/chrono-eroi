@@ -1,4 +1,9 @@
 # Cambiamenti
+## v0.41.1
+- Piazzale: l'edificio del Museo ora è un volume vero (facciata larga, fianco, tetto rosso, finestre e insegna).
+- Piazzale delimitato da un muretto con pilastri e un cancello verso la strada; il muretto blocca il passaggio.
+- Bus e taxi disegnati in scala rispetto alle persone.
+
 ## v0.41.0
 - Piazzale ridisegnato come esterno: niente muri attorno, una strada con bus e taxi, marciapiede e prato; l'edificio del Museo con colonne, scalini, insegna e ingresso su un lato.
 

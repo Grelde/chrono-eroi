@@ -49,7 +49,7 @@ function enterRoom(r){const prev=room;room=r;[NX,NY]=DIMS[r];pending=null;hero.t
  lastReg=regKey(r,hero.gy);snapCam()}
 function snapCam(){const t=camTarget();cam.x=t[0];cam.y=t[1]}
 function camTarget(){const x=px(hero.gx,hero.gy)-W/2,y=py(hero.gx,hero.gy)-H*.55;
- const minX=OX-NY*32-30,maxX=OX+NX*32+30-W,minY=OY-WH-40,maxY=OY+(NX+NY)*16+40-H;
+ const minX=OX-NY*32-30,maxX=OX+NX*32+30-W,minY=OY-WH-40-(room=="ext"?240:0),maxY=OY+(NX+NY)*16+40-H;
  return[maxX<minX?(minX+maxX)/2:Math.max(minX,Math.min(maxX,x)),maxY<minY?(minY+maxY)/2:Math.max(minY,Math.min(maxY,y))]}
 function interact(n){
  if(n.kind=="door"){if(n.locked){toast("🔒 Questa sala aprirà presto!");return}if(n.needs&&!S[n.needs]){toast("📣 Prima ascolta la professoressa!");return}enterRoom(n.portal);return}
@@ -202,7 +202,7 @@ function draw(t){
  c.save();c.translate(-Math.round(cam.x),-Math.round(cam.y));
  const L=[];c.save();drawGarden(c,L);c.restore();
  drawRoom(c,t);
- if(room=="ext")L.push({d:18,f:()=>{c.fillStyle="#000";c.textAlign="left";c.font="110px serif";c.fillText("🚌",px(5.5,14.6)-55,py(5.5,14.6)+22);c.font="64px serif";c.fillText("🚕",px(11,13.6)-32,py(11,13.6)+14)}});
+ if(room=="ext")extItems(c,L);
  (PART[room]||[]).forEach(r=>{for(let x=r[0];x<r[1]-1e-6;x+=1){const xe=Math.min(x+1,r[1]);L.push({d:x+r[2],f:()=>drawSlab(c,x,xe,r[2],r[3],fam())})}});
  (DECOR[room]||[]).forEach(d=>L.push({d:d.gx+d.gy,f:()=>drawItem(c,d.k,d.gx,d.gy,d.emoji,t)}));
  ents().forEach(n=>{

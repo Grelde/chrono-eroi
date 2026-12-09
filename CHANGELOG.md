@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.46.2
+- Nessun oggetto appeso dentro i passaggi tra le sale: se un quadro capita dove si apre un corridoio, viene spostato lungo la parete (es. «Il grande viaggio» nella sala 5 della Preistoria).
+
 ## v0.46.1
 - Ambra visibile: modello 3D di resina con insetto nella teca; il vetro delle teche non nasconde piu' cio' che c'e' dentro.
 - Niente doppioni: ogni oggetto nelle teche e ogni quadro sulle pareti compare una sola volta per sala (se non ci sono abbastanza soggetti diversi, lo spazio resta vuoto); tolti gli scudi ripetuti.

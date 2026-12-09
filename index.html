@@ -4312,7 +4312,7 @@ three/build/three.module.js:
    *)
 */
 
-const VERSION="0.46.0";
+const VERSION="0.46.1";
 // (contenuti: vedi content.js)
 const CLOZE=[
  [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`],"r"],
@@ -11445,6 +11445,10 @@ NPCS.forEach(n=>{n.rm0=n.room});
   SIGNS.filter(o=>o.room==f+sfx).forEach(o=>{o.room=f;o.gx+=ox;o.gy+=oz});
   OBJS.filter(o=>o.room==f+sfx).forEach(o=>{o.room=f;o.gx+=ox;o.gy+=oz;if(o.k=="wall"){o.p+=o.wall=="R"?ox:oz;o.wl=o.wall=="R"?oz:ox}});
   DECOR[f]=DECOR[f].concat(DECOR[f+sfx].map(d=>({...d,gx:d.gx+ox,gy:d.gy+oz})))})
+ // niente oggetti appesi dentro i passaggi: se dietro la parete c'e' un corridoio, sposta l'oggetto lungo la parete
+ {const L=LAY[f],cor=(x,z)=>L.cors.some(c=>x>c.x0-.2&&x<c.x1+.2&&z>c.z0-.2&&z<c.z1+.2)&&!L.rooms.some(r=>inR(r,x,z,0)),
+  hole=(o,p)=>[-1.6,0,1.6].some(d=>o.wall=="L"?cor((o.wl||0)-.6,p+d):cor(p+d,(o.wl||0)-.6));
+  OBJS.filter(o=>o.room==f&&o.k=="wall").forEach(o=>{if(!hole(o,o.p))return;for(let k=1;k<30;k++)for(const sg of[1,-1]){const q=o.p+sg*k*.5;if(!hole(o,q)&&!OBJS.some(u=>u!==o&&u.room==f&&u.k=="wall"&&u.wall==o.wall&&u.wl==o.wl&&Math.abs(u.p-q)<2.5)){const d=q-o.p;o.p=q;if(o.wall=="L")o.gy+=d;else o.gx+=d;return}}})}
  // le guide nel primo corridoio, accostate alla parete per non bloccare il passaggio
  {const c=LAY[f].cors[0];NPCS.filter(n=>n.room==f&&n.guide).forEach(n=>{if(c.ax=="z"){n.gx=n.hx=c.x0+1;n.gy=n.hy=(c.z0+c.z1)/2}else{n.gx=n.hx=(c.x0+c.x1)/2;n.gy=n.hy=c.z0+1}n.wr=Math.min(n.wr||1,.6)})}
 });

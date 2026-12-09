@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.42.2
+- Tolto del tutto il colonnato davanti all'ingresso.
+
 ## v0.42.1
 - Colonnato: tolto il tetto che copriva porta e cartellone; restano colonne e una trave sottile.
 - Taxi ridisegnato come auto (carrozzeria, abitacolo, luce sul tetto).

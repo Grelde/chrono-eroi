@@ -76,7 +76,7 @@ div.port,canvas.port{flex:0 0 auto;background:linear-gradient(#cfe8ff,#f3e6c8);b
 <div id="app"></div>
 <div id="ov"><div class="box" id="box"></div></div>
 <script>
-const VERSION="0.42.1";
+const VERSION="0.42.2";
 // (contenuti: vedi content.js)
 const CLOZE=[
  [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`],"r"],
@@ -7182,7 +7182,7 @@ NPCS.forEach(n=>{n.rm0=n.room});
   DECOR[f]=DECOR[f].concat(DECOR[f+sfx].map(d=>({...d,gy:d.gy+off})))})
 });
 ["ext","hall","roma","egitto","preistoria"].forEach(r=>{SOLIDS[r]=[...(DECOR[r]||[]).map(d=>({gx:d.gx,gy:d.gy,r:d.k=="desk"?1.1:d.k=="bench"?.9:d.k=="plant"?.5:.62})),...OBJS.filter(o=>o.room==r&&o.k!="wall").map(o=>({gx:o.gx,gy:o.gy,r:.62}))]});
-{const F=SOLIDS.ext;[3.3,4.5,7.5,8.7].forEach(g=>F.push({gx:g,gy:1.2,r:.35}));[5.3,6,6.7].forEach(g=>F.push({gx:g,gy:.9,r:.5}));for(let j=.3;j<11.3;j+=.7){F.push({gx:.1,gy:j,r:.55});F.push({gx:13.9,gy:j,r:.55})}for(let i=.3;i<14;i+=.7){if(i<5.4||i>8.6)F.push({gx:i,gy:11.1,r:.55})}}
+{const F=SOLIDS.ext;[5.3,6,6.7].forEach(g=>F.push({gx:g,gy:.9,r:.5}));for(let j=.3;j<11.3;j+=.7){F.push({gx:.1,gy:j,r:.55});F.push({gx:13.9,gy:j,r:.55})}for(let i=.3;i<14;i+=.7){if(i<5.4||i>8.6)F.push({gx:i,gy:11.1,r:.55})}}
 const blocked=(gx,gy)=>(SOLIDS[room]||[]).some(s=>Math.hypot(s.gx-gx,s.gy-gy)<s.r)||(PART[room]||[]).some(r=>gx>r[0]-.35&&gx<r[1]+.35&&gy>r[2]-.35&&gy<r[3]+.35);
 // oggetti collegati alle lezioni (domanda che si risolve solo con l'informazione dell'oggetto)
 CESARE[0].fr=["vici","alea"];
@@ -7722,9 +7722,6 @@ function column(c,gx,gy,h){const x=px(gx,gy),y=py(gx,gy);
  c.strokeStyle="rgba(0,0,0,.1)";c.lineWidth=1;for(let k=-5;k<=5;k+=5){c.beginPath();c.moveTo(x+k,y-6);c.lineTo(x+k,y-6-h);c.stroke()}
  boxZ(c,gx-.36,gx+.36,gy-.36,gy+.36,h+6,h+13,"#efe8d6")}
 function extItems(c,L){
- // portico con colonne e frontone davanti all'ingresso
- [3.3,4.5,7.5,8.7].forEach(g=>L.push({d:g+1.2,f:()=>column(c,g,1.2,70)}));
- L.push({d:6+1.2,f:()=>{boxZ(c,3,9,.9,1.5,88,96,"#e6dcc6")}});
  L.push({d:6.6,f:()=>{[[1.7,4],[1.25,8],[.8,12]].forEach(([y,h],k)=>isoRect(c,5,7,0,y,h,k?"#e6dece":"#d9d0be"))}});
  const post=(gx,gy)=>L.push({d:gx+gy,f:()=>isoBox(c,gx,gy,.28,26,"#d8d0c0")});
  const wall=(gx,gy,ax)=>L.push({d:gx+gy,f:()=>ax?isoRect(c,gx-.35,gx+.35,gy-.12,gy+.12,13,"#cfc7b6"):isoRect(c,gx-.12,gx+.12,gy-.35,gy+.35,13,"#cfc7b6")});

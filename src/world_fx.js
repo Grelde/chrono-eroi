@@ -95,9 +95,6 @@ function column(c,gx,gy,h){const x=px(gx,gy),y=py(gx,gy);
  c.strokeStyle="rgba(0,0,0,.1)";c.lineWidth=1;for(let k=-5;k<=5;k+=5){c.beginPath();c.moveTo(x+k,y-6);c.lineTo(x+k,y-6-h);c.stroke()}
  boxZ(c,gx-.36,gx+.36,gy-.36,gy+.36,h+6,h+13,"#efe8d6")}
 function extItems(c,L){
- // portico con colonne e frontone davanti all'ingresso
- [3.3,4.5,7.5,8.7].forEach(g=>L.push({d:g+1.2,f:()=>column(c,g,1.2,70)}));
- L.push({d:6+1.2,f:()=>{boxZ(c,3,9,.9,1.5,88,96,"#e6dcc6")}});
  L.push({d:6.6,f:()=>{[[1.7,4],[1.25,8],[.8,12]].forEach(([y,h],k)=>isoRect(c,5,7,0,y,h,k?"#e6dece":"#d9d0be"))}});
  const post=(gx,gy)=>L.push({d:gx+gy,f:()=>isoBox(c,gx,gy,.28,26,"#d8d0c0")});
  const wall=(gx,gy,ax)=>L.push({d:gx+gy,f:()=>ax?isoRect(c,gx-.35,gx+.35,gy-.12,gy+.12,13,"#cfc7b6"):isoRect(c,gx-.12,gx+.12,gy-.35,gy+.35,13,"#cfc7b6")});

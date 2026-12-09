@@ -182,8 +182,8 @@ function drawRoom(c,t){
 // elementi del museo
 function drawItem(c,k,gx,gy,emoji,t,act){
  const x=px(gx,gy),y=py(gx,gy);c.fillStyle="rgba(0,0,0,.16)";c.beginPath();c.ellipse(x+2,y+2,k=="bench"?38:22,k=="bench"?15:9,0,0,7);c.fill();c.fillStyle="#000";c.textAlign="center";
- if(k=="plant"){c.font="40px serif";c.fillText(emoji||"🪴",x,y-4);return}
- if(k=="bench"){isoBox(c,gx,gy,.9,14,"#7a5a38");return}
+ if(k=="plant"){c.font=(emoji=="🌳"?"90":"40")+"px serif";c.fillText(emoji||"🪴",x,y-4);return}
+ if(k=="bench"){[-.7,.7].forEach(o=>isoBox(c,gx+o,gy,.1,10,"#5a3f1f"));boxZ(c,gx-.95,gx+.95,gy-.4,gy+.4,10,15,"#c28a4a");boxZ(c,gx-.95,gx+.95,gy-.45,gy-.32,15,32,"#a9733a");return}
  if(k=="desk"){isoBox(c,gx,gy,.66,26,"#a8672a");poly(c,[[px(gx-.66,gy+.66),py(gx-.66,gy+.66)-26],[px(gx+.66,gy+.66),py(gx+.66,gy+.66)-26],[px(gx+.66,gy+.66),py(gx+.66,gy+.66)-30],[px(gx-.66,gy+.66),py(gx-.66,gy+.66)-30]],"#f1d9a8");
   if(emoji){c.font="28px serif";c.fillText(emoji,x,y-38);c.font="bold 11px system-ui";const w=c.measureText("RECEPTION").width+12;c.fillStyle="#2a6fd6";c.beginPath();c.roundRect(x-w/2,y-18,w,15,4);c.fill();c.fillStyle="#fff";c.fillText("RECEPTION",x,y-7)}return}
  if(k=="case"){isoBox(c,gx,gy,.5,20,"#6d5d4b");

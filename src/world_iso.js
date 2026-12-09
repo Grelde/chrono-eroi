@@ -166,7 +166,7 @@ OBJS.forEach(o=>{if(o.k=="wall")return;const[k,i]=KIND[o.id];o.k=k;if(o.room=="h
  DECOR[r].push({gx:10,gy:10,k:"bench",emoji:""});
 });
 DECOR.hall=[{gx:8,gy:8,k:"bench",emoji:""},{gx:18,gy:8,k:"bench",emoji:""},{gx:8,gy:19,k:"bench",emoji:""},{gx:18,gy:19,k:"bench",emoji:""},{gx:2.5,gy:2.5,k:"plant",emoji:"🪴"},{gx:23.5,gy:2.5,k:"plant",emoji:"🪴"},{gx:2.5,gy:23.5,k:"plant",emoji:"🪴"},{gx:23.5,gy:23.5,k:"plant",emoji:"🪴"},{gx:11.7,gy:16.6,k:"desk",emoji:""},{gx:13,gy:16.6,k:"desk",emoji:"🎟️"},{gx:14.3,gy:16.6,k:"desk",emoji:""},{gx:6,gy:14,k:"plinth",emoji:"⛲"},{gx:5,gy:21,k:"plinth",emoji:"🗿"},{gx:21,gy:21,k:"plinth",emoji:"🗿"},{gx:4,gy:13,k:"plant",emoji:"🪴"},{gx:22,gy:13,k:"plant",emoji:"🪴"}];
-DECOR.ext=[{gx:1.5,gy:4,k:"plant",emoji:"🌳"},{gx:12.5,gy:4,k:"plant",emoji:"🌳"},{gx:1.5,gy:9.5,k:"plant",emoji:"🌳"},{gx:12.5,gy:9.5,k:"plant",emoji:"🌳"},{gx:4,gy:7.5,k:"bench",emoji:""},{gx:10,gy:7.5,k:"bench",emoji:""}];
+DECOR.ext=[{gx:1.5,gy:4,k:"plant",emoji:"🌳"},{gx:12.5,gy:4,k:"plant",emoji:"🌳"},{gx:1.5,gy:9.5,k:"plant",emoji:"🌳"},{gx:12.5,gy:9.5,k:"plant",emoji:"🌳"},{gx:4,gy:7.5,k:"bench",emoji:""},{gx:10,gy:7.5,k:"bench",emoji:""},{gx:2.5,gy:4,k:"plinth",emoji:"🗿"},{gx:11.5,gy:4,k:"plinth",emoji:"🏺"}];
 DECOR.roma_c=[];DECOR.egitto_c=[];DECOR.preistoria_c=[];
 // fusione: le seconde stanze diventano la seconda parte della stessa mappa
 NPCS.forEach(n=>{n.rm0=n.room});
@@ -178,7 +178,7 @@ NPCS.forEach(n=>{n.rm0=n.room});
   DECOR[f]=DECOR[f].concat(DECOR[f+sfx].map(d=>({...d,gy:d.gy+off})))})
 });
 ["ext","hall","roma","egitto","preistoria"].forEach(r=>{SOLIDS[r]=[...(DECOR[r]||[]).map(d=>({gx:d.gx,gy:d.gy,r:d.k=="desk"?1.1:d.k=="bench"?.9:d.k=="plant"?.5:.62})),...OBJS.filter(o=>o.room==r&&o.k!="wall").map(o=>({gx:o.gx,gy:o.gy,r:.62}))]});
-{const F=SOLIDS.ext;for(let j=.3;j<11.3;j+=.7){F.push({gx:.1,gy:j,r:.55});F.push({gx:13.9,gy:j,r:.55})}for(let i=.3;i<14;i+=.7){if(i<5.4||i>8.6)F.push({gx:i,gy:11.1,r:.55})}}
+{const F=SOLIDS.ext;[3.3,4.5,7.5,8.7].forEach(g=>F.push({gx:g,gy:1.2,r:.45}));for(let j=.3;j<11.3;j+=.7){F.push({gx:.1,gy:j,r:.55});F.push({gx:13.9,gy:j,r:.55})}for(let i=.3;i<14;i+=.7){if(i<5.4||i>8.6)F.push({gx:i,gy:11.1,r:.55})}}
 const blocked=(gx,gy)=>(SOLIDS[room]||[]).some(s=>Math.hypot(s.gx-gx,s.gy-gy)<s.r)||(PART[room]||[]).some(r=>gx>r[0]-.35&&gx<r[1]+.35&&gy>r[2]-.35&&gy<r[3]+.35);
 // oggetti collegati alle lezioni (domanda che si risolve solo con l'informazione dell'oggetto)
 CESARE[0].fr=["vici","alea"];

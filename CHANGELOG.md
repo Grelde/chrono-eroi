@@ -1,4 +1,10 @@
 # Cambiamenti
+## v0.42.0
+- Ingresso: colonnato vero (quattro colonne con base e capitello) con trave e frontone sopra la porta; tolte le strisce piatte sulla facciata.
+- Cartellone: il nome ora sta dentro il pannello.
+- Alberi, bus e taxi molto più grandi, in proporzione alle persone.
+- Panchine disegnate come panchine (sedile, schienale, gambe); sui due piedistalli ci sono una statua e un'anfora.
+
 ## v0.41.3
 - Piazzale: l'insegna è un cartellone verde con cornice dorata, montato sul tetto e inclinato come la facciata.
 - Scalini davanti alla porta ridisegnati (il più alto vicino al muro) e non più coperti dalla porta.

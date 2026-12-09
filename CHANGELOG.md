@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.38.0
+- Atrio: reception con biglietto (Marta) e sei visitatori che chiacchierano (Anna, Marco, Elisa la guida, nonno Piero, Giulia).
+
 ## v0.37.1
 - Annullata la struttura a gallerie: le sale di ogni periodo tornano in sequenza come prima.
 - L'atrio (dove si sceglie il periodo) è molto più grande: 26x26, con fontana, panchine e piante.

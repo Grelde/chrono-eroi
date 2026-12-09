@@ -1,4 +1,8 @@
 # Cambiamenti
+## v0.45.1
+- Raccordi tra sale e corridoi rifatti: i corridoi sono passaggi con muretti bassi su entrambi i lati e pilastrini alle estremità; l'ingresso di ogni sala è un varco con stipiti, architrave e cartello col nome della sala (niente più pezzi di muro alto isolati).
+- L'alone giallo dell'oggetto vicino non si disegna più sopra la teca.
+
 ## v0.45.0
 - Le sale di Preistoria, Roma ed Egitto non sono più in fila: i corridoi girano a destra o in basso, e tra una sala e l'altra c'è il giardino con alberi e fiori. Ogni periodo ha un percorso diverso (Roma: giù, destra, giù, destra; Preistoria: destra, giù, giù, destra; Egitto: destra).
 - Ogni sala ha le sue pareti con finestre, quadri e oggetti appesi; i corridoi hanno il tappeto.

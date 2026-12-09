@@ -1,4 +1,9 @@
 # Cambiamenti
+## v0.51.0
+- Schermate delle lezioni e dei dialoghi rinnovate:
+  - i personaggi sono gli stessi modelli 3D del museo (in 2D, se il 3D non c'è, resta il disegno di prima);
+  - dietro il personaggio c'è uno scenario del periodo, diverso per ogni sala: vulcano e dinosauri, savana, era glaciale con mammut, villaggi neolitici, megaliti; colli di Roma, mare delle guerre puniche, Foro, Colosseo, tarda antichità; piramidi e Nilo; atrio del museo;
+  - domanda in un fumetto largo e risposte a schede con lettere A/B/C/D, colori più netti per giusto e sbagliato, barra di avanzamento sfumata.
 ## v0.50.0
 - Roma, sala 2 «Le conquiste e le guerre puniche» completa: 3 livelli da 15 lezioni sullo stesso periodo (264–133 a.C.), con difficoltà crescente.
   - Livello 1 (verde) Centurione Lucio: le 2 lezioni su Cartagine e Annibale più 13 nuove (il legionario e le sue armi, centurione e aquila, il campo, Cartagine di Didone, gli elefanti, Archimede, Scipione l'Africano, il trionfo, la Grecia, «Cartagine deve essere distrutta», le province, Mare nostrum).

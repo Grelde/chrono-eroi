@@ -61,9 +61,9 @@ try{speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
 // ================= OVERLAY =================
 const ov=$("#ov"),box=$("#box");
 let paused=false;
-function openOv(h){box.innerHTML=h;ov.style.display="block";ov.scrollTop=0;paused=true;drawPorts()}
+function openOv(h){if(typeof skinBox=="function")skinBox(curReg());box.innerHTML=h;ov.style.display="block";ov.scrollTop=0;paused=true;drawPorts()}
 function closeOv(){TTS.stop();ov.style.display="none";paused=false;pending=null;keys.clear()}
-function portHTML(id){return `<canvas class="port" width="192" height="224" data-p="${id}"></canvas>`}
+function portHTML(id){const u=typeof port3=="function"?port3(id):null;if(u)return `<img class="port p3" src="${u}" alt="">`;return `<canvas class="port" width="192" height="224" data-p="${id}"></canvas>`}
 function drawPorts(){document.querySelectorAll("canvas.port").forEach(cv=>{const c=cv.getContext("2d");c.clearRect(0,0,192,224);const id=cv.dataset.p,look=id=="hero"?heroLook():NPCS.find(n=>n.id==id).look;person(c,96,214,look,0,false,2.6)})}
 // ================= CREAZIONE PERSONAGGIO =================
 function screenCreate(){

@@ -66,7 +66,7 @@ div.port,canvas.port{flex:0 0 auto;background:linear-gradient(#cfe8ff,#f3e6c8);b
 .gp{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .gp button{font-size:1.8rem;padding:8px;border-radius:12px;border:2px solid #e3dcf1;background:#fff;cursor:pointer}
 .legend{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:1.1rem;background:#fff;border-radius:12px;padding:8px;text-align:center}
-.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:20px;z-index:20;font-weight:700}
+.toast{position:fixed;left:50%;top:72px;max-width:92vw;text-align:center;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:20px;z-index:20;font-weight:700}
 .row2{display:flex;gap:8px}.row2 .btn{margin-top:10px}
 @media (max-height:500px){.hint{display:none}.top{margin-bottom:3px}#app{padding-top:4px;padding-bottom:4px}}
 </style>
@@ -75,7 +75,7 @@ div.port,canvas.port{flex:0 0 auto;background:linear-gradient(#cfe8ff,#f3e6c8);b
 <div id="app"></div>
 <div id="ov"><div class="box" id="box"></div></div>
 <script>
-const VERSION="0.35.0";
+const VERSION="0.36.0";
 // (contenuti: vedi content.js)
 const CLOZE=[
  [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`],"r"],
@@ -7345,9 +7345,9 @@ if(cloudOn()&&sess)cloudPull().then(ch=>{if(ch&&getComputedStyle($("#ov")).displ
 SB.url="https://llswrigpjwzjktdphgaf.supabase.co";SB.key="sb_publishable_Hvt4LYTYVTt29KfLuTvlew_5xBdncBD";
 // ================= MONDO =================
 function hud(){const e=$("#hud");if(!e)return;const l=S.xp%LVL_XP;
- e.innerHTML=`<span class="chip">🧑 ${S.nome} · Liv. ${level()}</span><div style="flex:1;min-width:80px"><div class="bar xpbar"><i style="width:${l/LVL_XP*100}%"></i></div></div><span class="chip">⭐ ${S.xp}</span><button class="chip" id="gb">🎯</button><button class="chip" id="vc">${S.voice?"🔊":"🔇"}</button><button class="chip" id="mn">⚙️</button>`;
+ e.innerHTML=`<span class="chip">🧑 ${S.nome} · Liv. ${level()}</span><div style="flex:1;min-width:80px"><div class="bar xpbar"><i style="width:${l/LVL_XP*100}%"></i></div></div><span class="chip">⭐ ${S.xp}</span><button class="chip" id="gb">🎯</button><button class="chip" id="mp">🗺️</button><button class="chip" id="vc">${S.voice?"🔊":"🔇"}</button><button class="chip" id="mn">⚙️</button>`;
  $("#vc").onclick=()=>{S.voice=!S.voice;if(!S.voice)TTS.stop();save();hud()};
- $("#mn").onclick=menu;$("#gb").onclick=()=>goalsScreen()}
+ $("#mp").onclick=()=>mapScreen();$("#mn").onclick=menu;$("#gb").onclick=()=>goalsScreen()}
 function menu(){
  const iv=TTS.ok?speechSynthesis.getVoices().filter(v=>/^it/i.test((v.lang||"").replace("_","-"))):[];
  const sel=(id,cur)=>`<select id="${id}" style="width:100%;padding:10px;border-radius:10px;font-size:1rem"><option value="">Automatica</option>${iv.map(v=>`<option ${v.name==cur?"selected":""}>${v.name}</option>`).join("")}</select>`;
@@ -7496,6 +7496,7 @@ function wallDecor(c){
    else if(k==1){wallQuad(c,wall,g,.55,24,108,["#7b2d8e","#b3282d","#2a6fd6"][i%3]);wallQuad(c,wall,g,.55,24,32,"#d4a017")}
    else{const x=px(wall=="L"?0:g,wall=="R"?0:g),y=py(wall=="L"?0:g,wall=="R"?0:g);c.fillStyle="#d4a017";c.beginPath();c.arc(x,y-62,17,0,7);c.fill();c.fillStyle="#000";c.font="22px serif";c.textAlign="center";c.fillText(fm=="egitto"?"☀️":fm=="preistoria"?"🦴":"🛡️",x,y-54);c.textAlign="left"}
   }});
+ drawWindows(c);
  [[0,0,NX,0],[0,0,0,NY]].forEach(([a,b,a2,b2])=>{poly(c,[P3(a,b,0),P3(a2,b2,0),P3(a2,b2,12),P3(a,b,12)],shade(th0.wr,.8));poly(c,[P3(a,b,WH-8),P3(a2,b2,WH-8),P3(a2,b2,WH),P3(a,b,WH)],shade(th0.wr,.85))});
  const st=fm=="roma"?["#7b2d8e",WH-24,WH-16]:fm=="egitto"?["#2a9d8f",WH-24,WH-14]:fm=="preistoria"?["#c2410c",WH-24,WH-14]:null;
  if(st)[[0,0,NX,0],[0,0,0,NY]].forEach(([a,b,a2,b2])=>poly(c,[P3(a,b,st[1]),P3(a2,b2,st[1]),P3(a2,b2,st[2]),P3(a,b,st[2])],st[0]));
@@ -7521,10 +7522,10 @@ function drawRoom(c,t){
   c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(A[0],A[1]-hh);c.quadraticCurveTo(mid[0],mid[1]-8,B[0],B[1]-hh);c.lineTo(B[0],B[1]);c.closePath();c.fillStyle=lk?"#777":"#5a3a1c";c.fill();
   c.beginPath();c.moveTo(A[0]+6,A[1]);c.lineTo(A[0]+6,A[1]-hh+4);c.quadraticCurveTo(mid[0],mid[1]+2,B[0]-6,B[1]-hh+4);c.lineTo(B[0]-6,B[1]);c.closePath();c.fillStyle=lk?"#999":"#24150a";c.fill();
   c.textAlign="center";c.fillStyle="#000";c.font="24px serif";c.fillText(lk?"🔒":d.emoji,mid[0],mid[1]+22);
-  c.font="bold 12px system-ui";const w=c.measureText(d.name).width+14;c.fillStyle="#000b";c.beginPath();c.roundRect(mid[0]-w/2,mid[1]-14,w,19,6);c.fill();c.fillStyle="#fff";c.fillText(d.name,mid[0],mid[1]);c.textAlign="left"});
+  c.font="bold 12px system-ui";const dn=d.portal&&LV_ORDER[d.portal]?d.name+" · "+secPct(d.portal)+"%":d.name,w=c.measureText(dn).width+14;c.fillStyle="#000b";c.beginPath();c.roundRect(mid[0]-w/2,mid[1]-14,w,19,6);c.fill();c.fillStyle="#fff";c.fillText(dn,mid[0],mid[1]);c.textAlign="left"});
  const x0=cam.x-60,x1=cam.x+W+60,y0c=cam.y-40,y1c=cam.y+H+40;
  for(let i=0;i<NX;i++)for(let j=0;j<NY;j++){const cx0=px(i+.5,j+.5),cy0=py(i+.5,j+.5);if(cx0<x0||cx0>x1||cy0<y0c||cy0>y1c)continue;
-  const key=regKey(room,j+.5),th=THEMES[key];let col=(i+j)%2?th.a:th.b;
+  const key=regKey(room,j+.5),th=THEMES[key];const pt=key.endsWith("_c")?0:(key.length*7+(+(key.match(/\d$/)||[1])[0]))%3;let col=(pt==0?(i+j)%2:pt==1?i%2:((i>>1)+(j>>1))%2)?th.a:th.b;
   if(room=="hall"&&i>=5&&i<9)col=(i+j)%2?"#8e2b3a":"#842636";if(room=="ext"&&(i>=5&&i<8))col=(i+j)%2?"#d9d3c3":"#cdc6b4";
   if(key.endsWith("_c")&&i>=6&&i<12)col=key.startsWith("roma")?((i+j)%2?"#8e2b3a":"#842636"):key.startsWith("pre")?((i+j)%2?"#9a4a2a":"#8c4122"):((i+j)%2?"#2a9d8f":"#248a7e");
   if((key.startsWith("roma")&&!key.endsWith("_c")||key=="egitto"||key.startsWith("preistoria")&&!key.endsWith("_c"))&&i>=8&&i<10&&j>=8&&j<10)col=key.startsWith("roma")?"#7b2d8e":key=="egitto"?"#2a9d8f":"#c2410c";
@@ -7550,10 +7551,10 @@ function drawItem(c,k,gx,gy,emoji,t,act){
 }
 function draw(t){
  const c=cx;c.textAlign="left";
- c.fillStyle=room=="ext"?"#8ec9f0":"#2a2540";c.fillRect(0,0,W,H);
+ {const gr=c.createLinearGradient(0,0,0,H);gr.addColorStop(0,"#7fc4ee");gr.addColorStop(1,"#d6eefb");c.fillStyle=gr;c.fillRect(0,0,W,H)}
  c.save();c.translate(-Math.round(cam.x),-Math.round(cam.y));
+ const L=[];c.save();drawGarden(c,L);c.restore();
  drawRoom(c,t);
- const L=[];
  if(room=="ext")L.push({d:5,f:()=>{c.fillStyle="#000";c.font="96px serif";c.fillText("🚌",px(1.4,6.2)-48,py(1.4,6.2)+8)}});
  (PART[room]||[]).forEach(r=>{for(let x=r[0];x<r[1]-1e-6;x+=1){const xe=Math.min(x+1,r[1]);L.push({d:x+r[2],f:()=>drawSlab(c,x,xe,r[2],r[3],fam())})}});
  (DECOR[room]||[]).forEach(d=>L.push({d:d.gx+d.gy,f:()=>drawItem(c,d.k,d.gx,d.gy,d.emoji,t)}));
@@ -7577,8 +7578,8 @@ function draw(t){
  OBJS.filter(o=>o.room==room&&o.k=="wall"&&(near==o||hover==o)).forEach(o=>{const[x,y]=anchor(o);c.font="bold 12px system-ui";c.textAlign="center";const lb=`🔎 ${o.name}`,w=c.measureText(lb).width+14;c.fillStyle="#000c";c.beginPath();c.roundRect(x-w/2,y-62,w,20,6);c.fill();c.fillStyle="#fff";c.fillText(lb,x,y-48);c.textAlign="left"});
  if(hero.tx!=null&&!pending){c.strokeStyle="#7c4dffcc";c.lineWidth=3;c.beginPath();c.ellipse(px(hero.tx,hero.ty),py(hero.tx,hero.ty),14,7,0,0,7);c.stroke()}
  c.restore();
- c.font="bold 15px system-ui";c.fillStyle="#000a";c.textAlign="center";const rk=regKey(room,hero.gy),tt=THEMES[rk].title;const tw=c.measureText(tt).width+20;c.beginPath();c.roundRect(450-tw/2,8,tw,24,8);c.fill();c.fillStyle="#fff";c.fillText(tt,450,25);
- const here=OBJS.filter(o=>o.room==room&&regKey(room,o.gy)==rk);if(here.length){const s=`🔎 Oggetti scoperti: ${here.filter(o=>S.found[o.id]).length}/${here.length}`;c.font="13px system-ui";const w=c.measureText(s).width+18;c.fillStyle="#000a";c.beginPath();c.roundRect(450-w/2,36,w,22,8);c.fill();c.fillStyle="#fff";c.fillText(s,450,51)}
+ c.font="bold 15px system-ui";c.fillStyle="#000a";c.textAlign="center";const rk=regKey(room,hero.gy),tt=THEMES[rk].title+(LV_ORDER[room]?" · "+secPct(room)+"%":"");const tw=c.measureText(tt).width+20;c.beginPath();c.roundRect(W/2-tw/2,8,tw,24,8);c.fill();c.fillStyle="#fff";c.fillText(tt,W/2,25);
+ const here=OBJS.filter(o=>o.room==room&&regKey(room,o.gy)==rk);if(here.length){const s=`🔎 Oggetti scoperti: ${here.filter(o=>S.found[o.id]).length}/${here.length}`;c.font="13px system-ui";const w=c.measureText(s).width+18;c.fillStyle="#000a";c.beginPath();c.roundRect(W/2-w/2,36,w,22,8);c.fill();c.fillStyle="#fff";c.fillText(s,W/2,51)}
  c.textAlign="left";
 }
 // ================= STORIA D'APERTURA =================
@@ -7607,6 +7608,66 @@ function profTalk(n){
  ],()=>{S.briefed=true;save();closeOv();toast("🚪 Ora puoi entrare nel museo!")});
  else dialog([{who:"prof",txt:"Che aspetti, {n}? Entra e divertiti! Ricorda di cercare gli oggetti che brillano."}],closeOv);
 }
+// ===== Esterno con giardini, finestre, % per argomento, mappa =====
+const hsh=(i,j)=>{let h=(i*73856093)^(j*19349663);h=(h^(h>>>13))*1274126177;return(h^(h>>>16))>>>0};
+const GARD={roma:{a:"#7fb85c",b:"#74ad54",t:["🌳","🌲","🌳"],f:["🌷","🌼","🌹"]},egitto:{a:"#e8d49b",b:"#e0c98c",t:["🌴","🌴","🌵"],f:["🪨","🌵","🌾"]},preistoria:{a:"#6fa152",b:"#659749",t:["🌲","🌿","🌴"],f:["🍄","🌾","🪨"]},def:{a:"#86c064",b:"#7bb65a",t:["🌳","🌲","🌳"],f:["🌷","🌼","🌸"]}};
+function gardenPal(){const f=fam();return GARD[f]||GARD.def}
+// disegna prato e piante attorno all'edificio; restituisce gli elementi davanti all'edificio da ordinare con gli altri
+function drawGarden(c,L){
+ const g=gardenPal(),M=9,x0=cam.x-70,x1=cam.x+W+70,y0=cam.y-120,y1=cam.y+H+80,front=[];
+ for(let i=-M;i<NX+M;i++)for(let j=-M;j<NY+M;j++){
+  if(i>=0&&i<NX&&j>=0&&j<NY)continue;
+  const cx0=px(i+.5,j+.5),cy0=py(i+.5,j+.5);if(cx0<x0||cx0>x1||cy0<y0||cy0>y1)continue;
+  const h=hsh(i+50,j+50);
+  const path=(i>=0&&i<NX&&j>=NY&&j<NY+3)||(j>=0&&j<NY&&i>=NX&&i<NX+2.5)&&false;
+  const stone=(j>=NY&&j<NY+1&&i>=-1&&i<NX+1)||(i>=NX&&i<NX+1&&j>=-1&&j<NY+1);
+  const col=stone?((i+j)%2?"#d8d0c0":"#cfc7b6"):((i+j)%2?g.a:g.b);
+  poly(c,[[px(i,j),py(i,j)],[px(i+1,j),py(i+1,j)],[px(i+1,j+1),py(i+1,j+1)],[px(i,j+1),py(i,j+1)]],col);
+  if(stone||path)continue;
+  const near2=(i>=-2&&i<NX+2&&j>=-2&&j<NY+2);
+  const r=h%100,fr=i>=NX||j>=NY,d=i+j+.5,x=px(i+.5,j+.5),y=py(i+.5,j+.5);
+  let it=null;
+  if(!near2&&r<9)it=[g.t[h%3],54];else if(near2&&r<5)it=["🌿",30];else if(r<17)it=[g.f[h%3],22];
+  if(!it)continue;
+  const f=()=>{c.fillStyle="#000";c.textAlign="center";c.font=it[1]+"px serif";c.fillText(it[0],x,y-2);c.textAlign="left"};
+  if(fr)L.push({d,f});else f()}
+ // fontana nel prato davanti all'ingresso
+ return front}
+function drawWindows(c){
+ const isMap=!!REGS[room],lens={R:NX,L:NY},sunny=room=="ext";
+ ["R","L"].forEach(wall=>{
+  const dp=DOORS.filter(d=>d.room==room&&d.wall==wall).map(d=>d.p);
+  for(let g=3.6;g<lens[wall]-1;g+=3.2){
+   if(dp.some(p=>Math.abs(p-g)<1.8))continue;
+   if(isMap&&wall=="L"&&[0,1,2,3].some(k=>g>16+OFF*k&&g<25+OFF*k))continue;
+   if(room=="ext")continue;
+   wallQuad(c,wall,g,.64,30,104,"#5a3f1f");
+   wallQuad(c,wall,g,.52,35,99,"#9fd3f2");
+   wallQuad(c,wall,g,.52,35,52,gardenPal().a);
+   wallQuad(c,wall,g,.3,66,84,"rgba(255,255,255,.55)");
+   wallQuad(c,wall,g,.52,66,69,"#5a3f1f");wallQuad(c,wall,g,.035,35,99,"#5a3f1f");
+   wallQuad(c,wall,g,.74,28,33,"#efe6d2")}
+ })}
+// ----- completamento per argomento -----
+const SECS=[{id:"preistoria",name:"Preistoria",emoji:"🦴",n:1},{id:"mesopotamia",name:"Mesopotamia e Fenici",emoji:"🏺",n:2},{id:"egitto",name:"Antico Egitto",emoji:"🔺",n:3},{id:"grecia",name:"Grecia e Persia",emoji:"🏺",n:4},{id:"roma",name:"Roma",emoji:"🏛️",n:5},{id:"medioevo",name:"Medioevo e Rinascimento",emoji:"🏰",n:6}];
+function lvPct(ids){let d=0,t=0;ids.forEach(id=>{const n=NPCS.find(x=>x.id==id);if(n){d+=lesDone(n);t+=Math.max(n.lessons.length,15)}else t+=15});return t?Math.round(d/t*100):0}
+const secPct=s=>LV_ORDER[s]?lvPct(LV_ORDER[s]):0;
+function mapScreen(back){
+ const cur=LV_ORDER[room]?room:null;
+ const card=s=>{const open=!!LV_ORDER[s.id],p=open?secPct(s.id):0,here=cur==s.id;
+  const sale=open?[0,1,2,3,4].map(k=>{const ids=LV_ORDER[s.id].slice(k*3,k*3+3);if(!ids.length)return"";const q=lvPct(ids);return `<i title="Sala ${k+1}: ${q}%" style="flex:1;height:10px;border-radius:3px;background:linear-gradient(90deg,#22c55e ${q}%,#e5e0d4 ${q}%)"></i>`}).join(""):"";
+  return `<div style="background:${open?"#fff8e8":"#e9e6df"};border:2px solid ${here?"#7c4dff":"#c9b98f"};border-radius:12px;padding:8px;opacity:${open?1:.7}">
+  <div style="font-size:1.5rem">${s.emoji}${here?" 📍":""}</div><b style="font-size:.85rem">${s.n}. ${s.name}</b>
+  ${open?`<div class="bar" style="margin:6px 0"><i style="width:${p}%"></i></div><small>${p}% completato</small><div style="display:flex;gap:3px;margin-top:5px">${sale}</div>`:`<div><small>🔒 in arrivo</small></div>`}</div>`};
+ openOv(`<h2>🗺️ Mappa del museo</h2><div style="background:#d9efc4;border-radius:14px;padding:10px;border:3px solid #8bbf6a">
+ <div style="text-align:center;font-size:.8rem;color:#4a6b35">🌳 Giardino 🌷 · ⛲ · 🌳</div>
+ <div style="display:grid;grid-template-columns:1fr 34px 1fr;gap:6px;margin:8px 0;align-items:stretch">
+ <div style="display:grid;gap:6px">${SECS.filter(s=>s.n%2).map(card).join("")}</div>
+ <div style="background:#c9b98f;border-radius:8px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-weight:bold;letter-spacing:2px;font-size:.8rem">ATRIO${room=="hall"?" 📍":""}</div>
+ <div style="display:grid;gap:6px">${SECS.filter(s=>!(s.n%2)).map(card).join("")}</div></div>
+ <div style="text-align:center;background:#d8d0c0;border-radius:8px;padding:6px;font-size:.85rem">🚪 Ingresso${room=="ext"?" 📍":""}</div></div>
+ <p style="font-size:.8rem;color:var(--mut)">Le barre piccole sono le 5 sale di ogni periodo. 📍 = dove ti trovi.</p><button class="btn" id="mc">Chiudi</button>`);
+ $("#mc").onclick=()=>closeOv()}
 // ================= DIALOGO CON LE PERSONE =================
 function talk(n){
  keys.clear();hero.tx=null;

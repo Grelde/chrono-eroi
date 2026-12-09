@@ -1,4 +1,12 @@
 # Cambiamenti
+## v0.36.0
+- Esterno: prato con alberi, fiori e cordolo di pietra attorno all'edificio (verde per Roma/Preistoria, sabbia e palme per l'Egitto), cielo sullo sfondo.
+- Finestre sulle pareti di tutte le sale (con vista sul giardino).
+- Pavimenti con tre disegni diversi (scacchi, righe, blocchi) in base alla sala.
+- % di completamento per argomento: sul titolo della sala e sulle porte dell'atrio.
+- Mappa del museo (pulsante 🗺️): atrio, sei periodi, % e 5 sale per periodo, posizione attuale.
+- Il messaggio col nome della sala non copre più la barra in alto.
+
 ## v0.35.0
 - App mobile: installabile come PWA (manifest, icone, funzionamento offline con service worker), vista verticale più grande su telefono con il mondo ingrandito, adattamento allo schermo in orizzontale, aree sicure e niente zoom/rimbalzo indesiderati
 

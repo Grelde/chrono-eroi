@@ -31,6 +31,8 @@ const NEWS=()=>({nome:"",sex:"m",skin:0,hair:0,tunic:0,xp:0,les:{},found:{},unlo
 let ALL={cur:null,prev:null,chars:{},del:{}};
 try{const y=JSON.parse(localStorage.getItem("chrono3")||"null");if(y&&y.chars)ALL=Object.assign(ALL,y);else{const x=JSON.parse(localStorage.getItem("chrono2")||"null");if(x&&x.nome){x._id="c1";ALL.chars.c1=x;ALL.cur="c1"}}}catch(e){}
 let S=ALL.cur&&ALL.chars[ALL.cur]?Object.assign(NEWS(),ALL.chars[ALL.cur]):NEWS();
+// v0.49: le lezioni 9-10 di Gaio (Cartagine, Annibale) ora sono le prime due di Lucio
+if(!S.mig49){const L=S.les||{};if(L.gaio8){L.lucio0=L.gaio8;delete L.gaio8}if(L.gaio9){L.lucio1=L.gaio9;delete L.gaio9}S.mig49=1}
 if(S._id)ALL.chars[S._id]=S;
 const persist=()=>{try{localStorage.setItem("chrono3",JSON.stringify(ALL))}catch(e){}};
 const save=()=>{if(S.nome){if(!S._id)S._id="c"+Date.now().toString(36);ALL.chars[S._id]=S;ALL.cur=S._id}persist();if(typeof cloudPush=="function")cloudPush()};

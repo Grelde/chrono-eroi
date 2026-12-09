@@ -1,4 +1,11 @@
 # Cambiamenti
+## v0.49.0
+- Roma, sala 1 «Le origini e la Repubblica» completa come le sale della Preistoria: 3 livelli da 15 lezioni sullo stesso periodo (753–264 a.C.), con difficoltà crescente.
+  - Livello 1 (verde) Senatore Gaio: 7 lezioni nuove (ratto delle Sabine, Orazi e Curiazi, famiglia romana, dei e Vestali, eroi contro Porsenna, Cincinnato, i Galli a Roma). Le sue lezioni su Cartagine e Annibale passano a Lucio, nella sala 2 delle guerre puniche (i progressi già fatti si spostano con loro).
+  - Livello 2 (giallo) Thana, l'etrusca: 15 lezioni su Etruschi e re di Roma, con 4 domande di ragionamento per lezione.
+  - Livello 3 (rosso) Console Fabio: 15 lezioni sulle istituzioni e le guerre della Repubblica (magistrature, consoli, dittatore, Senato, comizi, tribuni, Dodici Tavole, leggi Licinie Sestie e Ortensia, Veio, legione, Sanniti, via Appia, Pirro, l'Italia romana), con 6 domande difficili per lezione.
+- Un grande allestimento in ogni sala di Roma, con il suo cartello e la curiosità: plastico dei sette colli, quinquereme con il corvo, statua di un oratore, plastico del Colosseo, colosso di Costantino.
+
 ## v0.48.0
 - Mappa 🗺️ rifatta come la pianta di un vero museo (stile pianta del Louvre): un'unica pianta con l'atrio al centro, i corridoi e le ali dei periodi collegate, ognuna col suo colore (Preistoria arancio, Egitto oro, Roma rosso; i periodi in arrivo in grigio).
 - Le sale sono disposte come nel gioco e numerate (101-105 Preistoria, 301-302 Egitto, 501-505 Roma); dentro si vedono insegnanti, visitatori e teche.

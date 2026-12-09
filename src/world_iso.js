@@ -13,8 +13,8 @@ const NPCS=[
  {id:"claudia",room:"roma5",gx:10,gy:6,name:"Vestale Claudia",f:true,sub:"Religione e cristianesimo",lessons:[],look:LK("#e8b88a","#5a3a22","long","dress","#f5f3ee","#d4a017","band")},
  {id:"livia",room:"roma4",gx:10,gy:6,name:"Matrona Livia",f:true,sub:"La vita nell'Impero",lessons:[],look:LK("#e8b88a","#4a2a1a","long","dress","#b5476b","#f1c40f","band")},
 
- {id:"thana",room:"roma",gx:10,gy:6,name:"Thana, l'etrusca",f:true,sub:"Re ed Etruschi",lessons:[],look:LK("#e8b88a","#2a1a0a","long","dress","#b45309","#d4a017","none")},
- {id:"fabio",room:"roma",gx:10,gy:14,name:"Console Fabio",sub:"La Repubblica",lessons:[],look:LK("#e2b48a","#666","short","toga","#f5f3ee","#7b2d8e","none")},
+ {id:"thana",room:"roma",gx:10,gy:6,name:"Thana, l'etrusca",f:true,sub:"Re ed Etruschi",lessons:THANA,look:LK("#e8b88a","#2a1a0a","long","dress","#b45309","#d4a017","none")},
+ {id:"fabio",room:"roma",gx:10,gy:14,name:"Console Fabio",sub:"La Repubblica",lessons:FABIO,look:LK("#e2b48a","#666","short","toga","#f5f3ee","#7b2d8e","none")},
  {id:"duilio",room:"roma2",gx:10,gy:6,name:"Ammiraglio Duilio",sub:"Le guerre puniche",lessons:[],look:LK("#d9a273","#3a2a1a","short","lorica","#1d4ed8","#9aa3ae","helmet")},
  {id:"catone",room:"roma2",gx:10,gy:14,name:"Senatore Catone",sub:"Province e cultura greca",lessons:[],look:LK("#e2b48a","#bbb","short","toga","#efe6d2","#7b2d8e","none")},
  {id:"cicerone",room:"roma3",gx:10,gy:14,name:"Cicerone, l'oratore",sub:"La crisi della Repubblica",lessons:[],look:LK("#e2b48a","#555","short","toga","#f5f3ee","#6a1b9a","none")},
@@ -189,16 +189,21 @@ NPCS.forEach(n=>{n.rm0=n.room});
  keys.forEach(k=>{(DECOR[k]||[]).forEach(d=>{d.gx*=SC;d.gy*=SC})});
  DOORS.filter(d=>d.room==f).forEach(d=>{d.p*=SC;d.gx=d.wall=="R"?d.p:.8;d.gy=d.wall=="R"?.8:d.p})});
 // Preistoria: grandi allestimenti al centro di ogni sala (mai dinosauri insieme agli esseri umani)
-{const SET={preistoria:[["trex",15,15],["eggs",21.5,21.5]],preistoria2:[["camp",15,15]],preistoria3:[["mammoth",15,15]],preistoria4:[["hut",15,15]],preistoria5:[["trilithon",15,15]]};
+{const SET={preistoria:[["trex",15,15],["eggs",21.5,21.5]],preistoria2:[["camp",15,15]],preistoria3:[["mammoth",15,15]],preistoria4:[["hut",15,15]],preistoria5:[["trilithon",15,15]],roma:[["colli",15,15]],roma2:[["ship",15,15]],roma3:[["statue",15,15]],roma4:[["colosseo",15,15]],roma5:[["colossus",15,15]]};
  const INFO={trex:["🦖","Tirannosauro","Il Tyrannosaurus rex viveva in Nord America tra circa 68 e 66 milioni di anni fa. Era lungo fino a 12 metri e il suo morso era tra i più potenti di tutti gli animali di terra mai esistiti. Nessun essere umano lo ha mai visto: noi siamo arrivati più di 65 milioni di anni dopo!"],
   eggs:["🥚","Uova di dinosauro","Tutti i dinosauri nascevano da uova, come gli uccelli di oggi. Anche i più giganteschi uscivano da uova non più grandi di un pallone da calcio: un uovo troppo grande avrebbe avuto un guscio così spesso da non lasciar respirare il piccolo."],
   camp:["🔥","Il fuoco dei primi uomini","I nostri antenati usavano già il fuoco circa un milione di anni fa: le tracce più antiche sono nella grotta di Wonderwerk, in Sudafrica. Il fuoco dava calore e luce, teneva lontani gli animali e permetteva di cuocere il cibo, più facile da masticare e digerire."],
   mammoth:["🦣","Mammut lanoso","Il mammut lanoso era alto circa 3 metri, coperto di pelo lungo e aveva zanne ricurve lunghe fino a 4 metri. Gli ultimi mammut vissero sull'isola di Wrangel, nel mare Artico, fino a circa 4.000 anni fa: quando in Egitto c'erano già le piramidi!"],
   hut:["🛖","Capanna del villaggio","Con l'agricoltura le persone smisero di spostarsi in continuazione e costruirono villaggi. Le capanne avevano pali di legno, pareti di rami intrecciati coperti di fango e tetti di paglia o canne."],
   trilithon:["🗿","Menhir e triliti","Un trilite è fatto di due grandi pietre in piedi con una terza appoggiata sopra. A Stonehenge, in Inghilterra, le pietre più grandi pesano circa 25 tonnellate: il monumento fu costruito in più fasi a partire da circa 5.000 anni fa, senza ruote né macchine."]};
- const RAD={trex:4.2,mammoth:4.2,eggs:1.9,camp:2.6,hut:3.2,trilithon:1.3};
+ INFO.colli=["🏛️","Plastico dei sette colli","Roma nacque su un gruppo di colli vicino a un'ansa del Tevere, nel punto in cui il fiume si poteva guadare grazie all'Isola Tiberina. I sette colli sono Palatino, Campidoglio, Aventino, Quirinale, Viminale, Esquilino e Celio. Sul Campidoglio sorgeva il grande tempio di Giove; le mura che li circondavano sono dette serviane."];
+ INFO.ship=["⛵","Quinquereme con il corvo","Nella prima guerra punica i Romani, che non avevano esperienza di mare, costruirono una flotta copiando una nave cartaginese arenata. Per vincere aggiunsero il «corvo», una passerella con un uncino che si agganciava alla nave nemica: così i legionari potevano combattere come sulla terraferma. Nel 260 a.C. Gaio Duilio vinse a Milazzo."];
+ INFO.statue=["🗣️","Statua di un oratore","Nella Roma della tarda Repubblica le parole contavano quanto le spade: i politici parlavano al popolo dai Rostri, la tribuna del Foro decorata con i rostri, cioè i becchi di bronzo delle navi nemiche catturate. Cicerone fu il più grande oratore romano: le sue orazioni si studiano ancora oggi."];
+ INFO.colosseo=["🏟️","Plastico del Colosseo","L'Anfiteatro Flavio, detto Colosseo, fu inaugurato nell'80 d.C. dall'imperatore Tito con cento giorni di giochi. Poteva ospitare circa 50.000 spettatori, che entravano da 80 ingressi, quasi tutti numerati come i biglietti di oggi. Il nome «Colosseo» viene forse da una statua colossale di Nerone che si trovava lì vicino."];
+ INFO.colossus=["🗿","Il colosso di Costantino","Della statua gigantesca dell'imperatore Costantino, alta circa 12 metri, restano la testa, alta circa 2,6 metri, una mano, un piede e altri pezzi, oggi nel cortile dei Musei Capitolini. Costantino fu il primo imperatore a favorire i cristiani e fondò una nuova capitale, Costantinopoli, nel 330 d.C."];
+ const RAD={trex:4.2,mammoth:4.2,eggs:1.9,camp:2.6,hut:3.2,trilithon:1.3,colli:3.5,ship:3.3,statue:1.0,colosseo:3.2,colossus:2.2};
  Object.entries(SET).forEach(([k,list])=>{list.forEach(([kind,x,z])=>{const I=INFO[kind];SIGNS.push({id:"sg_"+kind,kind:"sign",room:k,gx:x+(kind=="eggs"?-1.2:1.4),gy:z+RAD[kind]+1.0,emoji:I[0],name:I[1],txt:I[2],ax:-40})})});
- Object.entries(SET).forEach(([k,list])=>{DECOR[k]=(DECOR[k]||[]).filter(d=>d.k!="bench");list.forEach(([kind,x,z])=>DECOR[k].push({gx:x,gy:z,k:kind,emoji:{trex:"🦖",eggs:"🥚",camp:"🔥",mammoth:"🦣",hut:"🛖",trilithon:"🗿"}[kind]}))})}
+ Object.entries(SET).forEach(([k,list])=>{DECOR[k]=(DECOR[k]||[]).filter(d=>d.k!="bench");list.forEach(([kind,x,z])=>DECOR[k].push({gx:x,gy:z,k:kind,emoji:{trex:"🦖",eggs:"🥚",camp:"🔥",mammoth:"🦣",hut:"🛖",trilithon:"🗿",colli:"🏛️",ship:"⛵",statue:"🗣️",colosseo:"🏟️",colossus:"🗿"}[kind]}))})}
 ["roma","egitto","preistoria"].forEach(f=>{
  LAY[f].rooms.slice(1).forEach(({k,ox,oz})=>{const sfx=""+k;
   NPCS.filter(n=>n.room==f+sfx).forEach(n=>{n.room=f;n.gx+=ox;n.gy+=oz;n.hx+=ox;n.hy+=oz});
@@ -213,7 +218,7 @@ NPCS.forEach(n=>{n.rm0=n.room});
  {const c=LAY[f].cors[0];NPCS.filter(n=>n.room==f&&n.guide).forEach(n=>{if(c.ax=="z"){n.gx=n.hx=c.x0+1;n.gy=n.hy=(c.z0+c.z1)/2}else{n.gx=n.hx=(c.x0+c.x1)/2;n.gy=n.hy=c.z0+1}n.wr=Math.min(n.wr||1,.6)})}
 });
 // ingombri alla misura vera dei mobili 3D (+0,4 per il corpo della persona)
-const solidOf=(k,gx,gy)=>k=="case"||k=="plinth"?{gx,gy,hw:1.15,hh:1.15}:k=="bench"?{gx,gy,hw:1.5,hh:.8}:k=="desk"?{gx,gy,hw:1.15,hh:1.25}:k=="trex"||k=="mammoth"?{gx,gy,hw:2.1,hh:4.4}:k=="eggs"?{gx,gy,r:1.9}:k=="camp"?{gx,gy,r:2.6}:k=="hut"?{gx,gy,r:3.2}:k=="trilithon"?{gx,gy,hw:3.2,hh:1.3}:k=="plant"?{gx,gy,r:.75}:{gx,gy,r:.8};
+const solidOf=(k,gx,gy)=>k=="case"||k=="plinth"?{gx,gy,hw:1.15,hh:1.15}:k=="bench"?{gx,gy,hw:1.5,hh:.8}:k=="desk"?{gx,gy,hw:1.15,hh:1.25}:k=="trex"||k=="mammoth"?{gx,gy,hw:2.1,hh:4.4}:k=="eggs"?{gx,gy,r:1.9}:k=="camp"?{gx,gy,r:2.6}:k=="hut"?{gx,gy,r:3.2}:k=="trilithon"?{gx,gy,hw:3.2,hh:1.3}:k=="colli"?{gx,gy,r:3.6}:k=="ship"?{gx,gy,hw:1.4,hh:3.5}:k=="statue"?{gx,gy,hw:1.0,hh:1.0}:k=="colosseo"?{gx,gy,r:3.3}:k=="colossus"?{gx,gy,hw:2.9,hh:1.4}:k=="plant"?{gx,gy,r:.75}:{gx,gy,r:.8};
 ["ext","hall","roma","egitto","preistoria"].forEach(r=>{SOLIDS[r]=[...(DECOR[r]||[]).map(d=>r=="ext"&&d.k=="plant"?{gx:d.gx,gy:d.gy,r:.6}:solidOf(d.k,d.gx,d.gy)),...OBJS.filter(o=>o.room==r&&o.k!="wall").map(o=>solidOf(o.k,o.gx,o.gy)),...SIGNS.filter(o=>o.room==r).map(o=>({gx:o.gx,gy:o.gy,r:.55}))]});
 {const F=SOLIDS.ext;[5.3,6,6.7].forEach(g=>F.push({gx:g,gy:.9,r:.5}));for(let j=.3;j<11.3;j+=.7){F.push({gx:.1,gy:j,r:.55});F.push({gx:13.9,gy:j,r:.55})}for(let i=.3;i<14;i+=.7){if(i<5.4||i>8.6)F.push({gx:i,gy:11.1,r:.55})}}
 const blocked=(gx,gy)=>!walkLay(gx,gy)||(SOLIDS[room]||[]).some(s=>s.hw?Math.abs(s.gx-gx)<s.hw&&Math.abs(s.gy-gy)<s.hh:Math.hypot(s.gx-gx,s.gy-gy)<s.r)||(PART[room]||[]).some(r=>gx>r[0]-.35&&gx<r[1]+.35&&gy>r[2]-.35&&gy<r[3]+.35);
@@ -231,7 +236,10 @@ GAIO[7].oq={obj:"armatura",f:[`Come si chiamava la spada corta dei legionari rom
 GAIO[8].oq={obj:"aquila",f:[`Come si chiamava il soldato che portava l'aquila della legione?`,`Aquilifero`,[`Centurione`,`Gladiatore`,`Tribuno`],`Il soldato che portava l'aquila si chiamava aquilifero.`]};
 GAIO[9].oq={obj:"monete",f:[`Di quale metallo era il denario romano?`,`Argento`,[`Oro`,`Ferro`,`Piombo`],`Il denario era una moneta d'argento.`]};
 
+// Cartagine e Annibale (lezioni 9-10 di Gaio) passano a Lucio, sala 2: la sala 1 resta su origini e prima Repubblica
+NPCS.find(n=>n.id=="lucio").lessons.unshift(...GAIO.splice(8,2));
+
 // sequenze didattiche per sezione: le persone delle stanze successive ripassano le lezioni precedenti
-const SEQ=[["gaio",GAIO],["cesare",CESARE],["elena",ELENA],["bruni",BRUNI],["noor",NOOR],["paolo",PAOLO],["tadesse",TADESSE],["amina",AMINA],["tok",TOK],["lia",LIA],["dag",DAG],["yara",YARA],["marek",MAREK],["nuria",NURIA],["bran",BRAN],["otzi",OTZI],["kemal",KEMAL]];
+const SEQ=[["gaio",GAIO],["thana",THANA],["fabio",FABIO],["lucio",NPCS.find(n=>n.id=="lucio").lessons],["cesare",CESARE],["elena",ELENA],["bruni",BRUNI],["noor",NOOR],["paolo",PAOLO],["tadesse",TADESSE],["amina",AMINA],["tok",TOK],["lia",LIA],["dag",DAG],["yara",YARA],["marek",MAREK],["nuria",NURIA],["bran",BRAN],["otzi",OTZI],["kemal",KEMAL]];
 function prevLessons(n,i){const flat=[];SEQ.forEach(([pid,ls])=>ls.forEach((l,k)=>flat.push({key:pid+k,les:l,who:NPCS.find(x=>x.id==pid).name,room:NPCS.find(x=>x.id==pid).rm0})));
  const idx=flat.findIndex(x=>x.key==n.id+i);return idx<0?[]:flat.slice(0,idx).filter(x=>x.room==flat[idx].room)}

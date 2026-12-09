@@ -101,7 +101,7 @@ function museumPlan(){
    if(here){const [a,b]=T(hero.gx,hero.gy);g+=`<text x="${a}" y="${b}" font-size="7" text-anchor="middle">📍</text>`}
    fills.push(g+`</g>`);
    // didascalia con "immagine" (allestimento o primo oggetto della sala)
-   const sp=(DECOR[w.id]||[]).find(d=>["trex","eggs","camp","mammoth","hut","trilithon"].includes(d.k)&&inR(r,d.gx,d.gy,0)),ob=OBJS.find(o=>inside(o)&&o.k!="wall");
+   const sp=(DECOR[w.id]||[]).find(d=>["trex","eggs","camp","mammoth","hut","trilithon","colli","ship","statue","colosseo","colossus"].includes(d.k)&&inR(r,d.gx,d.gy,0)),ob=OBJS.find(o=>inside(o)&&o.k!="wall");
    tiles.push({w,col,cx:c[0],cz:c[1],em:sp?sp.emoji:ob?ob.emoji:w.d.emoji,nm:tit(r.key),num:n0+i+1,q,f:w.id,gx:(r.x0+r.x1)/2,gz:r.z0+RS*.8})});
   w.bb=[wx0,wz0,wx1,wz1];ext(wx0,wz0);ext(wx1,wz1);
   if(room==w.id&&!L.rooms.some(r=>inR(r,hero.gx,hero.gy,-.01))){const [a,b]=T(hero.gx,hero.gy);fills.push(`<text x="${a}" y="${b}" font-size="6" text-anchor="middle">📍</text>`)}

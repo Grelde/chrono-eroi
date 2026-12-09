@@ -6,12 +6,12 @@ function gardenPal(){const f=fam();return GARD[f]||GARD.def}
 function drawGarden(c,L){
  const g=gardenPal(),M=24,x0=cam.x-70,x1=cam.x+W+70,y0=cam.y-120,y1=cam.y+H+80,front=[];
  for(let i=-M;i<NX+M;i++)for(let j=-M;j<NY+M;j++){
-  if(i>=0&&i<NX&&j>=0&&j<NY)continue;
+  const LY=LAY[room];if(LY?[...LY.rooms,...LY.cors].some(r=>i+.5>r.x0&&i+.5<r.x1&&j+.5>r.z0&&j+.5<r.z1):(i>=0&&i<NX&&j>=0&&j<NY))continue;
   const cx0=px(i+.5,j+.5),cy0=py(i+.5,j+.5);if(cx0<x0||cx0>x1||cy0<y0||cy0>y1)continue;
   if(room=="ext"&&j<3&&i>-6&&i<NX+6)continue;
   const h=hsh(i+50,j+50);
   const path=(i>=0&&i<NX&&j>=NY&&j<NY+3)||(j>=0&&j<NY&&i>=NX&&i<NX+2.5)&&false;
-  const dx=i<0?-i:i>=NX?i-NX+1:0,dy=j<0?-j:j>=NY?j-NY+1:0,dm=Math.max(dx,dy),ex=room=="ext",road=ex&&j>=12&&j<16,stone=ex?(road||(j==11)):dm<=3;
+  const dx=i<0?-i:i>=NX?i-NX+1:0,dy=j<0?-j:j>=NY?j-NY+1:0,dm=LY?Math.min(...[...LY.rooms,...LY.cors].map(r=>Math.ceil(Math.max(r.x0-i-1,i-r.x1+1,r.z0-j-1,j-r.z1+1,0)))):Math.max(dx,dy),ex=room=="ext",road=ex&&j>=12&&j<16,stone=ex?(road||(j==11)):dm<=3;
   const col=road?((i+j)%2?"#50535b":"#494c54"):stone&&ex?"#cfc9ba":stone?(((i>>1)+(j>>1))%2?"#ddd5c3":"#d2cab7"):((i+j)%2?g.a:g.b);
   poly(c,[[px(i,j),py(i,j)],[px(i+1,j),py(i+1,j)],[px(i+1,j+1),py(i+1,j+1)],[px(i,j+1),py(i,j+1)]],col);
   const fr=i>=NX||j>=NY;if(!ex&&dm==4){const hd=()=>isoBox(c,i+.5,j+.5,.52,15,"#2f9a45");if((i+j)%9!=0){if(fr)L.push({d:i+j+.5,f:hd});else hd()}continue}
@@ -25,7 +25,7 @@ function drawGarden(c,L){
   if(fr)L.push({d,f});else f()}
  // fontana nel prato davanti all'ingresso
  return front}
-function winSpots(){const out=[];if(room=="ext")return out;const isMap=!!REGS[room],lens={R:NX,L:NY};
+function winSpots(){const out=[];if(room=="ext"||LAY[room])return out;const isMap=!!REGS[room],lens={R:NX,L:NY};
  ["R","L"].forEach(wall=>{const dp=DOORS.filter(d=>d.room==room&&d.wall==wall).map(d=>d.p);
   for(let g=3.6;g<lens[wall]-1;g+=3.2){if(dp.some(p=>Math.abs(p-g)<1.8))continue;if(isMap&&wall=="L"&&[0,1,2,3].some(k=>g>16+OFF*k&&g<25+OFF*k))continue;out.push([wall,g])}});return out}
 // finestre trasparenti: dentro il vetro si ridisegna il giardino che c'è dietro
@@ -112,3 +112,17 @@ function extItems(c,L){
   poly(c,[P3(x0+1.05,y1-.1,31),P3(x1-.95,y1-.1,31),P3(x1-.95,y1-.1,43),P3(x0+1.05,y1-.1,43)],"#bfe3f7","rgba(0,0,0,.25)");poly(c,[P3(x1-.8,y0+.2,31),P3(x1-.8,y1-.2,31),P3(x1-.8,y1-.2,43),P3(x1-.8,y0+.2,43)],"#8fb8d4");
   boxZ(c,10.4,11,12.6,13,46,52,"#fff8c0");[x0+.8,x1-.8].forEach(wx=>{c.fillStyle="#222";c.beginPath();c.ellipse(px(wx,y1),py(wx,y1)-4,10,8,0,0,7);c.fill();c.fillStyle="#999";c.beginPath();c.ellipse(px(wx,y1),py(wx,y1)-4,4,3,0,0,7);c.fill()});c.fillStyle="#222";c.font="bold 9px system-ui";c.textAlign="center";c.fillText("TAXI",px(11,13.3),py(11,13.3)-34);c.textAlign="left"}});
 }
+
+// grafica 2D di riserva per i periodi con sale collegate da svolte
+function drawRoomLay(c){const L=LAY[room],fm=fam(),R=[...L.rooms,...L.cors],x0=cam.x-60,x1=cam.x+W+60,y0c=cam.y-60,y1c=cam.y+H+60;
+ R.forEach(r=>{const th=THEMES[r.key];for(let i=Math.floor(r.x0);i<Math.ceil(r.x1);i++)for(let j=Math.floor(r.z0);j<Math.ceil(r.z1);j++){const cx0=px(i+.5,j+.5),cy0=py(i+.5,j+.5);if(cx0<x0||cx0>x1||cy0<y0c||cy0>y1c)continue;
+  const a=Math.max(i,r.x0),b=Math.min(i+1,r.x1),e=Math.max(j,r.z0),f=Math.min(j+1,r.z1);let col=(i+j)%2?th.a:th.b;
+  if(r.ax){const mid=r.ax=="z"?(r.x0+r.x1)/2:(r.z0+r.z1)/2,v=r.ax=="z"?i+.5:j+.5;if(Math.abs(v-mid)<2.2)col=(i+j)%2?"#b3222f":"#a41e2a"}
+  poly(c,[P3(a,e,0),P3(b,e,0),P3(b,f,0),P3(a,f,0)],col,"rgba(0,0,0,.07)")}});
+ const sp=(a,b,o)=>{o=[...o].sort((u,v)=>u[0]-v[0]);const out=[];let cc=a;o.forEach(([p,q])=>{if(p>cc)out.push([cc,p]);cc=Math.max(cc,q)});if(b>cc)out.push([cc,b]);return out};
+ const seg=(wall,line,p,q,th)=>{const A=wall=="R"?[p,line]:[line,p],B=wall=="R"?[q,line]:[line,q];poly(c,[P3(A[0],A[1],0),P3(B[0],B[1],0),P3(B[0],B[1],WH),P3(A[0],A[1],WH)],wall=="R"?th.wr:th.wl,"rgba(0,0,0,.15)")};
+ L.rooms.forEach(r=>{const th=THEMES[r.key],oR=L.cors.filter(q=>q.ax=="z"&&Math.abs(q.z1-r.z0)<.01).map(q=>[q.x0,q.x1]),oL=L.cors.filter(q=>q.ax=="x"&&Math.abs(q.x1-r.x0)<.01).map(q=>[q.z0,q.z1]);
+  sp(r.x0,r.x1,oR).forEach(([p,q])=>seg("R",r.z0,p,q,th));sp(r.z0,r.z1,oL).forEach(([p,q])=>seg("L",r.x0,p,q,th))});
+ L.cors.forEach(q=>{const th=THEMES[q.key];if(q.ax=="z")seg("L",q.x0,q.z0,q.z1,th);else seg("R",q.z0,q.x0,q.x1,th)});
+ OBJS.filter(o=>o.room==room&&o.k=="wall").forEach(o=>{if(near==o||hover==o)wallQuad(c,o.wall=="R"?"P":"Q",o.p,1.15,32,104,"rgba(255,226,120,.9)",undefined,o.wl||0);paintAt(c,o.wall=="R"?"P":"Q",o.p,0,o,fm,false,o.wl||0)});
+ drawDoors2(c)}

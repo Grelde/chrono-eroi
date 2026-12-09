@@ -139,15 +139,26 @@ const lesDone=n=>n.lessons.filter((l,i)=>S.les[n.id+i]).length;
 const lesOpen=(n,i)=>i==0||!!S.les[n.id+(i-1)];
 // ================= PROIEZIONE ISOMETRICA =================
 let W=900,H=520;const OX=450,OY=150,WH=84;const WZ=.72;const cam={x:0,y:0};let NX=12,NY=12;const DIMS={ext:[14,16],hall:[26,26],roma:[18,107.6],egitto:[18,40.4],preistoria:[18,107.6]};const OFF=22.4;const REGS={roma:[[18,"roma"],[22.4,"roma_c"],[40.4,"roma2"],[44.8,"roma_c"],[62.8,"roma3"],[67.2,"roma_c"],[85.2,"roma4"],[89.6,"roma_c"],[999,"roma5"]],egitto:[[18,"egitto"],[22.4,"egitto_c"],[99,"egitto2"]],preistoria:[[18,"preistoria"],[22.4,"preistoria_c"],[40.4,"preistoria2"],[44.8,"preistoria_c"],[62.8,"preistoria3"],[67.2,"preistoria_c"],[85.2,"preistoria4"],[89.6,"preistoria_c"],[999,"preistoria5"]]};
-const regKey=(r,gy)=>{const R=REGS[r];return R?R.find(x=>gy<x[0])[1]:r};const bannerOf=o=>BANNER[regKey(o.room,o.gy)];
-const PART={roma:[0,22.4,44.8,67.2].flatMap(o=>[[0,6.5,18+o,22.4+o],[11.5,18,18+o,22.4+o]]),egitto:[[0,6.5,18,22.4],[11.5,18,18,22.4]],preistoria:[0,22.4,44.8,67.2].flatMap(o=>[[0,6.5,18+o,22.4+o],[11.5,18,18+o,22.4+o]])};
+// sale di un periodo: non più in fila, ma collegate con svolte (x = verso destra, z = verso il basso dello schermo)
+const RS=18,GAP=4.4,LAYDEF={roma:"zxzx",preistoria:"xzzx",egitto:"x"},LAY={};
+Object.entries(LAYDEF).forEach(([f,dirs])=>{const rooms=[{key:f,ox:0,oz:0,k:1}],cors=[];let ox=0,oz=0;
+ [...dirs].forEach((d,i)=>{if(d=="z"){cors.push({x0:ox+6,x1:ox+12,z0:oz+RS,z1:oz+RS+GAP,ax:"z",key:f+"_c"});oz+=RS+GAP}else{cors.push({x0:ox+RS,x1:ox+RS+GAP,z0:oz+6,z1:oz+12,ax:"x",key:f+"_c"});ox+=RS+GAP}rooms.push({key:f+(i+2),ox,oz,k:i+2})});
+ rooms.forEach(r=>{r.x0=r.ox;r.z0=r.oz;r.x1=r.ox+RS;r.z1=r.oz+RS});
+ LAY[f]={rooms,cors,NX:Math.max(...rooms.map(r=>r.x1)),NY:Math.max(...rooms.map(r=>r.z1))};DIMS[f]=[LAY[f].NX,LAY[f].NY]});
+const inR=(r,gx,gy,m)=>gx>r.x0+m&&gx<r.x1-m&&gy>r.z0+m&&gy<r.z1-m;
+const regKey=(r,gx,gy)=>{const L=LAY[r];if(!L)return r;if(gy===undefined){gy=gx;gx=L.rooms[0].x0+9}
+ const a=L.rooms.find(q=>inR(q,gx,gy,-.01))||L.cors.find(q=>inR(q,gx,gy,-.01));if(a)return a.key;
+ let b=L.rooms[0],bd=1e9;L.rooms.forEach(q=>{const d=Math.hypot(Math.max(q.x0-gx,0,gx-q.x1),Math.max(q.z0-gy,0,gy-q.z1));if(d<bd){bd=d;b=q}});return b.key};
+const walkLay=(gx,gy)=>{const L=LAY[room];if(!L)return true;return L.rooms.some(r=>inR(r,gx,gy,.35))||L.cors.some(c=>c.ax=="z"?gx>c.x0+.35&&gx<c.x1-.35&&gy>c.z0-1&&gy<c.z1+1:gx>c.x0-1&&gx<c.x1+1&&gy>c.z0+.35&&gy<c.z1-.35)};
+const bannerOf=o=>BANNER[regKey(o.room,o.gx,o.gy)];
+const PART={};
 const fam=()=>room;
 const px=(gx,gy)=>OX+(gx-gy)*32,py=(gx,gy)=>OY+(gx+gy)*16;
 const toGround=(x,y)=>{const a=(x-OX)/32,b=(y-OY)/16;return[(a+b)/2,(b-a)/2]};
-const hero={gx:6,gy:10.5,tx:null,ty:null,flip:false,mv:false};
+const hero={gx:6,gy:10.5,tx:null,ty:null,flip:false,mv:false,stk:0};
 const keys=new Set();let pending=null,near=null,hover=null,raf=0,last=0,cv,cx;
 const doorPts=d=>{const g=d.wall=="R"?[[d.p-.75,0],[d.p+.75,0]]:[[0,d.p-.75],[0,d.p+.75]];return g.map(([a,b])=>[px(a,b),py(a,b)])};
-const anchor=e=>{if(e.k=="wall"){const gx=e.wall=="L"?0:e.p,gy=e.wall=="R"?0:e.wall=="P"?(e.po||OFF):e.p;return[px(gx,gy),py(gx,gy)-(e.wall=="P"?26:50)]}if(e.kind=="door"){const[A,B]=doorPts(e);return[(A[0]+B[0])/2,(A[1]+B[1])/2-45]}return[px(e.gx,e.gy),py(e.gx,e.gy)+e.ax]};
+const anchor=e=>{if(e.k=="wall"){const gx=e.wall=="L"?(e.wl||0):e.p,gy=e.wall=="R"?(e.wl||0):e.wall=="P"?(e.po||OFF):e.p;return[px(gx,gy),py(gx,gy)-(e.wall=="P"?26:50)]}if(e.kind=="door"){const[A,B]=doorPts(e);return[(A[0]+B[0])/2,(A[1]+B[1])/2-45]}return[px(e.gx,e.gy),py(e.gx,e.gy)+e.ax]};
 const radius=e=>e.k=="wall"?44:e.kind=="door"?52:e.kind=="obj"?34:38;
 const unlockedDoor=d=>!d.locked&&(!d.needs||S[d.needs]);
 
@@ -171,15 +182,16 @@ DECOR.roma_c=[];DECOR.egitto_c=[];DECOR.preistoria_c=[];
 // fusione: le seconde stanze diventano la seconda parte della stessa mappa
 NPCS.forEach(n=>{n.rm0=n.room});
 ["roma","egitto","preistoria"].forEach(f=>{
- (f!="egitto"?[["2",OFF],["3",2*OFF],["4",3*OFF],["5",4*OFF]]:[["2",OFF]]).forEach(([sfx,off])=>{
-  NPCS.filter(n=>n.room==f+sfx).forEach(n=>{n.room=f;n.gy+=off;n.hy+=off});
-  OBJS.filter(o=>o.room==f+sfx).forEach(o=>{o.room=f;
-   if(o.k=="wall"){if(o.wall=="R"){o.wall="P";o.po=off;o.gy=off+1.3}else{o.wi+=7*(off/OFF);o.p+=off;o.gy=o.p}}else o.gy+=off});
-  DECOR[f]=DECOR[f].concat(DECOR[f+sfx].map(d=>({...d,gy:d.gy+off})))})
+ LAY[f].rooms.slice(1).forEach(({k,ox,oz})=>{const sfx=""+k;
+  NPCS.filter(n=>n.room==f+sfx).forEach(n=>{n.room=f;n.gx+=ox;n.gy+=oz;n.hx+=ox;n.hy+=oz});
+  OBJS.filter(o=>o.room==f+sfx).forEach(o=>{o.room=f;o.gx+=ox;o.gy+=oz;if(o.k=="wall"){o.p+=o.wall=="R"?ox:oz;o.wl=o.wall=="R"?oz:ox}});
+  DECOR[f]=DECOR[f].concat(DECOR[f+sfx].map(d=>({...d,gx:d.gx+ox,gy:d.gy+oz})))})
+ // le guide nel primo corridoio, accostate alla parete per non bloccare il passaggio
+ {const c=LAY[f].cors[0];NPCS.filter(n=>n.room==f&&n.rm0==f&&n.gy>18&&n.gy<22.4&&n.gx>5&&n.gx<13).forEach(n=>{if(c.ax=="z"){n.gx=n.hx=c.x0+1;n.gy=n.hy=(c.z0+c.z1)/2}else{n.gx=n.hx=(c.x0+c.x1)/2;n.gy=n.hy=c.z0+1}n.wr=Math.min(n.wr||1,.6)})}
 });
 ["ext","hall","roma","egitto","preistoria"].forEach(r=>{SOLIDS[r]=[...(DECOR[r]||[]).map(d=>({gx:d.gx,gy:d.gy,r:d.k=="desk"?1.1:d.k=="bench"?.9:d.k=="plant"?.5:.62})),...OBJS.filter(o=>o.room==r&&o.k!="wall").map(o=>({gx:o.gx,gy:o.gy,r:.62}))]});
 {const F=SOLIDS.ext;[5.3,6,6.7].forEach(g=>F.push({gx:g,gy:.9,r:.5}));for(let j=.3;j<11.3;j+=.7){F.push({gx:.1,gy:j,r:.55});F.push({gx:13.9,gy:j,r:.55})}for(let i=.3;i<14;i+=.7){if(i<5.4||i>8.6)F.push({gx:i,gy:11.1,r:.55})}}
-const blocked=(gx,gy)=>(SOLIDS[room]||[]).some(s=>Math.hypot(s.gx-gx,s.gy-gy)<s.r)||(PART[room]||[]).some(r=>gx>r[0]-.35&&gx<r[1]+.35&&gy>r[2]-.35&&gy<r[3]+.35);
+const blocked=(gx,gy)=>!walkLay(gx,gy)||(SOLIDS[room]||[]).some(s=>Math.hypot(s.gx-gx,s.gy-gy)<s.r)||(PART[room]||[]).some(r=>gx>r[0]-.35&&gx<r[1]+.35&&gy>r[2]-.35&&gy<r[3]+.35);
 // oggetti collegati alle lezioni (domanda che si risolve solo con l'informazione dell'oggetto)
 CESARE[0].fr=["vici","alea"];
 CESARE[0].txt.splice(1,0,`Cesare è rimasto famoso anche per due frasi. Attraversando il fiume Rubicone, nel 49 a.C., disse «Alea iacta est», che significa «il dado è tratto»: ormai non si poteva più tornare indietro. Dopo la rapida vittoria di Zela, nel 47 a.C., scrisse al Senato: «Veni, vidi, vici», cioè «venni, vidi, vinsi».`);

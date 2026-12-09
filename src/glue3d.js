@@ -5,17 +5,11 @@ const g3want=()=>typeof W3D!="undefined"&&!/[?&]2d\b/.test(location.search)&&gfx
 function g3quality(){const g=gfxPref();if(g=="auto"){W3D.auto=true}else{W3D.auto=false;W3D.setQ(+g)}}
 function g3init(wr){G3=false;if(!g3want())return;try{if(W3D.attach(wr)){G3=true;g3dirty=true;g3quality();fitQ();cv.style.position="relative";cv.style.zIndex=1;cv.addEventListener("wheel",e=>{e.preventDefault();W3D.zoom(e.deltaY>0?1.1:.9)},{passive:false})}}catch(e){console.warn(e);G3=false}}
 function spec3(){
- const R=REGS[room]||[[NY,room]],regs=[];let y0=0;
- R.forEach(([y,key])=>{const y1=Math.min(y,NY);if(y1<=y0)return;const r={y:y1,key};
-  if(key.endsWith("_c"))r.carpet={w:6,x:9,col:key.startsWith("roma")?"#b3222f":key.startsWith("pre")?"#9a4a2a":"#2a9d8f"};
-  else if(room=="hall")r.carpet={w:4,x:13,col:"#b3222f"};
-  else if(room!="ext")r.rug={x:9,z:(y0+y1)/2,col:key.startsWith("roma")?"#7b2d8e":key.startsWith("egi")?"#2a9d8f":"#c2410c"};
-  regs.push(r);y0=y1});
+ const regs=[{y:NY,key:room,carpet:room=="hall"?{w:4,x:13,col:"#b3222f"}:null}];
  const doors=DOORS.filter(d=>d.room==room).map(d=>{const lk=!unlockedDoor(d),dn=d.portal&&LV_ORDER[d.portal]?d.name+" · "+secPct(d.portal)+"%":d.name;return{id:d.id,wall:d.wall,p:d.p,locked:lk,label:(lk?"🔒 ":d.emoji+" ")+dn}});
- return{room,NX,NY,fam:fam(),ext:room=="ext",regs,themes:THEMES,part:PART[room]||[],doors,
-  skipL:REGS[room]?[0,1,2,3].map(k=>[16+OFF*k,25+OFF*k]):[],
+ return{room,NX,NY,fam:fam(),ext:room=="ext",regs,themes:THEMES,part:[],doors,lay:LAY[room]||null,
   decor:(DECOR[room]||[]).map(d=>({...d})),
-  objs:OBJS.filter(o=>o.room==room).map(o=>({id:o.id,k:o.k,gx:o.gx,gy:o.gy,emoji:o.emoji,name:o.name,wall:o.wall,wi:o.wi,p:o.p,po:o.po})),
+  objs:OBJS.filter(o=>o.room==room).map(o=>({id:o.id,k:o.k,gx:o.gx,gy:o.gy,emoji:o.emoji,name:o.name,wall:o.wall,wi:o.wi,p:o.p,po:o.po,wl:o.wl||0})),
   npcs:NPCS.filter(n=>n.room==room).map(n=>({id:n.id,name:n.name,look:n.look,lv:n.lv,tier:n.tier})),
   hero:{look:heroLook(),name:S.nome}}}
 function g3face(id,o){let f=g3fc.get(id);if(!f){f={x:o.gx,y:o.gy,f:Math.PI/4};g3fc.set(id,f)}const dx=o.gx-f.x,dy=o.gy-f.y;if(dx*dx+dy*dy>1e-6){f.f=Math.atan2(dx,dy);f.x=o.gx;f.y=o.gy}return f.f}

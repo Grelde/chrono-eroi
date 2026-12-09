@@ -1,4 +1,11 @@
 # Cambiamenti
+## v0.45.0
+- Le sale di Preistoria, Roma ed Egitto non sono più in fila: i corridoi girano a destra o in basso, e tra una sala e l'altra c'è il giardino con alberi e fiori. Ogni periodo ha un percorso diverso (Roma: giù, destra, giù, destra; Preistoria: destra, giù, giù, destra; Egitto: destra).
+- Ogni sala ha le sue pareti con finestre, quadri e oggetti appesi; i corridoi hanno il tappeto.
+- Le guide stanno nel primo corridoio accostate alla parete, così non bloccano il passaggio.
+- Il personaggio ricalcola la strada se resta bloccato da una persona; calcolo dei percorsi più veloce.
+- App per computer e Android pubblicate in Releases (app-latest), ricostruite a ogni aggiornamento.
+
 ## v0.44.1
 - 3D più leggero: le parti ferme delle persone e degli arredi sono unite (meno lavoro per la scheda video), qualità automatica che scende da sola se il gioco rallenta (meno risoluzione, poi senza ombre e contorni), impostazioni più leggere sui telefoni.
 - Menu ⚙️ → Grafica: Automatica, Alta, Media, Bassa oppure Classica 2D (scelta salvata sul dispositivo).

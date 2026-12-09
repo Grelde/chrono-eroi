@@ -31,18 +31,21 @@ function planPath(sx,sy,tx,ty){
  const S=.5,Wc=Math.ceil(NX/S),Hc=Math.ceil(NY/S),ok=(i,j)=>i>=1&&j>=1&&i<Wc-1&&j<Hc-1&&!blocked((i+.5)*S,(j+.5)*S)&&!RN.some(n=>Math.hypot(n.gx-(i+.5)*S,n.gy-(j+.5)*S)<.85);
  const cell=(x,y)=>[Math.floor(x/S),Math.floor(y/S)];let[si,sj]=cell(sx,sy),[gi,gj]=cell(tx,ty);
  if(!ok(gi,gj)){let best=null,bd=1e9;for(let r=1;r<8&&!best;r++)for(let a=-r;a<=r;a++)for(let b=-r;b<=r;b++){if(Math.max(Math.abs(a),Math.abs(b))!=r)continue;const i=gi+a,j=gj+b;if(ok(i,j)){const dd=a*a+b*b;if(dd<bd){bd=dd;best=[i,j]}}}if(!best)return[];[gi,gj]=best}
- const key=(i,j)=>j*Wc+i,g=new Map(),from=new Map(),open=[[si,sj]];g.set(key(si,sj),0);const closed=new Set();
+ const N=Wc*Hc,key=(i,j)=>j*Wc+i,G=new Float32Array(N).fill(1e9),FROM=new Int32Array(N).fill(-1),CL=new Uint8Array(N),OKC=new Int8Array(N);
+ const okc=(i,j)=>{const k=key(i,j);if(!OKC[k])OKC[k]=ok(i,j)?1:-1;return OKC[k]>0};
  const h=(i,j)=>{const dx=Math.abs(i-gi),dy=Math.abs(j-gj);return Math.max(dx,dy)+.414*Math.min(dx,dy)};
- let found=false,it=0;
- while(open.length&&it++<8000){let bi=0,bf=1e9;open.forEach((n,k)=>{const f=g.get(key(n[0],n[1]))+h(n[0],n[1]);if(f<bf){bf=f;bi=k}});
-  const[ci,cj]=open.splice(bi,1)[0];if(ci==gi&&cj==gj){found=true;break}closed.add(key(ci,cj));
-  for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){if(!a&&!b)continue;const ni=ci+a,nj=cj+b;if(!ok(ni,nj)||closed.has(key(ni,nj)))continue;
-   if(a&&b&&(!ok(ci+a,cj)||!ok(ci,cj+b)))continue;
-   const ng=g.get(key(ci,cj))+(a&&b?1.414:1);if(!g.has(key(ni,nj))||ng<g.get(key(ni,nj))){g.set(key(ni,nj),ng);from.set(key(ni,nj),[ci,cj]);if(!open.some(n=>n[0]==ni&&n[1]==nj))open.push([ni,nj])}}}
+ const hp=[],push=(f,k)=>{hp.push([f,k]);let n=hp.length-1;while(n){const q=(n-1)>>1;if(hp[q][0]<=hp[n][0])break;[hp[q],hp[n]]=[hp[n],hp[q]];n=q}},
+  pop=()=>{const top=hp[0],last=hp.pop();if(hp.length){hp[0]=last;let n=0;for(;;){const l=2*n+1,r=l+1;let m=n;if(l<hp.length&&hp[l][0]<hp[m][0])m=l;if(r<hp.length&&hp[r][0]<hp[m][0])m=r;if(m==n)break;[hp[m],hp[n]]=[hp[n],hp[m]];n=m}}return top};
+ const sk=key(si,sj),gk=key(gi,gj);G[sk]=0;push(h(si,sj),sk);let found=false,it=0;
+ while(hp.length&&it++<60000){const[,ck]=pop();if(CL[ck])continue;if(ck==gk){found=true;break}CL[ck]=1;const ci=ck%Wc,cj=(ck/Wc)|0;
+  for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){if(!a&&!b)continue;const ni=ci+a,nj=cj+b;if(ni<0||nj<0||ni>=Wc||nj>=Hc)continue;const nk=key(ni,nj);if(CL[nk]||!okc(ni,nj))continue;
+   if(a&&b&&(!okc(ci+a,cj)||!okc(ci,cj+b)))continue;
+   const ng=G[ck]+(a&&b?1.414:1);if(ng<G[nk]){G[nk]=ng;FROM[nk]=ck;push(ng+h(ni,nj),nk)}}}
+ const from={get:k=>{const f=FROM[key(k[0],k[1])];return f<0?undefined:[f%Wc,(f/Wc)|0]}};
  if(!found)return[];
- let pts=[],cur=[gi,gj];while(cur&&!(cur[0]==si&&cur[1]==sj)){pts.push([(cur[0]+.5)*S,(cur[1]+.5)*S]);cur=from.get(key(cur[0],cur[1]))}
+ let pts=[],cur=[gi,gj];while(cur&&!(cur[0]==si&&cur[1]==sj)){pts.push([(cur[0]+.5)*S,(cur[1]+.5)*S]);cur=from.get(cur)}
  pts.reverse();
- const los=(a,b)=>{const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.2);for(let k=1;k<n;k++){if(blocked(a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n))return false}return true};
+ const los=(a,b)=>{const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.2);for(let k=1;k<n;k++){const qx=a[0]+(b[0]-a[0])*k/n,qy=a[1]+(b[1]-a[1])*k/n;if(blocked(qx,qy)||RN.some(m=>Math.hypot(m.gx-qx,m.gy-qy)<.85))return false}return true};
  const out=[];let from0=[sx,sy],idx=0;
  while(idx<pts.length){let far=idx;for(let k=pts.length-1;k>idx;k--){if(los(from0,pts[k])){far=k;break}}out.push(pts[far]);from0=pts[far];idx=far+1}
  return out}
@@ -50,7 +53,7 @@ let lastReg="";
 function enterRoom(r){const prev=room;room=r;[NX,NY]=DIMS[r];pending=null;hero.tx=null;hero.path=[];keys.clear();hover=null;
  const dd=DOORS.find(x=>x.room==r&&x.portal==prev);
  if(dd){hero.gx=dd.wall=="R"?dd.p:2.4;hero.gy=dd.wall=="R"?2.4:dd.p}else{hero.gx=NX/2;hero.gy=r=="ext"?10:NY-1.5}
- lastReg=regKey(r,hero.gy);snapCam()}
+ lastReg=regKey(r,hero.gx,hero.gy);snapCam()}
 function snapCam(){const t=camTarget();cam.x=t[0];cam.y=t[1];if(typeof G3!="undefined"&&G3)W3D.snap()}
 function camTarget(){const x=px(hero.gx,hero.gy)-W/2,y=py(hero.gx,hero.gy)-H*.55;
  const minX=OX-NY*32-30,maxX=OX+NX*32+30-W,minY=OY-WH-40-(room=="ext"?240:0),maxY=OY+(NX+NY)*16+40-H;
@@ -62,7 +65,7 @@ function interact(n){
 function inspect(o){
  const first=!S.found[o.id];if(first){S.found[o.id]=1;save();addXP(4);if(typeof dBump=="function")dBump("obj")}
  const newPh=PH_OBJ[o.id]&&learnPh(PH_OBJ[o.id]);
- const here=OBJS.filter(x=>x.room==o.room&&regKey(o.room,x.gy)==regKey(o.room,o.gy)),tot=here.length,got=here.filter(x=>S.found[x.id]).length,mg=MG[o.id]&&UQ[o.id];
+ const here=OBJS.filter(x=>x.room==o.room&&regKey(o.room,x.gx,x.gy)==regKey(o.room,o.gx,o.gy)),tot=here.length,got=here.filter(x=>S.found[x.id]).length,mg=MG[o.id]&&UQ[o.id];
  const done=S.games["og_"+o.id];
  openOv(`<div class="center big pop">${o.emoji}</div><h2 class="center">${o.name}</h2><div class="card lesson" style="font-size:1.05rem;line-height:1.55"><span class="s">${o.txt}</span></div>
  <div class="center" style="margin:6px">${first?"🔎 Nuovo oggetto scoperto! +4 XP · ":""}${PH_OBJ[o.id]?"💬 Frase imparata! · ":""}Scoperti in questa sala: ${got}/${tot}</div>
@@ -105,8 +108,8 @@ function loop(now){
   hero.mv=false;
   if(dx||dy){hero.tx=null;hero.path=[];pending=null;const l=Math.hypot(dx,dy);hero.mv=moveScreen(dx/l,dy/l,170*dt);if(dx)hero.flip=dx<0}
   else if(hero.tx!=null){const wp=hero.path&&hero.path.length?hero.path[0]:null,tx=wp?wp[0]:hero.tx,ty=wp?wp[1]:hero.ty,ex=tx-hero.gx,ey=ty-hero.gy,sx=(ex-ey)*32,sy=(ex+ey)*16,d=Math.hypot(sx,sy);
-   if(d<8){if(wp)hero.path.shift();else hero.tx=null}else{if(moveScreen(sx/d,sy/d,Math.min(d,170*dt))){hero.mv=true;hero.rp=0;if(Math.abs(sx)>2)hero.flip=sx<0}else if((hero.rp=(hero.rp||0)+1)<=3){hero.path=planPath(hero.gx,hero.gy,hero.tx,hero.ty)}else{hero.tx=null;hero.path=[];hero.rp=0}}}
-  {const rk=regKey(room,hero.gy);if(rk!=lastReg)lastReg=rk}
+   if(d<8){if(wp)hero.path.shift();else hero.tx=null}else{const ox=hero.gx,oy=hero.gy,want=Math.min(d,170*dt);if(moveScreen(sx/d,sy/d,want)){hero.mv=true;if(Math.abs(sx)>2)hero.flip=sx<0;const got=Math.hypot(hero.gx-ox,hero.gy-oy)*30;if(got<want*.35){if(++hero.stk>12){hero.stk=0;if((hero.rp=(hero.rp||0)+1)<=3)hero.path=planPath(hero.gx,hero.gy,hero.tx,hero.ty);else{hero.tx=null;hero.path=[];hero.rp=0}}}else{hero.stk=0;hero.rp=0}}else if((hero.rp=(hero.rp||0)+1)<=3){hero.path=planPath(hero.gx,hero.gy,hero.tx,hero.ty)}else{hero.tx=null;hero.path=[];hero.rp=0}}}
+  {const rk=regKey(room,hero.gx,hero.gy);if(rk!=lastReg)lastReg=rk}
   npcStep(dt);near=null;let bd=1.6;ents().forEach(n=>{const d=Math.hypot(n.gx-hero.gx,n.gy-hero.gy);if(d<bd){bd=d;near=n}});
   const tb=$("#talk");if(tb){tb.style.display=near?"block":"none";if(near)tb.textContent=near.kind=="door"?(near.locked?"🔒 "+near.name:"🚪 "+near.name):near.kind=="obj"?`🔎 Osserva: ${near.name}`:`💬 Parla con ${near.name}`}
   if(pending&&near==pending&&!hero.mv){const p=pending;pending=null;interact(p)}
@@ -123,12 +126,12 @@ function isoBox(c,gx,gy,w,h,col){
  poly(c,[P(gx+w,gy-w),P(gx+w,gy+w),P(gx+w,gy+w,h),P(gx+w,gy-w,h)],shade(col,.65),"rgba(0,0,0,.22)");
  poly(c,[P(gx-w,gy-w,h),P(gx+w,gy-w,h),P(gx+w,gy+w,h),P(gx-w,gy+w,h)],col,"rgba(0,0,0,.18)")}
 const P3=(a,b,z)=>[px(a,b),py(a,b)-(z||0)];
-function wallQuad(c,wall,g,hw,z1,z2,fill,stroke,po){po=po||OFF;z1*=WZ;z2*=WZ;const A=wall=="R"?[g-hw,0]:wall=="P"?[g-hw,po]:[0,g-hw],B=wall=="R"?[g+hw,0]:wall=="P"?[g+hw,po]:[0,g+hw];poly(c,[P3(A[0],A[1],z1),P3(B[0],B[1],z1),P3(B[0],B[1],z2),P3(A[0],A[1],z2)],fill,stroke)}
-function paintAt(c,wall,g,i,wo,fm,low,po){po=po||OFF;
+function wallQuad(c,wall,g,hw,z1,z2,fill,stroke,po){po=po??OFF;z1*=WZ;z2*=WZ;const A=wall=="R"?[g-hw,0]:wall=="P"?[g-hw,po]:wall=="Q"?[po,g-hw]:[0,g-hw],B=wall=="R"?[g+hw,0]:wall=="P"?[g+hw,po]:wall=="Q"?[po,g+hw]:[0,g+hw];poly(c,[P3(A[0],A[1],z1),P3(B[0],B[1],z1),P3(B[0],B[1],z2),P3(A[0],A[1],z2)],fill,stroke)}
+function paintAt(c,wall,g,i,wo,fm,low,po){po=po??OFF;
  const PAINT=["#8aa7c7","#c79a6a","#7fae8a","#b46d6d","#a79ac7","#d9c27a"],EM={roma:["🏛️","🏺","🗿","⚔️","🌿","🦅"],egitto:["👁️","🐍","🦅","🪲","🔺","🌊"],preistoria:["🦴","🌋","🌿","🦕","🪨","🔥"],hall:["🖼️","🌄","🏰","🎨","📜","🌳"],ext:["","","","","",""]};
  const z1=low?12:38,z2=low?52:98,hw=low?.42:.95;
  wallQuad(c,wall,g,hw,z1,z2,fm=="egitto"||fm=="preistoria"?"#7a5a1f":"#6b4a1f",undefined,po);wallQuad(c,wall,g,hw*.86,z1+4,z2-5,fm=="egitto"?"#e9d9a6":fm=="preistoria"?"#d8c7a3":PAINT[i%6],undefined,po);
- const gx=wall=="L"?0:g,gy=wall=="R"?0:wall=="P"?po:g,x=px(gx,gy),y=py(gx,gy);c.fillStyle="#000";c.font=(low?18:24)+"px serif";c.textAlign="center";c.fillText(wo?wo.emoji:EM[fm][i%6],x,y-(low?26:44)+ (low?8:0));c.textAlign="left"}
+ const gx=wall=="L"?0:wall=="Q"?po:g,gy=wall=="R"?0:wall=="P"?po:g,x=px(gx,gy),y=py(gx,gy);c.fillStyle="#000";c.font=(low?18:24)+"px serif";c.textAlign="center";c.fillText(wo?wo.emoji:EM[fm][i%6],x,y-(low?26:44)+ (low?8:0));c.textAlign="left"}
 function wallDecor(c){
  const th0=THEMES[regKey(room,0)],fm=fam(),isMap=!!REGS[room];
  const lens={R:NX,L:NY};
@@ -159,22 +162,25 @@ function drawSlab(c,x0,x1,y0,y1,fm){
  const PG=[1.2,2.6,4,5.2,13,14.4,15.8,17];
  PG.forEach((g,i)=>{if(g<x0||g>=x1)return;const wo=OBJS.find(o=>o.room==room&&o.k=="wall"&&o.wall=="P"&&(o.po||OFF)==y1&&Math.abs(o.p-g)<.05);
   if(wo&&(near==wo||hover==wo))wallQuad(c,"P",g,.6,8,56,"rgba(255,226,120,.95)",undefined,y1);paintAt(c,"P",g,i,wo,fm,true,y1)})}
+function drawDoors2(c){
+ DOORS.filter(d=>d.room==room).forEach(d=>{const[A,B]=doorPts(d),lk=!unlockedDoor(d),hh=64;
+  const mid=[(A[0]+B[0])/2,(A[1]+B[1])/2-hh-18];
+  c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(A[0],A[1]-hh);c.quadraticCurveTo(mid[0],mid[1]-8,B[0],B[1]-hh);c.lineTo(B[0],B[1]);c.closePath();c.fillStyle=lk?"#777":"#5a3a1c";c.fill();
+  c.beginPath();c.moveTo(A[0]+6,A[1]);c.lineTo(A[0]+6,A[1]-hh+4);c.quadraticCurveTo(mid[0],mid[1]+2,B[0]-6,B[1]-hh+4);c.lineTo(B[0]-6,B[1]);c.closePath();c.fillStyle=lk?"#999":"#24150a";c.fill();
+  c.textAlign="center";c.fillStyle="#000";c.font="24px serif";c.fillText(lk?"🔒":d.emoji,mid[0],mid[1]+22);
+  c.font="bold 12px system-ui";const dn=d.portal&&LV_ORDER[d.portal]?d.name+" · "+secPct(d.portal)+"%":d.name,w=c.measureText(dn).width+14;c.fillStyle="#000b";c.beginPath();c.roundRect(mid[0]-w/2,mid[1]-14,w,19,6);c.fill();c.fillStyle="#fff";c.fillText(dn,mid[0],mid[1]);c.textAlign="left"});}
 function drawRoom(c,t){
+ if(LAY[room]){drawRoomLay(c);return}
  const map=!!REGS[room],R=map?REGS[room]:[[NY,room]],th0=THEMES[R[0][1]],fm=fam();
  let y0=0;if(room!="ext")R.forEach(r=>{const y1=Math.min(r[0],NY),th=THEMES[r[1]];poly(c,[P3(0,y0,0),P3(0,y1,0),P3(0,y1,WH),P3(0,y0,WH)],th.wl);y0=y1});
  poly(c,[P3(0,0,0),P3(NX,0,0),P3(NX,0,WH),P3(0,0,WH)],th0.wr);
  wainscot(c);wallDecor(c);if(room=="ext")drawFacade(c);
  c.strokeStyle="#0003";c.lineWidth=2;c.beginPath();c.moveTo(px(0,0),py(0,0));c.lineTo(px(0,0),py(0,0)-WH);c.stroke();
 
- DOORS.filter(d=>d.room==room).forEach(d=>{const[A,B]=doorPts(d),lk=!unlockedDoor(d),hh=64;
-  const mid=[(A[0]+B[0])/2,(A[1]+B[1])/2-hh-18];
-  c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(A[0],A[1]-hh);c.quadraticCurveTo(mid[0],mid[1]-8,B[0],B[1]-hh);c.lineTo(B[0],B[1]);c.closePath();c.fillStyle=lk?"#777":"#5a3a1c";c.fill();
-  c.beginPath();c.moveTo(A[0]+6,A[1]);c.lineTo(A[0]+6,A[1]-hh+4);c.quadraticCurveTo(mid[0],mid[1]+2,B[0]-6,B[1]-hh+4);c.lineTo(B[0]-6,B[1]);c.closePath();c.fillStyle=lk?"#999":"#24150a";c.fill();
-  c.textAlign="center";c.fillStyle="#000";c.font="24px serif";c.fillText(lk?"🔒":d.emoji,mid[0],mid[1]+22);
-  c.font="bold 12px system-ui";const dn=d.portal&&LV_ORDER[d.portal]?d.name+" · "+secPct(d.portal)+"%":d.name,w=c.measureText(dn).width+14;c.fillStyle="#000b";c.beginPath();c.roundRect(mid[0]-w/2,mid[1]-14,w,19,6);c.fill();c.fillStyle="#fff";c.fillText(dn,mid[0],mid[1]);c.textAlign="left"});
+ drawDoors2(c);
  const x0=cam.x-60,x1=cam.x+W+60,y0c=cam.y-40,y1c=cam.y+H+40;
  for(let i=0;i<NX;i++)for(let j=0;j<NY;j++){const cx0=px(i+.5,j+.5),cy0=py(i+.5,j+.5);if(cx0<x0||cx0>x1||cy0<y0c||cy0>y1c)continue;
-  const key=regKey(room,j+.5),th=THEMES[key];const pt=key.endsWith("_c")?0:(key.length*7+(+(key.match(/\d$/)||[1])[0]))%3;let col=(pt==0?(i+j)%2:pt==1?i%2:((i>>1)+(j>>1))%2)?th.a:th.b;
+  const key=regKey(room,i+.5,j+.5),th=THEMES[key];const pt=key.endsWith("_c")?0:(key.length*7+(+(key.match(/\d$/)||[1])[0]))%3;let col=(pt==0?(i+j)%2:pt==1?i%2:((i>>1)+(j>>1))%2)?th.a:th.b;
   if(room=="ext"){if(j>=12)col=((i+j)%2?"#50535b":"#494c54");else if(j==11)col="#cfc9ba";else col=((i>>1)+(j>>1))%2?"#ddd6c4":"#d3ccb9"}
   if(room=="hall"&&i>=11&&i<15)col=(i+j)%2?"#b3222f":"#a41e2a";if(room=="ext"&&(i>=5&&i<8))col=(i+j)%2?"#d9d3c3":"#cdc6b4";
   if(key.endsWith("_c")&&i>=6&&i<12)col=key.startsWith("roma")?((i+j)%2?"#b3222f":"#a41e2a"):key.startsWith("pre")?((i+j)%2?"#9a4a2a":"#8c4122"):((i+j)%2?"#2a9d8f":"#248a7e");
@@ -236,8 +242,8 @@ function draw(t){
  c.textAlign="left";
 }
 function drawHudPills(c){
- c.font="bold 15px system-ui";c.fillStyle="#000a";c.textAlign="center";const rk=regKey(room,hero.gy),tt=THEMES[rk].title+(LV_ORDER[room]?" · "+secPct(room)+"%":"");const tw=c.measureText(tt).width+20;c.beginPath();c.roundRect(W/2-tw/2,8,tw,24,8);c.fill();c.fillStyle="#fff";c.fillText(tt,W/2,25);
- const here=OBJS.filter(o=>o.room==room&&regKey(room,o.gy)==rk);if(here.length){const s=`🔎 Oggetti scoperti: ${here.filter(o=>S.found[o.id]).length}/${here.length}`;c.font="13px system-ui";const w=c.measureText(s).width+18;c.fillStyle="#000a";c.beginPath();c.roundRect(W/2-w/2,36,w,22,8);c.fill();c.fillStyle="#fff";c.fillText(s,W/2,51)}
+ c.font="bold 15px system-ui";c.fillStyle="#000a";c.textAlign="center";const rk=regKey(room,hero.gx,hero.gy),tt=THEMES[rk].title+(LV_ORDER[room]?" · "+secPct(room)+"%":"");const tw=c.measureText(tt).width+20;c.beginPath();c.roundRect(W/2-tw/2,8,tw,24,8);c.fill();c.fillStyle="#fff";c.fillText(tt,W/2,25);
+ const here=OBJS.filter(o=>o.room==room&&regKey(room,o.gx,o.gy)==rk);if(here.length){const s=`🔎 Oggetti scoperti: ${here.filter(o=>S.found[o.id]).length}/${here.length}`;c.font="13px system-ui";const w=c.measureText(s).width+18;c.fillStyle="#000a";c.beginPath();c.roundRect(W/2-w/2,36,w,22,8);c.fill();c.fillStyle="#fff";c.fillText(s,W/2,51)}
  c.textAlign="left"}
 // ================= STORIA D'APERTURA =================
 function dialog(lines,onEnd){

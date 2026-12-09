@@ -1,4 +1,10 @@
 # Cambiamenti
+## v0.46.0
+- Sale di Preistoria, Roma ed Egitto più grandi del 50% (27x27 invece di 18x18): più spazio tra teche e persone.
+- Preistoria più caratterizzata, un grande allestimento per sala: scheletro di tirannosauro e nido di uova giganti (sala 1, l'unica coi dinosauri), il fuoco dei primi uomini con rifugio (sala 2), scheletro di mammut lanoso (sala 3), capanna del villaggio con il grano (sala 4), menhir e trilite (sala 5).
+- Staff riconoscibile: camice bianco per scienziati e professori, abiti di pelle per i personaggi della preistoria, divisa blu con foulard rosso per guide e reception; tutti hanno il cartellino del museo. I visitatori restano in abiti normali.
+- Gli oggetti appesi alle pareti restano nella loro posizione anche nelle sale più grandi.
+
 ## v0.45.5
 - Il personaggio e le persone non entrano più dentro teche, piedistalli, panche e banconi: gli ingombri hanno la misura vera dei mobili (rettangolari per teche, panche e reception). Gli oggetti si possono ancora osservare avvicinandosi.
 

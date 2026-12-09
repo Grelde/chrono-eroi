@@ -10,7 +10,7 @@ function spec3(){
  return{room,NX,NY,fam:fam(),ext:room=="ext",regs,themes:THEMES,part:[],doors,lay:LAY[room]||null,
   decor:(DECOR[room]||[]).map(d=>({...d})),
   objs:OBJS.filter(o=>o.room==room).map(o=>({id:o.id,k:o.k,gx:o.gx,gy:o.gy,emoji:o.emoji,name:o.name,wall:o.wall,wi:o.wi,p:o.p,po:o.po,wl:o.wl||0})),
-  npcs:NPCS.filter(n=>n.room==room).map(n=>({id:n.id,name:n.name,look:n.look,lv:n.lv,tier:n.tier})),
+  npcs:NPCS.filter(n=>n.room==room).map(n=>({id:n.id,name:n.name,look:staffLook(n),lv:n.lv,tier:n.tier})),
   hero:{look:heroLook(),name:S.nome}}}
 function g3face(id,o){let f=g3fc.get(id);if(!f){f={x:o.gx,y:o.gy,f:Math.PI/4};g3fc.set(id,f)}const dx=o.gx-f.x,dy=o.gy-f.y;if(dx*dx+dy*dy>1e-6){f.f=Math.atan2(dx,dy);f.x=o.gx;f.y=o.gy}return f.f}
 function g3marker(n){if(n.id=="prof"&&!S.briefed)return"❗";return n.chat?"💬":n.game&&!n.lessons.length?"🎮":!n.lessons.length?"⏳":lesDone(n)==n.lessons.length?"✅":"❗"}
@@ -30,3 +30,11 @@ function draw3(t,dt){
  if(hero.tx!=null&&!pending){const[x,y]=sc(hero.tx,hero.ty,.05);c.strokeStyle="#7c4dffcc";c.lineWidth=3;c.beginPath();c.ellipse(x,y,14,7,0,0,7);c.stroke()}
  drawHudPills(c)}
 const g3={w:0,h:0};
+// staff riconoscibile: camice per gli scienziati, pelli per i personaggi della preistoria, divisa per guide e reception; tutti col cartellino
+const PELT=["tok","lia","dag","marek","nuria","bran","otzi"],COAT=["elena","bruni","noor","paolo","tadesse","amina","yara","kemal"];
+function staffLook(n){const L={...n.look};
+ if(PELT.includes(n.id)){L.outfit="pelt";L.staff="teacher"}
+ else if(COAT.includes(n.id)){L.outfit="coat";L.staff="teacher"}
+ else if(/^Guida /.test(n.name)||n.id=="recep"){L.outfit="uniform";L.staff="guide";if(L.head=="crown"||L.head=="laurel")L.head="none"}
+ else if(n.lessons&&n.lessons.length!==undefined&&!n.chat||n.id=="prof")L.staff="teacher";
+ return L}

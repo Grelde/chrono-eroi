@@ -140,9 +140,9 @@ const lesOpen=(n,i)=>i==0||!!S.les[n.id+(i-1)];
 // ================= PROIEZIONE ISOMETRICA =================
 let W=900,H=520;const OX=450,OY=150,WH=84;const WZ=.72;const cam={x:0,y:0};let NX=12,NY=12;const DIMS={ext:[14,16],hall:[26,26],roma:[18,107.6],egitto:[18,40.4],preistoria:[18,107.6]};const OFF=22.4;const REGS={roma:[[18,"roma"],[22.4,"roma_c"],[40.4,"roma2"],[44.8,"roma_c"],[62.8,"roma3"],[67.2,"roma_c"],[85.2,"roma4"],[89.6,"roma_c"],[999,"roma5"]],egitto:[[18,"egitto"],[22.4,"egitto_c"],[99,"egitto2"]],preistoria:[[18,"preistoria"],[22.4,"preistoria_c"],[40.4,"preistoria2"],[44.8,"preistoria_c"],[62.8,"preistoria3"],[67.2,"preistoria_c"],[85.2,"preistoria4"],[89.6,"preistoria_c"],[999,"preistoria5"]]};
 // sale di un periodo: non più in fila, ma collegate con svolte (x = verso destra, z = verso il basso dello schermo)
-const RS=18,GAP=4.4,LAYDEF={roma:"zxzx",preistoria:"xzzx",egitto:"x"},LAY={};
+const SC=1.5,RS=18*SC,GAP=4.4,LAYDEF={roma:"zxzx",preistoria:"xzzx",egitto:"x"},LAY={};
 Object.entries(LAYDEF).forEach(([f,dirs])=>{const rooms=[{key:f,ox:0,oz:0,k:1}],cors=[];let ox=0,oz=0;
- [...dirs].forEach((d,i)=>{if(d=="z"){cors.push({x0:ox+6,x1:ox+12,z0:oz+RS,z1:oz+RS+GAP,ax:"z",key:f+"_c"});oz+=RS+GAP}else{cors.push({x0:ox+RS,x1:ox+RS+GAP,z0:oz+6,z1:oz+12,ax:"x",key:f+"_c"});ox+=RS+GAP}rooms.push({key:f+(i+2),ox,oz,k:i+2})});
+ [...dirs].forEach((d,i)=>{if(d=="z"){cors.push({x0:ox+RS/2-3,x1:ox+RS/2+3,z0:oz+RS,z1:oz+RS+GAP,ax:"z",key:f+"_c"});oz+=RS+GAP}else{cors.push({x0:ox+RS,x1:ox+RS+GAP,z0:oz+RS/2-3,z1:oz+RS/2+3,ax:"x",key:f+"_c"});ox+=RS+GAP}rooms.push({key:f+(i+2),ox,oz,k:i+2})});
  rooms.forEach(r=>{r.x0=r.ox;r.z0=r.oz;r.x1=r.ox+RS;r.z1=r.oz+RS});
  LAY[f]={rooms,cors,NX:Math.max(...rooms.map(r=>r.x1)),NY:Math.max(...rooms.map(r=>r.z1))};DIMS[f]=[LAY[f].NX,LAY[f].NY]});
 const inR=(r,gx,gy,m)=>gx>r.x0+m&&gx<r.x1-m&&gy>r.z0+m&&gy<r.z1-m;
@@ -181,16 +181,25 @@ DECOR.ext=[{gx:1.5,gy:4,k:"plant",emoji:"🌳"},{gx:12.5,gy:4,k:"plant",emoji:"�
 DECOR.roma_c=[];DECOR.egitto_c=[];DECOR.preistoria_c=[];
 // fusione: le seconde stanze diventano la seconda parte della stessa mappa
 NPCS.forEach(n=>{n.rm0=n.room});
+// sale più grandi del 50%: si allargano le posizioni di persone, oggetti e arredi (coordinate della singola sala)
+["roma","egitto","preistoria"].forEach(f=>{const keys=LAY[f].rooms.map(r=>r.key);
+ NPCS.filter(n=>keys.includes(n.room)).forEach(n=>{if(n.room==f&&n.gy>18&&n.gy<22.4&&n.gx>5&&n.gx<13)n.guide=1;n.gx*=SC;n.gy*=SC;n.hx*=SC;n.hy*=SC});
+ OBJS.filter(o=>keys.includes(o.room)).forEach(o=>{o.gx*=SC;o.gy*=SC;if(o.k=="wall")o.p*=SC});
+ keys.forEach(k=>{(DECOR[k]||[]).forEach(d=>{d.gx*=SC;d.gy*=SC})});
+ DOORS.filter(d=>d.room==f).forEach(d=>{d.p*=SC;d.gx=d.wall=="R"?d.p:.8;d.gy=d.wall=="R"?.8:d.p})});
+// Preistoria: grandi allestimenti al centro di ogni sala (mai dinosauri insieme agli esseri umani)
+{const SET={preistoria:[["trex",15,15],["eggs",21.5,21.5]],preistoria2:[["camp",15,15]],preistoria3:[["mammoth",15,15]],preistoria4:[["hut",15,15]],preistoria5:[["trilithon",15,15]]};
+ Object.entries(SET).forEach(([k,list])=>{DECOR[k]=(DECOR[k]||[]).filter(d=>d.k!="bench");list.forEach(([kind,x,z])=>DECOR[k].push({gx:x,gy:z,k:kind,emoji:{trex:"🦖",eggs:"🥚",camp:"🔥",mammoth:"🦣",hut:"🛖",trilithon:"🗿"}[kind]}))})}
 ["roma","egitto","preistoria"].forEach(f=>{
  LAY[f].rooms.slice(1).forEach(({k,ox,oz})=>{const sfx=""+k;
   NPCS.filter(n=>n.room==f+sfx).forEach(n=>{n.room=f;n.gx+=ox;n.gy+=oz;n.hx+=ox;n.hy+=oz});
   OBJS.filter(o=>o.room==f+sfx).forEach(o=>{o.room=f;o.gx+=ox;o.gy+=oz;if(o.k=="wall"){o.p+=o.wall=="R"?ox:oz;o.wl=o.wall=="R"?oz:ox}});
   DECOR[f]=DECOR[f].concat(DECOR[f+sfx].map(d=>({...d,gx:d.gx+ox,gy:d.gy+oz})))})
  // le guide nel primo corridoio, accostate alla parete per non bloccare il passaggio
- {const c=LAY[f].cors[0];NPCS.filter(n=>n.room==f&&n.rm0==f&&n.gy>18&&n.gy<22.4&&n.gx>5&&n.gx<13).forEach(n=>{if(c.ax=="z"){n.gx=n.hx=c.x0+1;n.gy=n.hy=(c.z0+c.z1)/2}else{n.gx=n.hx=(c.x0+c.x1)/2;n.gy=n.hy=c.z0+1}n.wr=Math.min(n.wr||1,.6)})}
+ {const c=LAY[f].cors[0];NPCS.filter(n=>n.room==f&&n.guide).forEach(n=>{if(c.ax=="z"){n.gx=n.hx=c.x0+1;n.gy=n.hy=(c.z0+c.z1)/2}else{n.gx=n.hx=(c.x0+c.x1)/2;n.gy=n.hy=c.z0+1}n.wr=Math.min(n.wr||1,.6)})}
 });
 // ingombri alla misura vera dei mobili 3D (+0,4 per il corpo della persona)
-const solidOf=(k,gx,gy)=>k=="case"||k=="plinth"?{gx,gy,hw:1.15,hh:1.15}:k=="bench"?{gx,gy,hw:1.5,hh:.8}:k=="desk"?{gx,gy,hw:1.15,hh:1.25}:k=="plant"?{gx,gy,r:.75}:{gx,gy,r:.8};
+const solidOf=(k,gx,gy)=>k=="case"||k=="plinth"?{gx,gy,hw:1.15,hh:1.15}:k=="bench"?{gx,gy,hw:1.5,hh:.8}:k=="desk"?{gx,gy,hw:1.15,hh:1.25}:k=="trex"||k=="mammoth"?{gx,gy,hw:2.1,hh:4.4}:k=="eggs"?{gx,gy,r:1.9}:k=="camp"?{gx,gy,r:2.6}:k=="hut"?{gx,gy,r:3.2}:k=="trilithon"?{gx,gy,hw:3.2,hh:1.3}:k=="plant"?{gx,gy,r:.75}:{gx,gy,r:.8};
 ["ext","hall","roma","egitto","preistoria"].forEach(r=>{SOLIDS[r]=[...(DECOR[r]||[]).map(d=>r=="ext"&&d.k=="plant"?{gx:d.gx,gy:d.gy,r:.6}:solidOf(d.k,d.gx,d.gy)),...OBJS.filter(o=>o.room==r&&o.k!="wall").map(o=>solidOf(o.k,o.gx,o.gy))]});
 {const F=SOLIDS.ext;[5.3,6,6.7].forEach(g=>F.push({gx:g,gy:.9,r:.5}));for(let j=.3;j<11.3;j+=.7){F.push({gx:.1,gy:j,r:.55});F.push({gx:13.9,gy:j,r:.55})}for(let i=.3;i<14;i+=.7){if(i<5.4||i>8.6)F.push({gx:i,gy:11.1,r:.55})}}
 const blocked=(gx,gy)=>!walkLay(gx,gy)||(SOLIDS[room]||[]).some(s=>s.hw?Math.abs(s.gx-gx)<s.hw&&Math.abs(s.gy-gy)<s.hh:Math.hypot(s.gx-gx,s.gy-gy)<s.r)||(PART[room]||[]).some(r=>gx>r[0]-.35&&gx<r[1]+.35&&gy>r[2]-.35&&gy<r[3]+.35);

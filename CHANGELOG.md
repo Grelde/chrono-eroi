@@ -1,4 +1,9 @@
 # Cambiamenti
+## v0.50.0
+- Roma, sala 2 «Le conquiste e le guerre puniche» completa: 3 livelli da 15 lezioni sullo stesso periodo (264–133 a.C.), con difficoltà crescente.
+  - Livello 1 (verde) Centurione Lucio: le 2 lezioni su Cartagine e Annibale più 13 nuove (il legionario e le sue armi, centurione e aquila, il campo, Cartagine di Didone, gli elefanti, Archimede, Scipione l'Africano, il trionfo, la Grecia, «Cartagine deve essere distrutta», le province, Mare nostrum).
+  - Livello 2 (giallo) Ammiraglio Duilio: 15 lezioni sulle guerre puniche, da Messina e il corvo di Milazzo fino a Canne, Metauro e Zama, con 4 domande di ragionamento per lezione.
+  - Livello 3 (rosso) Senatore Catone: 15 lezioni su Roma nel Mediterraneo (Cinoscefale, Magnesia, Pidna, province e pubblicani, terza guerra punica, Corinto, Viriato e Numanzia, cultura greca, Polibio, schiavi e latifondi, De agri cultura, Baccanali, legge Oppia, Tiberio Gracco), con 6 domande difficili per lezione.
 ## v0.49.0
 - Roma, sala 1 «Le origini e la Repubblica» completa come le sale della Preistoria: 3 livelli da 15 lezioni sullo stesso periodo (753–264 a.C.), con difficoltà crescente.
   - Livello 1 (verde) Senatore Gaio: 7 lezioni nuove (ratto delle Sabine, Orazi e Curiazi, famiglia romana, dei e Vestali, eroi contro Porsenna, Cincinnato, i Galli a Roma). Le sue lezioni su Cartagine e Annibale passano a Lucio, nella sala 2 delle guerre puniche (i progressi già fatti si spostano con loro).

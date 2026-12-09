@@ -8,15 +8,15 @@ const NPCS=[
  {id:"luca2",room:"hall",gx:9,gy:11,name:"Luca",chat:["Dicono che nella Sala di Roma ci sia un vero senatore che fa le domande!","Cerca gli oggetti che si illuminano: nascondono curiosità."],look:L_LUCA},
  {id:"sofia2",room:"hall",gx:17,gy:11,name:"Sofia",f:true,chat:["La porta a destra porta all'Egitto, quella a sinistra a Roma. O forse è il contrario?","Medioevo e Rinascimento sono ancora chiusi: aprono presto!"],look:L_SOFIA},
  {id:"gaio",room:"roma",gx:6,gy:10,name:"Senatore Gaio",sub:"Dalle origini alla Repubblica",lessons:GAIO,look:LK("#e2b48a","#aaa","short","toga","#f5f3ee","#7b2d8e","laurel")},
- {id:"lucio",room:"roma2",gx:6,gy:10,name:"Centurione Lucio",sub:"Le legioni e le conquiste",lessons:[],look:LK("#d9a273","#3a2a1a","short","lorica","#b3282d","#b8c0cc","helmet")},
+ {id:"lucio",room:"roma2",gx:6,gy:10,name:"Centurione Lucio",sub:"Le legioni e le conquiste",lessons:LUCIO,look:LK("#d9a273","#3a2a1a","short","lorica","#b3282d","#b8c0cc","helmet")},
  {id:"cesare",room:"roma3",gx:10,gy:6,name:"Giulio Cesare",sub:"Cesare e la fine della Repubblica",lessons:CESARE,look:LK("#e2b48a","#777","short","toga","#6a1b9a","#f1c40f","laurel")},
  {id:"claudia",room:"roma5",gx:10,gy:6,name:"Vestale Claudia",f:true,sub:"Religione e cristianesimo",lessons:[],look:LK("#e8b88a","#5a3a22","long","dress","#f5f3ee","#d4a017","band")},
  {id:"livia",room:"roma4",gx:10,gy:6,name:"Matrona Livia",f:true,sub:"La vita nell'Impero",lessons:[],look:LK("#e8b88a","#4a2a1a","long","dress","#b5476b","#f1c40f","band")},
 
  {id:"thana",room:"roma",gx:10,gy:6,name:"Thana, l'etrusca",f:true,sub:"Re ed Etruschi",lessons:THANA,look:LK("#e8b88a","#2a1a0a","long","dress","#b45309","#d4a017","none")},
  {id:"fabio",room:"roma",gx:10,gy:14,name:"Console Fabio",sub:"La Repubblica",lessons:FABIO,look:LK("#e2b48a","#666","short","toga","#f5f3ee","#7b2d8e","none")},
- {id:"duilio",room:"roma2",gx:10,gy:6,name:"Ammiraglio Duilio",sub:"Le guerre puniche",lessons:[],look:LK("#d9a273","#3a2a1a","short","lorica","#1d4ed8","#9aa3ae","helmet")},
- {id:"catone",room:"roma2",gx:10,gy:14,name:"Senatore Catone",sub:"Province e cultura greca",lessons:[],look:LK("#e2b48a","#bbb","short","toga","#efe6d2","#7b2d8e","none")},
+ {id:"duilio",room:"roma2",gx:10,gy:6,name:"Ammiraglio Duilio",sub:"Le guerre puniche",lessons:DUILIO,look:LK("#d9a273","#3a2a1a","short","lorica","#1d4ed8","#9aa3ae","helmet")},
+ {id:"catone",room:"roma2",gx:10,gy:14,name:"Senatore Catone",sub:"Province e cultura greca",lessons:CATONE,look:LK("#e2b48a","#bbb","short","toga","#efe6d2","#7b2d8e","none")},
  {id:"cicerone",room:"roma3",gx:10,gy:14,name:"Cicerone, l'oratore",sub:"La crisi della Repubblica",lessons:[],look:LK("#e2b48a","#555","short","toga","#f5f3ee","#6a1b9a","none")},
  {id:"vitruvio",room:"roma4",gx:10,gy:14,name:"Architetto Vitruvio",sub:"Strade, acquedotti e città",lessons:[],look:LK("#d9a273","#3a2a1a","short","tunic","#b45309","#fff8","none")},
  {id:"costantino",room:"roma5",gx:10,gy:14,name:"Imperatore Costantino",sub:"La tarda antichità",lessons:[],look:LK("#e2b48a","#4a3220","short","toga","#7b2d8e","#d4a017","laurel")},
@@ -240,6 +240,6 @@ GAIO[9].oq={obj:"monete",f:[`Di quale metallo era il denario romano?`,`Argento`,
 NPCS.find(n=>n.id=="lucio").lessons.unshift(...GAIO.splice(8,2));
 
 // sequenze didattiche per sezione: le persone delle stanze successive ripassano le lezioni precedenti
-const SEQ=[["gaio",GAIO],["thana",THANA],["fabio",FABIO],["lucio",NPCS.find(n=>n.id=="lucio").lessons],["cesare",CESARE],["elena",ELENA],["bruni",BRUNI],["noor",NOOR],["paolo",PAOLO],["tadesse",TADESSE],["amina",AMINA],["tok",TOK],["lia",LIA],["dag",DAG],["yara",YARA],["marek",MAREK],["nuria",NURIA],["bran",BRAN],["otzi",OTZI],["kemal",KEMAL]];
+const SEQ=[["gaio",GAIO],["thana",THANA],["fabio",FABIO],["lucio",NPCS.find(n=>n.id=="lucio").lessons],["duilio",DUILIO],["catone",CATONE],["cesare",CESARE],["elena",ELENA],["bruni",BRUNI],["noor",NOOR],["paolo",PAOLO],["tadesse",TADESSE],["amina",AMINA],["tok",TOK],["lia",LIA],["dag",DAG],["yara",YARA],["marek",MAREK],["nuria",NURIA],["bran",BRAN],["otzi",OTZI],["kemal",KEMAL]];
 function prevLessons(n,i){const flat=[];SEQ.forEach(([pid,ls])=>ls.forEach((l,k)=>flat.push({key:pid+k,les:l,who:NPCS.find(x=>x.id==pid).name,room:NPCS.find(x=>x.id==pid).rm0})));
  const idx=flat.findIndex(x=>x.key==n.id+i);return idx<0?[]:flat.slice(0,idx).filter(x=>x.room==flat[idx].room)}

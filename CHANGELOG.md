@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.43.1
+- Prototipo 3D: stile cartoon (colori a fasce con contorno), persone con teste grandi, occhi, braccia e gambe che si muovono (saluto quando ti avvicini), scheletro di tirannosauro, sarcofago, globo, teche con oggetti (corona, elmo, ammonite, anfora, monete, scarabeo), quadri e stendardi alle pareti.
+
 ## v0.43.0
 - Prototipo 3D dell'atrio (prototype3d.html): mondo in 3D con luci e ombre morbide, finestre vere con luce che entra, giardino e siepi, reception, panchine, fontana, statue e persone con animazione. Sorgenti in src3d/, il gioco 2D non cambia.
 

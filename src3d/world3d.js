@@ -3,7 +3,7 @@ import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 // Motore 3D del museo: riceve dal gioco la descrizione della stanza e lo stato (persone, eroe) e disegna.
 const api={ok:false,room:null};
-let renderer,scene,camera,sun,host,glc,root,hl,pickables=[],people=new Map(),hero=null,dynObjs=[],spinners=[];
+let fades=[],renderer,scene,camera,sun,host,glc,root,hl,pickables=[],people=new Map(),hero=null,dynObjs=[],spinners=[];
 const cam={x:0,z:0,zoom:1},tmp=new THREE.Vector3();
 const gm=new THREE.DataTexture(new Uint8Array([90,90,90,255,170,170,170,255,225,225,225,255,255,255,255,255]),4,1,THREE.RGBAFormat);gm.minFilter=gm.magFilter=THREE.NearestFilter;gm.needsUpdate=true;
 const col=c=>{if(typeof c=='string'&&c[0]=='#'&&c.length==5)c=c.slice(0,4);return new THREE.Color(c||'#cccccc')};
@@ -74,7 +74,7 @@ function mergeKids(grp){const by=new Map(),del=[],m4=new THREE.Matrix4();
  by.forEach(e=>{const ge=mergeGeometries(e.gs,false);e.gs.forEach(x=>x.dispose());if(!ge)return;const me=new THREE.Mesh(ge,e.m);me.castShadow=e.c;me.receiveShadow=e.r;grp.add(me)})}
 // unisce le mesh statiche per materiale e per zona: meno chiamate di disegno
 function mergeStatic(){root.updateMatrixWorld(true);const groups=new Map(),del=[],v=new THREE.Vector3();
- root.traverse(o=>{if(!o.isMesh||o.userData.pick||!o.material||o.material.visible===false||o.geometry.attributes.position.count>40000)return;
+ root.traverse(o=>{if(!o.isMesh||o.userData.pick||(o.parent&&o.parent.userData.nomerge)||!o.material||o.material.visible===false||o.geometry.attributes.position.count>40000)return;
   v.setFromMatrixPosition(o.matrixWorld);const big=o.geometry.parameters&&(o.geometry.parameters.width>60||o.geometry.parameters.height>60);
   const k=o.material.uuid+(o.castShadow?'c':'')+(o.receiveShadow?'r':'')+(big?'B':Math.floor(v.z/18)+'_'+Math.floor(v.x/30));
   let g=groups.get(k);if(!g){g={m:o.material,c:o.castShadow,r:o.receiveShadow,gs:[]};groups.set(k,g)}
@@ -84,7 +84,7 @@ function mergeStatic(){root.updateMatrixWorld(true);const groups=new Map(),del=[
  del.forEach(o=>{o.parent.remove(o);if(!o.geometry.userData.keep)o.geometry.dispose()});
  groups.forEach(g=>{if(g.gs.length==1&&0)return;const ge=mergeGeometries(g.gs,false);g.gs.forEach(x=>x.dispose());if(!ge)return;const me=new THREE.Mesh(ge,g.m);me.castShadow=g.c;me.receiveShadow=g.r;root.add(me)})}
 // ---------- costruzione stanza ----------
-function clearRoom(){if(root){scene.remove(root);const ms=new Set(),gs=new Set();root.traverse(o=>{if(o.geometry&&!o.geometry.userData.keep)gs.add(o.geometry);const m=o.material;if(m)(Array.isArray(m)?m:[m]).forEach(x=>{if(!x.userData.keep)ms.add(x)})});gs.forEach(g=>g.dispose());ms.forEach(m=>{if(m.map&&!m.map.userData.keep)m.map.dispose();m.dispose()})}root=new THREE.Group();scene.add(root);pickables=[];people.clear();hero=null;spinners=[];dynObjs=[]}
+function clearRoom(){if(root){scene.remove(root);const ms=new Set(),gs=new Set();root.traverse(o=>{if(o.geometry&&!o.geometry.userData.keep)gs.add(o.geometry);const m=o.material;if(m)(Array.isArray(m)?m:[m]).forEach(x=>{if(!x.userData.keep)ms.add(x)})});gs.forEach(g=>g.dispose());ms.forEach(m=>{if(m.map&&!m.map.userData.keep)m.map.dispose();m.dispose()})}root=new THREE.Group();scene.add(root);pickables=[];fades=[];people.clear();hero=null;spinners=[];dynObjs=[]}
 const L_=(o,x,y,z)=>{o.position.set(x,y,z);return o};
 api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.spec=spec;
  const {NX,NY,fam,regs,part,doors,objs,decor,themes,ext}=spec,WALL=3.4,add=o=>{root.add(o);return o};
@@ -96,18 +96,18 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
  const gp=mesh(new THREE.PlaneGeometry(500,500),new THREE.MeshToonMaterial({map:grass,gradientMap:gm}),NX/2,-.03,NY/2,false,true);gp.rotation.x=-Math.PI/2;add(gp);
  const stone=tex(256,256,(x,w,h)=>{x.fillStyle='#d9d1bf';x.fillRect(0,0,w,h);x.strokeStyle='#bdb49f';x.lineWidth=3;for(let i=0;i<=4;i++){x.beginPath();x.moveTo(0,i*64);x.lineTo(w,i*64);x.stroke();x.beginPath();x.moveTo(i*64,0);x.lineTo(i*64,h);x.stroke()}},[(NX+10)/4,(NY+10)/4]);
  // stanze e corridoi come rettangoli; pareti di fondo alte, bordi davanti bassi (a spaccato)
- const rects=[],segs=[],curbs=[];
+ const rects=[],segs=[],curbs=[],T0=.5;
  if(!ext){if(spec.lay){const L=spec.lay;
    L.rooms.forEach(r=>{rects.push({...r,room:1});
     const opR=[],opL=[],opF=[],opX=[];L.cors.forEach(c=>{if(c.ax=='z'&&Math.abs(c.z1-r.z0)<.01&&c.x0>=r.x0&&c.x1<=r.x1)opR.push([c.x0,c.x1]);if(c.ax=='x'&&Math.abs(c.x1-r.x0)<.01&&c.z0>=r.z0&&c.z1<=r.z1)opL.push([c.z0,c.z1]);
      if(c.ax=='z'&&Math.abs(c.z0-r.z1)<.01&&c.x0>=r.x0&&c.x1<=r.x1)opF.push([c.x0,c.x1]);if(c.ax=='x'&&Math.abs(c.x0-r.x1)<.01&&c.z0>=r.z0&&c.z1<=r.z1)opX.push([c.z0,c.z1])});
     segs.push({axis:'z',wall:'R',line:r.z0,a:r.x0,b:r.x1,key:r.key,open:opR},{axis:'x',wall:'L',line:r.x0,a:r.z0,b:r.z1,key:r.key,open:opL});
-    curbs.push({axis:'z',line:r.z1,a:r.x0,b:r.x1,open:opF},{axis:'x',line:r.x1,a:r.z0,b:r.z1,open:opX})});
-   L.cors.forEach(c=>{rects.push({...c,cor:1});if(c.ax=='z'){curbs.push({axis:'x',line:c.x0,a:c.z0,b:c.z1,open:[],back:1},{axis:'x',line:c.x1,a:c.z0,b:c.z1,open:[]})}
-    else{curbs.push({axis:'z',line:c.z0,a:c.x0,b:c.x1,open:[],back:1},{axis:'z',line:c.z1,a:c.x0,b:c.x1,open:[]})}})}
+    curbs.push({axis:'z',line:r.z1,a:r.x0,b:r.x1+T0,open:opF,key:r.key},{axis:'x',line:r.x1,a:r.z0,b:r.z1,open:opX,key:r.key})});
+   L.cors.forEach(c=>{rects.push({...c,cor:1});if(c.ax=='z'){segs.push({axis:'x',wall:'L',line:c.x0,a:c.z0,b:c.z1,key:c.key,open:[],cor:1});curbs.push({axis:'x',line:c.x1,a:c.z0,b:c.z1,open:[],key:c.key})}
+    else{segs.push({axis:'z',wall:'R',line:c.z0,a:c.x0,b:c.x1,key:c.key,open:[],cor:1});curbs.push({axis:'z',line:c.z1,a:c.x0,b:c.x1,open:[],key:c.key})}})}
   else{const r0=regs[0];rects.push({x0:0,z0:0,x1:NX,z1:NY,key:r0.key,carpet:r0.carpet,rug:r0.rug,room:1,hall:1});
    segs.push({axis:'z',wall:'R',line:0,a:0,b:NX,key:r0.key,open:[]},{axis:'x',wall:'L',line:0,a:0,b:NY,key:r0.key,open:[]});
-   curbs.push({axis:'z',line:NY,a:0,b:NX,open:[]},{axis:'x',line:NX,a:0,b:NY,open:[]})}}
+   curbs.push({axis:'z',line:NY,a:0,b:NX+T0,open:[],key:r0.key},{axis:'x',line:NX,a:0,b:NY,open:[],key:r0.key})}}
  const nearRect=(x,z,m)=>rects.some(r=>x>r.x0-m&&x<r.x1+m&&z>r.z0-m&&z<r.z1+m);
  let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
  OLD=true;
@@ -141,8 +141,14 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
  // bordi bassi davanti (a spaccato)
  const trM=M('#cdbf9f');
  const spans=(a,b,open)=>{const o=[...open].sort((u,v)=>u[0]-v[0]),out=[];let c=a;o.forEach(([p,q])=>{if(p>c)out.push([c,p]);c=Math.max(c,q)});if(b>c)out.push([c,b]);return out};
- const pilM=M('#e2d6b8');curbs.forEach(s=>{const o=s.back?-.1:.1;spans(s.a,s.b,s.open).forEach(([a,b])=>{const L=b-a+(s.open.length||s.back?0:.7),m=(a+b)/2;add(mesh(s.axis=='z'?RB(L,.55,.7,.12):RB(.7,.55,L,.12),trM,s.axis=='z'?m:s.line+o,.28,s.axis=='z'?s.line+o:m))});
-  s.open.forEach(([p,q])=>[p,q].forEach(u=>add(mesh(RB(.8,1.1,.8,.12),pilM,s.axis=='z'?u:s.line+o,.55,s.axis=='z'?s.line+o:u))))});
+ // pareti davanti: alte come le altre, diventano trasparenti quando il personaggio ci passa dietro
+ curbs.forEach(cb=>{const th=themes[cb.key]||themes[Object.keys(themes)[0]],Z=cb.axis=='z',mt=M(Z?th.wr:th.wl).clone(),cap=M('#9a7a4a').clone(),jm=M('#e2d6b8').clone();
+  [mt,cap,jm].forEach(m=>{m.userData={};m.transparent=true});const grp=new THREE.Group();grp.userData.nomerge=1;
+  const at=(u,off)=>Z?[u,cb.line+off]:[cb.line+off,u],box=(L,H,D)=>Z?RB(L,H,D,.06):RB(D,H,L,.06);
+  const pc=(p,q,y0,y1,m,d=.5,off=.25)=>{if(q-p<.01)return;const[x,z]=at((p+q)/2,off);const o=new THREE.Mesh(box(q-p,y1-y0,d),m);o.position.set(x,(y0+y1)/2,z);o.castShadow=true;o.receiveShadow=true;grp.add(o)};
+  spans(cb.a,cb.b,cb.open).forEach(([p,q])=>{pc(p,q,0,WALL,mt);pc(p,q,WALL,WALL+.22,cap,.75)});
+  cb.open.forEach(([p,q])=>{pc(p,q,2.9,WALL,mt);pc(p,q,WALL,WALL+.22,cap,.75);pc(p,p+.45,0,3.05,jm,.85);pc(q-.45,q,0,3.05,jm,.85);pc(p-.15,q+.15,2.8,3.1,jm,.9)});
+  add(grp);fades.push({grp,mats:[mt,cap,jm],axis:cb.axis,line:cb.line,a:cb.a,b:cb.b,op:1})});
  // pareti
  const glass=new THREE.MeshPhysicalMaterial({color:0xcfeaff,transparent:true,opacity:.22,roughness:.05,clearcoat:1});
  const woodM=M('#8a5a2b'),capM=M('#e8d3a8');
@@ -278,6 +284,8 @@ api.frame=function(st,dt){if(!api.ok||!api.room)return;const t=st.t;
  st.npcs.forEach(s=>{const p=people.get(s.id);if(p)sync(p,s,false)});sync(hero,st.hero,true);
  // evidenziazione
  hl.visible=false;if(st.hl){const o=dynObjs.find(q=>q.id==st.hl),pp=people.get(st.hl);if(o&&!o.wall){hl.position.set(o.x,.05,o.z);hl.visible=true;hl.scale.setScalar(1+Math.sin(t*5)*.08)}else if(pp){hl.position.set(pp.g.position.x,.05,pp.g.position.z);hl.visible=true;hl.scale.setScalar(.8+Math.sin(t*5)*.06)}}
+ // pareti davanti trasparenti
+ {const hx=st.hero.gx,hz=st.hero.gy;fades.forEach(f=>{const u=f.axis=='z'?hx:hz,v=f.axis=='z'?hz:hx,behind=u>f.a-2&&u<f.b+2&&v<f.line+.4&&v>f.line-6.5;const tg=behind?.16:1;if(Math.abs(f.op-tg)>.005){f.op+=(tg-f.op)*Math.min(1,dt*8);f.mats.forEach(m=>{m.opacity=f.op;m.depthWrite=f.op>.95});f.grp.children.forEach(o=>o.castShadow=f.op>.5)}})}
  // camera
  const hp=st.hero;if(snapCam){cam.x=hp.gx;cam.z=hp.gy;snapCam=false}else{const k=Math.min(1,dt*4);cam.x+=(hp.gx-cam.x)*k;cam.z+=(hp.gy-cam.z)*k}
  const asp=camera.aspect,k=cam.zoom*(asp<1?1.25/Math.max(.62,asp)*.78+.2:1);

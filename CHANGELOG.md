@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.45.3
+- Anche le pareti davanti hanno finestre, quadri, stendardi, scudi, zoccolino e cornice in alto come le altre; quando diventano trasparenti svaniscono insieme a tutto quello che c'è appeso.
+
 ## v0.45.2
 - Tutte le pareti sono alte, anche quelle davanti e i lati dei corridoi: le sale sembrano stanze chiuse vere. Le pareti davanti diventano trasparenti quando il personaggio ci passa dietro e tornano piene quando si allontana. I varchi nelle pareti davanti hanno stipiti e architrave.
 

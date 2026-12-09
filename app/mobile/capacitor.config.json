@@ -1,0 +1,7 @@
+{
+  "appId": "io.github.grelde.chronoeroi",
+  "appName": "Chrono Eroi",
+  "webDir": "www",
+  "backgroundColor": "#fff8ec",
+  "android": { "allowMixedContent": false }
+}

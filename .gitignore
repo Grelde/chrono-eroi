@@ -1,1 +1,9 @@
 game.js
+app/desktop/node_modules/
+app/desktop/dist/
+app/desktop/www/
+app/desktop/build/
+app/mobile/node_modules/
+app/mobile/www/
+app/mobile/android/
+app/mobile/assets/

@@ -1,12 +1,13 @@
-function viewSize(){const p=innerWidth<720&&innerHeight>innerWidth;return p?[600,760]:innerHeight<500?[680,400]:[900,520]}
+function viewSize(){const p=innerWidth<720&&innerHeight>innerWidth;return p?[600,760]:innerHeight<500?[680,400]:innerWidth>1300&&innerHeight>800?[1200,694]:[900,520]}
 function wrapStyle(){const r=innerHeight<500?80:130;return `aspect-ratio:${W}/${H};width:min(100%,calc((100vh - ${r}px)*${W/H}));width:min(100%,calc((100dvh - ${r}px)*${W/H}))`}
-function setView(){const[w,h]=viewSize();if(w==W&&h==H)return;W=w;H=h;const wr=document.getElementById("wrap"),c=document.getElementById("world");if(wr)wr.setAttribute("style",wrapStyle());if(c){c.width=W;c.height=H}if(c)snapCam()}
-addEventListener("resize",setView);addEventListener("orientationchange",()=>setTimeout(setView,200));
+let QS=1;function fitQ(){const wr=document.getElementById("wrap"),c=document.getElementById("world");if(!wr||!c)return;QS=Math.max(1,Math.min(3,Math.round(wr.clientWidth*(devicePixelRatio||1)/W*4)/4));if(c.width!=Math.round(W*QS)){c.width=Math.round(W*QS);c.height=Math.round(H*QS)}}
+function setView(){const[w,h]=viewSize();if(w==W&&h==H)return;W=w;H=h;const wr=document.getElementById("wrap"),c=document.getElementById("world");if(wr)wr.setAttribute("style",wrapStyle());if(c){c.width=W;c.height=H}if(c){fitQ();snapCam()}}
+addEventListener("resize",()=>{setView();fitQ()});addEventListener("orientationchange",()=>setTimeout(setView,200));
 function screenWorld(){
  cancelAnimationFrame(raf);[W,H]=viewSize();
  app.innerHTML=`<div class="top" id="hud"></div><div id="wrap" style="${wrapStyle()}"><canvas id="world" width="${W}" height="${H}"></canvas></div><button class="btn" id="talk" style="display:none"></button>
  <div class="hint">Tocca dove vuoi andare (o usa frecce / WASD). Esplora il museo: alcuni oggetti, anche appesi alle pareti, nascondono informazioni utili per le lezioni. Avvicinati: quando un oggetto si illumina, puoi esaminarlo.</div>`;
- hud();cv=$("#world");cx=cv.getContext("2d");
+ hud();cv=$("#world");cx=cv.getContext("2d");fitQ();
  const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W+cam.x,(e.clientY-r.top)/r.height*H+cam.y]};
  const hit=(x,y)=>{let b=null,bd=1e9;ents().forEach(n=>{const[ax,ay]=anchor(n),d=Math.hypot(ax-x,ay-y);if(d<radius(n)&&d<bd){bd=d;b=n}});return b};
  cv.addEventListener("pointermove",e=>{hover=null});
@@ -193,7 +194,7 @@ function drawItem(c,k,gx,gy,emoji,t,act){
  isoBox(c,gx,gy,.42,10,"#5a4a38");c.fillStyle="#6b5a45";c.fillRect(x-3,y-62,6,52);c.fillStyle="#000";c.font="46px serif";c.fillText(emoji,x,y-42);
 }
 function draw(t){
- const c=cx;c.textAlign="left";
+ const c=cx;c.setTransform(QS,0,0,QS,0,0);c.textAlign="left";
  c.fillStyle=gardenPal().a;c.fillRect(0,0,W,H)
  c.save();c.translate(-Math.round(cam.x),-Math.round(cam.y));
  const L=[];c.save();drawGarden(c,L);c.restore();

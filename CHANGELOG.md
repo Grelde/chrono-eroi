@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.40.0
+- Schermata di gioco più grande sui monitor larghi (fino a 1700 px), nitida grazie a una tela ad alta risoluzione, e con più sala visibile.
+
 ## v0.39.1
 - Corretto: il personaggio non può più camminare dentro al bancone della reception.
 

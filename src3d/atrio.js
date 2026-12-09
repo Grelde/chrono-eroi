@@ -171,9 +171,9 @@ function person(o){const g=new THREE.Group();
  const cap=mesh(new THREE.SphereGeometry(.6,26,16,0,Math.PI*2,0,Math.PI*(o.bald?.2:.52)),hair,0,.06,-.03);cap.rotation.x=-.3;head.add(cap);
  if(o.long){head.add(mesh(RB(1.05,1.0,.3,.14),hair,0,-.3,-.38))}
  if(!o.bald&&!o.long)for(let i=0;i<3;i++)head.add(mesh(new THREE.ConeGeometry(.14,.3,8),hair,-.2+i*.2,.58,.12).rotateX(.5));
- [-1,1].forEach(q=>{head.add(mesh(new THREE.SphereGeometry(.13,12,10),M(0xffffff),q*.2,.03,.47,false));head.add(mesh(new THREE.SphereGeometry(.075,10,8),M(0x1d1d1d),q*.2,.03,.58,false,false,false));
-  head.add(mesh(new THREE.SphereGeometry(.09,8,6),M(0xff8f8f),q*.34,-.14,.44,false,false,false).scale.set(1,.6,.5)&&new THREE.Group())});
- {const mo=mesh(new THREE.TorusGeometry(.1,.022,6,12,Math.PI),M(0x8a3b2e),0,-.2,.53,false,false,false);mo.rotation.z=Math.PI;head.add(mo)}
+ [-1,1].forEach(q=>{head.add(mesh(new THREE.SphereGeometry(.06,10,8),M(0x1d1d1d),q*.19,.04,.54,false,false,false));
+  });
+ {const mo=mesh(new THREE.TorusGeometry(.06,.015,6,12,Math.PI),M(0x8a3b2e),0,-.17,.55,false,false,false);mo.rotation.z=Math.PI;head.add(mo)}
  if(o.crown){head.add(mesh(new THREE.CylinderGeometry(.3,.36,.22,6),M(0xf5b800),0,.62,0))}
  g.position.set(o.x,0,o.z);scene.add(g);
  const lb=label(o.name,{size:26});lb.position.set(0,3.35,0);g.add(lb);
@@ -197,9 +197,22 @@ const ray=new THREE.Raycaster(),pv=new THREE.Vector2();
 renderer.domElement.addEventListener('pointerdown',e=>{const r=renderer.domElement.getBoundingClientRect();pv.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));ray.setFromCamera(pv,camera);
  const hits=ray.intersectObjects(people.filter(p=>!p.hero).map(p=>p.g),true);
  if(hits.length){let o=hits[0].object,p=null;while(o&&!p){p=people.find(q=>q.g===o);o=o.parent}if(p){say(p);return}}
- const t=new THREE.Vector3();if(ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),t)){hero.tx=Math.max(.8,Math.min(N-.8,t.x));hero.tz=Math.max(.8,Math.min(N-.8,t.z))}});
+ const t=new THREE.Vector3();if(ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),t)){hero.path=plan(hero.g.position.x,hero.g.position.z,Math.max(.8,Math.min(N-.8,t.x)),Math.max(.8,Math.min(N-.8,t.z)));hero.tx=null}});
 renderer.domElement.addEventListener('wheel',e=>{zoom=Math.max(.55,Math.min(1.6,zoom*(e.deltaY>0?1.08:.92)));e.preventDefault()},{passive:false});
 let sayT=0;function say(p){const line=p.o.chat[p.line++%p.o.chat.length]||'...';$('say').textContent=p.o.name+': '+line;$('say').style.opacity=1;sayT=5}
+const CELL=.5,GN=Math.round(N/CELL),MARG=.35;
+const solidAt=(x,z,m)=>solids.some(q=>Math.hypot(q.x-x,q.z-z)<q.r+m);
+const okc=(i,j)=>i>=1&&j>=1&&i<GN-1&&j<GN-1&&!solidAt((i+.5)*CELL,(j+.5)*CELL,MARG);
+function plan(sx,sz,tx,tz){let si=Math.floor(sx/CELL),sj=Math.floor(sz/CELL),gi=Math.floor(tx/CELL),gj=Math.floor(tz/CELL);
+ if(!okc(gi,gj)){let best=null,bd=1e9;for(let r=1;r<10&&!best;r++)for(let a=-r;a<=r;a++)for(let b=-r;b<=r;b++){if(Math.max(Math.abs(a),Math.abs(b))!=r)continue;const i=gi+a,j=gj+b;if(okc(i,j)&&a*a+b*b<bd){bd=a*a+b*b;best=[i,j]}}if(!best)return[];[gi,gj]=best}
+ const key=(i,j)=>j*GN+i,g=new Map([[key(si,sj),0]]),from=new Map(),open=[[si,sj]],closed=new Set();let found=false,it=0;
+ const h=(i,j)=>{const dx=Math.abs(i-gi),dz=Math.abs(j-gj);return Math.max(dx,dz)+.414*Math.min(dx,dz)};
+ while(open.length&&it++<6000){let bi=0,bf=1e9;open.forEach((n,k)=>{const f=g.get(key(n[0],n[1]))+h(n[0],n[1]);if(f<bf){bf=f;bi=k}});const[ci,cj]=open.splice(bi,1)[0];if(ci==gi&&cj==gj){found=true;break}closed.add(key(ci,cj));
+  for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){if(!a&&!b)continue;const ni=ci+a,nj=cj+b;if(!okc(ni,nj)||closed.has(key(ni,nj)))continue;if(a&&b&&(!okc(ci+a,cj)||!okc(ci,cj+b)))continue;
+   const ng=g.get(key(ci,cj))+(a&&b?1.414:1);if(!g.has(key(ni,nj))||ng<g.get(key(ni,nj))){g.set(key(ni,nj),ng);from.set(key(ni,nj),[ci,cj]);if(!open.some(n=>n[0]==ni&&n[1]==nj))open.push([ni,nj])}}}
+ if(!found)return[];const pts=[];let cur=[gi,gj];while(cur&&!(cur[0]==si&&cur[1]==sj)){pts.push([(cur[0]+.5)*CELL,(cur[1]+.5)*CELL]);cur=from.get(key(cur[0],cur[1]))}pts.reverse();
+ const los=(a,b)=>{const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.15);for(let k=1;k<n;k++)if(solidAt(a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n,MARG-.05))return false;return true};
+ const out=[];let f0=[sx,sz],idx=0;while(idx<pts.length){let far=idx;for(let k=pts.length-1;k>idx;k--)if(los(f0,pts[k])){far=k;break}out.push(pts[far]);f0=pts[far];idx=far+1}return out}
 function blocked(x,z,self){return solids.some(s=>Math.hypot(s.x-x,s.z-z)<s.r)||people.some(q=>q!==self&&Math.hypot(q.g.position.x-x,q.g.position.z-z)<.7)}
 function move(p,dx,dz,dt,sp){const l=Math.hypot(dx,dz);if(l<1e-4){p.mv=false;return}dx/=l;dz/=l;const s=sp*dt,pos=p.g.position;let nx=pos.x+dx*s,nz=pos.z+dz*s;nx=Math.max(.6,Math.min(N-.6,nx));nz=Math.max(.6,Math.min(N-.6,nz));
  if(!blocked(nx,nz,p)){pos.x=nx;pos.z=nz;p.mv=true}else if(!blocked(nx,pos.z,p)){pos.x=nx;p.mv=true}else if(!blocked(pos.x,nz,p)){pos.z=nz;p.mv=true}else p.mv=false;
@@ -207,11 +220,11 @@ function move(p,dx,dz,dt,sp){const l=Math.hypot(dx,dz);if(l<1e-4){p.mv=false;ret
 const clock=new THREE.Clock(),camPos=new THREE.Vector3(),FWD=new THREE.Vector3(-1,0,-1).normalize(),RGT=new THREE.Vector3(1,0,-1).normalize();
 function frame(){const dt=Math.min(.05,clock.getDelta()),t=clock.elapsedTime;
  let ix=0,iz=0;if(keys.has('arrowup')||keys.has('w')){ix+=FWD.x;iz+=FWD.z}if(keys.has('arrowdown')||keys.has('s')){ix-=FWD.x;iz-=FWD.z}if(keys.has('arrowright')||keys.has('d')){ix+=RGT.x;iz+=RGT.z}if(keys.has('arrowleft')||keys.has('a')){ix-=RGT.x;iz-=RGT.z}
- if(ix||iz){hero.tx=null;move(hero,ix,iz,dt,6)}else if(hero.tx!=null){const dx=hero.tx-hero.g.position.x,dz=hero.tz-hero.g.position.z;if(Math.hypot(dx,dz)<.15){hero.tx=null;hero.mv=false}else{move(hero,dx,dz,dt,6);if(!hero.mv)hero.tx=null}}else hero.mv=false;
+ if(ix||iz){hero.path=[];move(hero,ix,iz,dt,6)}else if(hero.path&&hero.path.length){const w=hero.path[0],dx=w[0]-hero.g.position.x,dz=w[1]-hero.g.position.z;if(Math.hypot(dx,dz)<.2)hero.path.shift();else{move(hero,dx,dz,dt,6);if(!hero.mv)hero.path=[]}}else hero.mv=false;
  people.forEach(p=>{if(!p.hero){const pos=p.g.position;
    if(Math.hypot(pos.x-hero.g.position.x,pos.z-hero.g.position.z)<2.6){p.mv=false;p.tx=null;p.wait=1.2;const a=Math.atan2(hero.g.position.x-pos.x,hero.g.position.z-pos.z);let d=a-p.g.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));p.g.rotation.y+=d*Math.min(1,dt*6)}
-   else if(p.tx==null){p.mv=false;p.wait-=dt;if(p.wait<=0&&!p.o.still){p.tx=p.hx+(Math.random()*2-1)*2.5;p.tz=p.hz+(Math.random()*2-1)*2.5;p.wait=2+Math.random()*4}}
-   else{const dx=p.tx-pos.x,dz=p.tz-pos.z;if(Math.hypot(dx,dz)<.2){p.tx=null}else{move(p,dx,dz,dt,1.6);if(!p.mv)p.tx=null}}}
+   else if(p.tx==null){p.mv=false;p.wait-=dt;if(p.wait<=0&&!p.o.still){const a=p.hx+(Math.random()*2-1)*3,b=p.hz+(Math.random()*2-1)*3;p.path=plan(pos.x,pos.z,a,b);if(p.path.length){p.tx=1}p.wait=2+Math.random()*4}}
+   else{const w=p.path&&p.path[0];if(!w){p.tx=null}else{const dx=w[0]-pos.x,dz=w[1]-pos.z;if(Math.hypot(dx,dz)<.2){p.path.shift();if(!p.path.length)p.tx=null}else{move(p,dx,dz,dt,1.6);if(!p.mv){p.tx=null;p.path=[]}}}}}
   const w=p.mv?Math.sin(t*10+p.ph)*.7:0,near=!p.hero&&Math.hypot(p.g.position.x-hero.g.position.x,p.g.position.z-hero.g.position.z)<2.6;
   p.legs[0].rotation.x=w;p.legs[1].rotation.x=-w;
   p.arms[0].rotation.x=-w*1.1;p.arms[0].rotation.z=.12+Math.sin(t*1.5+p.ph)*.03;
@@ -219,7 +232,7 @@ function frame(){const dt=Math.min(.05,clock.getDelta()),t=clock.elapsedTime;
   if(near&&!p.mv){p.arms[1].rotation.x=0;p.arms[1].rotation.z=-2.5+Math.sin(t*9)*.35}
   p.up.position.y=p.mv?Math.abs(Math.sin(t*10+p.ph))*.1:Math.sin(t*2+p.ph)*.02;
   p.up.rotation.z=p.mv?Math.sin(t*10+p.ph)*.05:0;p.head.rotation.y=near?Math.sin(t*2)*.15:Math.sin(t*.7+p.ph)*.12});
- spinners.forEach((o,i)=>o.rotation.y=t*(.5+.1*(i%3)));
+
  // camera
  const hp=hero.g.position;camPos.lerp(new THREE.Vector3(hp.x,0,hp.z),Math.min(1,dt*4));
  const k=zoom;camera.position.set(camPos.x+20*k,camPos.y+22*k,camPos.z+20*k);camera.lookAt(camPos.x,1.2,camPos.z);

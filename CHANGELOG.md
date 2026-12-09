@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.43.2
+- Prototipo 3D: oggetti fermi (non ruotano), volti più sobri, e le persone calcolano un percorso che gira attorno a mobili ed esposizioni.
+
 ## v0.43.1
 - Prototipo 3D: stile cartoon (colori a fasce con contorno), persone con teste grandi, occhi, braccia e gambe che si muovono (saluto quando ti avvicini), scheletro di tirannosauro, sarcofago, globo, teche con oggetti (corona, elmo, ammonite, anfora, monete, scarabeo), quadri e stendardi alle pareti.
 

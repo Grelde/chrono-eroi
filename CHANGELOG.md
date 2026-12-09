@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.45.4
+- Le decorazioni delle pareti davanti (quadri, stendardi, scudi) sono sul lato interno della sala: da fuori si vedono solo muro e finestre; si scoprono quando la parete diventa trasparente.
+
 ## v0.45.3
 - Anche le pareti davanti hanno finestre, quadri, stendardi, scudi, zoccolino e cornice in alto come le altre; quando diventano trasparenti svaniscono insieme a tutto quello che c'è appeso.
 

@@ -157,9 +157,9 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
   wins.forEach(([p,q])=>{const m=(p+q)/2,Lc=q-p;pc(p,q,0,1.0,mt);pc(p,q,2.45,WALL,mt);[[Lc,.1,0,1.0],[Lc,.1,0,2.45],[.1,1.45,0,1.72],[.1,1.45,-Lc/2+.05,1.72],[.1,1.45,Lc/2-.05,1.72]].forEach(([l,h,dx,y])=>pc(m+dx-l/2,m+dx+l/2,y-h/2,y+h/2,wd,.14,.25,false));
    pc(p,q,1.3,2.2,gl,.04,.25,false);grp.children[grp.children.length-1].scale.set(1,1.6,1);pc(p-.2,q+.2,.97,1.07,sill,.35,.62,false)});
   cb.open.forEach(([p,q])=>{pc(p,q,2.9,WALL,mt);pc(p,p+.45,0,3.05,jm,.85);pc(q-.45,q,0,3.05,jm,.85);pc(p-.15,q+.15,2.8,3.1,jm,.9)});
-  // decorazioni sul lato visibile
+  // decorazioni sul lato interno (si vedono quando la parete diventa trasparente)
   let i=0;const ems=FEM[fam]||FEM.hall;
-  for(let g=cb.a+2;g<cb.b-1;g+=3.2,i++){if(cb.open.some(([a,b])=>g>a-1&&g<b+1))continue;const k=(i+1)%3,[x,z]=at(g,.56),d=new THREE.Group();d.position.set(x,0,z);if(!Z)d.rotation.y=Math.PI/2;
+  for(let g=cb.a+2;g<cb.b-1;g+=3.2,i++){if(cb.open.some(([a,b])=>g>a-1&&g<b+1))continue;const k=(i+1)%3,[x,z]=at(g,-.06),d=new THREE.Group();d.position.set(x,0,z);d.rotation.y=Z?Math.PI:-Math.PI/2;
    if(k==0||((fam=='egitto'||fam=='preistoria')&&k==1)){d.position.y=2.0;d.add(new THREE.Mesh(RB(1.7,1.8,.12,.04),fm('#b8801f')));const cv=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.6),fm(fam=='egitto'?'#e9d9a6':fam=='preistoria'?'#d8c7a3':FPAL[i%6]));cv.position.z=.07;d.add(cv);
     const e=new THREE.Sprite(new THREE.SpriteMaterial({map:emojiTex(ems[(i+3)%6]),transparent:true}));e.scale.set(1.2,1.2,1);e.position.z=.2;mats.push(e.material);d.add(e)}
    else if(k==1){d.position.y=2.1;const b=new THREE.Mesh(new THREE.PlaneGeometry(1,2.4),fm(['#7b2d8e','#b3222f','#2a6fd6'][i%3],{side:THREE.DoubleSide}));d.add(b);const r=new THREE.Mesh(RB(1.1,.12,.1,.03),fm('#d4a017'));r.position.y=1.2;d.add(r)}

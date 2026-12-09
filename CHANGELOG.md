@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.39.1
+- Corretto: il personaggio non può più camminare dentro al bancone della reception.
+
 ## v0.39.0
 - Stile "spaccato" come Two Point Museum: pareti più basse per vedere tutta la sala, tappeti rossi più vivaci.
 - Esterno: terrazza di pietra attorno all'edificio, siepi squadrate, prato con alberi più grandi.

@@ -177,7 +177,7 @@ NPCS.forEach(n=>{n.rm0=n.room});
    if(o.k=="wall"){if(o.wall=="R"){o.wall="P";o.po=off;o.gy=off+1.3}else{o.wi+=7*(off/OFF);o.p+=off;o.gy=o.p}}else o.gy+=off});
   DECOR[f]=DECOR[f].concat(DECOR[f+sfx].map(d=>({...d,gy:d.gy+off})))})
 });
-["ext","hall","roma","egitto","preistoria"].forEach(r=>{SOLIDS[r]=[...(DECOR[r]||[]).map(d=>({gx:d.gx,gy:d.gy,r:d.k=="bench"?.9:d.k=="plant"?.5:.62})),...OBJS.filter(o=>o.room==r&&o.k!="wall").map(o=>({gx:o.gx,gy:o.gy,r:.62}))]});
+["ext","hall","roma","egitto","preistoria"].forEach(r=>{SOLIDS[r]=[...(DECOR[r]||[]).map(d=>({gx:d.gx,gy:d.gy,r:d.k=="desk"?1.1:d.k=="bench"?.9:d.k=="plant"?.5:.62})),...OBJS.filter(o=>o.room==r&&o.k!="wall").map(o=>({gx:o.gx,gy:o.gy,r:.62}))]});
 const blocked=(gx,gy)=>(SOLIDS[room]||[]).some(s=>Math.hypot(s.gx-gx,s.gy-gy)<s.r)||(PART[room]||[]).some(r=>gx>r[0]-.35&&gx<r[1]+.35&&gy>r[2]-.35&&gy<r[3]+.35);
 // oggetti collegati alle lezioni (domanda che si risolve solo con l'informazione dell'oggetto)
 CESARE[0].fr=["vici","alea"];

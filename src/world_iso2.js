@@ -45,7 +45,7 @@ let lastReg="";
 function enterRoom(r){const prev=room;room=r;[NX,NY]=DIMS[r];pending=null;hero.tx=null;hero.path=[];keys.clear();hover=null;
  const dd=DOORS.find(x=>x.room==r&&x.portal==prev);
  if(dd){hero.gx=dd.wall=="R"?dd.p:2.4;hero.gy=dd.wall=="R"?2.4:dd.p}else{hero.gx=NX/2;hero.gy=NY-1.5}
- lastReg=regKey(r,hero.gy);snapCam();toast(BANNER[REGS[r]?regKey(r,hero.gy):r]||BANNER[r])}
+ lastReg=regKey(r,hero.gy);snapCam()}
 function snapCam(){const t=camTarget();cam.x=t[0];cam.y=t[1]}
 function camTarget(){const x=px(hero.gx,hero.gy)-W/2,y=py(hero.gx,hero.gy)-H*.55;
  const minX=OX-NY*32-30,maxX=OX+NX*32+30-W,minY=OY-WH-40,maxY=OY+(NX+NY)*16+40-H;
@@ -98,7 +98,7 @@ function loop(now){
   if(dx||dy){hero.tx=null;hero.path=[];pending=null;const l=Math.hypot(dx,dy);hero.mv=moveScreen(dx/l,dy/l,170*dt);if(dx)hero.flip=dx<0}
   else if(hero.tx!=null){const wp=hero.path&&hero.path.length?hero.path[0]:null,tx=wp?wp[0]:hero.tx,ty=wp?wp[1]:hero.ty,ex=tx-hero.gx,ey=ty-hero.gy,sx=(ex-ey)*32,sy=(ex+ey)*16,d=Math.hypot(sx,sy);
    if(d<8){if(wp)hero.path.shift();else hero.tx=null}else{if(moveScreen(sx/d,sy/d,Math.min(d,170*dt))){hero.mv=true;if(Math.abs(sx)>2)hero.flip=sx<0}else{hero.tx=null;hero.path=[]}}}
-  {const rk=regKey(room,hero.gy);if(REGS[room]&&rk!=lastReg){lastReg=rk;toast(BANNER[rk])}}
+  {const rk=regKey(room,hero.gy);if(rk!=lastReg)lastReg=rk}
   npcStep(dt);near=null;let bd=1.6;ents().forEach(n=>{const d=Math.hypot(n.gx-hero.gx,n.gy-hero.gy);if(d<bd){bd=d;near=n}});
   const tb=$("#talk");if(tb){tb.style.display=near?"block":"none";if(near)tb.textContent=near.kind=="door"?(near.locked?"🔒 "+near.name:"🚪 "+near.name):near.kind=="obj"?`🔎 Osserva: ${near.name}`:`💬 Parla con ${near.name}`}
   if(pending&&near==pending&&!hero.mv){const p=pending;pending=null;interact(p)}
@@ -111,9 +111,9 @@ const poly=(c,pts,fill,stroke)=>{c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0
 const shade=(hex,k)=>{const n=parseInt(hex.slice(1),16),r=Math.max(0,Math.min(255,(n>>16)*k|0)),g=Math.max(0,Math.min(255,(n>>8&255)*k|0)),b=Math.max(0,Math.min(255,(n&255)*k|0));return`rgb(${r},${g},${b})`};
 function isoBox(c,gx,gy,w,h,col){
  const P=(a,b,z)=>[px(a,b),py(a,b)-(z||0)];
- poly(c,[P(gx-w,gy+w),P(gx+w,gy+w),P(gx+w,gy+w,h),P(gx-w,gy+w,h)],shade(col,.82));
- poly(c,[P(gx+w,gy-w),P(gx+w,gy+w),P(gx+w,gy+w,h),P(gx+w,gy-w,h)],shade(col,.65));
- poly(c,[P(gx-w,gy-w,h),P(gx+w,gy-w,h),P(gx+w,gy+w,h),P(gx-w,gy+w,h)],col)}
+ poly(c,[P(gx-w,gy+w),P(gx+w,gy+w),P(gx+w,gy+w,h),P(gx-w,gy+w,h)],shade(col,.82),"rgba(0,0,0,.22)");
+ poly(c,[P(gx+w,gy-w),P(gx+w,gy+w),P(gx+w,gy+w,h),P(gx+w,gy-w,h)],shade(col,.65),"rgba(0,0,0,.22)");
+ poly(c,[P(gx-w,gy-w,h),P(gx+w,gy-w,h),P(gx+w,gy+w,h),P(gx-w,gy+w,h)],col,"rgba(0,0,0,.18)")}
 const P3=(a,b,z)=>[px(a,b),py(a,b)-(z||0)];
 function wallQuad(c,wall,g,hw,z1,z2,fill,stroke,po){po=po||OFF;const A=wall=="R"?[g-hw,0]:wall=="P"?[g-hw,po]:[0,g-hw],B=wall=="R"?[g+hw,0]:wall=="P"?[g+hw,po]:[0,g+hw];poly(c,[P3(A[0],A[1],z1),P3(B[0],B[1],z1),P3(B[0],B[1],z2),P3(A[0],A[1],z2)],fill,stroke)}
 function paintAt(c,wall,g,i,wo,fm,low,po){po=po||OFF;
@@ -154,7 +154,7 @@ function drawRoom(c,t){
  const map=!!REGS[room],R=map?REGS[room]:[[NY,room]],th0=THEMES[R[0][1]],fm=fam();
  let y0=0;R.forEach(r=>{const y1=Math.min(r[0],NY),th=THEMES[r[1]];poly(c,[P3(0,y0,0),P3(0,y1,0),P3(0,y1,WH),P3(0,y0,WH)],th.wl);y0=y1});
  poly(c,[P3(0,0,0),P3(NX,0,0),P3(NX,0,WH),P3(0,0,WH)],th0.wr);
- wallDecor(c);
+ wainscot(c);wallDecor(c);
  c.strokeStyle="#0003";c.lineWidth=2;c.beginPath();c.moveTo(px(0,0),py(0,0));c.lineTo(px(0,0),py(0,0)-WH);c.stroke();
  if(room=="ext"){c.font="bold 20px Georgia,serif";c.textAlign="center";c.fillStyle="#3b2a1a";c.fillText("MUSEO DELLA STORIA",px(2.6,0),py(2.6,0)-WH+22);c.textAlign="left"}
  DOORS.filter(d=>d.room==room).forEach(d=>{const[A,B]=doorPts(d),lk=!unlockedDoor(d),hh=88;
@@ -166,17 +166,18 @@ function drawRoom(c,t){
  const x0=cam.x-60,x1=cam.x+W+60,y0c=cam.y-40,y1c=cam.y+H+40;
  for(let i=0;i<NX;i++)for(let j=0;j<NY;j++){const cx0=px(i+.5,j+.5),cy0=py(i+.5,j+.5);if(cx0<x0||cx0>x1||cy0<y0c||cy0>y1c)continue;
   const key=regKey(room,j+.5),th=THEMES[key];const pt=key.endsWith("_c")?0:(key.length*7+(+(key.match(/\d$/)||[1])[0]))%3;let col=(pt==0?(i+j)%2:pt==1?i%2:((i>>1)+(j>>1))%2)?th.a:th.b;
-  if(room=="hall"&&i>=5&&i<9)col=(i+j)%2?"#8e2b3a":"#842636";if(room=="ext"&&(i>=5&&i<8))col=(i+j)%2?"#d9d3c3":"#cdc6b4";
+  if(room=="hall"&&i>=11&&i<15)col=(i+j)%2?"#8e2b3a":"#842636";if(room=="ext"&&(i>=5&&i<8))col=(i+j)%2?"#d9d3c3":"#cdc6b4";
   if(key.endsWith("_c")&&i>=6&&i<12)col=key.startsWith("roma")?((i+j)%2?"#8e2b3a":"#842636"):key.startsWith("pre")?((i+j)%2?"#9a4a2a":"#8c4122"):((i+j)%2?"#2a9d8f":"#248a7e");
   if((key.startsWith("roma")&&!key.endsWith("_c")||key=="egitto"||key.startsWith("preistoria")&&!key.endsWith("_c"))&&i>=8&&i<10&&j>=8&&j<10)col=key.startsWith("roma")?"#7b2d8e":key=="egitto"?"#2a9d8f":"#c2410c";
-  poly(c,[[px(i,j),py(i,j)],[px(i+1,j),py(i+1,j)],[px(i+1,j+1),py(i+1,j+1)],[px(i,j+1),py(i,j+1)]],col)}
+  poly(c,[[px(i,j),py(i,j)],[px(i+1,j),py(i+1,j)],[px(i+1,j+1),py(i+1,j+1)],[px(i,j+1),py(i,j+1)]],col,"rgba(0,0,0,.07)")}
+ drawBeams(c);
  const thb=THEMES[regKey(room,NY-.5)];
  poly(c,[P3(0,NY,0),P3(NX,NY,0),P3(NX,NY,-12),P3(0,NY,-12)],shade(thb.b,.6));
  poly(c,[P3(NX,0,0),P3(NX,NY,0),P3(NX,NY,-12),P3(NX,0,-12)],shade(thb.b,.45));
 }
 // elementi del museo
 function drawItem(c,k,gx,gy,emoji,t,act){
- const x=px(gx,gy),y=py(gx,gy);c.fillStyle="#000";c.textAlign="center";
+ const x=px(gx,gy),y=py(gx,gy);c.fillStyle="rgba(0,0,0,.16)";c.beginPath();c.ellipse(x+2,y+2,k=="bench"?38:22,k=="bench"?15:9,0,0,7);c.fill();c.fillStyle="#000";c.textAlign="center";
  if(k=="plant"){c.font="40px serif";c.fillText(emoji||"🪴",x,y-4);return}
  if(k=="bench"){isoBox(c,gx,gy,.9,14,"#7a5a38");return}
  if(k=="case"){isoBox(c,gx,gy,.5,20,"#6d5d4b");
@@ -191,7 +192,7 @@ function drawItem(c,k,gx,gy,emoji,t,act){
 }
 function draw(t){
  const c=cx;c.textAlign="left";
- {const gr=c.createLinearGradient(0,0,0,H);gr.addColorStop(0,"#7fc4ee");gr.addColorStop(1,"#d6eefb");c.fillStyle=gr;c.fillRect(0,0,W,H)}
+ c.fillStyle=gardenPal().a;c.fillRect(0,0,W,H)
  c.save();c.translate(-Math.round(cam.x),-Math.round(cam.y));
  const L=[];c.save();drawGarden(c,L);c.restore();
  drawRoom(c,t);
@@ -209,11 +210,11 @@ function draw(t){
     c.textAlign="left"}})}
   else L.push({d:n.gx+n.gy,f:()=>{
    if(act&&near==n){c.fillStyle="rgba(255,226,120,.3)";c.beginPath();c.ellipse(x,y,26,11,0,0,7);c.fill()}
-   person(c,x,y,n.look,t+n.hx,n.mv,1,n.flip);
+   c.fillStyle="rgba(0,0,0,.2)";c.beginPath();c.ellipse(x,y+1,15,6,0,0,7);c.fill();person(c,x,y,n.look,t+n.hx,n.mv,1,n.flip);
    c.textAlign="center";c.font="bold 12px system-ui";const w=c.measureText(n.name).width+12;c.fillStyle="#000a";c.fillRect(x-w/2,y+6,w,17);c.fillStyle="#fff";c.fillText(n.name,x,y+18);if(n.lv){c.fillStyle=lvCol(n);c.beginPath();c.arc(x-w/2-9,y+14.5,8,0,7);c.fill();c.strokeStyle="#fff";c.lineWidth=2;c.stroke();c.fillStyle=n.lv>5&&n.lv<=10?"#3a2a00":"#fff";c.font="bold 10px system-ui";c.fillText(n.lv,x-w/2-9,y+18);}
    let m=n.chat?"💬":n.game&&!n.lessons.length?"🎮":!n.lessons.length?"⏳":lesDone(n)==n.lessons.length?"✅":"❗";
    if(n.id=="prof"&&!S.briefed)m="❗";c.fillStyle="#000";c.font="22px serif";c.fillText(m,x,y-86+Math.sin(t*3+n.hx)*3);c.textAlign="left"}})});
- L.push({d:hero.gx+hero.gy,f:()=>{const x=px(hero.gx,hero.gy),y=py(hero.gx,hero.gy);person(c,x,y,heroLook(),t,hero.mv,1.05,hero.flip);c.textAlign="center";c.font="bold 12px system-ui";c.fillStyle="#2b2438";c.fillText(S.nome,x,y-86);c.textAlign="left"}});
+ L.push({d:hero.gx+hero.gy,f:()=>{const x=px(hero.gx,hero.gy),y=py(hero.gx,hero.gy);c.fillStyle="rgba(0,0,0,.2)";c.beginPath();c.ellipse(x,y+1,15,6,0,0,7);c.fill();person(c,x,y,heroLook(),t,hero.mv,1.05,hero.flip);c.textAlign="center";c.font="bold 12px system-ui";c.fillStyle="#2b2438";c.fillText(S.nome,x,y-86);c.textAlign="left"}});
  L.sort((a,b)=>a.d-b.d).forEach(o=>o.f());
  OBJS.filter(o=>o.room==room&&o.k=="wall"&&(near==o||hover==o)).forEach(o=>{const[x,y]=anchor(o);c.font="bold 12px system-ui";c.textAlign="center";const lb=`🔎 ${o.name}`,w=c.measureText(lb).width+14;c.fillStyle="#000c";c.beginPath();c.roundRect(x-w/2,y-62,w,20,6);c.fill();c.fillStyle="#fff";c.fillText(lb,x,y-48);c.textAlign="left"});
  if(hero.tx!=null&&!pending){c.strokeStyle="#7c4dffcc";c.lineWidth=3;c.beginPath();c.ellipse(px(hero.tx,hero.ty),py(hero.tx,hero.ty),14,7,0,0,7);c.stroke()}

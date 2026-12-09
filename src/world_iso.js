@@ -5,8 +5,8 @@ const NPCS=[
  {id:"prof",room:"ext",gx:6,gy:6,name:"Prof.ssa Rossi",f:true,chat:"prof",look:L_PROF},
  {id:"luca",room:"ext",gx:3,gy:9,name:"Luca",chat:["Hai visto che edificio enorme?! Dicono che dentro ci siano intere epoche.","Io spero ci sia l'armatura di un gladiatore!"],look:L_LUCA},
  {id:"sofia",room:"ext",gx:9,gy:8,name:"Sofia",f:true,chat:["Non vedo l'ora di vedere le mummie!","Ho già ripassato tutto sull'antico Egitto. Chiedimi pure!"],look:L_SOFIA},
- {id:"luca2",room:"hall",gx:5,gy:8,name:"Luca",chat:["Dicono che nella Sala di Roma ci sia un vero senatore che fa le domande!","Cerca gli oggetti che si illuminano: nascondono curiosità."],look:L_LUCA},
- {id:"sofia2",room:"hall",gx:9,gy:8,name:"Sofia",f:true,chat:["La porta a destra porta all'Egitto, quella a sinistra a Roma. O forse è il contrario?","Medioevo e Rinascimento sono ancora chiusi: aprono presto!"],look:L_SOFIA},
+ {id:"luca2",room:"hall",gx:9,gy:11,name:"Luca",chat:["Dicono che nella Sala di Roma ci sia un vero senatore che fa le domande!","Cerca gli oggetti che si illuminano: nascondono curiosità."],look:L_LUCA},
+ {id:"sofia2",room:"hall",gx:17,gy:11,name:"Sofia",f:true,chat:["La porta a destra porta all'Egitto, quella a sinistra a Roma. O forse è il contrario?","Medioevo e Rinascimento sono ancora chiusi: aprono presto!"],look:L_SOFIA},
  {id:"gaio",room:"roma",gx:6,gy:10,name:"Senatore Gaio",sub:"Dalle origini alla Repubblica",lessons:GAIO,look:LK("#e2b48a","#aaa","short","toga","#f5f3ee","#7b2d8e","laurel")},
  {id:"lucio",room:"roma2",gx:6,gy:10,name:"Centurione Lucio",sub:"Le legioni e le conquiste",lessons:[],look:LK("#d9a273","#3a2a1a","short","lorica","#b3282d","#b8c0cc","helmet")},
  {id:"cesare",room:"roma3",gx:10,gy:6,name:"Giulio Cesare",sub:"Cesare e la fine della Repubblica",lessons:CESARE,look:LK("#e2b48a","#777","short","toga","#6a1b9a","#f1c40f","laurel")},
@@ -93,12 +93,12 @@ OBJS.push(
  OBJW("djoser","egitto2","L",1,"🔺","La piramide a gradoni",`La più antica piramide, a gradoni, fu costruita per il faraone Djoser dall'architetto Imhotep, a Saqqara, circa quattromilaseicento anni fa.`)
 );
 const DOORS=[
- {id:"d0",room:"hall",wall:"R",p:5.5,name:"① Preistoria",portal:"preistoria",emoji:"🦴"},
- {id:"h2",room:"hall",wall:"R",p:8.5,name:"② Mesopotamia e Fenici (presto)",locked:true,emoji:"🏺"},
- {id:"d2",room:"hall",wall:"R",p:11.5,name:"③ Antico Egitto",portal:"egitto",emoji:"🔺"},
- {id:"h4",room:"hall",wall:"L",p:5.5,name:"④ Grecia e Persia (presto)",locked:true,emoji:"🏺"},
- {id:"d1",room:"hall",wall:"L",p:8.5,name:"⑤ Roma",portal:"roma",emoji:"🏛️"},
- {id:"h6",room:"hall",wall:"L",p:11.5,name:"⑥ Medioevo e Rinascimento (presto)",locked:true,emoji:"🏰"},
+ {id:"d0",room:"hall",wall:"R",p:7,name:"① Preistoria",portal:"preistoria",emoji:"🦴"},
+ {id:"h2",room:"hall",wall:"R",p:13,name:"② Mesopotamia e Fenici (presto)",locked:true,emoji:"🏺"},
+ {id:"d2",room:"hall",wall:"R",p:19,name:"③ Antico Egitto",portal:"egitto",emoji:"🔺"},
+ {id:"h4",room:"hall",wall:"L",p:7,name:"④ Grecia e Persia (presto)",locked:true,emoji:"🏺"},
+ {id:"d1",room:"hall",wall:"L",p:13,name:"⑤ Roma",portal:"roma",emoji:"🏛️"},
+ {id:"h6",room:"hall",wall:"L",p:19,name:"⑥ Medioevo e Rinascimento (presto)",locked:true,emoji:"🏰"},
  {id:"d5",room:"ext",wall:"R",p:6,name:"Ingresso del museo",portal:"hall",emoji:"🏛️",needs:"briefed"},
  {id:"d6",room:"roma",wall:"L",p:10,name:"Torna all'atrio",portal:"hall",emoji:"🚪"},
  {id:"d7",room:"egitto",wall:"L",p:10,name:"Torna all'atrio",portal:"hall",emoji:"🚪"},
@@ -130,7 +130,7 @@ const ents=()=>[...DOORS,...NPCS,...OBJS].filter(e=>e.room==room);
 const lesDone=n=>n.lessons.filter((l,i)=>S.les[n.id+i]).length;
 const lesOpen=(n,i)=>i==0||!!S.les[n.id+(i-1)];
 // ================= PROIEZIONE ISOMETRICA =================
-let W=900,H=520;const OX=450,OY=150,WH=115;const cam={x:0,y:0};let NX=12,NY=12;const DIMS={ext:[12,12],hall:[14,14],roma:[18,107.6],egitto:[18,40.4],preistoria:[18,107.6]};const OFF=22.4;const REGS={roma:[[18,"roma"],[22.4,"roma_c"],[40.4,"roma2"],[44.8,"roma_c"],[62.8,"roma3"],[67.2,"roma_c"],[85.2,"roma4"],[89.6,"roma_c"],[999,"roma5"]],egitto:[[18,"egitto"],[22.4,"egitto_c"],[99,"egitto2"]],preistoria:[[18,"preistoria"],[22.4,"preistoria_c"],[40.4,"preistoria2"],[44.8,"preistoria_c"],[62.8,"preistoria3"],[67.2,"preistoria_c"],[85.2,"preistoria4"],[89.6,"preistoria_c"],[999,"preistoria5"]]};
+let W=900,H=520;const OX=450,OY=150,WH=115;const cam={x:0,y:0};let NX=12,NY=12;const DIMS={ext:[12,12],hall:[26,26],roma:[18,107.6],egitto:[18,40.4],preistoria:[18,107.6]};const OFF=22.4;const REGS={roma:[[18,"roma"],[22.4,"roma_c"],[40.4,"roma2"],[44.8,"roma_c"],[62.8,"roma3"],[67.2,"roma_c"],[85.2,"roma4"],[89.6,"roma_c"],[999,"roma5"]],egitto:[[18,"egitto"],[22.4,"egitto_c"],[99,"egitto2"]],preistoria:[[18,"preistoria"],[22.4,"preistoria_c"],[40.4,"preistoria2"],[44.8,"preistoria_c"],[62.8,"preistoria3"],[67.2,"preistoria_c"],[85.2,"preistoria4"],[89.6,"preistoria_c"],[999,"preistoria5"]]};
 const regKey=(r,gy)=>{const R=REGS[r];return R?R.find(x=>gy<x[0])[1]:r};const bannerOf=o=>BANNER[regKey(o.room,o.gy)];
 const PART={roma:[0,22.4,44.8,67.2].flatMap(o=>[[0,6.5,18+o,22.4+o],[11.5,18,18+o,22.4+o]]),egitto:[[0,6.5,18,22.4],[11.5,18,18,22.4]],preistoria:[0,22.4,44.8,67.2].flatMap(o=>[[0,6.5,18+o,22.4+o],[11.5,18,18+o,22.4+o]])};
 const fam=()=>room;
@@ -150,14 +150,14 @@ Object.assign(KIND,PRE_KIND);
 const POOL={preistoria:["🦴","🐚","🪨","🌿","🥚","🦕","🪶","🌋","🍃","🐾","🔶","🌴"],preistoria2:["🦴","🪨","🔥","🏹","🐘","🪶","🎨","🌿","🐾","🦌","🍖","💀"],preistoria3:["🌾","🐑","🐐","🛶","🎣","🌱","🥣","🐕","🏹","🌿","🪓","🦌"],preistoria4:["🏺","🪨","⚒️","🧵","🛖","🪙","🐂","🌾","🪵","🔨","🌿","🧶"],preistoria5:["🏺","🪨","⚒️","🧭","🛖","🪙","🛶","🌾","🪵","🔨","🌿","🗿"],roma3:["🗿","📜","⚔️","🌿","🏺","🪙","🛡️","🦅","⚖️","🔱","📅","🪓"],roma4:["🗿","🏟️","⚔️","🌿","📜","🏺","🪙","🛡️","🦅","⚖️","🔱","📅"],roma5:["🗿","⛪","⚔️","🌿","📜","🏺","🪙","🛡️","🦅","⚖️","✝️","📅"],roma2:["🗿","🏟️","⚔️","🌿","📜","🏺","🪙","🛡️","🦅","⚖️","🔱","📅"],egitto2:["👑","🔺","🪲","🏺","🦅","🗿","⚱️","🐍","👁️","📿","🪙","📜"],roma:["🏺","⚱️","🪙","📜","🗿","🛡️","⚔️","🪖","🐺","🦅","🔱","⚖️"],egitto:["⚱️","🏺","🐈‍⬛","🪲","📜","🗿","⚖️","🐍","🦅","👁️","🔺","🪙"],hall:["🗿","🏺","🖼️"],ext:["🌳","🪴"]};
 const SOLIDS={},DECOR={};
 const slotsFor=()=>{const s=[];[4,8,12,16].forEach(a=>[4,8,12,16].forEach(b=>{if(!(Math.abs(a-10)<3&&Math.abs(b-10)<3))s.push([a,b])}));return s};
-OBJS.forEach(o=>{if(o.k=="wall")return;const[k,i]=KIND[o.id];o.k=k;if(o.room=="hall"){o.gx=7;o.gy=1.6;o.k="stand"}else{const s=slotsFor()[i];o.gx=s[0];o.gy=s[1]}});
+OBJS.forEach(o=>{if(o.k=="wall")return;const[k,i]=KIND[o.id];o.k=k;if(o.room=="hall"){o.gx=13;o.gy=1.8;o.k="stand"}else{const s=slotsFor()[i];o.gx=s[0];o.gy=s[1]}});
 ["roma","roma2","roma3","roma4","roma5","egitto","egitto2","preistoria","preistoria2","preistoria3","preistoria4","preistoria5"].forEach(r=>{const sl=slotsFor(),used=OBJS.filter(o=>o.room==r).map(o=>o.gx+","+o.gy);DECOR[r]=[];
  sl.forEach(([a,b],i)=>{if(used.includes(a+","+b))return;DECOR[r].push({gx:a,gy:b,k:["case","plinth","case","stand"][i%4],emoji:POOL[r][(i*5+3)%POOL[r].length]})});
  [[2,2],[2,17],[17,2],[17,17]].forEach(([a,b],i)=>DECOR[r].push({gx:a,gy:b,k:"plant",emoji:"🪴"}));
  [[6,10],[14,10],[10,6],[10,14]].forEach(([a,b],i)=>{});
  DECOR[r].push({gx:10,gy:10,k:"bench",emoji:""});
 });
-DECOR.hall=[{gx:3,gy:7,k:"bench",emoji:""},{gx:11,gy:7,k:"bench",emoji:""},{gx:2,gy:12,k:"plant",emoji:"🪴"},{gx:12,gy:12,k:"plant",emoji:"🪴"},{gx:2,gy:2.5,k:"plant",emoji:"🪴"},{gx:12,gy:2.5,k:"plant",emoji:"🪴"},{gx:4,gy:11,k:"plinth",emoji:"🗿"},{gx:10,gy:11,k:"plinth",emoji:"🗿"}];
+DECOR.hall=[{gx:8,gy:8,k:"bench",emoji:""},{gx:18,gy:8,k:"bench",emoji:""},{gx:8,gy:19,k:"bench",emoji:""},{gx:18,gy:19,k:"bench",emoji:""},{gx:2.5,gy:2.5,k:"plant",emoji:"🪴"},{gx:23.5,gy:2.5,k:"plant",emoji:"🪴"},{gx:2.5,gy:23.5,k:"plant",emoji:"🪴"},{gx:23.5,gy:23.5,k:"plant",emoji:"🪴"},{gx:13,gy:13,k:"plinth",emoji:"⛲"},{gx:5,gy:21,k:"plinth",emoji:"🗿"},{gx:21,gy:21,k:"plinth",emoji:"🗿"},{gx:4,gy:13,k:"plant",emoji:"🪴"},{gx:22,gy:13,k:"plant",emoji:"🪴"}];
 DECOR.ext=[{gx:2,gy:3,k:"plant",emoji:"🌳"},{gx:10,gy:3,k:"plant",emoji:"🌳"},{gx:2,gy:11,k:"plant",emoji:"🌳"},{gx:10,gy:11,k:"plant",emoji:"🌳"},{gx:3,gy:6,k:"bench",emoji:""},{gx:9,gy:6,k:"bench",emoji:""}];
 DECOR.roma_c=[];DECOR.egitto_c=[];DECOR.preistoria_c=[];
 // fusione: le seconde stanze diventano la seconda parte della stessa mappa

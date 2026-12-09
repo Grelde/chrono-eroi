@@ -1,4 +1,11 @@
 # Cambiamenti
+## v0.37.1
+- Annullata la struttura a gallerie: le sale di ogni periodo tornano in sequenza come prima.
+- L'atrio (dove si sceglie il periodo) è molto più grande: 26x26, con fontana, panchine e piante.
+- Giardino esteso: non si vede più il bordo azzurro della mappa.
+- Finestre trasparenti: si vede il giardino dietro il vetro; fasci di luce sul pavimento.
+- Stile più morbido: ombre sotto persone e oggetti, contorni, zoccolo alle pareti, piastrelle con bordo.
+
 ## v0.36.0
 - Esterno: prato con alberi, fiori e cordolo di pietra attorno all'edificio (verde per Roma/Preistoria, sabbia e palme per l'Egitto), cielo sullo sfondo.
 - Finestre sulle pareti di tutte le sale (con vista sul giardino).

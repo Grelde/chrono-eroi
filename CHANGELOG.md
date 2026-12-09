@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.43.0
+- Prototipo 3D dell'atrio (prototype3d.html): mondo in 3D con luci e ombre morbide, finestre vere con luce che entra, giardino e siepi, reception, panchine, fontana, statue e persone con animazione. Sorgenti in src3d/, il gioco 2D non cambia.
+
 ## v0.42.2
 - Tolto del tutto il colonnato davanti all'ingresso.
 

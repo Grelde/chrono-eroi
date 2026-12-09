@@ -1,4 +1,9 @@
 # Cambiamenti
+## v0.41.3
+- Piazzale: l'insegna è un cartellone verde con cornice dorata, montato sul tetto e inclinato come la facciata.
+- Scalini davanti alla porta ridisegnati (il più alto vicino al muro) e non più coperti dalla porta.
+- Tolto l'albero che si sovrapponeva all'angolo dell'edificio; chiuso il vuoto tra il muro e il tetto.
+
 ## v0.41.2
 - Ripubblicazione del sito (la v0.41.1 non era stata pubblicata per un errore di GitHub Pages). Nessun cambiamento al gioco.
 

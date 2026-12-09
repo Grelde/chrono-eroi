@@ -8,6 +8,7 @@ function drawGarden(c,L){
  for(let i=-M;i<NX+M;i++)for(let j=-M;j<NY+M;j++){
   if(i>=0&&i<NX&&j>=0&&j<NY)continue;
   const cx0=px(i+.5,j+.5),cy0=py(i+.5,j+.5);if(cx0<x0||cx0>x1||cy0<y0||cy0>y1)continue;
+  if(room=="ext"&&j<3&&i>-6&&i<NX+6)continue;
   const h=hsh(i+50,j+50);
   const path=(i>=0&&i<NX&&j>=NY&&j<NY+3)||(j>=0&&j<NY&&i>=NX&&i<NX+2.5)&&false;
   const dx=i<0?-i:i>=NX?i-NX+1:0,dy=j<0?-j:j>=NY?j-NY+1:0,dm=Math.max(dx,dy),ex=room=="ext",road=ex&&j>=12&&j<16,stone=ex?(road||(j==11)):dm<=3;
@@ -65,6 +66,7 @@ function drawRoad(c){for(let i=-24;i<NX+24;i+=2){const A=[[i,13.45],[i+1,13.45],
 function drawFacade(c){
  const D=14,X0=-4,X1=NX+4,top=WH+13,col="#e3d9c3";
  // l'edificio ha un volume: facciata allargata, lato destro e tetto
+ poly(c,[P3(0,0,WH-1),P3(NX,0,WH-1),P3(NX,0,top),P3(0,0,top)],THEMES.ext.wr);
  poly(c,[P3(X0,0,0),P3(0,0,0),P3(0,0,top),P3(X0,0,top)],col);poly(c,[P3(NX,0,0),P3(X1,0,0),P3(X1,0,top),P3(NX,0,top)],col);
  poly(c,[P3(X1,-D,0),P3(X1,0,0),P3(X1,0,top),P3(X1,-D,top)],shade(col,.72),"rgba(0,0,0,.2)");
  for(let k=0;k<4;k++){const y=-2.5-k*3,a=P3(X1,y-.9,28),b=P3(X1,y+.9,28),d=P3(X1,y+.9,62),e=P3(X1,y-.9,62);poly(c,[a,b,d,e],"#7aa8c9","#5a3f1f")}
@@ -73,14 +75,18 @@ function drawFacade(c){
  poly(c,[P3(X1,-D,top),P3(X1,0,top),P3(X1,0,top+8),P3(X1,-D,top+8)],shade("#b8a98a",.72));
  poly(c,[P3(X0,-D,top+8),P3(X1,-D,top+8),P3(X1,0,top+8),P3(X0,0,top+8)],"#b9553d","rgba(0,0,0,.25)");
  for(let k=1;k<6;k++){const y=-D*k/6;poly(c,[P3(X0,y,top+8),P3(X1,y,top+8)],null,"rgba(0,0,0,.18)");c.beginPath();c.moveTo(...P3(X0,y,top+8));c.lineTo(...P3(X1,y,top+8));c.strokeStyle="rgba(0,0,0,.18)";c.stroke()}
- // timpano sopra l'ingresso
- poly(c,[P3(3.3,0,top+8),P3(8.7,0,top+8),P3(6,0,top+30)],"#efe8d6","#8a7b5e");
- [2.2,3.6,8.4,9.8,12.4].forEach(g=>{poly(c,[P3(g-.25,0,0),P3(g+.25,0,0),P3(g+.25,0,WH),P3(g-.25,0,WH)],"#efe8d6","rgba(0,0,0,.18)")});
- isoRect(c,4.6,7.4,0,1.2,5,"#e2dacb");isoRect(c,4.9,7.1,0,.6,10,"#d6cdbb");
- const x=px(6,0),y=py(6,0)-top-34;c.font="bold 15px Georgia,serif";c.textAlign="center";const w=c.measureText("MUSEO DELLA STORIA").width+22;
- c.fillStyle="#3b2a1a";c.beginPath();c.roundRect(x-w/2,y-15,w,24,6);c.fill();c.fillStyle="#f1c40f";c.fillText("MUSEO DELLA STORIA",x,y+2);c.textAlign="left"}
+ [2.2,3.6,8.4,9.8,12.4].forEach(g=>{poly(c,[P3(g-.25,0,0),P3(g+.25,0,0),P3(g+.25,0,top),P3(g-.25,0,top)],"#efe8d6","rgba(0,0,0,.18)")});
+ // cartellone sul tetto, inclinato come la facciata
+ const post=g=>poly(c,[P3(g-.08,0,top+8),P3(g+.08,0,top+8),P3(g+.08,0,top+30),P3(g-.08,0,top+30)],"#4a3a2a");
+ post(3.6);post(8.4);
+ c.save();c.translate(px(6,0),py(6,0)-top-34);c.transform(1,.5,0,1,0,0);
+ c.fillStyle="rgba(0,0,0,.25)";c.fillRect(-100,-12,206,46);
+ c.fillStyle="#5a3f1f";c.fillRect(-104,-30,208,48);c.fillStyle="#1f5b3a";c.fillRect(-98,-24,196,36);
+ c.strokeStyle="#f1c40f";c.lineWidth=2;c.strokeRect(-95,-21,190,30);
+ c.font="bold 17px Georgia,serif";c.textAlign="center";c.fillStyle="#f6d860";c.fillText("MUSEO DELLA STORIA",0,0);c.restore();c.textAlign="left"}
 // recinto del piazzale, bus e taxi con proporzioni credibili rispetto alle persone
 function extItems(c,L){
+ L.push({d:7.4,f:()=>{[[1.8,4],[1.2,8],[.6,12]].forEach(([y,h],k)=>isoRect(c,4.7,7.3,0,y,h,k?"#e6dece":"#d9d0be"))}});
  const post=(gx,gy)=>L.push({d:gx+gy,f:()=>isoBox(c,gx,gy,.28,26,"#d8d0c0")});
  const wall=(gx,gy,ax)=>L.push({d:gx+gy,f:()=>ax?isoRect(c,gx-.35,gx+.35,gy-.12,gy+.12,13,"#cfc7b6"):isoRect(c,gx-.12,gx+.12,gy-.35,gy+.35,13,"#cfc7b6")});
  for(let j=.5;j<11;j+=.7)wall(.1,j,0),wall(13.9,j,0);

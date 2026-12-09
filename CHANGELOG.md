@@ -1,4 +1,9 @@
 # Cambiamenti
+## v0.42.1
+- Colonnato: tolto il tetto che copriva porta e cartellone; restano colonne e una trave sottile.
+- Taxi ridisegnato come auto (carrozzeria, abitacolo, luce sul tetto).
+- Gli scalini bloccano il passaggio: il personaggio non finisce più sotto la piattaforma.
+
 ## v0.42.0
 - Ingresso: colonnato vero (quattro colonne con base e capitello) con trave e frontone sopra la porta; tolte le strisce piatte sulla facciata.
 - Cartellone: il nome ora sta dentro il pannello.

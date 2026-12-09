@@ -134,7 +134,7 @@ const THEMES={
 };
 const BANNER={preistoria_c:"🚪 Corridoio della Preistoria",preistoria:"🦴 Preistoria · Prima dell'uomo",preistoria2:"🔥 Preistoria · Le origini umane",preistoria3:"🏹 Preistoria · I cacciatori dell'era glaciale",preistoria4:"🌾 Preistoria · Agricoltura e allevamento",preistoria5:"🏺 Preistoria · Villaggi, metalli e grande viaggio",roma_c:"🚪 Corridoio di Roma",egitto_c:"🚪 Corridoio dell'Egitto",roma:"🏛️ Roma · Le origini e la Repubblica",roma2:"🏛️ Roma · Le conquiste",roma3:"🏛️ Roma · La crisi della Repubblica",roma4:"🏛️ Roma · L'Impero",roma5:"🏛️ Roma · La tarda antichità",egitto:"🔺 Egitto · Scrittura e dei",egitto2:"🔺 Egitto · Faraoni e piramidi",hall:"🏛️ Atrio del museo",ext:"🚌 Piazzale del museo"};
 let room="ext";
-const ents=()=>[...DOORS,...NPCS,...OBJS].filter(e=>e.room==room);
+const SIGNS=[];const ents=()=>[...DOORS,...NPCS,...OBJS,...SIGNS].filter(e=>e.room==room);
 const lesDone=n=>n.lessons.filter((l,i)=>S.les[n.id+i]).length;
 const lesOpen=(n,i)=>i==0||!!S.les[n.id+(i-1)];
 // ================= PROIEZIONE ISOMETRICA =================
@@ -171,7 +171,8 @@ const SOLIDS={},DECOR={};
 const slotsFor=()=>{const s=[];[4,8,12,16].forEach(a=>[4,8,12,16].forEach(b=>{if(!(Math.abs(a-10)<3&&Math.abs(b-10)<3))s.push([a,b])}));return s};
 OBJS.forEach(o=>{if(o.k=="wall")return;const[k,i]=KIND[o.id];o.k=k;if(o.room=="hall"){o.gx=13;o.gy=1.8;o.k="stand"}else{const s=slotsFor()[i];o.gx=s[0];o.gy=s[1]}});
 ["roma","roma2","roma3","roma4","roma5","egitto","egitto2","preistoria","preistoria2","preistoria3","preistoria4","preistoria5"].forEach(r=>{const sl=slotsFor(),used=OBJS.filter(o=>o.room==r).map(o=>o.gx+","+o.gy);DECOR[r]=[];
- sl.forEach(([a,b],i)=>{if(used.includes(a+","+b))return;DECOR[r].push({gx:a,gy:b,k:["case","plinth","case","stand"][i%4],emoji:POOL[r][(i*5+3)%POOL[r].length]})});
+ const ue=new Set(OBJS.filter(o=>o.room==r).map(o=>o.emoji)),pool=POOL[r].filter((e,j,A)=>!ue.has(e)&&A.indexOf(e)==j);let pi=0;
+ sl.forEach(([a,b],i)=>{if(used.includes(a+","+b))return;if(pi>=pool.length)return;DECOR[r].push({gx:a,gy:b,k:["case","plinth","case","stand"][i%4],emoji:pool[pi++]})});
  [[2,2],[2,17],[17,2],[17,17]].forEach(([a,b],i)=>DECOR[r].push({gx:a,gy:b,k:"plant",emoji:"🪴"}));
  [[6,10],[14,10],[10,6],[10,14]].forEach(([a,b],i)=>{});
  DECOR[r].push({gx:10,gy:10,k:"bench",emoji:""});
@@ -189,10 +190,19 @@ NPCS.forEach(n=>{n.rm0=n.room});
  DOORS.filter(d=>d.room==f).forEach(d=>{d.p*=SC;d.gx=d.wall=="R"?d.p:.8;d.gy=d.wall=="R"?.8:d.p})});
 // Preistoria: grandi allestimenti al centro di ogni sala (mai dinosauri insieme agli esseri umani)
 {const SET={preistoria:[["trex",15,15],["eggs",21.5,21.5]],preistoria2:[["camp",15,15]],preistoria3:[["mammoth",15,15]],preistoria4:[["hut",15,15]],preistoria5:[["trilithon",15,15]]};
+ const INFO={trex:["🦖","Tirannosauro","Il Tyrannosaurus rex viveva in Nord America tra circa 68 e 66 milioni di anni fa. Era lungo fino a 12 metri e il suo morso era tra i più potenti di tutti gli animali di terra mai esistiti. Nessun essere umano lo ha mai visto: noi siamo arrivati più di 65 milioni di anni dopo!"],
+  eggs:["🥚","Uova di dinosauro","Tutti i dinosauri nascevano da uova, come gli uccelli di oggi. Anche i più giganteschi uscivano da uova non più grandi di un pallone da calcio: un uovo troppo grande avrebbe avuto un guscio così spesso da non lasciar respirare il piccolo."],
+  camp:["🔥","Il fuoco dei primi uomini","I nostri antenati usavano già il fuoco circa un milione di anni fa: le tracce più antiche sono nella grotta di Wonderwerk, in Sudafrica. Il fuoco dava calore e luce, teneva lontani gli animali e permetteva di cuocere il cibo, più facile da masticare e digerire."],
+  mammoth:["🦣","Mammut lanoso","Il mammut lanoso era alto circa 3 metri, coperto di pelo lungo e aveva zanne ricurve lunghe fino a 4 metri. Gli ultimi mammut vissero sull'isola di Wrangel, nel mare Artico, fino a circa 4.000 anni fa: quando in Egitto c'erano già le piramidi!"],
+  hut:["🛖","Capanna del villaggio","Con l'agricoltura le persone smisero di spostarsi in continuazione e costruirono villaggi. Le capanne avevano pali di legno, pareti di rami intrecciati coperti di fango e tetti di paglia o canne."],
+  trilithon:["🗿","Menhir e triliti","Un trilite è fatto di due grandi pietre in piedi con una terza appoggiata sopra. A Stonehenge, in Inghilterra, le pietre più grandi pesano circa 25 tonnellate: il monumento fu costruito in più fasi a partire da circa 5.000 anni fa, senza ruote né macchine."]};
+ const RAD={trex:4.2,mammoth:4.2,eggs:1.9,camp:2.6,hut:3.2,trilithon:1.3};
+ Object.entries(SET).forEach(([k,list])=>{list.forEach(([kind,x,z])=>{const I=INFO[kind];SIGNS.push({id:"sg_"+kind,kind:"sign",room:k,gx:x+(kind=="eggs"?-1.2:1.4),gy:z+RAD[kind]+1.0,emoji:I[0],name:I[1],txt:I[2],ax:-40})})});
  Object.entries(SET).forEach(([k,list])=>{DECOR[k]=(DECOR[k]||[]).filter(d=>d.k!="bench");list.forEach(([kind,x,z])=>DECOR[k].push({gx:x,gy:z,k:kind,emoji:{trex:"🦖",eggs:"🥚",camp:"🔥",mammoth:"🦣",hut:"🛖",trilithon:"🗿"}[kind]}))})}
 ["roma","egitto","preistoria"].forEach(f=>{
  LAY[f].rooms.slice(1).forEach(({k,ox,oz})=>{const sfx=""+k;
   NPCS.filter(n=>n.room==f+sfx).forEach(n=>{n.room=f;n.gx+=ox;n.gy+=oz;n.hx+=ox;n.hy+=oz});
+  SIGNS.filter(o=>o.room==f+sfx).forEach(o=>{o.room=f;o.gx+=ox;o.gy+=oz});
   OBJS.filter(o=>o.room==f+sfx).forEach(o=>{o.room=f;o.gx+=ox;o.gy+=oz;if(o.k=="wall"){o.p+=o.wall=="R"?ox:oz;o.wl=o.wall=="R"?oz:ox}});
   DECOR[f]=DECOR[f].concat(DECOR[f+sfx].map(d=>({...d,gx:d.gx+ox,gy:d.gy+oz})))})
  // le guide nel primo corridoio, accostate alla parete per non bloccare il passaggio
@@ -200,7 +210,7 @@ NPCS.forEach(n=>{n.rm0=n.room});
 });
 // ingombri alla misura vera dei mobili 3D (+0,4 per il corpo della persona)
 const solidOf=(k,gx,gy)=>k=="case"||k=="plinth"?{gx,gy,hw:1.15,hh:1.15}:k=="bench"?{gx,gy,hw:1.5,hh:.8}:k=="desk"?{gx,gy,hw:1.15,hh:1.25}:k=="trex"||k=="mammoth"?{gx,gy,hw:2.1,hh:4.4}:k=="eggs"?{gx,gy,r:1.9}:k=="camp"?{gx,gy,r:2.6}:k=="hut"?{gx,gy,r:3.2}:k=="trilithon"?{gx,gy,hw:3.2,hh:1.3}:k=="plant"?{gx,gy,r:.75}:{gx,gy,r:.8};
-["ext","hall","roma","egitto","preistoria"].forEach(r=>{SOLIDS[r]=[...(DECOR[r]||[]).map(d=>r=="ext"&&d.k=="plant"?{gx:d.gx,gy:d.gy,r:.6}:solidOf(d.k,d.gx,d.gy)),...OBJS.filter(o=>o.room==r&&o.k!="wall").map(o=>solidOf(o.k,o.gx,o.gy))]});
+["ext","hall","roma","egitto","preistoria"].forEach(r=>{SOLIDS[r]=[...(DECOR[r]||[]).map(d=>r=="ext"&&d.k=="plant"?{gx:d.gx,gy:d.gy,r:.6}:solidOf(d.k,d.gx,d.gy)),...OBJS.filter(o=>o.room==r&&o.k!="wall").map(o=>solidOf(o.k,o.gx,o.gy)),...SIGNS.filter(o=>o.room==r).map(o=>({gx:o.gx,gy:o.gy,r:.55}))]});
 {const F=SOLIDS.ext;[5.3,6,6.7].forEach(g=>F.push({gx:g,gy:.9,r:.5}));for(let j=.3;j<11.3;j+=.7){F.push({gx:.1,gy:j,r:.55});F.push({gx:13.9,gy:j,r:.55})}for(let i=.3;i<14;i+=.7){if(i<5.4||i>8.6)F.push({gx:i,gy:11.1,r:.55})}}
 const blocked=(gx,gy)=>!walkLay(gx,gy)||(SOLIDS[room]||[]).some(s=>s.hw?Math.abs(s.gx-gx)<s.hw&&Math.abs(s.gy-gy)<s.hh:Math.hypot(s.gx-gx,s.gy-gy)<s.r)||(PART[room]||[]).some(r=>gx>r[0]-.35&&gx<r[1]+.35&&gy>r[2]-.35&&gy<r[3]+.35);
 // oggetti collegati alle lezioni (domanda che si risolve solo con l'informazione dell'oggetto)

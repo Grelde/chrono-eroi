@@ -152,6 +152,8 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
  // bordi bassi davanti (a spaccato)
  const trM=M('#cdbf9f');
  const spans=(a,b,open)=>{const o=[...open].sort((u,v)=>u[0]-v[0]),out=[];let c=a;o.forEach(([p,q])=>{if(p>c)out.push([c,p]);c=Math.max(c,q)});if(b>c)out.push([c,b]);return out};
+ const usedW={};const pickEm=key=>{const fpool={preistoria:['🦴','🌋','🌿','🦕','🪨','🔥','🐚','🦣','🐾','🏔️','🦌','🐟','🌾','🏹','🎨','🪶','🐘','🦬','🐺','🌲','🍄','🐗','🪵','🌙'],roma:['🏛️','🏺','🗿','⚔️','🌿','🦅','🏟️','📜','⚖️','🔱','🛡️','🪙','🍇','🫒','🐺','⛵','🏹','🌋','🐎','🍷'],egitto:['👁️','🐍','🦅','🪲','🔺','🌊','🐊','🐈','☀️','📜','🏺','🌾','🐪','⚱️','🪶','🌙','🦁','🐄'],hall:['🖼️','🌄','🏰','🎨','📜','🌳','🗺️','⛵','🌍','🏺']}[fam]||['🖼️'];
+  const u=usedW[key]||(usedW[key]=new Set(((spec.usedEm||{})[key]||[]).concat(objs.filter(o=>o.k=='wall').map(o=>o.emoji))));const e=fpool.find(x=>!u.has(x));if(e)u.add(e);return e||null};
  // pareti davanti: alte come le altre (finestre, quadri, stendardi), diventano trasparenti quando il personaggio ci passa dietro
  const FPAL=['#8aa7c7','#c79a6a','#7fae8a','#b46d6d','#a79ac7','#d9c27a'],FEM={roma:['🏛️','🏺','🗿','⚔️','🌿','🦅'],egitto:['👁️','🐍','🦅','🪲','🔺','🌊'],preistoria:['🦴','🌋','🌿','🦕','🪨','🔥'],hall:['🖼️','🌄','🏰','🎨','📜','🌳']};
  curbs.forEach(cb=>{const th=themes[cb.key]||themes[Object.keys(themes)[0]],Z=cb.axis=='z',mats=[];
@@ -171,15 +173,15 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
   // decorazioni sul lato interno (si vedono quando la parete diventa trasparente)
   let i=0;const ems=FEM[fam]||FEM.hall;
   for(let g=cb.a+2;g<cb.b-1;g+=3.2,i++){if(cb.open.some(([a,b])=>g>a-1&&g<b+1))continue;const k=(i+1)%3,[x,z]=at(g,-.06),d=new THREE.Group();d.position.set(x,0,z);d.rotation.y=Z?Math.PI:-Math.PI/2;
-   if(k==0||((fam=='egitto'||fam=='preistoria')&&k==1)){d.position.y=2.0;d.add(new THREE.Mesh(RB(1.7,1.8,.12,.04),fm('#b8801f')));const cv=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.6),fm(fam=='egitto'?'#e9d9a6':fam=='preistoria'?'#d8c7a3':FPAL[i%6]));cv.position.z=.07;d.add(cv);
-    const e=new THREE.Sprite(new THREE.SpriteMaterial({map:emojiTex(ems[(i+3)%6]),transparent:true}));e.scale.set(1.2,1.2,1);e.position.z=.2;mats.push(e.material);d.add(e)}
+   const em=k==1?null:pickEm(cb.key);if(k!=1&&!em)continue;if(k!=1){d.position.y=2.0;d.add(new THREE.Mesh(RB(1.7,1.8,.12,.04),fm('#b8801f')));const cv=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.6),fm(fam=='egitto'?'#e9d9a6':fam=='preistoria'?'#d8c7a3':FPAL[i%6]));cv.position.z=.07;d.add(cv);
+    const e=new THREE.Sprite(new THREE.SpriteMaterial({map:emojiTex(em),transparent:true}));e.scale.set(1.2,1.2,1);e.position.z=.2;mats.push(e.material);d.add(e)}
    else if(k==1){d.position.y=2.1;const b=new THREE.Mesh(new THREE.PlaneGeometry(1,2.4),fm(['#7b2d8e','#b3222f','#2a6fd6'][i%3],{side:THREE.DoubleSide}));d.add(b);const r=new THREE.Mesh(RB(1.1,.12,.1,.03),fm('#d4a017'));r.position.y=1.2;d.add(r)}
    else{d.position.y=2.3;const sh=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.12,20),fm('#d4a017'));sh.rotation.x=Math.PI/2;d.add(sh);const e=new THREE.Sprite(new THREE.SpriteMaterial({map:emojiTex(fam=='egitto'?'☀️':fam=='preistoria'?'🦴':'🛡️'),transparent:true}));e.scale.set(.7,.7,1);e.position.z=.2;mats.push(e.material);d.add(e)}
    grp.add(d)}
   mats.forEach(m=>{if(m.userData.base==null)m.userData.base=m.opacity});
   add(grp);fades.push({grp,mats,axis:cb.axis,line:cb.line,a:cb.a,b:cb.b,op:1})});
  // pareti
- const glass=new THREE.MeshPhysicalMaterial({color:0xcfeaff,transparent:true,opacity:.22,roughness:.05,clearcoat:1});
+ const glass=new THREE.MeshPhysicalMaterial({color:0xcfeaff,transparent:true,opacity:.22,roughness:.05,clearcoat:1,depthWrite:false});
  const woodM=M('#8a5a2b'),capM=M('#e8d3a8');
  const wins=[],T=.5;
  const wallSeg=seg=>{const {axis,line,a,b}=seg,Z=axis=='z',th=themes[seg.key]||themes[Object.keys(themes)[0]],wc=Z?th.wr:th.wl;
@@ -226,9 +228,8 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
  if(!ext)segs.forEach(seg=>{const {axis,line,a,b}=seg,Z=axis=='z';let i=0;
   for(let g=a+2;g<b-1;g+=3.2,i++){if(seg.cuts.some(c=>!c.win&&g>c.a-1&&g<c.b+1))continue;
    if(segObjs(seg).some(o=>Math.abs(o.p-g)<1.7))continue;const wo=null,k=(i+(Z?0:2)+(seg.cor?1:0))%3,pf=fam=='egitto'||fam=='preistoria';
-   if(wo||k==0||(pf&&k==1)){picture(axis,g,wo?wo.emoji:EMF[fam]?EMF[fam][i%6]:'🖼️',fam=='egitto'?'#e9d9a6':fam=='preistoria'?'#d8c7a3':PAINT[i%6],wo,false,line)}
-   else if(k==1){const bb=new THREE.Group();bb.add(mesh(new THREE.PlaneGeometry(1,2.4),new THREE.MeshToonMaterial({color:col(['#7b2d8e','#b3222f','#2a6fd6'][i%3]),gradientMap:gm,side:THREE.DoubleSide}),0,0,0,false,true,false));bb.add(mesh(RB(1.1,.12,.1,.03),M('#d4a017'),0,1.2,0,false,false,false));place(bb,axis,g,2.1,line)}
-   else{const s=new THREE.Group();s.add(mesh(new THREE.CylinderGeometry(.55,.55,.12,20),M('#d4a017'),0,0,0,true,true,true).rotateX(Math.PI/2));const e=emojiSprite(fam=='egitto'?'☀️':fam=='preistoria'?'🦴':'🛡️',.7);e.position.z=.2;s.add(e);place(s,axis,g,2.3,line)}}
+   if(k==1){const bb=new THREE.Group();bb.add(mesh(new THREE.PlaneGeometry(1,2.4),new THREE.MeshToonMaterial({color:col(['#7b2d8e','#b3222f','#2a6fd6'][i%3]),gradientMap:gm,side:THREE.DoubleSide}),0,0,0,false,true,false));bb.add(mesh(RB(1.1,.12,.1,.03),M('#d4a017'),0,1.2,0,false,false,false));place(bb,axis,g,2.1,line)}
+   else{const em=pickEm(seg.key);if(em)picture(axis,g,em,fam=='egitto'?'#e9d9a6':fam=='preistoria'?'#d8c7a3':PAINT[i%6],null,false,line)}}
   // oggetti a parete che non cadono su uno slot (per sicurezza)
  });
  // oggetti a parete sulle partizioni
@@ -237,14 +238,23 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
  const S=[]; // solido -> gestito dal gioco
  const plantF=(x,z,s=1,tree3)=>{const g=new THREE.Group();g.position.set(x,0,z);if(tree3){g.scale.setScalar(.5*s)}else{g.add(mesh(new THREE.CylinderGeometry(.42*s,.3*s,.7*s,14),M('#c4572f'),0,.35*s,0));[[0,1.1,0,.55],[-.35,.9,.15,.4],[.38,.95,-.1,.42],[0,1.6,0,.38]].forEach(([a,b,c,r])=>g.add(mesh(new THREE.IcosahedronGeometry(r*s,1),M('#3f9d3a'),a*s,b*s,c*s)))}add(g);return g};
  const bench=(x,z)=>{const g=new THREE.Group();g.position.set(x,0,z);g.add(mesh(RB(2.2,.2,.8,.06),M('#c28a4a'),0,.55,0));g.add(mesh(RB(2.2,.7,.14,.05),M('#a9733a'),0,.95,-.36));[-.9,.9].forEach(a=>g.add(mesh(RB(.14,.55,.7,.03),M('#4a3a2a'),a,.28,0)));add(g)};
- const glassM=new THREE.MeshPhysicalMaterial({color:0xcfeaff,transparent:true,opacity:.2,roughness:.05});
+ const glassM=new THREE.MeshPhysicalMaterial({color:0xcfeaff,transparent:true,opacity:.2,roughness:.05,depthWrite:false});
  const pedestal=(x,z,kind,emoji,name)=>{const g=new THREE.Group();g.position.set(x,0,z);
-  if(kind=='case'){g.add(mesh(RB(1.5,1.0,1.5,.1),M('#7a4a22'),0,.5,0));g.add(mesh(RB(1.65,.14,1.65,.05),M('#f1d9a8'),0,1.02,0));g.add(mesh(RB(1.5,1.3,1.5,.1),glassM,0,1.8,0,false,false,false));[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>g.add(mesh(new THREE.CylinderGeometry(.04,.04,1.3,6),M('#e2d6b8'),a*.74,1.8,b*.74,false)));const e=emojiSprite(emoji,1.1);e.position.set(0,1.7,0);g.add(e)}
+  if(kind=='case'){g.add(mesh(RB(1.5,1.0,1.5,.1),M('#7a4a22'),0,.5,0));g.add(mesh(RB(1.65,.14,1.65,.05),M('#f1d9a8'),0,1.02,0));g.add(mesh(RB(1.5,1.3,1.5,.1),glassM,0,1.8,0,false,false,false));[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>g.add(mesh(new THREE.CylinderGeometry(.04,.04,1.3,6),M('#e2d6b8'),a*.74,1.8,b*.74,false)));
+   if(emoji=='🟠'){g.add(mesh(RB(.5,.12,.5,.04),M('#2b2b2b'),0,1.15,0));const am=mesh(new THREE.IcosahedronGeometry(.42,2),new THREE.MeshPhysicalMaterial({color:0xf29a12,transparent:true,opacity:.78,roughness:.15,clearcoat:1,emissive:0x5a2a00}),0,1.55,0,false,false,false);am.scale.set(1.2,.85,1);g.add(am);const bug=new THREE.Group();bug.position.set(0,1.55,0);[[0,0,.13],[0,0,-.08]].forEach(([x,y,r])=>bug.add(mesh(new THREE.SphereGeometry(.09,8,6),M('#2a1a0a'),x,y,r,false,false,false)));[-1,1].forEach(q=>{const w=mesh(new THREE.SphereGeometry(.1,8,6),M('#d8e8f0'),q*.1,.04,0,false,false,false);w.scale.set(1.2,.2,.7);bug.add(w)});g.add(bug)}
+   else{const e=emojiSprite(emoji,1.1);e.position.set(0,1.7,0);g.add(e)}}
   else if(kind=='plinth'){g.add(mesh(RB(1.3,1.3,1.3,.1),M('#cfc6b3'),0,.65,0));g.add(mesh(RB(1.5,.14,1.5,.05),M('#e2dac8'),0,1.35,0));const e=emojiSprite(emoji,1.7);e.position.set(0,2.35,0);g.add(e)}
   else{g.add(mesh(RB(.9,.2,.9,.06),M('#5a4a38'),0,.1,0));g.add(mesh(new THREE.CylinderGeometry(.07,.07,1.6,8),M('#6b5a45'),0,.9,0));const e=emojiSprite(emoji,1.7);e.position.set(0,2.1,0);g.add(e)}
   add(g);return g};
  decor.forEach(d=>{if(['trex','mammoth','eggs','camp','hut','trilithon'].includes(d.k)){OLD=true;setPiece(d.k,d.gx,d.gy,add);OLD=false;return}if(d.k=='plant'){if(d.emoji=='🌳'){OLD=true;tree(d.gx,d.gy,.8,0);OLD=false}else plantF(d.gx,d.gy,1)}else if(d.k=='bench')bench(d.gx,d.gy);else if(d.k=='desk'){const g=new THREE.Group();g.position.set(d.gx,0,d.gy);g.add(mesh(RB(1.4,1.15,1.5,.12),M('#a8672a'),0,.58,0));g.add(mesh(RB(1.5,.16,1.7,.07),M('#f1d9a8'),0,1.2,.03));if(d.emoji){const e=emojiSprite(d.emoji,1.1);e.position.set(0,1.9,0);g.add(e);const lb=label('RECEPTION',{bg:'#2a6fd6',size:22});lb.position.set(0,.65,1);g.add(lb)}add(g)}else pedestal(d.gx,d.gy,d.k,d.emoji)});
  objs.filter(o=>o.k!='wall').forEach(o=>{const g=pedestal(o.gx,o.gy,o.k,o.emoji,o.name);const pk=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,3,10),new THREE.MeshBasicMaterial({visible:false}));pk.position.set(o.gx,1.5,o.gy);pk.userData.pick={kind:'obj',id:o.id};add(pk);pickables.push(pk);dynObjs.push({id:o.id,x:o.gx,y:0,z:o.gy})});
+ // cartelli degli allestimenti: leggio con titolo, si può leggere avvicinandosi
+ (spec.signs||[]).forEach(o=>{const g=new THREE.Group();g.position.set(o.gx,0,o.gy);OLD=true;g.add(mesh(new THREE.CylinderGeometry(.08,.1,1.1,8),M('#5a3d24'),0,.55,0));g.add(mesh(RB(.6,.08,.4,.03),M('#5a3d24'),0,.04,0));
+  const bd=mesh(RB(1.1,.75,.08,.03),M('#6b4a24'),0,1.25,0);bd.rotation.x=-.6;g.add(bd);OLD=false;
+  const pt=new THREE.Mesh(new THREE.PlaneGeometry(.95,.6),new THREE.MeshBasicMaterial({map:tex(256,160,(c,w,h)=>{c.fillStyle='#f6ecd2';c.fillRect(0,0,w,h);c.fillStyle='#5a3d24';c.font='bold 30px Georgia,serif';c.textAlign='center';c.fillText(o.name,w/2,52,w-16);c.fillStyle='#8a6a4a';for(let i=0;i<4;i++)c.fillRect(30,78+i*18,w-60-(i==3?70:0),6)})}));
+  pt.position.set(0,1.25+.03,.05);pt.rotation.x=-.6;pt.translateZ(.05);g.add(pt);
+  const pk=new THREE.Mesh(new THREE.CylinderGeometry(.8,.8,2,8),new THREE.MeshBasicMaterial({visible:false}));pk.position.y=1;pk.userData.pick={kind:'sign',id:o.id};g.add(pk);pickables.push(pk);
+  add(g);dynObjs.push({id:o.id,x:o.gx,y:0,z:o.gy})});
  OLD=false;mergeStatic();
  // persone: create al primo frame
  spec.npcs.forEach(n=>{const p=person(n.look,n.name,n.lv?[n.lv,n.tier]:null);add(p.g);p.id=n.id;p.hy=n.hy||0;people.set(n.id,p);const pk=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,3.2,8),new THREE.MeshBasicMaterial({visible:false}));pk.position.y=1.6;pk.userData.pick={kind:'npc',id:n.id};p.g.add(pk);pickables.push(pk)});
@@ -276,7 +286,7 @@ function setPiece(kind,x,z,add){const g=new THREE.Group();g.position.set(x,0,z);
   [0,1.2,2.4].forEach(a=>{const l=mesh(new THREE.CylinderGeometry(.12,.12,1.4,8),M(0x6b4423),0,.3,0);l.rotation.z=Math.PI/2;l.rotation.y=a;g.add(l)});
   const f1=mesh(new THREE.ConeGeometry(.5,1.2,10),new THREE.MeshBasicMaterial({color:0xff8a1f}),0,.9,0,false,false,false),f2=mesh(new THREE.ConeGeometry(.3,.8,10),new THREE.MeshBasicMaterial({color:0xffe066}),0,.8,0,false,false,false);f1.userData.dyn=f2.userData.dyn=1;g.add(f1,f2);flames.push(f1,f2);
   [[-1.9,1.4],[1.9,-1.2]].forEach(([px,pz])=>g.add(mesh(RB(1.2,.35,.6,.12),M(0x8a6a3a),px,.18,pz)));
-  const sk=mesh(new THREE.ConeGeometry(.9,1.6,6),M(0x8b6a43),-1.6,.8,-1.6);g.add(sk);sign('🔥 Il fuoco dei primi uomini',3.6)}
+  sign('🔥 Il fuoco dei primi uomini',3.6)}
  else if(kind=='hut'){g.add(mesh(new THREE.CylinderGeometry(2.4,2.5,1.8,20),M(0xb08a5a),0,.9,0));g.add(mesh(new THREE.ConeGeometry(3.0,2.2,20),M(0xd8b45a),0,2.9,0));
   g.add(mesh(RB(1.0,1.5,.3,.1),M(0x3a2414),0,.75,2.35));for(let i=0;i<12;i++){const a=i/12*Math.PI*2;g.add(mesh(new THREE.CylinderGeometry(.08,.1,1.9,6),M(0x6b4423),Math.cos(a)*2.45,.95,Math.sin(a)*2.45))}
   for(let i=0;i<8;i++)g.add(mesh(new THREE.CylinderGeometry(.03,.03,.9,4),M(0xd9b24a),2.9+Math.sin(i)*.4,.45,-1.5+i*.4));sign('🛖 Capanna del villaggio',5.2)}

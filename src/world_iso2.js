@@ -61,7 +61,11 @@ function camTarget(){const x=px(hero.gx,hero.gy)-W/2,y=py(hero.gx,hero.gy)-H*.55
 function interact(n){
  if(n.kind=="door"){if(n.locked){toast("🔒 Questa sala aprirà presto!");return}if(n.needs&&!S[n.needs]){toast("📣 Prima ascolta la professoressa!");return}enterRoom(n.portal);return}
  if(n.kind=="obj"){inspect(n);return}
+ if(n.kind=="sign"){readSign(n);return}
  talk(n)}
+function readSign(o){keys.clear();hero.tx=null;
+ openOv(`<div class="center big pop">${o.emoji}</div><h2 class="center">${o.name}</h2><div class="card lesson" style="font-size:1.05rem;line-height:1.55"><span class="s">💡 ${o.txt}</span></div>${TTS.ok?`<button class="btn" id="sp">🔊 Ascolta</button>`:""}<button class="btn ghost" id="x">Chiudi</button>`);
+ $("#x").onclick=()=>{TTS.stop();closeOv()};const sp=$("#sp");if(sp)sp.onclick=()=>TTS.say(o.name+". "+o.txt,null,false);if(S.voice)TTS.say(o.name+". "+o.txt,null,false)}
 function inspect(o){
  const first=!S.found[o.id];if(first){S.found[o.id]=1;save();addXP(4);if(typeof dBump=="function")dBump("obj")}
  const newPh=PH_OBJ[o.id]&&learnPh(PH_OBJ[o.id]);
@@ -111,7 +115,7 @@ function loop(now){
    if(d<8){if(wp)hero.path.shift();else hero.tx=null}else{const ox=hero.gx,oy=hero.gy,want=Math.min(d,170*dt);if(moveScreen(sx/d,sy/d,want)){hero.mv=true;if(Math.abs(sx)>2)hero.flip=sx<0;const got=Math.hypot(hero.gx-ox,hero.gy-oy)*30;if(got<want*.35){if(++hero.stk>12){hero.stk=0;if((hero.rp=(hero.rp||0)+1)<=3)hero.path=planPath(hero.gx,hero.gy,hero.tx,hero.ty);else{hero.tx=null;hero.path=[];hero.rp=0}}}else{hero.stk=0;hero.rp=0}}else if((hero.rp=(hero.rp||0)+1)<=3){hero.path=planPath(hero.gx,hero.gy,hero.tx,hero.ty)}else{hero.tx=null;hero.path=[];hero.rp=0}}}
   {const rk=regKey(room,hero.gx,hero.gy);if(rk!=lastReg)lastReg=rk}
   npcStep(dt);near=null;let bd=1.6;ents().forEach(n=>{const d=Math.hypot(n.gx-hero.gx,n.gy-hero.gy)-(n.kind=="obj"&&n.k!="wall"?.6:0);if(d<bd){bd=d;near=n}});
-  const tb=$("#talk");if(tb){tb.style.display=near?"block":"none";if(near)tb.textContent=near.kind=="door"?(near.locked?"🔒 "+near.name:"🚪 "+near.name):near.kind=="obj"?`🔎 Osserva: ${near.name}`:`💬 Parla con ${near.name}`}
+  const tb=$("#talk");if(tb){tb.style.display=near?"block":"none";if(near)tb.textContent=near.kind=="door"?(near.locked?"🔒 "+near.name:"🚪 "+near.name):near.kind=="sign"?`📋 Leggi: ${near.name}`:near.kind=="obj"?`🔎 Osserva: ${near.name}`:`💬 Parla con ${near.name}`}
   if(pending&&near==pending&&!hero.mv){const p=pending;pending=null;interact(p)}
  }
  const ct=camTarget();cam.x+=(ct[0]-cam.x)*Math.min(1,dt*6);cam.y+=(ct[1]-cam.y)*Math.min(1,dt*6);
@@ -222,6 +226,7 @@ function draw(t){
   if(n.kind=="door")return;
   const x=px(n.gx,n.gy),y=py(n.gx,n.gy),act=near==n||hover==n;
   if(n.k=="wall")return;
+  if(n.kind=="sign"){L.push({d:n.gx+n.gy,f:()=>drawItem(c,"stand",n.gx,n.gy,"📋",t)});return}
   if(n.kind=="obj"){L.push({d:n.gx+n.gy,f:()=>{
     if(act){const pulse=.5+.5*Math.sin(t*4);c.fillStyle=`rgba(255,226,120,${.45+.25*pulse})`;c.beginPath();c.ellipse(x,y-2,44,21,0,0,7);c.fill()}
     drawItem(c,n.k,n.gx,n.gy,n.emoji,t,act);

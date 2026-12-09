@@ -11,6 +11,8 @@ function spec3(){
   decor:(DECOR[room]||[]).map(d=>({...d})),
   objs:OBJS.filter(o=>o.room==room).map(o=>({id:o.id,k:o.k,gx:o.gx,gy:o.gy,emoji:o.emoji,name:o.name,wall:o.wall,wi:o.wi,p:o.p,po:o.po,wl:o.wl||0})),
   npcs:NPCS.filter(n=>n.room==room).map(n=>({id:n.id,name:n.name,look:staffLook(n),lv:n.lv,tier:n.tier})),
+  signs:SIGNS.filter(o=>o.room==room).map(o=>({id:o.id,gx:o.gx,gy:o.gy,name:o.name})),
+  usedEm:(()=>{const u={};[...OBJS.filter(o=>o.room==room),...(DECOR[room]||[])].forEach(o=>{const k=regKey(room,o.gx,o.gy);(u[k]=u[k]||[]).push(o.emoji)});return u})(),
   hero:{look:heroLook(),name:S.nome}}}
 function g3face(id,o){let f=g3fc.get(id);if(!f){f={x:o.gx,y:o.gy,f:Math.PI/4};g3fc.set(id,f)}const dx=o.gx-f.x,dy=o.gy-f.y;if(dx*dx+dy*dy>1e-6){f.f=Math.atan2(dx,dy);f.x=o.gx;f.y=o.gy}return f.f}
 function g3marker(n){if(n.id=="prof"&&!S.briefed)return"❗";return n.chat?"💬":n.game&&!n.lessons.length?"🎮":!n.lessons.length?"⏳":lesDone(n)==n.lessons.length?"✅":"❗"}

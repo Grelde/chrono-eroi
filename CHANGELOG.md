@@ -1,4 +1,10 @@
 # Cambiamenti
+## v0.46.1
+- Ambra visibile: modello 3D di resina con insetto nella teca; il vetro delle teche non nasconde piu' cio' che c'e' dentro.
+- Niente doppioni: ogni oggetto nelle teche e ogni quadro sulle pareti compare una sola volta per sala (se non ci sono abbastanza soggetti diversi, lo spazio resta vuoto); tolti gli scudi ripetuti.
+- Fuoco dell'accampamento senza il cono a tenda.
+- Cartelli leggibili davanti alle installazioni fisse (T. rex, uova, accampamento, mammut, capanna, trilite): titolo e una curiosita'.
+
 ## v0.46.0
 - Sale di Preistoria, Roma ed Egitto più grandi del 50% (27x27 invece di 18x18): più spazio tra teche e persone.
 - Preistoria più caratterizzata, un grande allestimento per sala: scheletro di tirannosauro e nido di uova giganti (sala 1, l'unica coi dinosauri), il fuoco dei primi uomini con rifugio (sala 2), scheletro di mammut lanoso (sala 3), capanna del villaggio con il grano (sala 4), menhir e trilite (sala 5).

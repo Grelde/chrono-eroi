@@ -1,4 +1,9 @@
 # Cambiamenti
+## v0.47.0
+- Nuova mappa 🗺️ vista dall'alto: per ogni periodo mostra la pianta vera delle 5 sale con i corridoi e le svolte, come sono disposte nel museo, con il nome della sala, la % completata, gli insegnanti (pallini verde/giallo/rosso), i visitatori, gli oggetti (gialli se già scoperti), le grandi installazioni e la tua posizione 📍.
+- Tocca una sala per andarci subito; tocca «🚪 Atrio» per tornare all'atrio.
+- Scheda «Atrio»: pianta dell'atrio con le 6 porte numerate e l'elenco dei periodi; tocca un periodo aperto per entrarci.
+
 ## v0.46.2
 - Nessun oggetto appeso dentro i passaggi tra le sale: se un quadro capita dove si apre un corridoio, viene spostato lungo la parete (es. «Il grande viaggio» nella sala 5 della Preistoria).
 

@@ -45,21 +45,57 @@ function wainscot(c){[["R",NX],["L",NY]].filter(w=>!(room=="ext"&&w[0]=="L")).fo
 const SECS=[{id:"preistoria",name:"Preistoria",emoji:"🦴",n:1},{id:"mesopotamia",name:"Mesopotamia e Fenici",emoji:"🏺",n:2},{id:"egitto",name:"Antico Egitto",emoji:"🔺",n:3},{id:"grecia",name:"Grecia e Persia",emoji:"🏺",n:4},{id:"roma",name:"Roma",emoji:"🏛️",n:5},{id:"medioevo",name:"Medioevo e Rinascimento",emoji:"🏰",n:6}];
 function lvPct(ids){let d=0,t=0;ids.forEach(id=>{const n=NPCS.find(x=>x.id==id);if(n){d+=lesDone(n);t+=Math.max(n.lessons.length,15)}else t+=15});return t?Math.round(d/t*100):0}
 const secPct=s=>LV_ORDER[s]?lvPct(LV_ORDER[s]):0;
-function mapScreen(back){
- const cur=LV_ORDER[room]?room:null;
- const card=s=>{const open=!!LV_ORDER[s.id],p=open?secPct(s.id):0,here=cur==s.id;
-  const sale=open?[0,1,2,3,4].map(k=>{const ids=LV_ORDER[s.id].slice(k*3,k*3+3);if(!ids.length)return"";const q=lvPct(ids);return `<i title="Sala ${k+1}: ${q}%" style="flex:1;height:10px;border-radius:3px;background:linear-gradient(90deg,#22c55e ${q}%,#e5e0d4 ${q}%)"></i>`}).join(""):"";
-  return `<div style="background:${open?"#fff8e8":"#e9e6df"};border:2px solid ${here?"#7c4dff":"#c9b98f"};border-radius:12px;padding:8px;opacity:${open?1:.7}">
-  <div style="font-size:1.5rem">${s.emoji}${here?" 📍":""}</div><b style="font-size:.85rem">${s.n}. ${s.name}</b>
-  ${open?`<div class="bar" style="margin:6px 0"><i style="width:${p}%"></i></div><small>${p}% completato</small><div style="display:flex;gap:3px;margin-top:5px">${sale}</div>`:`<div><small>🔒 in arrivo</small></div>`}</div>`};
- openOv(`<h2>🗺️ Mappa del museo</h2><div style="background:#d9efc4;border-radius:14px;padding:10px;border:3px solid #8bbf6a">
- <div style="text-align:center;font-size:.8rem;color:#4a6b35">🌳 Giardino 🌷 · ⛲ · 🌳</div>
- <div style="display:grid;grid-template-columns:1fr 34px 1fr;gap:6px;margin:8px 0;align-items:stretch">
- <div style="display:grid;gap:6px">${SECS.filter(s=>s.n%2).map(card).join("")}</div>
- <div style="background:#c9b98f;border-radius:8px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-weight:bold;letter-spacing:2px;font-size:.8rem">ATRIO${room=="hall"?" 📍":""}</div>
- <div style="display:grid;gap:6px">${SECS.filter(s=>!(s.n%2)).map(card).join("")}</div></div>
- <div style="text-align:center;background:#d8d0c0;border-radius:8px;padding:6px;font-size:.85rem">🚪 Ingresso${room=="ext"?" 📍":""}</div></div>
- <p style="font-size:.8rem;color:var(--mut)">Le barre piccole sono le 5 sale di ogni periodo. 📍 = dove ti trovi.</p><button class="btn" id="mc">Chiudi</button>`);
+// ----- mappa vista dall'alto: pianta vera delle sale, clic per andarci -----
+let mapTab=null;
+const isoP=(gx,gy)=>[gx-gy,(gx+gy)/2];
+function mapGo(f,gx,gy,label){
+ if(!S.briefed){toast("📣 Prima ascolta la professoressa!");return}
+ if(room!=f)enterRoom(f);
+ // cerca un punto libero vicino a quello scelto
+ let best=null;for(let r=0;r<9&&!best;r+=.5)for(let a=0;a<16&&!best;a++){const x=gx+Math.cos(a/16*6.283)*r,y=gy+Math.sin(a/16*6.283)*r;if(!blocked(x,y)&&!(typeof npcAt=="function"&&npcAt(x,y)))best=[x,y]}
+ if(best){hero.gx=best[0];hero.gy=best[1]}hero.path=[];hero.tx=null;pending=null;lastReg=regKey(room,hero.gx,hero.gy);snapCam();closeOv();if(label)toast("📍 "+label)}
+function planSVG(f){
+ const L=LAY[f],els=[],lab=[],pts=[];const P=(x,z)=>{const q=isoP(x,z);pts.push(q);return q};
+ const poly=(r)=>[P(r.x0,r.z0),P(r.x1,r.z0),P(r.x1,r.z1),P(r.x0,r.z1)].map(q=>q.join(",")).join(" ");
+ const tit=k=>(THEMES[k]&&THEMES[k].title||"").replace(/^[^·]*·\s*/,"");
+ L.cors.forEach(c=>els.push(`<polygon points="${poly(c)}" fill="#c98a4a" stroke="#6b4a24" stroke-width=".25"/>`));
+ L.rooms.forEach((r,i)=>{const t=THEMES[r.key]||THEMES[f],cx=(r.x0+r.x1)/2,cz=(r.z0+r.z1)/2,inside=n=>n.room==f&&inR(r,n.gx,n.gy,0);
+  const tea=NPCS.filter(n=>inside(n)&&n.lessons&&n.lv),q=tea.length?lvPct(tea.map(n=>n.id)):0,here=room==f&&inR(r,hero.gx,hero.gy,-.01);
+  els.push(`<g class="mroom" data-f="${f}" data-x="${cx}" data-z="${cz+RS*.3}" data-l="${tit(r.key)}" style="cursor:pointer"><polygon points="${poly(r)}" fill="${t.a}" stroke="${here?"#7c4dff":"#6b4a24"}" stroke-width="${here?.9:.45}"/>`+
+   [[r.x0,r.z0,r.x1,r.z0],[r.x0,r.z0,r.x0,r.z1]].map(([a,b,c,d])=>{const A=isoP(a,b),B=isoP(c,d);return `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="${t.wl}" stroke-width="1.4" stroke-linecap="round"/>`}).join("")+
+   NPCS.filter(inside).map(n=>{const [x,y]=isoP(n.gx,n.gy);return n.lv?`<circle cx="${x}" cy="${y}" r="1.1" fill="${lvCol(n)}" stroke="#fff" stroke-width=".35"/>`:`<circle cx="${x}" cy="${y}" r=".6" fill="#8a8a8a"/>`}).join("")+
+   OBJS.filter(o=>o.room==f&&o.k!="wall"&&inR(r,o.gx,o.gy,-.5)).map(o=>{const [x,y]=isoP(o.gx,o.gy);return `<rect x="${x-.7}" y="${y-.45}" width="1.4" height=".9" rx=".2" fill="${S.found&&S.found[o.id]?"#f4c542":"#fff8e8"}" stroke="#7a4a22" stroke-width=".2"/>`}).join("")+`</g>`);
+  const c=isoP(cx,cz);lab.push({x:c[0],y:c[1]+RS*.26,t:`${i+1}. ${tit(r.key)}`,q,here})});
+ (DECOR[f]||[]).filter(d=>["trex","eggs","camp","mammoth","hut","trilithon"].includes(d.k)).forEach(d=>{const [x,y]=isoP(d.gx,d.gy);els.push(`<text x="${x}" y="${y+1.5}" font-size="4.2" text-anchor="middle" pointer-events="none">${d.emoji}</text>`)});
+ const dd=DOORS.find(d=>d.room==f&&d.portal=="hall");if(dd){const [x,y]=isoP(-3,dd.p);els.push(`<g class="mhall" style="cursor:pointer"><rect x="${x-4}" y="${y-1.6}" width="8" height="3.2" rx="1" fill="#7c4dff"/><text x="${x}" y="${y+.9}" font-size="2.2" text-anchor="middle" fill="#fff">🚪 Atrio</text></g>`)}
+ if(room==f){const [x,y]=isoP(hero.gx,hero.gy);els.push(`<text x="${x}" y="${y}" font-size="4" text-anchor="middle">📍</text>`)}
+ const xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]),x0=Math.min(...xs)-6,x1=Math.max(...xs)+6,y0=Math.min(...ys)-6,y1=Math.max(...ys)+6;
+ const txt=lab.map(l=>`<g pointer-events="none"><text x="${l.x}" y="${l.y}" font-size="2.6" font-weight="700" text-anchor="middle" fill="#3b2a14" stroke="#fff8e8" stroke-width=".8" paint-order="stroke">${l.t.length>26?l.t.slice(0,25)+"…":l.t}</text><text x="${l.x}" y="${l.y+3.2}" font-size="2.4" text-anchor="middle" fill="${l.q?"#15803d":"#6b5a3a"}" stroke="#fff8e8" stroke-width=".7" paint-order="stroke">${l.q}% completato</text></g>`).join("");
+ return `<svg viewBox="${x0} ${y0} ${x1-x0} ${y1-y0}" style="width:100%;max-height:62vh;display:block"><rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="#cfe8b4"/>${els.join("")}${txt}</svg>`}
+function hallSVG(){
+ const [N]=DIMS.hall,P=isoP,els=[];const sq=[P(0,0),P(N,0),P(N,N),P(0,N)].map(q=>q.join(",")).join(" ");
+ els.push(`<polygon points="${sq}" fill="${THEMES.hall.a}" stroke="#6b4a24" stroke-width=".5"/>`);
+ [[0,0,N,0],[0,0,0,N]].forEach(([a,b,c,d])=>{const A=P(a,b),B=P(c,d);els.push(`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="${THEMES.hall.wl}" stroke-width="1.6" stroke-linecap="round"/>`)});
+ const rows=[];
+ DOORS.filter(d=>d.room=="hall").forEach(d=>{const s=SECS.find(x=>x.id==d.portal)||SECS.find(x=>d.name.includes(x.name));const R=d.wall=="R",[x,y]=R?P(d.p,0):P(0,d.p),open=!d.locked,pc=open?secPct(d.portal):0,n=s?s.n:0;
+  els.push(`<g class="${open?"mper":""}" data-f="${d.portal||""}" style="cursor:${open?"pointer":"default"};opacity:${open?1:.55}"><circle cx="${x}" cy="${y}" r="2" fill="${open?"#7c4dff":"#a99a7a"}" stroke="#fff" stroke-width=".35"/><text x="${x}" y="${y+.8}" font-size="2.2" font-weight="700" text-anchor="middle" fill="#fff">${n}</text></g>`);
+  rows[n]=`<div class="${open?"mper":""}" data-f="${d.portal||""}" style="display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:10px;background:${open?"#fff8e8":"#e9e6df"};border:2px solid ${open?(room==d.portal?"#7c4dff":"#c9b98f"):"#ddd"};cursor:${open?"pointer":"default"};opacity:${open?1:.6}"><b style="background:${open?"#7c4dff":"#a99a7a"};color:#fff;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem">${n}</b><span style="font-size:1.2rem">${d.emoji}</span><span style="flex:1;font-size:.85rem"><b>${s?s.name:d.name}</b>${room==d.portal?" 📍":""}</span><small>${open?pc+"%":"🔒 in arrivo"}</small></div>`});
+ const e=P(N,N*.5);els.push(`<g class="mext" style="cursor:pointer"><text x="${e[0]-1}" y="${e[1]+3.5}" font-size="2.2" font-weight="700" fill="#3b2a14">🚪 Ingresso</text></g>`);
+ if(room=="hall"){const [x,y]=P(hero.gx,hero.gy);els.push(`<text x="${x}" y="${y}" font-size="4" text-anchor="middle">📍</text>`)}
+ const c=P(N/2,N/2);els.push(`<text x="${c[0]}" y="${c[1]+1}" font-size="3.2" text-anchor="middle" font-weight="700" fill="#6b4a24" pointer-events="none">ATRIO</text>`);
+ return `<svg viewBox="${-N-4} -5 ${2*N+8} ${N+10}" style="width:100%;max-height:34vh;display:block;background:#cfe8b4">${els.join("")}</svg><div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:6px;background:#cfe8b4">${[1,2,3,4,5,6].map(i=>rows[i]||"").join("")}</div>`}
+function mapScreen(back,keep){
+ const cur=LAY[room]?room:"hall";if(!keep||!mapTab||!(mapTab=="hall"||LAY[mapTab]))mapTab=cur;
+ const tabs=[{id:"hall",name:"🏛️ Atrio"},...SECS.map(s=>({id:s.id,name:s.emoji+" "+s.name,off:!LAY[s.id]}))];
+ openOv(`<h2>🗺️ Mappa del museo</h2>
+ <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px">${tabs.map(t=>`<button class="mtab" data-t="${t.id}" ${t.off?"disabled":""} style="border:2px solid ${mapTab==t.id?"#7c4dff":"#c9b98f"};background:${t.off?"#e9e6df":mapTab==t.id?"#efe7ff":"#fff8e8"};border-radius:10px;padding:4px 8px;font-size:.78rem;opacity:${t.off?.55:1}">${t.name}${t.off?" 🔒":""}${(t.id==cur&&room!="ext")?" 📍":""}</button>`).join("")}</div>
+ <div style="border-radius:14px;overflow:hidden;border:3px solid #8bbf6a">${mapTab=="hall"?hallSVG():planSVG(mapTab)}</div>
+ <p style="font-size:.8rem;color:var(--mut)">${mapTab=="hall"?"Tocca un periodo per entrarci.":"Tocca una sala per andarci. Pallini: insegnanti (verde, giallo, rosso = livello), grigi = visitatori; rettangoli gialli = oggetti già scoperti."} 📍 = dove ti trovi.</p><button class="btn" id="mc">Chiudi</button>`);
+ document.querySelectorAll(".mtab").forEach(b=>b.onclick=()=>{mapTab=b.dataset.t;mapScreen(back,1)});
+ document.querySelectorAll(".mroom").forEach(g=>g.onclick=()=>mapGo(g.dataset.f,+g.dataset.x,+g.dataset.z,g.dataset.l));
+ document.querySelectorAll(".mper").forEach(g=>g.onclick=()=>{const f=g.dataset.f,r=LAY[f].rooms[0];mapGo(f,(r.x0+r.x1)/2,r.z0+RS*.8,SECS.find(s=>s.id==f).name)});
+ document.querySelectorAll(".mhall").forEach(g=>g.onclick=()=>{const d=DOORS.find(d=>d.room=="hall"&&d.portal==mapTab);enterRoom("hall");if(d){hero.gx=d.wall=="R"?d.p:2.4;hero.gy=d.wall=="R"?2.4:d.p;snapCam()}closeOv();toast("🏛️ Atrio del museo")});
+ document.querySelectorAll(".mext").forEach(g=>g.onclick=()=>{enterRoom("ext");closeOv()});
  $("#mc").onclick=()=>closeOv()}
 
 function drawRoad(c){for(let i=-24;i<NX+24;i+=2){const A=[[i,13.45],[i+1,13.45],[i+1,13.6],[i,13.6]];poly(c,A.map(p=>P3(p[0],p[1],0)),"#f2d64b")}}

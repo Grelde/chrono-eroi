@@ -1,0 +1,36 @@
+// ===== Aggancio della grafica 3D (W3D) al gioco: il canvas 2D diventa lo strato dei testi =====
+let G3=false,g3dirty=true;const g3fc=new Map();
+const g3want=()=>typeof W3D!="undefined"&&!/[?&]2d\b/.test(location.search);
+function g3init(wr){G3=false;if(!g3want())return;try{if(W3D.attach(wr)){G3=true;g3dirty=true;cv.style.position="relative";cv.style.zIndex=1;cv.addEventListener("wheel",e=>{e.preventDefault();W3D.zoom(e.deltaY>0?1.1:.9)},{passive:false})}}catch(e){console.warn(e);G3=false}}
+function spec3(){
+ const R=REGS[room]||[[NY,room]],regs=[];let y0=0;
+ R.forEach(([y,key])=>{const y1=Math.min(y,NY);if(y1<=y0)return;const r={y:y1,key};
+  if(key.endsWith("_c"))r.carpet={w:6,x:9,col:key.startsWith("roma")?"#b3222f":key.startsWith("pre")?"#9a4a2a":"#2a9d8f"};
+  else if(room=="hall")r.carpet={w:4,x:13,col:"#b3222f"};
+  else if(room!="ext")r.rug={x:9,z:(y0+y1)/2,col:key.startsWith("roma")?"#7b2d8e":key.startsWith("egi")?"#2a9d8f":"#c2410c"};
+  regs.push(r);y0=y1});
+ const doors=DOORS.filter(d=>d.room==room).map(d=>{const lk=!unlockedDoor(d),dn=d.portal&&LV_ORDER[d.portal]?d.name+" · "+secPct(d.portal)+"%":d.name;return{id:d.id,wall:d.wall,p:d.p,locked:lk,label:(lk?"🔒 ":d.emoji+" ")+dn}});
+ return{room,NX,NY,fam:fam(),ext:room=="ext",regs,themes:THEMES,part:PART[room]||[],doors,
+  skipL:REGS[room]?[0,1,2,3].map(k=>[16+OFF*k,25+OFF*k]):[],
+  decor:(DECOR[room]||[]).map(d=>({...d})),
+  objs:OBJS.filter(o=>o.room==room).map(o=>({id:o.id,k:o.k,gx:o.gx,gy:o.gy,emoji:o.emoji,name:o.name,wall:o.wall,wi:o.wi,p:o.p,po:o.po})),
+  npcs:NPCS.filter(n=>n.room==room).map(n=>({id:n.id,name:n.name,look:n.look,lv:n.lv,tier:n.tier})),
+  hero:{look:heroLook(),name:S.nome}}}
+function g3face(id,o){let f=g3fc.get(id);if(!f){f={x:o.gx,y:o.gy,f:Math.PI/4};g3fc.set(id,f)}const dx=o.gx-f.x,dy=o.gy-f.y;if(dx*dx+dy*dy>1e-6){f.f=Math.atan2(dx,dy);f.x=o.gx;f.y=o.gy}return f.f}
+function g3marker(n){if(n.id=="prof"&&!S.briefed)return"❗";return n.chat?"💬":n.game&&!n.lessons.length?"🎮":!n.lessons.length?"⏳":lesDone(n)==n.lessons.length?"✅":"❗"}
+function draw3(t,dt){
+ if(W3D.room!==room||g3dirty){W3D.build(spec3());g3dirty=false;g3fc.clear()}
+ const wr=cv.parentNode;if(wr&&(wr.clientWidth!=g3.w||wr.clientHeight!=g3.h)){g3.w=wr.clientWidth;g3.h=wr.clientHeight;W3D.resize()}
+ const npcs=NPCS.filter(n=>n.room==room).map(n=>{let face=g3face(n.id,n);if(!n.mv&&near==n)face=Math.atan2(hero.gx-n.gx,hero.gy-n.gy);
+  return{id:n.id,gx:n.gx,gy:n.gy,mv:!!n.mv,face,wave:near==n&&!n.mv,marker:g3marker(n)}});
+ let hf=g3face("hero",hero);if(!hero.mv&&pending&&pending.kind=="npc"&&near==pending)hf=Math.atan2(pending.gx-hero.gx,pending.gy-hero.gy);
+ const act=near||hover;
+ W3D.frame({t,hero:{gx:hero.gx,gy:hero.gy,mv:!!hero.mv,face:hf},npcs,hl:act&&act.kind!="door"?act.id:null},dt);
+ // strato dei testi
+ const c=cx;c.setTransform(QS,0,0,QS,0,0);c.clearRect(0,0,W,H);c.textAlign="left";
+ const sc=(gx,gz,h)=>{const p=W3D.project(gx,gz,h),r=cv.getBoundingClientRect();return[p[0]/r.width*W,p[1]/r.height*H]};
+ if(near&&near.kind=="obj"){let a=near.k=="wall"?W3D.where(near.id):null;const[x,y]=a?sc(a[0],a[2],a[1]+1.4):sc(near.gx,near.gy,3.6);
+  c.font="bold 12px system-ui";c.textAlign="center";const lb=`🔎 ${near.name}`,w=c.measureText(lb).width+14;c.fillStyle="#000c";c.beginPath();c.roundRect(x-w/2,y-16,w,20,6);c.fill();c.fillStyle="#fff";c.fillText(lb,x,y-2);c.textAlign="left"}
+ if(hero.tx!=null&&!pending){const[x,y]=sc(hero.tx,hero.ty,.05);c.strokeStyle="#7c4dffcc";c.lineWidth=3;c.beginPath();c.ellipse(x,y,14,7,0,0,7);c.stroke()}
+ drawHudPills(c)}
+const g3={w:0,h:0};

@@ -1,4 +1,9 @@
 # Cambiamenti
+## v0.44.0
+- Il gioco ora è in 3D (stile cartoon del prototipo): piazzale, atrio e tutte le sale di Preistoria, Roma ed Egitto, con persone, oggetti sui piedistalli, quadri, finestre, porte con etichetta e percentuale. Tocco/clic, frecce e WASD funzionano come prima; rotella del mouse per lo zoom. Se il dispositivo non supporta il 3D il gioco usa la vecchia grafica (anche con ?2d nell'indirizzo).
+- Le persone non si attraversano più: i personaggi girano attorno agli altri e anche tu li aggira (percorso ricalcolato).
+- Menu e schermate restano com'erano (grafica da rifare in seguito).
+
 ## v0.43.2
 - Prototipo 3D: oggetti fermi (non ruotano), volti più sobri, e le persone calcolano un percorso che gira attorno a mobili ed esposizioni.
 

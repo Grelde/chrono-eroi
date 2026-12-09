@@ -7,12 +7,14 @@ function screenWorld(){
  cancelAnimationFrame(raf);[W,H]=viewSize();
  app.innerHTML=`<div class="top" id="hud"></div><div id="wrap" style="${wrapStyle()}"><canvas id="world" width="${W}" height="${H}"></canvas></div><button class="btn" id="talk" style="display:none"></button>
  <div class="hint">Tocca dove vuoi andare (o usa frecce / WASD). Esplora il museo: alcuni oggetti, anche appesi alle pareti, nascondono informazioni utili per le lezioni. Avvicinati: quando un oggetto si illumina, puoi esaminarlo.</div>`;
- hud();cv=$("#world");cx=cv.getContext("2d");fitQ();
+ hud();cv=$("#world");cx=cv.getContext("2d");fitQ();g3init($("#wrap"));
  const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W+cam.x,(e.clientY-r.top)/r.height*H+cam.y]};
  const hit=(x,y)=>{let b=null,bd=1e9;ents().forEach(n=>{const[ax,ay]=anchor(n),d=Math.hypot(ax-x,ay-y);if(d<radius(n)&&d<bd){bd=d;b=n}});return b};
  cv.addEventListener("pointermove",e=>{hover=null});
  cv.addEventListener("pointerleave",()=>hover=null);
- cv.addEventListener("pointerdown",e=>{if(paused)return;const[x,y]=pos(e),n=hit(x,y);hover=null;
+ cv.addEventListener("pointerdown",e=>{if(paused)return;hover=null;
+  if(G3){const r=W3D.pick(e.clientX,e.clientY),n=r.ent?ents().find(q=>q.id==r.ent.id):null;if(n){pending=n;setTarget(n.gx,n.gy)}else if(r.ground){pending=null;setTarget(Math.max(.7,Math.min(NX-.7,r.ground[0])),Math.max(.7,Math.min(NY-.7,r.ground[1])))}return}
+  const[x,y]=pos(e),n=hit(x,y);
   if(n){pending=n;setTarget(n.gx,n.gy)}else{pending=null;const[g,h]=toGround(x,y);setTarget(Math.max(.7,Math.min(NX-.7,g)),Math.max(.7,Math.min(NY-.7,h)))}});
  $("#talk").onclick=()=>near&&interact(near);
  last=performance.now();raf=requestAnimationFrame(loop);
@@ -23,8 +25,9 @@ addEventListener("keydown",e=>{if(/^(input|textarea|select)$/i.test(e.target.tag
 addEventListener("keyup",e=>keys.delete(e.key.toLowerCase()));
 function setTarget(tx,ty){hero.tx=tx;hero.ty=ty;hero.path=planPath(hero.gx,hero.gy,tx,ty)}
 function regIdx(gy){const R=REGS[room];return R?R.findIndex(x=>gy<x[0]):0}
+const npcAt=(gx,gy,ig,r)=>NPCS.some(n=>n.room==room&&n!==ig&&Math.hypot(n.gx-gx,n.gy-gy)<(r||.85));
 function planPath(sx,sy,tx,ty){
- const S=.5,Wc=Math.ceil(NX/S),Hc=Math.ceil(NY/S),ok=(i,j)=>i>=1&&j>=1&&i<Wc-1&&j<Hc-1&&!blocked((i+.5)*S,(j+.5)*S);
+ const S=.5,Wc=Math.ceil(NX/S),Hc=Math.ceil(NY/S),ok=(i,j)=>i>=1&&j>=1&&i<Wc-1&&j<Hc-1&&!blocked((i+.5)*S,(j+.5)*S)&&!npcAt((i+.5)*S,(j+.5)*S,pending);
  const cell=(x,y)=>[Math.floor(x/S),Math.floor(y/S)];let[si,sj]=cell(sx,sy),[gi,gj]=cell(tx,ty);
  if(!ok(gi,gj)){let best=null,bd=1e9;for(let r=1;r<8&&!best;r++)for(let a=-r;a<=r;a++)for(let b=-r;b<=r;b++){if(Math.max(Math.abs(a),Math.abs(b))!=r)continue;const i=gi+a,j=gj+b;if(ok(i,j)){const dd=a*a+b*b;if(dd<bd){bd=dd;best=[i,j]}}}if(!best)return[];[gi,gj]=best}
  const key=(i,j)=>j*Wc+i,g=new Map(),from=new Map(),open=[[si,sj]];g.set(key(si,sj),0);const closed=new Set();
@@ -47,7 +50,7 @@ function enterRoom(r){const prev=room;room=r;[NX,NY]=DIMS[r];pending=null;hero.t
  const dd=DOORS.find(x=>x.room==r&&x.portal==prev);
  if(dd){hero.gx=dd.wall=="R"?dd.p:2.4;hero.gy=dd.wall=="R"?2.4:dd.p}else{hero.gx=NX/2;hero.gy=r=="ext"?10:NY-1.5}
  lastReg=regKey(r,hero.gy);snapCam()}
-function snapCam(){const t=camTarget();cam.x=t[0];cam.y=t[1]}
+function snapCam(){const t=camTarget();cam.x=t[0];cam.y=t[1];if(typeof G3!="undefined"&&G3)W3D.snap()}
 function camTarget(){const x=px(hero.gx,hero.gy)-W/2,y=py(hero.gx,hero.gy)-H*.55;
  const minX=OX-NY*32-30,maxX=OX+NX*32+30-W,minY=OY-WH-40-(room=="ext"?240:0),maxY=OY+(NX+NY)*16+40-H;
  return[maxX<minX?(minX+maxX)/2:Math.max(minX,Math.min(maxX,x)),maxY<minY?(minY+maxY)/2:Math.max(minY,Math.min(maxY,y))]}
@@ -70,9 +73,10 @@ function inspect(o){
 }
 function moveScreen(sx,sy,dist){const dg=(sx/32+sy/16)/2*dist,dh=(sy/16-sx/32)/2*dist,cl=(v,m)=>Math.max(.5,Math.min(m-.5,v));
  let ng=cl(hero.gx+dg,NX),nh=cl(hero.gy+dh,NY);
- if(!blocked(ng,nh)){hero.gx=ng;hero.gy=nh;return true}
- if(!blocked(ng,hero.gy)){hero.gx=ng;return true}
- if(!blocked(hero.gx,nh)){hero.gy=nh;return true}
+ const bl=(a,b)=>blocked(a,b)||NPCS.some(n=>{if(n.room!=room||n===pending)return false;const d1=Math.hypot(n.gx-a,n.gy-b);return d1<.85&&d1<Math.hypot(n.gx-hero.gx,n.gy-hero.gy)});
+ if(!bl(ng,nh)){hero.gx=ng;hero.gy=nh;return true}
+ if(!bl(ng,hero.gy)){hero.gx=ng;return true}
+ if(!bl(hero.gx,nh)){hero.gy=nh;return true}
  return false}
 function npcStep(dt){
  NPCS.forEach(n=>{if(n.room!=room)return;
@@ -86,9 +90,11 @@ function npcStep(dt){
     if(n.tx==null)n.wait=1}return}
   const ex=n.tx-n.gx,ey=n.ty-n.gy,sx=(ex-ey)*32,sy=(ex+ey)*16,d=Math.hypot(sx,sy);
   if(d<6){n.tx=null;n.mv=false;n.wait=2+Math.random()*5;return}
-  const st=Math.min(d,55*dt),ng=n.gx+(sx/d/32+sy/d/16)/2*st,nh=n.gy+(sy/d/16-sx/d/32)/2*st;
-  if(blocked(ng,nh)||Math.hypot(ng-hero.gx,nh-hero.gy)<1.1){n.tx=null;n.mv=false;n.wait=1;return}
-  n.gx=ng;n.gy=nh;n.mv=true;if(Math.abs(sx)>2)n.flip=sx<0})}
+  const st=Math.min(d,55*dt);let moved=false;
+  for(const an of [0,.7,-.7,1.4,-1.4]){const ca=Math.cos(an),sa=Math.sin(an),ux=(sx*ca-sy*sa)/d,uy=(sx*sa+sy*ca)/d,ng=n.gx+(ux/32+uy/16)/2*st,nh=n.gy+(uy/16-ux/32)/2*st;
+   if(blocked(ng,nh)||Math.hypot(ng-hero.gx,nh-hero.gy)<1.1||NPCS.some(o=>{if(o===n||o.room!=room)return false;const d1=Math.hypot(o.gx-ng,o.gy-nh);return d1<1.15&&d1<Math.hypot(o.gx-n.gx,o.gy-n.gy)}))continue;
+   n.gx=ng;n.gy=nh;n.mv=true;moved=true;if(Math.abs(ux)>.05)n.flip=ux<0;break}
+  if(!moved){n.tx=null;n.mv=false;n.wait=.6+Math.random()}})}
 function loop(now){
  const dt=Math.min(.05,(now-last)/1000);last=now;
  if(!paused){
@@ -98,14 +104,14 @@ function loop(now){
   hero.mv=false;
   if(dx||dy){hero.tx=null;hero.path=[];pending=null;const l=Math.hypot(dx,dy);hero.mv=moveScreen(dx/l,dy/l,170*dt);if(dx)hero.flip=dx<0}
   else if(hero.tx!=null){const wp=hero.path&&hero.path.length?hero.path[0]:null,tx=wp?wp[0]:hero.tx,ty=wp?wp[1]:hero.ty,ex=tx-hero.gx,ey=ty-hero.gy,sx=(ex-ey)*32,sy=(ex+ey)*16,d=Math.hypot(sx,sy);
-   if(d<8){if(wp)hero.path.shift();else hero.tx=null}else{if(moveScreen(sx/d,sy/d,Math.min(d,170*dt))){hero.mv=true;if(Math.abs(sx)>2)hero.flip=sx<0}else{hero.tx=null;hero.path=[]}}}
+   if(d<8){if(wp)hero.path.shift();else hero.tx=null}else{if(moveScreen(sx/d,sy/d,Math.min(d,170*dt))){hero.mv=true;hero.rp=0;if(Math.abs(sx)>2)hero.flip=sx<0}else if((hero.rp=(hero.rp||0)+1)<=3){hero.path=planPath(hero.gx,hero.gy,hero.tx,hero.ty)}else{hero.tx=null;hero.path=[];hero.rp=0}}}
   {const rk=regKey(room,hero.gy);if(rk!=lastReg)lastReg=rk}
   npcStep(dt);near=null;let bd=1.6;ents().forEach(n=>{const d=Math.hypot(n.gx-hero.gx,n.gy-hero.gy);if(d<bd){bd=d;near=n}});
   const tb=$("#talk");if(tb){tb.style.display=near?"block":"none";if(near)tb.textContent=near.kind=="door"?(near.locked?"🔒 "+near.name:"🚪 "+near.name):near.kind=="obj"?`🔎 Osserva: ${near.name}`:`💬 Parla con ${near.name}`}
   if(pending&&near==pending&&!hero.mv){const p=pending;pending=null;interact(p)}
  }
  const ct=camTarget();cam.x+=(ct[0]-cam.x)*Math.min(1,dt*6);cam.y+=(ct[1]-cam.y)*Math.min(1,dt*6);
- if(cx)draw(now/1000);raf=requestAnimationFrame(loop);
+ if(cx){if(G3)draw3(now/1000,dt);else draw(now/1000)}raf=requestAnimationFrame(loop);
 }
 // ---- disegno ----
 const poly=(c,pts,fill,stroke)=>{c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=1;c.stroke()}};
@@ -225,10 +231,13 @@ function draw(t){
  OBJS.filter(o=>o.room==room&&o.k=="wall"&&(near==o||hover==o)).forEach(o=>{const[x,y]=anchor(o);c.font="bold 12px system-ui";c.textAlign="center";const lb=`🔎 ${o.name}`,w=c.measureText(lb).width+14;c.fillStyle="#000c";c.beginPath();c.roundRect(x-w/2,y-62,w,20,6);c.fill();c.fillStyle="#fff";c.fillText(lb,x,y-48);c.textAlign="left"});
  if(hero.tx!=null&&!pending){c.strokeStyle="#7c4dffcc";c.lineWidth=3;c.beginPath();c.ellipse(px(hero.tx,hero.ty),py(hero.tx,hero.ty),14,7,0,0,7);c.stroke()}
  c.restore();
- c.font="bold 15px system-ui";c.fillStyle="#000a";c.textAlign="center";const rk=regKey(room,hero.gy),tt=THEMES[rk].title+(LV_ORDER[room]?" · "+secPct(room)+"%":"");const tw=c.measureText(tt).width+20;c.beginPath();c.roundRect(W/2-tw/2,8,tw,24,8);c.fill();c.fillStyle="#fff";c.fillText(tt,W/2,25);
- const here=OBJS.filter(o=>o.room==room&&regKey(room,o.gy)==rk);if(here.length){const s=`🔎 Oggetti scoperti: ${here.filter(o=>S.found[o.id]).length}/${here.length}`;c.font="13px system-ui";const w=c.measureText(s).width+18;c.fillStyle="#000a";c.beginPath();c.roundRect(W/2-w/2,36,w,22,8);c.fill();c.fillStyle="#fff";c.fillText(s,W/2,51)}
+ drawHudPills(c);
  c.textAlign="left";
 }
+function drawHudPills(c){
+ c.font="bold 15px system-ui";c.fillStyle="#000a";c.textAlign="center";const rk=regKey(room,hero.gy),tt=THEMES[rk].title+(LV_ORDER[room]?" · "+secPct(room)+"%":"");const tw=c.measureText(tt).width+20;c.beginPath();c.roundRect(W/2-tw/2,8,tw,24,8);c.fill();c.fillStyle="#fff";c.fillText(tt,W/2,25);
+ const here=OBJS.filter(o=>o.room==room&&regKey(room,o.gy)==rk);if(here.length){const s=`🔎 Oggetti scoperti: ${here.filter(o=>S.found[o.id]).length}/${here.length}`;c.font="13px system-ui";const w=c.measureText(s).width+18;c.fillStyle="#000a";c.beginPath();c.roundRect(W/2-w/2,36,w,22,8);c.fill();c.fillStyle="#fff";c.fillText(s,W/2,51)}
+ c.textAlign="left"}
 // ================= STORIA D'APERTURA =================
 function dialog(lines,onEnd){
  let i=0;const show=()=>{

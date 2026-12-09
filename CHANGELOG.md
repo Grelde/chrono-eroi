@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.41.2
+- Ripubblicazione del sito (la v0.41.1 non era stata pubblicata per un errore di GitHub Pages). Nessun cambiamento al gioco.
+
 ## v0.41.1
 - Piazzale: l'edificio del Museo ora è un volume vero (facciata larga, fianco, tetto rosso, finestre e insegna).
 - Piazzale delimitato da un muretto con pilastri e un cancello verso la strada; il muretto blocca il passaggio.

@@ -1,6 +1,6 @@
 function viewSize(){const p=innerWidth<720&&innerHeight>innerWidth;return p?[600,760]:innerHeight<500?[680,400]:innerWidth>1300&&innerHeight>800?[1200,694]:[900,520]}
 function wrapStyle(){const r=innerHeight<500?80:130;return `aspect-ratio:${W}/${H};width:min(100%,calc((100vh - ${r}px)*${W/H}));width:min(100%,calc((100dvh - ${r}px)*${W/H}))`}
-let QS=1;function fitQ(){const wr=document.getElementById("wrap"),c=document.getElementById("world");if(!wr||!c)return;QS=Math.max(1,Math.min(3,Math.round(wr.clientWidth*(devicePixelRatio||1)/W*4)/4));if(c.width!=Math.round(W*QS)){c.width=Math.round(W*QS);c.height=Math.round(H*QS)}}
+let QS=1;function fitQ(){const wr=document.getElementById("wrap"),c=document.getElementById("world");if(!wr||!c)return;QS=Math.max(1,Math.min(typeof G3!="undefined"&&G3?2:3,Math.round(wr.clientWidth*(devicePixelRatio||1)/W*4)/4));if(c.width!=Math.round(W*QS)){c.width=Math.round(W*QS);c.height=Math.round(H*QS)}}
 function setView(){const[w,h]=viewSize();if(w==W&&h==H)return;W=w;H=h;const wr=document.getElementById("wrap"),c=document.getElementById("world");if(wr)wr.setAttribute("style",wrapStyle());if(c){c.width=W;c.height=H}if(c){fitQ();snapCam()}}
 addEventListener("resize",()=>{setView();fitQ()});addEventListener("orientationchange",()=>setTimeout(setView,200));
 function screenWorld(){
@@ -27,7 +27,8 @@ function setTarget(tx,ty){hero.tx=tx;hero.ty=ty;hero.path=planPath(hero.gx,hero.
 function regIdx(gy){const R=REGS[room];return R?R.findIndex(x=>gy<x[0]):0}
 const npcAt=(gx,gy,ig,r)=>NPCS.some(n=>n.room==room&&n!==ig&&Math.hypot(n.gx-gx,n.gy-gy)<(r||.85));
 function planPath(sx,sy,tx,ty){
- const S=.5,Wc=Math.ceil(NX/S),Hc=Math.ceil(NY/S),ok=(i,j)=>i>=1&&j>=1&&i<Wc-1&&j<Hc-1&&!blocked((i+.5)*S,(j+.5)*S)&&!npcAt((i+.5)*S,(j+.5)*S,pending);
+ const RN=NPCS.filter(n=>n.room==room&&n!==pending);
+ const S=.5,Wc=Math.ceil(NX/S),Hc=Math.ceil(NY/S),ok=(i,j)=>i>=1&&j>=1&&i<Wc-1&&j<Hc-1&&!blocked((i+.5)*S,(j+.5)*S)&&!RN.some(n=>Math.hypot(n.gx-(i+.5)*S,n.gy-(j+.5)*S)<.85);
  const cell=(x,y)=>[Math.floor(x/S),Math.floor(y/S)];let[si,sj]=cell(sx,sy),[gi,gj]=cell(tx,ty);
  if(!ok(gi,gj)){let best=null,bd=1e9;for(let r=1;r<8&&!best;r++)for(let a=-r;a<=r;a++)for(let b=-r;b<=r;b++){if(Math.max(Math.abs(a),Math.abs(b))!=r)continue;const i=gi+a,j=gj+b;if(ok(i,j)){const dd=a*a+b*b;if(dd<bd){bd=dd;best=[i,j]}}}if(!best)return[];[gi,gj]=best}
  const key=(i,j)=>j*Wc+i,g=new Map(),from=new Map(),open=[[si,sj]];g.set(key(si,sj),0);const closed=new Set();

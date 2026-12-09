@@ -1,7 +1,9 @@
 // ===== Aggancio della grafica 3D (W3D) al gioco: il canvas 2D diventa lo strato dei testi =====
 let G3=false,g3dirty=true;const g3fc=new Map();
-const g3want=()=>typeof W3D!="undefined"&&!/[?&]2d\b/.test(location.search);
-function g3init(wr){G3=false;if(!g3want())return;try{if(W3D.attach(wr)){G3=true;g3dirty=true;cv.style.position="relative";cv.style.zIndex=1;cv.addEventListener("wheel",e=>{e.preventDefault();W3D.zoom(e.deltaY>0?1.1:.9)},{passive:false})}}catch(e){console.warn(e);G3=false}}
+const gfxPref=()=>{try{return localStorage.getItem("gfx")||"auto"}catch(e){return"auto"}};
+const g3want=()=>typeof W3D!="undefined"&&!/[?&]2d\b/.test(location.search)&&gfxPref()!="2d";
+function g3quality(){const g=gfxPref();if(g=="auto"){W3D.auto=true}else{W3D.auto=false;W3D.setQ(+g)}}
+function g3init(wr){G3=false;if(!g3want())return;try{if(W3D.attach(wr)){G3=true;g3dirty=true;g3quality();fitQ();cv.style.position="relative";cv.style.zIndex=1;cv.addEventListener("wheel",e=>{e.preventDefault();W3D.zoom(e.deltaY>0?1.1:.9)},{passive:false})}}catch(e){console.warn(e);G3=false}}
 function spec3(){
  const R=REGS[room]||[[NY,room]],regs=[];let y0=0;
  R.forEach(([y,key])=>{const y1=Math.min(y,NY);if(y1<=y0)return;const r={y:y1,key};

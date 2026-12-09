@@ -26,12 +26,12 @@ function emojiSprite(e,size){const s=new THREE.Sprite(new THREE.SpriteMaterial({
 // ---------- inizializzazione ----------
 api.attach=function(h){host=h;if(renderer){host.insertBefore(glc,host.firstChild);api.ok=true;api.resize();api.room=null;return true}try{
  renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
- renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+ api.mobile=matchMedia('(pointer:coarse)').matches||innerWidth<760;api.q=api.mobile?1:2;renderer.setPixelRatio(Math.min(devicePixelRatio||1,api.mobile?1.5:2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
  glc=renderer.domElement;glc.id='gl3d';glc.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;display:block';host.insertBefore(glc,host.firstChild);
  const w=host.clientWidth||900,hh=host.clientHeight||520;renderer.setSize(w,hh,false);
  scene=new THREE.Scene();scene.background=new THREE.Color(0x86c85a);camera=new THREE.PerspectiveCamera(28,w/hh,1,400);
  scene.add(new THREE.HemisphereLight(0xffffff,0xd7b98a,1.6));
- sun=new THREE.DirectionalLight(0xfff0d0,2.6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);const sc=sun.shadow.camera;sc.left=-26;sc.right=26;sc.top=26;sc.bottom=-26;sc.near=1;sc.far=100;sun.shadow.radius=4;sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;scene.add(sun,sun.target);
+ sun=new THREE.DirectionalLight(0xfff0d0,2.6);sun.castShadow=true;sun.shadow.mapSize.set(api.mobile?1024:2048,api.mobile?1024:2048);const sc=sun.shadow.camera;sc.left=-26;sc.right=26;sc.top=26;sc.bottom=-26;sc.near=1;sc.far=100;sun.shadow.radius=4;sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;scene.add(sun,sun.target);
  hl=new THREE.Mesh(new THREE.RingGeometry(.9,1.25,32),new THREE.MeshBasicMaterial({color:0xffe27a,transparent:true,opacity:.85,side:THREE.DoubleSide,depthTest:false}));hl.rotation.x=-Math.PI/2;hl.renderOrder=5;hl.visible=false;scene.add(hl);
  api.ok=true;api.glc=glc}catch(e){console.warn('3D non disponibile',e);api.ok=false}return api.ok};
 api.resize=function(){if(!api.ok)return;const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
@@ -62,12 +62,21 @@ function person(look,name,lv){const o={skin:look.skin,hair:look.hair,cloth:look.
  const sh=mesh(new THREE.CircleGeometry(.6,16),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.22}),0,.02,0,false,false,false);sh.rotation.x=-Math.PI/2;g.add(sh);
  const lb=label(name,lv?{size:24,dot:['#22c55e','#eab308','#ef4444'][lv[1]||0],dn:lv[0]}:{size:24});lb.position.set(0,3.5,0);g.add(lb);
  const mk=new THREE.Sprite(new THREE.SpriteMaterial({transparent:true,depthTest:false}));mk.scale.set(1.1,1.1,1);mk.position.set(0,4.35,0);mk.renderOrder=11;mk.visible=false;g.add(mk);
+ [g,up,head,...legs,...arms].forEach(mergeKids);
  const p={g,up,legs,arms,head,mk,mkE:'',ph:Math.random()*6,hy:0};return p}
+// unisce le mesh figlie dirette di un gruppo (con i loro contorni) per materiale: meno chiamate di disegno per persona
+function mergeKids(grp){const by=new Map(),del=[],m4=new THREE.Matrix4();
+ grp.children.forEach(o=>{if(!o.isMesh||o.userData.pick)return;o.updateMatrix();
+  const push=(mesh,mat)=>{const k=mesh.material.uuid+(mesh.castShadow?'c':'')+(mesh.receiveShadow?'r':'');let e=by.get(k);if(!e){e={m:mesh.material,c:mesh.castShadow,r:mesh.receiveShadow,gs:[]};by.set(k,e)}
+   const ge=mesh.geometry.index?mesh.geometry.toNonIndexed():mesh.geometry.clone();Object.keys(ge.attributes).forEach(a=>{if(a!='position'&&a!='normal'&&a!='uv')ge.deleteAttribute(a)});if(!ge.attributes.uv)ge.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(ge.attributes.position.count*2),2));ge.applyMatrix4(mat);e.gs.push(ge)};
+  push(o,o.matrix);o.children.forEach(ch=>{if(ch.isMesh){ch.updateMatrix();push(ch,m4.multiplyMatrices(o.matrix,ch.matrix).clone())}});del.push(o)});
+ if(del.length<2)return;del.forEach(o=>grp.remove(o));
+ by.forEach(e=>{const ge=mergeGeometries(e.gs,false);e.gs.forEach(x=>x.dispose());if(!ge)return;const me=new THREE.Mesh(ge,e.m);me.castShadow=e.c;me.receiveShadow=e.r;grp.add(me)})}
 // unisce le mesh statiche per materiale e per zona: meno chiamate di disegno
 function mergeStatic(){root.updateMatrixWorld(true);const groups=new Map(),del=[],v=new THREE.Vector3();
  root.traverse(o=>{if(!o.isMesh||o.userData.pick||!o.material||o.material.visible===false||o.geometry.attributes.position.count>40000)return;
   v.setFromMatrixPosition(o.matrixWorld);const big=o.geometry.parameters&&(o.geometry.parameters.width>60||o.geometry.parameters.height>60);
-  const k=o.material.uuid+(o.castShadow?'c':'')+(o.receiveShadow?'r':'')+(big?'B':Math.floor(v.z/10)+'_'+Math.floor(v.x/14));
+  const k=o.material.uuid+(o.castShadow?'c':'')+(o.receiveShadow?'r':'')+(big?'B':Math.floor(v.z/18)+'_'+Math.floor(v.x/30));
   let g=groups.get(k);if(!g){g={m:o.material,c:o.castShadow,r:o.receiveShadow,gs:[]};groups.set(k,g)}
   const ge=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();
   Object.keys(ge.attributes).forEach(a=>{if(a!='position'&&a!='normal'&&a!='uv')ge.deleteAttribute(a)});
@@ -226,7 +235,14 @@ api.pick=function(cx,cy){const r=glc.getBoundingClientRect();pv.set((cx-r.left)/
  const hits=ray.intersectObjects(pickables,false);let ent=null;if(hits.length)ent=hits[0].object.userData.pick;
  const g=new THREE.Vector3();const gr=ray.ray.intersectPlane(pl,g)?[g.x,g.z]:null;return{ent,ground:gr}};
 const sp=(e)=>{};
+const perf={acc:0,n:0,low:0};
+function setQ(q){api.q=q;const pr=Math.min(devicePixelRatio||1,q>=2?2:q==1?1.5:1);renderer.setPixelRatio(pr);api.resize();
+ renderer.shadowMap.enabled=q>=1;sun.castShadow=q>=1;scene.traverse(o=>{if(o.material&&o.material.needsUpdate!==undefined)o.material.needsUpdate=true});
+ OUTM.visible=q>=1}
+api.setQ=setQ;
 api.frame=function(st,dt){if(!api.ok||!api.room)return;const t=st.t;
+ perf.acc+=dt;perf.n++;if(perf.n>=90&&api.auto!==false){const avg=perf.acc/perf.n;perf.acc=0;perf.n=0;
+  if(avg>.026&&api.q>0){perf.low++;if(perf.low>=1){setQ(api.q-1);perf.low=0}}else if(avg<.0175&&api.q<(api.mobile?1:2)&&api.up!==false){perf.ok=(perf.ok||0)+1;if(perf.ok>=4){setQ(api.q+1);perf.ok=0;api.up=false}}}
  const sync=(p,s,hero)=>{p.g.position.set(s.gx,0,s.gy);
   const target=s.face!=null?s.face:p.g.rotation.y;let d=target-p.g.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));p.g.rotation.y+=d*Math.min(1,dt*10);
   const w=s.mv?Math.sin(t*10+p.ph)*.7:0,near=!!s.wave;
@@ -245,4 +261,4 @@ api.frame=function(st,dt){if(!api.ok||!api.room)return;const t=st.t;
  renderer.render(scene,camera)};
 api.snap=()=>{snapCam=true};api.where=id=>{const o=dynObjs.find(q=>q.id==id);return o?[o.x,o.y,o.z]:null};api.gl=()=>renderer&&renderer.info;
 api.zoom=d=>{cam.zoom=Math.max(.6,Math.min(1.6,cam.zoom*d))};
-window.W3D=api;
+api.scene=()=>scene;window.W3D=api;

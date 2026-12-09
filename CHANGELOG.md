@@ -1,4 +1,9 @@
 # Cambiamenti
+## v0.44.1
+- 3D più leggero: le parti ferme delle persone e degli arredi sono unite (meno lavoro per la scheda video), qualità automatica che scende da sola se il gioco rallenta (meno risoluzione, poi senza ombre e contorni), impostazioni più leggere sui telefoni.
+- Menu ⚙️ → Grafica: Automatica, Alta, Media, Bassa oppure Classica 2D (scelta salvata sul dispositivo).
+- Calcolo del percorso più rapido quando ci sono molte persone.
+
 ## v0.44.0
 - Il gioco ora è in 3D (stile cartoon del prototipo): piazzale, atrio e tutte le sale di Preistoria, Roma ed Egitto, con persone, oggetti sui piedistalli, quadri, finestre, porte con etichetta e percentuale. Tocco/clic, frecce e WASD funzionano come prima; rotella del mouse per lo zoom. Se il dispositivo non supporta il 3D il gioco usa la vecchia grafica (anche con ?2d nell'indirizzo).
 - Le persone non si attraversano più: i personaggi girano attorno agli altri e anche tu li aggira (percorso ricalcolato).

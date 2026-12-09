@@ -138,7 +138,7 @@ const ents=()=>[...DOORS,...NPCS,...OBJS].filter(e=>e.room==room);
 const lesDone=n=>n.lessons.filter((l,i)=>S.les[n.id+i]).length;
 const lesOpen=(n,i)=>i==0||!!S.les[n.id+(i-1)];
 // ================= PROIEZIONE ISOMETRICA =================
-let W=900,H=520;const OX=450,OY=150,WH=115;const cam={x:0,y:0};let NX=12,NY=12;const DIMS={ext:[12,12],hall:[26,26],roma:[18,107.6],egitto:[18,40.4],preistoria:[18,107.6]};const OFF=22.4;const REGS={roma:[[18,"roma"],[22.4,"roma_c"],[40.4,"roma2"],[44.8,"roma_c"],[62.8,"roma3"],[67.2,"roma_c"],[85.2,"roma4"],[89.6,"roma_c"],[999,"roma5"]],egitto:[[18,"egitto"],[22.4,"egitto_c"],[99,"egitto2"]],preistoria:[[18,"preistoria"],[22.4,"preistoria_c"],[40.4,"preistoria2"],[44.8,"preistoria_c"],[62.8,"preistoria3"],[67.2,"preistoria_c"],[85.2,"preistoria4"],[89.6,"preistoria_c"],[999,"preistoria5"]]};
+let W=900,H=520;const OX=450,OY=150,WH=84;const WZ=.72;const cam={x:0,y:0};let NX=12,NY=12;const DIMS={ext:[12,12],hall:[26,26],roma:[18,107.6],egitto:[18,40.4],preistoria:[18,107.6]};const OFF=22.4;const REGS={roma:[[18,"roma"],[22.4,"roma_c"],[40.4,"roma2"],[44.8,"roma_c"],[62.8,"roma3"],[67.2,"roma_c"],[85.2,"roma4"],[89.6,"roma_c"],[999,"roma5"]],egitto:[[18,"egitto"],[22.4,"egitto_c"],[99,"egitto2"]],preistoria:[[18,"preistoria"],[22.4,"preistoria_c"],[40.4,"preistoria2"],[44.8,"preistoria_c"],[62.8,"preistoria3"],[67.2,"preistoria_c"],[85.2,"preistoria4"],[89.6,"preistoria_c"],[999,"preistoria5"]]};
 const regKey=(r,gy)=>{const R=REGS[r];return R?R.find(x=>gy<x[0])[1]:r};const bannerOf=o=>BANNER[regKey(o.room,o.gy)];
 const PART={roma:[0,22.4,44.8,67.2].flatMap(o=>[[0,6.5,18+o,22.4+o],[11.5,18,18+o,22.4+o]]),egitto:[[0,6.5,18,22.4],[11.5,18,18,22.4]],preistoria:[0,22.4,44.8,67.2].flatMap(o=>[[0,6.5,18+o,22.4+o],[11.5,18,18+o,22.4+o]])};
 const fam=()=>room;
@@ -147,7 +147,7 @@ const toGround=(x,y)=>{const a=(x-OX)/32,b=(y-OY)/16;return[(a+b)/2,(b-a)/2]};
 const hero={gx:6,gy:10.5,tx:null,ty:null,flip:false,mv:false};
 const keys=new Set();let pending=null,near=null,hover=null,raf=0,last=0,cv,cx;
 const doorPts=d=>{const g=d.wall=="R"?[[d.p-.75,0],[d.p+.75,0]]:[[0,d.p-.75],[0,d.p+.75]];return g.map(([a,b])=>[px(a,b),py(a,b)])};
-const anchor=e=>{if(e.k=="wall"){const gx=e.wall=="L"?0:e.p,gy=e.wall=="R"?0:e.wall=="P"?(e.po||OFF):e.p;return[px(gx,gy),py(gx,gy)-(e.wall=="P"?32:68)]}if(e.kind=="door"){const[A,B]=doorPts(e);return[(A[0]+B[0])/2,(A[1]+B[1])/2-45]}return[px(e.gx,e.gy),py(e.gx,e.gy)+e.ax]};
+const anchor=e=>{if(e.k=="wall"){const gx=e.wall=="L"?0:e.p,gy=e.wall=="R"?0:e.wall=="P"?(e.po||OFF):e.p;return[px(gx,gy),py(gx,gy)-(e.wall=="P"?26:50)]}if(e.kind=="door"){const[A,B]=doorPts(e);return[(A[0]+B[0])/2,(A[1]+B[1])/2-45]}return[px(e.gx,e.gy),py(e.gx,e.gy)+e.ax]};
 const radius=e=>e.k=="wall"?44:e.kind=="door"?52:e.kind=="obj"?34:38;
 const unlockedDoor=d=>!d.locked&&(!d.needs||S[d.needs]);
 

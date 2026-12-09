@@ -1,4 +1,8 @@
 # Cambiamenti
+## v0.39.0
+- Stile "spaccato" come Two Point Museum: pareti più basse per vedere tutta la sala, tappeti rossi più vivaci.
+- Esterno: terrazza di pietra attorno all'edificio, siepi squadrate, prato con alberi più grandi.
+
 ## v0.38.0
 - Atrio: reception con biglietto (Marta) e sei visitatori che chiacchierano (Anna, Marco, Elisa la guida, nonno Piero, Giulia).
 

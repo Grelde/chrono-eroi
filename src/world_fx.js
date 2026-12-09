@@ -10,14 +10,15 @@ function drawGarden(c,L){
   const cx0=px(i+.5,j+.5),cy0=py(i+.5,j+.5);if(cx0<x0||cx0>x1||cy0<y0||cy0>y1)continue;
   const h=hsh(i+50,j+50);
   const path=(i>=0&&i<NX&&j>=NY&&j<NY+3)||(j>=0&&j<NY&&i>=NX&&i<NX+2.5)&&false;
-  const stone=(j>=NY&&j<NY+1&&i>=-1&&i<NX+1)||(i>=NX&&i<NX+1&&j>=-1&&j<NY+1);
-  const col=stone?((i+j)%2?"#d8d0c0":"#cfc7b6"):((i+j)%2?g.a:g.b);
+  const dx=i<0?-i:i>=NX?i-NX+1:0,dy=j<0?-j:j>=NY?j-NY+1:0,dm=Math.max(dx,dy),stone=dm<=3;
+  const col=stone?(((i>>1)+(j>>1))%2?"#ddd5c3":"#d2cab7"):((i+j)%2?g.a:g.b);
   poly(c,[[px(i,j),py(i,j)],[px(i+1,j),py(i+1,j)],[px(i+1,j+1),py(i+1,j+1)],[px(i,j+1),py(i,j+1)]],col);
+  const fr=i>=NX||j>=NY;if(dm==4){const hd=()=>isoBox(c,i+.5,j+.5,.52,15,"#2f9a45");if((i+j)%9!=0){if(fr)L.push({d:i+j+.5,f:hd});else hd()}continue}
   if(stone||path)continue;
   const near2=(i>=-2&&i<NX+2&&j>=-2&&j<NY+2);
-  const r=h%100,fr=i>=NX||j>=NY,d=i+j+.5,x=px(i+.5,j+.5),y=py(i+.5,j+.5);
+  const r=h%100,d=i+j+.5,x=px(i+.5,j+.5),y=py(i+.5,j+.5);
   let it=null;
-  if(!near2&&r<9)it=[g.t[h%3],54];else if(near2&&r<5)it=["🌿",30];else if(r<17)it=[g.f[h%3],22];
+  if(!near2&&r<9)it=[g.t[h%3],64];else if(near2&&r<5)it=["🌿",30];else if(r<17)it=[g.f[h%3],22];
   if(!it)continue;
   const f=()=>{c.fillStyle="#000";c.textAlign="center";c.font=it[1]+"px serif";c.fillText(it[0],x,y-2);c.textAlign="left"};
   if(fr)L.push({d,f});else f()}
@@ -29,7 +30,7 @@ function winSpots(){const out=[];if(room=="ext")return out;const isMap=!!REGS[ro
 // finestre trasparenti: dentro il vetro si ridisegna il giardino che c'è dietro
 function drawWindows(c){
  const ws=winSpots();if(!ws.length)return;
- const quad=(wall,g,hw,z1,z2)=>{const A=wall=="R"?[g-hw,0]:[0,g-hw],B=wall=="R"?[g+hw,0]:[0,g+hw];return[P3(A[0],A[1],z1),P3(B[0],B[1],z1),P3(B[0],B[1],z2),P3(A[0],A[1],z2)]};
+ const quad=(wall,g,hw,z1,z2)=>{const A=wall=="R"?[g-hw,0]:[0,g-hw],B=wall=="R"?[g+hw,0]:[0,g+hw];return[P3(A[0],A[1],z1*WZ),P3(B[0],B[1],z1*WZ),P3(B[0],B[1],z2*WZ),P3(A[0],A[1],z2*WZ)]};
  ws.forEach(([wall,g])=>wallQuad(c,wall,g,.64,30,104,"#5a3f1f"));
  c.save();c.beginPath();ws.forEach(([wall,g])=>{const q=quad(wall,g,.52,35,99);q.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath()});c.clip();
  c.fillStyle=gardenPal().a;c.fillRect(cam.x-50,cam.y-150,W+100,H+300);drawGarden(c,[]);

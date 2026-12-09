@@ -10,10 +10,10 @@ function drawGarden(c,L){
   const cx0=px(i+.5,j+.5),cy0=py(i+.5,j+.5);if(cx0<x0||cx0>x1||cy0<y0||cy0>y1)continue;
   const h=hsh(i+50,j+50);
   const path=(i>=0&&i<NX&&j>=NY&&j<NY+3)||(j>=0&&j<NY&&i>=NX&&i<NX+2.5)&&false;
-  const dx=i<0?-i:i>=NX?i-NX+1:0,dy=j<0?-j:j>=NY?j-NY+1:0,dm=Math.max(dx,dy),stone=dm<=3;
-  const col=stone?(((i>>1)+(j>>1))%2?"#ddd5c3":"#d2cab7"):((i+j)%2?g.a:g.b);
+  const dx=i<0?-i:i>=NX?i-NX+1:0,dy=j<0?-j:j>=NY?j-NY+1:0,dm=Math.max(dx,dy),ex=room=="ext",road=ex&&j>=12&&j<16,stone=ex?(road||(j==11)):dm<=3;
+  const col=road?((i+j)%2?"#50535b":"#494c54"):stone&&ex?"#cfc9ba":stone?(((i>>1)+(j>>1))%2?"#ddd5c3":"#d2cab7"):((i+j)%2?g.a:g.b);
   poly(c,[[px(i,j),py(i,j)],[px(i+1,j),py(i+1,j)],[px(i+1,j+1),py(i+1,j+1)],[px(i,j+1),py(i,j+1)]],col);
-  const fr=i>=NX||j>=NY;if(dm==4){const hd=()=>isoBox(c,i+.5,j+.5,.52,15,"#2f9a45");if((i+j)%9!=0){if(fr)L.push({d:i+j+.5,f:hd});else hd()}continue}
+  const fr=i>=NX||j>=NY;if(!ex&&dm==4){const hd=()=>isoBox(c,i+.5,j+.5,.52,15,"#2f9a45");if((i+j)%9!=0){if(fr)L.push({d:i+j+.5,f:hd});else hd()}continue}
   if(stone||path)continue;
   const near2=(i>=-2&&i<NX+2&&j>=-2&&j<NY+2);
   const r=h%100,d=i+j+.5,x=px(i+.5,j+.5),y=py(i+.5,j+.5);
@@ -39,7 +39,7 @@ function drawWindows(c){
   const q=quad(wall,g,.52,35,99);poly(c,[q[0],q[1],[q[1][0]+(q[2][0]-q[1][0])*.35,q[1][1]+(q[2][1]-q[1][1])*.35],[q[0][0]+(q[3][0]-q[0][0])*.55,q[0][1]+(q[3][1]-q[0][1])*.55]],"rgba(255,255,255,.14)");
   wallQuad(c,wall,g,.52,66,69,"#5a3f1f");wallQuad(c,wall,g,.035,35,99,"#5a3f1f");wallQuad(c,wall,g,.74,28,33,"#efe6d2")})}
 function drawBeams(c){winSpots().forEach(([wall,g])=>{const q=wall=="R"?[[g-.5,0],[g+.5,0],[g+2.8,3.4],[g+1.8,3.4]]:[[0,g-.5],[0,g+.5],[3.4,g+2.8],[3.4,g+1.8]];poly(c,q.map(p=>P3(p[0],p[1],0)),"rgba(255,246,205,.2)")})}
-function wainscot(c){[["R",NX],["L",NY]].forEach(([wall,len])=>{wallQuad(c,wall,len/2,len/2,0,32,"rgba(70,45,20,.16)");wallQuad(c,wall,len/2,len/2,32,36,"rgba(255,255,255,.4)");wallQuad(c,wall,len/2,len/2,0,5,"rgba(60,40,20,.25)")})}
+function wainscot(c){[["R",NX],["L",NY]].filter(w=>!(room=="ext"&&w[0]=="L")).forEach(([wall,len])=>{wallQuad(c,wall,len/2,len/2,0,32,"rgba(70,45,20,.16)");wallQuad(c,wall,len/2,len/2,32,36,"rgba(255,255,255,.4)");wallQuad(c,wall,len/2,len/2,0,5,"rgba(60,40,20,.25)")})}
 // ----- completamento per argomento -----
 const SECS=[{id:"preistoria",name:"Preistoria",emoji:"🦴",n:1},{id:"mesopotamia",name:"Mesopotamia e Fenici",emoji:"🏺",n:2},{id:"egitto",name:"Antico Egitto",emoji:"🔺",n:3},{id:"grecia",name:"Grecia e Persia",emoji:"🏺",n:4},{id:"roma",name:"Roma",emoji:"🏛️",n:5},{id:"medioevo",name:"Medioevo e Rinascimento",emoji:"🏰",n:6}];
 function lvPct(ids){let d=0,t=0;ids.forEach(id=>{const n=NPCS.find(x=>x.id==id);if(n){d+=lesDone(n);t+=Math.max(n.lessons.length,15)}else t+=15});return t?Math.round(d/t*100):0}
@@ -60,3 +60,15 @@ function mapScreen(back){
  <div style="text-align:center;background:#d8d0c0;border-radius:8px;padding:6px;font-size:.85rem">🚪 Ingresso${room=="ext"?" 📍":""}</div></div>
  <p style="font-size:.8rem;color:var(--mut)">Le barre piccole sono le 5 sale di ogni periodo. 📍 = dove ti trovi.</p><button class="btn" id="mc">Chiudi</button>`);
  $("#mc").onclick=()=>closeOv()}
+
+function drawRoad(c){for(let i=-24;i<NX+24;i+=2){const A=[[i,13.45],[i+1,13.45],[i+1,13.6],[i,13.6]];poly(c,A.map(p=>P3(p[0],p[1],0)),"#f2d64b")}}
+function drawFacade(c){
+ poly(c,[0,1].map(k=>0).length?[P3(0,0,WH),P3(NX,0,WH),P3(NX,0,WH+13),P3(0,0,WH+13)]:[],"#b8a98a","rgba(0,0,0,.2)");
+ poly(c,[P3(0,0,WH+13),P3(NX,0,WH+13),P3(NX,0,WH+19),P3(0,0,WH+19)],"#8a7b5e");
+ // colonne
+ [2.2,3.6,8.4,9.8,12.4].forEach(g=>{poly(c,[P3(g-.25,0,0),P3(g+.25,0,0),P3(g+.25,0,WH),P3(g-.25,0,WH)],"#efe8d6","rgba(0,0,0,.18)")});
+ // scalini davanti all'ingresso
+ isoRect(c,4.6,7.4,0,1.2,5,"#e2dacb");isoRect(c,4.9,7.1,0,.6,10,"#d6cdbb");
+ // insegna
+ const x=px(6,0),y=py(6,0)-WH-9;c.font="bold 17px Georgia,serif";c.textAlign="center";const w=c.measureText("MUSEO DELLA STORIA").width+22;
+ c.fillStyle="#3b2a1a";c.beginPath();c.roundRect(x-w/2,y-17,w,26,6);c.fill();c.fillStyle="#f1c40f";c.fillText("MUSEO DELLA STORIA",x,y+2);c.textAlign="left"}

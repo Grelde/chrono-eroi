@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.41.0
+- Piazzale ridisegnato come esterno: niente muri attorno, una strada con bus e taxi, marciapiede e prato; l'edificio del Museo con colonne, scalini, insegna e ingresso su un lato.
+
 ## v0.40.0
 - Schermata di gioco più grande sui monitor larghi (fino a 1700 px), nitida grazie a una tela ad alta risoluzione, e con più sala visibile.
 

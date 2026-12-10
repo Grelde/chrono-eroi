@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.57.0
+- Egitto, sala 2 (dei, aldilà e Medio Regno) completa: Sacerdotessa Meret (livello verde, 15 lezioni sugli dei: Ra, la creazione, Osiride, Horus, Anubi, Maat, templi, feste, amuleti, dei di casa), Sacerdote Hori (livello giallo, 15 lezioni su mummie e aldilà con 4 domande difficili ciascuna: ka e ba, natron, canopi, funerale, Libro dei morti, pesatura del cuore), Faraone Senusret (livello rosso, 15 lezioni sul Medio Regno, dalla crisi dopo Pepi II agli Hyksos, con 6 domande difficili ciascuna).
+- 4 nuovi oggetti in sala 2: Collana di amuleti («Scova l'intruso»), Modellino di Meketre («Trova le differenze»), Pianta di un tempio («Metti al posto giusto»: tempio, pesatura del cuore, Kahun), Uncino dell'imbalsamatore (metti in ordine i settanta giorni). L'Egitto ora ha 22 oggetti.
 ## v0.56.0
 - Egitto, sala 1 (il Nilo e le piramidi) completa: Contadina Isi (livello verde, 15 lezioni sul Nilo, la vita nei campi e l'Antico Regno), Scriba Nefer (livello giallo, 15 lezioni sulla scrittura, dai geroglifici a Champollion, con 4 domande difficili ciascuna), Architetto Imhotep (livello rosso, 15 lezioni sulle piramidi, da Djoser a Giza, con 6 domande difficili ciascuna: calcoli, cause, confronti).
 - 2 nuovi oggetti in sala 1: Regolo del cubito («Scova l'intruso») e Blocco di calcare di Tura (metti in ordine il viaggio del blocco). La piramide in miniatura, doppione delle piramidi di Giza, diventa il Taccuino della spedizione francese. Egitto ora ha 18 oggetti.

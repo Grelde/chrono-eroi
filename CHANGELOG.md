@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.54.0
+- Roma, sala 5 (la tarda antichità, 161-476 d.C.) completa: Medico Galeno (livello verde, 15 lezioni su medicina e scienza: Galeno, umori, ospedali, Tolomeo, il codice, Ipazia), Vestale Claudia (livello giallo, 15 lezioni su religione romana e cristianesimo, da Vesta a Teodosio, con 4 domande difficili ciascuna), Imperatore Costantino (livello rosso, 15 lezioni dalla crisi del III secolo al 476, con 6 domande difficili ciascuna). ROMA COMPLETA: 15 livelli, 225 lezioni.
+- 5 nuovi oggetti in sala 5: Ferri del chirurgo e Solido d'oro di Costantino («Scova l'intruso»), Mosaico paleocristiano («Trova le differenze»), Plastico di un forte romano («Metti al posto giusto»: forte, basilica, capitali), Mura aureliane (metti in ordine gli eventi). Roma ora ha 27 oggetti.
 ## v0.53.0
 - Roma, sala 4 (l'Impero, 44 a.C.-138 d.C.) completa: Imperatore Augusto (livello verde, 15 lezioni: da Ottaviano ad Adriano), Matrona Livia (livello giallo, 15 lezioni sulla vita quotidiana con 4 domande difficili ciascuna), Architetto Vitruvio (livello rosso, 15 lezioni su strade, acquedotti, città e grandi opere con 6 domande difficili ciascuna).
 - Nuovo mini gioco «Metti al posto giusto»: in ogni scena si sistemano 2-3 figure nel luogo dove stavano (toccando o trascinando). Primo oggetto: Plastico di una città romana (Foro, terme, Colosseo, domus).

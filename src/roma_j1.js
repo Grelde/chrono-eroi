@@ -3,14 +3,14 @@ CESARE.length=0;
 CESARE.push(
 MK("La giovinezza di Cesare",3,6,[
 `Sono Gaio Giulio Cesare. Nacqui a Roma nel 100 a.C. in una famiglia patrizia antichissima ma non ricca, la gens Giulia, che diceva di discendere da Iulo, figlio di Enea, e quindi dalla dea Venere. Mia zia Giulia aveva sposato Gaio Mario: ero quindi legato al partito dei popolari.`,
-`A diciotto anni sposai Cornelia, figlia di Cinna, il principale alleato di Mario. Quando Silla vinse la guerra civile mi ordinò di divorziare da lei. Io rifiutai: persi la dote e il sacerdozio e dovetti nascondermi, malato, cambiando rifugio ogni notte.`,
+`A sedici anni sposai Cornelia, figlia di Cinna, il principale alleato di Mario. Quando Silla vinse la guerra civile mi ordinò di divorziare da lei. Io rifiutai: persi la dote e il sacerdozio e dovetti nascondermi, malato, cambiando rifugio ogni notte.`,
 `Alcuni amici e le Vestali chiesero a Silla di perdonarmi. Lui accettò, ma secondo Svetonio disse: «In questo ragazzo ci sono molti Mari». Per prudenza lasciai Roma e andai a fare il soldato in Asia, dove ricevetti la corona civica, il premio per chi salvava la vita di un compagno.`],
 [["In che anno nacque Cesare?","Nel 100 a.C.","Nel 44 a.C.|Nel 753 a.C.|Nel 133 a.C."],
 ["A quale famiglia apparteneva Cesare?","La gens Giulia","La gens Cornelia|I Barca|I Tarquini"],
 ["Da chi diceva di discendere la gens Giulia?","Da Iulo, figlio di Enea, e da Venere","Da Annibale|Da Romolo e la lupa|Da Alessandro Magno"],
 ["Chi aveva sposato la zia di Cesare?","Gaio Mario","Silla|Pompeo|Crasso"],
 ["A quale partito era legato Cesare?","Ai popolari","Agli ottimati|Ai Cartaginesi|A nessuno"],
-["Chi sposò Cesare a diciotto anni?","Cornelia, figlia di Cinna","Giulia|Cleopatra|Calpurnia"],
+["Chi sposò Cesare a sedici anni?","Cornelia, figlia di Cinna","Giulia|Cleopatra|Calpurnia"],
 ["Che cosa ordinò Silla a Cesare?","Di divorziare da Cornelia","Di diventare console|Di andare in Gallia|Di sposare Giulia"],
 ["Che cosa rispose Cesare?","Rifiutò","Obbedì subito|Fuggì in Egitto|Sfidò Silla a duello"],
 ["Che cosa perse per il suo rifiuto?","La dote e il sacerdozio","La vista|La casa di Pompeo|Niente"],

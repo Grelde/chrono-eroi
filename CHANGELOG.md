@@ -1,4 +1,6 @@
 # Cambiamenti
+## v0.54.1
+- Controllo storico di Roma: lette 1.357 frasi con date e numeri (lezioni, oggetti, visitatori). Corretti: Sicilia prima provincia nel 241 a.C. (visitatore Tito), Sardegna e Corsica occupate (non ancora provincia) nel 238 a.C., Cesare sposò Cornelia a sedici anni, nascita di Gesù sotto Augusto qualche anno prima dell'anno 1, festa del Sole Invitto il 25 dicembre attestata più tardi; «dèi stranieri» con l'accento dove serve.
 ## v0.54.0
 - Roma, sala 5 (la tarda antichità, 161-476 d.C.) completa: Medico Galeno (livello verde, 15 lezioni su medicina e scienza: Galeno, umori, ospedali, Tolomeo, il codice, Ipazia), Vestale Claudia (livello giallo, 15 lezioni su religione romana e cristianesimo, da Vesta a Teodosio, con 4 domande difficili ciascuna), Imperatore Costantino (livello rosso, 15 lezioni dalla crisi del III secolo al 476, con 6 domande difficili ciascuna). ROMA COMPLETA: 15 livelli, 225 lezioni.
 - 5 nuovi oggetti in sala 5: Ferri del chirurgo e Solido d'oro di Costantino («Scova l'intruso»), Mosaico paleocristiano («Trova le differenze»), Plastico di un forte romano («Metti al posto giusto»: forte, basilica, capitali), Mura aureliane (metti in ordine gli eventi). Roma ora ha 27 oggetti.

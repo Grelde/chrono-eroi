@@ -249,7 +249,7 @@ MK("Le province",3,6,[
 [["Come si chiamavano le terre conquistate fuori dall'Italia?","Province","Colonie greche|Regni|Tribù"],
 ["Quale fu la prima provincia?","La Sicilia","La Spagna|La Gallia|L'Egitto"],
 ["In che anno la Sicilia divenne provincia?","241 a.C.","146 a.C.|753 a.C.|44 a.C."],
-["Quali isole divennero provincia nel 238 a.C.?","Sardegna e Corsica","Creta e Cipro|Capri e Ischia|Malta e Rodi"],
+["Quali isole occupò Roma nel 238 a.C.?","Sardegna e Corsica","Creta e Cipro|Capri e Ischia|Malta e Rodi"],
 ["Quante province furono create in Spagna nel 197 a.C.?","Due","Una|Cinque|Dieci"],
 ["Quali province si aggiunsero nel 146 a.C.?","Africa e Macedonia","Gallia e Britannia|Egitto e Siria|Sicilia e Sardegna"],
 ["Chi governava una provincia?","Un magistrato romano, pretore o proconsole","Un re straniero|Un sacerdote|Un gladiatore"],

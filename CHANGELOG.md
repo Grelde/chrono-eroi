@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.56.0
+- Egitto, sala 1 (il Nilo e le piramidi) completa: Contadina Isi (livello verde, 15 lezioni sul Nilo, la vita nei campi e l'Antico Regno), Scriba Nefer (livello giallo, 15 lezioni sulla scrittura, dai geroglifici a Champollion, con 4 domande difficili ciascuna), Architetto Imhotep (livello rosso, 15 lezioni sulle piramidi, da Djoser a Giza, con 6 domande difficili ciascuna: calcoli, cause, confronti).
+- 2 nuovi oggetti in sala 1: Regolo del cubito («Scova l'intruso») e Blocco di calcare di Tura (metti in ordine il viaggio del blocco). La piramide in miniatura, doppione delle piramidi di Giza, diventa il Taccuino della spedizione francese. Egitto ora ha 18 oggetti.
 ## v0.55.0
 - Egitto strutturato come Preistoria e Roma: 5 sale da 3 livelli (verde, giallo, rosso). Sala 1 Il Nilo e le piramidi (Isi, Nefer, Imhotep), sala 2 Dei, aldilà e Medio Regno (Meret, Hori, Senusret), sala 3 Il Nuovo Regno (Amosis, Hatshepsut, Akhenaton), sala 4 Ramses e gli artigiani (Ramses, Paneb, Paser), sala 5 L'ultimo Egitto (Taharqa, Eratostene, Cleopatra).
 - 15 visitatori (3 per sala) con curiosità e 5 allestimenti 3D con cartello: piramidi di Giza, Anubi, carro da guerra, Ramses II ad Abu Simbel, Faro di Alessandria. Gli oggetti esistenti sono stati spostati nella sala del loro periodo.

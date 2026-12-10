@@ -38,7 +38,7 @@ const BGS=(()=>{
   hall:sv(sky("#cfe7ff","#fff6e8")+`<g fill="#f2eadb"><path d="M150 100 L300 50 L450 100Z"/><rect x="146" y="100" width="308" height="12"/>${cols(160,215,9,14,100,"#f2eadb")}<rect x="140" y="215" width="320" height="12"/></g>`+
    `<rect x="200" y="125" width="20" height="60" fill="#d6334a" opacity=".85"/><rect x="290" y="125" width="20" height="60" fill="#c8743a" opacity=".85"/><rect x="380" y="125" width="20" height="60" fill="#d9a21b" opacity=".85"/>`+pine(80,240)+pine(530,240))
  }})();
-BGS.egitto2=BGS.egitto;BGS.ext=BGS.hall;
+BGS.egitto2=BGS.egitto3=BGS.egitto4=BGS.egitto5=BGS.egitto;BGS.ext=BGS.hall;
 const BGTINT={preistoria:"#fff1dc",roma:"#fdf1e4",egitto:"#fff6dd",hall:"#f6f2ff"};
 function curReg(){try{return lastReg||room||"hall"}catch(e){return "hall"}}
 function skinBox(key){key=String(key||"hall");const pf=(key.match(/^[a-z]+/)||["hall"])[0],k=BGS[key]?key:BGS[pf]?pf:"hall";

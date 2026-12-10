@@ -246,7 +246,7 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
   else if(kind=='plinth'){g.add(mesh(RB(1.3,1.3,1.3,.1),M('#cfc6b3'),0,.65,0));g.add(mesh(RB(1.5,.14,1.5,.05),M('#e2dac8'),0,1.35,0));const e=emojiSprite(emoji,1.7);e.position.set(0,2.35,0);g.add(e)}
   else{g.add(mesh(RB(.9,.2,.9,.06),M('#5a4a38'),0,.1,0));g.add(mesh(new THREE.CylinderGeometry(.07,.07,1.6,8),M('#6b5a45'),0,.9,0));const e=emojiSprite(emoji,1.7);e.position.set(0,2.1,0);g.add(e)}
   add(g);return g};
- decor.forEach(d=>{if(['trex','mammoth','eggs','camp','hut','trilithon','colli','ship','statue','colosseo','colossus'].includes(d.k)){OLD=true;setPiece(d.k,d.gx,d.gy,add);OLD=false;return}if(d.k=='plant'){if(d.emoji=='🌳'){OLD=true;tree(d.gx,d.gy,.8,0);OLD=false}else plantF(d.gx,d.gy,1)}else if(d.k=='bench')bench(d.gx,d.gy);else if(d.k=='desk'){const g=new THREE.Group();g.position.set(d.gx,0,d.gy);g.add(mesh(RB(1.4,1.15,1.5,.12),M('#a8672a'),0,.58,0));g.add(mesh(RB(1.5,.16,1.7,.07),M('#f1d9a8'),0,1.2,.03));if(d.emoji){const e=emojiSprite(d.emoji,1.1);e.position.set(0,1.9,0);g.add(e);const lb=label('RECEPTION',{bg:'#2a6fd6',size:22});lb.position.set(0,.65,1);g.add(lb)}add(g)}else pedestal(d.gx,d.gy,d.k,d.emoji)});
+ decor.forEach(d=>{if(['trex','mammoth','eggs','camp','hut','trilithon','colli','ship','statue','colosseo','colossus','giza','anubis','chariot','abusimbel','faro'].includes(d.k)){OLD=true;setPiece(d.k,d.gx,d.gy,add);OLD=false;return}if(d.k=='plant'){if(d.emoji=='🌳'){OLD=true;tree(d.gx,d.gy,.8,0);OLD=false}else plantF(d.gx,d.gy,1)}else if(d.k=='bench')bench(d.gx,d.gy);else if(d.k=='desk'){const g=new THREE.Group();g.position.set(d.gx,0,d.gy);g.add(mesh(RB(1.4,1.15,1.5,.12),M('#a8672a'),0,.58,0));g.add(mesh(RB(1.5,.16,1.7,.07),M('#f1d9a8'),0,1.2,.03));if(d.emoji){const e=emojiSprite(d.emoji,1.1);e.position.set(0,1.9,0);g.add(e);const lb=label('RECEPTION',{bg:'#2a6fd6',size:22});lb.position.set(0,.65,1);g.add(lb)}add(g)}else pedestal(d.gx,d.gy,d.k,d.emoji)});
  objs.filter(o=>o.k!='wall').forEach(o=>{const g=pedestal(o.gx,o.gy,o.k,o.emoji,o.name);const pk=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,3,10),new THREE.MeshBasicMaterial({visible:false}));pk.position.set(o.gx,1.5,o.gy);pk.userData.pick={kind:'obj',id:o.id};add(pk);pickables.push(pk);dynObjs.push({id:o.id,x:o.gx,y:0,z:o.gy})});
  // cartelli degli allestimenti: leggio con titolo, si può leggere avvicinandosi
  (spec.signs||[]).forEach(o=>{const g=new THREE.Group();g.position.set(o.gx,0,o.gy);OLD=true;g.add(mesh(new THREE.CylinderGeometry(.08,.1,1.1,8),M('#5a3d24'),0,.55,0));g.add(mesh(RB(.6,.08,.4,.03),M('#5a3d24'),0,.04,0));
@@ -325,6 +325,42 @@ function setPiece(kind,x,z,add){const g=new THREE.Group();g.position.set(x,0,z);
   [-.35,.35].forEach(q=>g.add(mesh(new THREE.SphereGeometry(.14,8,6),M(0x3a3a3a),-1.2+q,2.2,.85)));g.add(mesh(RB(.18,.4,.2,.05),mb,-1.2,1.9,.95));
   {const p=new THREE.Group();p.position.set(1.7,.7,.4);p.add(mesh(RB(.9,.5,1.0,.15),mb,0,.25,0));for(let i=0;i<4;i++)p.add(mesh(new THREE.CylinderGeometry(.11,.11,i==1?1.4:.9,8),mb,-.33+i*.22,i==1?1.1:.7,.3));g.add(p)}
   sign('🗿 Il colosso di Costantino',4.2)}
+ else if(kind=='giza'){// plastico delle piramidi di Giza con la Sfinge
+  g.add(mesh(RB(6.2,.4,6.2,.15),M(0x8a6a3a),0,.2,0));g.add(mesh(RB(5.8,.1,5.8,.05),M(0xe7c98a),0,.45,0));const st=M(0xe0bf7a),sh=M(0xc9a35c);
+  [[-1.2,-1.1,1.55,2.5,st],[1.0,.2,1.4,2.3,sh],[2.0,1.9,.75,1.2,st]].forEach(([px,pz,r,h,m])=>{const p=mesh(new THREE.ConeGeometry(r,h,4),m,px,.5+h/2,pz);p.rotation.y=Math.PI/4;g.add(p)});
+  {const sp=new THREE.Group();sp.position.set(-1.6,.5,1.9);sp.add(mesh(RB(.5,.35,1.3,.12),st,0,.2,0));sp.add(mesh(RB(.42,.5,.42,.1),st,0,.55,-.55));sp.add(mesh(RB(.6,.32,.12,.04),M(0x3d6fb0),0,.68,-.5));g.add(sp)}
+  sign('🔺 Le piramidi di Giza',3.6)}
+ else if(kind=='anubis'){// Anubi accucciato sul suo scrigno, come nella tomba di Tutankhamon
+  const gold=M(0xd4a017),blk=M(0x1c1c1c);g.add(mesh(RB(2.0,1.2,3.0,.06),gold,0,.6,0));g.add(mesh(RB(2.1,.12,3.1,.04),M(0x3a2a10),0,1.25,0));
+  for(let i=0;i<5;i++)g.add(mesh(RB(2.02,.08,.12,.02),M(0x2a7a8c),0,.6,-1.2+i*.6));
+  const b=mesh(new THREE.SphereGeometry(.55,14,10),blk,0,1.75,.25);b.scale.set(.75,.75,1.5);g.add(b);
+  g.add(mesh(new THREE.CylinderGeometry(.18,.22,.7,8),blk,0,2.15,-.45));const hd=mesh(new THREE.SphereGeometry(.26,12,9),blk,0,2.55,-.55);g.add(hd);
+  {const sn=mesh(new THREE.ConeGeometry(.12,.45,8),blk,0,2.5,-.85);sn.rotation.x=-Math.PI/2;g.add(sn)}
+  [-.12,.12].forEach(q=>g.add(mesh(new THREE.ConeGeometry(.08,.35,6),blk,q,2.88,-.5)));[-.25,.25].forEach(q=>g.add(mesh(RB(.14,.12,.7,.04),blk,q,1.42,-.5)));
+  g.add(mesh(new THREE.TorusGeometry(.2,.04,6,12),gold,0,2.2,-.5).rotateX(Math.PI/2));
+  sign('🐕 Anubi, guardiano delle tombe',3.6)}
+ else if(kind=='chariot'){// carro da guerra del Nuovo Regno
+  g.add(mesh(RB(4.4,.3,3.0,.1),M(0x8a6a3a),0,.15,0));const w=M(0x8b5a2b),gd=M(0xd4a017);
+  [-.75,.75].forEach(q=>{const wh=mesh(new THREE.TorusGeometry(.6,.07,8,18),w,.4,.9,q);g.add(wh);for(let i=0;i<6;i++){const sp=mesh(new THREE.CylinderGeometry(.03,.03,1.2,4),w,.4,.9,q);sp.rotation.z=i*Math.PI/6;g.add(sp)}});
+  g.add(mesh(new THREE.CylinderGeometry(.05,.05,1.7,6),w,.4,.9,0).rotateX(Math.PI/2));g.add(mesh(RB(.9,.12,1.2,.03),w,.4,1.0,0));
+  g.add(mesh(RB(.1,.7,1.2,.03),gd,.0,1.4,0));[-.58,.58].forEach(q=>g.add(mesh(RB(.8,.6,.06,.02),gd,.4,1.35,q)));
+  {const pl=mesh(new THREE.CylinderGeometry(.05,.05,2.4,6),w,-1.1,1.0,0);pl.rotation.z=Math.PI/2-.12;g.add(pl)}g.add(mesh(RB(.1,.1,1.6,.03),w,-2.2,1.15,0));
+  g.add(mesh(new THREE.CylinderGeometry(.03,.03,1.4,4),w,.75,1.9,.4).rotateZ(.3));
+  sign('🏹 Carro da guerra egizio',3.0)}
+ else if(kind=='abusimbel'){// statua seduta di Ramses II, come ad Abu Simbel
+  const st=M(0xd9b27a),dk=M(0xb98f55);g.add(mesh(RB(3.0,.5,2.6,.1),dk,0,.25,0));g.add(mesh(RB(2.2,2.0,1.4,.08),st,0,1.5,.5));
+  g.add(mesh(RB(1.5,.9,1.2,.08),st,0,1.0,-.55));[-.35,.35].forEach(q=>g.add(mesh(RB(.4,1.0,.4,.06),st,q,.95,-1.05)));
+  g.add(mesh(new THREE.CylinderGeometry(.55,.7,1.5,12),st,0,2.9,.25));g.add(mesh(new THREE.SphereGeometry(.42,14,10),st,0,3.95,.2));
+  {const nm=mesh(new THREE.ConeGeometry(.62,.9,4),M(0x3d6fb0),0,4.05,.3);nm.rotation.y=Math.PI/4;nm.scale.set(1,1,.7);g.add(nm)}
+  g.add(mesh(RB(.5,.42,.1,.03),M(0xe0bf7a),0,3.9,-.2));g.add(mesh(RB(.18,.55,.12,.03),dk,0,3.45,-.15));
+  [-.62,.62].forEach(q=>g.add(mesh(RB(.3,.25,1.0,.05),st,q,2.25,-.2)));
+  sign('👑 Ramses II ad Abu Simbel',5.2)}
+ else if(kind=='faro'){// il Faro di Alessandria
+  const st=M(0xf0e6d0),dk=M(0xc9b48a);g.add(mesh(RB(3.2,.4,3.2,.1),M(0x2f7fbf),0,.2,0));g.add(mesh(RB(2.4,.3,2.4,.08),dk,0,.55,0));
+  g.add(mesh(RB(1.6,2.2,1.6,.06),st,0,1.8,0));for(let i=0;i<3;i++)[-.81,.81].forEach(q=>g.add(mesh(RB(.18,.26,.04,.02),M(0x4a3a2a),.0,1.2+i*.6,q)));
+  g.add(mesh(new THREE.CylinderGeometry(.62,.72,1.5,8),st,0,3.65,0));g.add(mesh(new THREE.CylinderGeometry(.4,.45,.8,16),st,0,4.8,0));
+  g.add(mesh(new THREE.SphereGeometry(.28,12,9),new THREE.MeshBasicMaterial({color:0xffa53a}),0,5.4,0));g.add(mesh(RB(1.7,.12,1.7,.03),dk,0,2.95,0));
+  sign('🔥 Il Faro di Alessandria',6.2)}
  add(g)}
 const flames=[];
 // ---------- esterno: facciata del museo, strada, recinto ----------

@@ -1,9 +1,9 @@
 // ===== Livelli: ogni persona è un livello (15 lezioni); colori verde/giallo/rosso; domande d'ingresso =====
 const LV_ORDER={
  roma:["gaio","thana","fabio","lucio","duilio","catone","spartaco","cesare","cicerone","augusto","livia","vitruvio","galeno","claudia","costantino"],
- egitto:["nefer","hori","meret","isi","imhotep","cleopatra","amosis","ramses"],
+ egitto:["isi","nefer","imhotep","meret","hori","senusret","amosis","hatshepsut","akhenaton","ramses","paneb","paser","taharqa","eratostene","cleopatra"],
  preistoria:["elena","bruni","noor","paolo","tadesse","amina","tok","lia","dag","yara","marek","nuria","bran","otzi","kemal"]};
-Object.entries(LV_ORDER).forEach(([sec,ids])=>ids.forEach((id,i)=>{const n=NPCS.find(x=>x.id==id);if(n){n.lv=i+1;n.sect=n.room;n.tier=sec=="preistoria"||sec=="roma"?i%3:(i<5?0:i<10?1:2)}}));
+Object.entries(LV_ORDER).forEach(([sec,ids])=>ids.forEach((id,i)=>{const n=NPCS.find(x=>x.id==id);if(n){n.lv=i+1;n.sect=n.room;n.tier=sec=="preistoria"||sec=="roma"||sec=="egitto"?i%3:(i<5?0:i<10?1:2)}}));
 // il colore indica la difficoltà: nella Preistoria ogni sezione (sala) ha 3 livelli verde, giallo, rosso
 const lvCol=n=>["#22c55e","#eab308","#ef4444"][n.tier||0];
 const lvName=n=>["verde","giallo","rosso"][n.tier||0];

@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.55.0
+- Egitto strutturato come Preistoria e Roma: 5 sale da 3 livelli (verde, giallo, rosso). Sala 1 Il Nilo e le piramidi (Isi, Nefer, Imhotep), sala 2 Dei, aldilà e Medio Regno (Meret, Hori, Senusret), sala 3 Il Nuovo Regno (Amosis, Hatshepsut, Akhenaton), sala 4 Ramses e gli artigiani (Ramses, Paneb, Paser), sala 5 L'ultimo Egitto (Taharqa, Eratostene, Cleopatra).
+- 15 visitatori (3 per sala) con curiosità e 5 allestimenti 3D con cartello: piramidi di Giza, Anubi, carro da guerra, Ramses II ad Abu Simbel, Faro di Alessandria. Gli oggetti esistenti sono stati spostati nella sala del loro periodo.
 ## v0.54.1
 - Controllo storico di Roma: lette 1.357 frasi con date e numeri (lezioni, oggetti, visitatori). Corretti: Sicilia prima provincia nel 241 a.C. (visitatore Tito), Sardegna e Corsica occupate (non ancora provincia) nel 238 a.C., Cesare sposò Cornelia a sedici anni, nascita di Gesù sotto Augusto qualche anno prima dell'anno 1, festa del Sole Invitto il 25 dicembre attestata più tardi; «dèi stranieri» con l'accento dove serve.
 ## v0.54.0

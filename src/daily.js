@@ -18,19 +18,26 @@ function daily(){const t=todayKey();
 function dBump(k,n=1){if(!S.nome)return;const D=daily();D.p[k]=(D.p[k]||0)+n;
  D.g.forEach(x=>{const G=GOALS.find(q=>q.id==x.id);if(!x.done&&D.p[G.k]>=G.n){x.done=true;toast("🎯 Obiettivo raggiunto: "+G.t+"! Ritira il premio da ⚙️ → Obiettivi")}});save()}
 function markDay(){ALL.days=ALL.days||{};const t=todayKey();ALL.days[t]=(ALL.days[t]||0)+1;persist()}
-function streak(){const D=ALL.days||{};let d=new Date(),n=0;const k=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
- if(!D[k(d)])d.setDate(d.getDate()-1);while(D[k(d)]){n++;d.setDate(d.getDate()-1)}return n}
+// Serie (streak): conta i giorni consecutivi in cui l'utente apre il gioco (ALL.seen), oltre ai giorni con lezioni (ALL.days)
+const dKey=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
+function streak(){const A=ALL.seen||{},B=ALL.days||{},on=k=>A[k]||B[k];let d=new Date(),n=0;
+ if(!on(dKey(d)))d.setDate(d.getDate()-1);while(on(dKey(d))){n++;d.setDate(d.getDate()-1)}return n}
+function checkVisit(){if(!S.nome)return;ALL.seen=ALL.seen||{};const t=todayKey();if(ALL.seen[t])return;
+ ALL.seen[t]=1;const n=streak();ALL.best=Math.max(ALL.best||0,n);save();
+ setTimeout(()=>toast(n>1?"🔥 Serie di "+n+" giorni di fila! Torna domani per allungarla.":"🔥 Primo giorno della tua serie: torna domani per farla crescere!"),900);
+ if(typeof hud=="function")hud()}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkVisit()});setInterval(checkVisit,60000);
 function goalsScreen(back,mon){
  const D=daily(),days=ALL.days||{},now=new Date(),m=mon||new Date(now.getFullYear(),now.getMonth(),1);
  const first=(m.getDay()+6)%7,len=new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),MN=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
  let cells="";for(let i=0;i<first;i++)cells+="<div></div>";
- for(let d=1;d<=len;d++){const key=m.getFullYear()+"-"+String(m.getMonth()+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"),n=days[key],isT=key==todayKey();
-  cells+=`<div style="text-align:center;padding:5px 0;border-radius:10px;${n?"background:#d9f5e0;font-weight:800":""}${isT?";outline:2px solid var(--pri)":""}">${d}${n?"<br><small>✅</small>":""}</div>`}
+ for(let d=1;d<=len;d++){const key=m.getFullYear()+"-"+String(m.getMonth()+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"),n=days[key],sv=(ALL.seen||{})[key],isT=key==todayKey();
+  cells+=`<div style="text-align:center;padding:5px 0;border-radius:10px;${n?"background:#d9f5e0;font-weight:800":sv?"background:#ffe9d1;font-weight:800":""}${isT?";outline:2px solid var(--pri)":""}">${d}${n?"<br><small>✅</small>":sv?"<br><small>🔥</small>":""}</div>`}
  const total=Object.values(days).filter(Boolean).length,inv=S.inv;
  openOv(`<h2>🎯 Obiettivi di oggi</h2>
  ${D.g.map((x,i)=>{const G=GOALS.find(q=>q.id==x.id),R=REW[x.r],p=Math.min(D.p[G.k]||0,G.n);return `<div class="card"><b>${G.t}</b><div class="bar" style="margin:6px 0"><i style="width:${p/G.n*100}%"></i></div><small>${p}/${G.n} · Premio: ${R.e} ${R.n}</small>${x.claimed?`<div class="center">✅ Ritirato</div>`:x.done?`<button class="btn green" data-claim="${i}">🎁 Ritira ${R.e} ${R.n}</button>`:""}</div>`}).join("")}
  <div class="card"><b>🎒 I tuoi premi</b><br>${Object.keys(REW).map(k=>`<span title="${REW[k].d}" style="margin-right:10px">${REW[k].e} ${REW[k].n}: <b>${inv[k]||0}</b></span>`).join("<br>")}<p style="font-size:.85rem;margin:6px 0 0">Li usi con i pulsanti in alto durante una lezione.</p></div>
- <div class="card"><b>📅 Calendario</b> — giorni in cui hai completato almeno una lezione<br>Serie attuale: <b>${streak()}</b> ${streak()==1?"giorno":"giorni"} · Giorni totali: <b>${total}</b>
+ <div class="card"><b>📅 Calendario</b> — 🔥 giorni in cui sei entrato nel museo, ✅ giorni con almeno una lezione<br>🔥 Serie attuale: <b>${streak()}</b> ${streak()==1?"giorno":"giorni"} di fila · Record: <b>${Math.max(ALL.best||0,streak())}</b> · Giorni con lezioni: <b>${total}</b>
  <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0"><button class="chip" id="pm">◀</button><b>${MN[m.getMonth()]} ${m.getFullYear()}</b><button class="chip" id="nm">▶</button></div>
  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;font-size:.85rem"><b style="text-align:center">L</b><b style="text-align:center">M</b><b style="text-align:center">M</b><b style="text-align:center">G</b><b style="text-align:center">V</b><b style="text-align:center">S</b><b style="text-align:center">D</b>${cells}</div></div>
  <button class="btn" id="ax">Chiudi</button>`);

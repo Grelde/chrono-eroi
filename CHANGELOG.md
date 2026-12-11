@@ -1,4 +1,6 @@
 # Cambiamenti
+## v0.61.0
+- Serie di giorni (streak): ora cresce ogni giorno in cui entri nel gioco, non solo quando completi una lezione. Si vede sempre in alto (🔥 con il numero di giorni di fila; toccandola si apre il calendario), all'arrivo del giorno nuovo compare un messaggio, e se salti un giorno ricomincia da 1. Nel calendario 🔥 segna i giorni in cui sei entrato e ✅ quelli con lezioni; c'è anche il record. Funziona anche se il gioco resta aperto oltre la mezzanotte e si sincronizza con l'account.
 ## v0.60.1
 - Controllo storico di tutto l'Egitto: lette 1.210 affermazioni con date e numeri (lezioni, domande, oggetti e visitatori). 4 correzioni: Sobekneferu salì al trono verso il 1777 a.C. (una risposta diceva 1790); il tempio di Hatshepsut fu costruito circa cinquecento anni dopo quello di Mentuhotep II (non mille); i templi di Senusret III furono restaurati quasi quattrocento anni dopo (non più di quattrocento); la mummia di Ramses II fu messa al sicuro dai sacerdoti più di un secolo dopo la sua morte (non circa tre secoli).
 ## v0.60.0

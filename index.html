@@ -4348,7 +4348,7 @@ three/build/three.module.js:
    *)
 */
 
-const VERSION="0.60.1";
+const VERSION="0.61.0";
 // (contenuti: vedi content.js)
 const CLOZE=[
  [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`],"r"],
@@ -22906,11 +22906,12 @@ async function sbFetch(path,opt={},retry=true){
   if(t.ok){const j=await t.json();setSess({access_token:j.access_token,refresh_token:j.refresh_token,email:sess.email,uid:sess.uid});return sbFetch(path,opt,false)}
   setSess(null)}
  return r}
-const stripAll=A=>{const o={cur:A.cur,del:A.del||{},days:A.days||{},chars:{}};Object.keys(A.chars).forEach(id=>{const c=Object.assign({},A.chars[id]);delete c.vm;delete c.vf;o.chars[id]=c});return o};
+const stripAll=A=>{const o={cur:A.cur,del:A.del||{},days:A.days||{},seen:A.seen||{},best:A.best||0,chars:{}};Object.keys(A.chars).forEach(id=>{const c=Object.assign({},A.chars[id]);delete c.vm;delete c.vf;o.chars[id]=c});return o};
 function mergeAll(a,b){const del=Object.assign({},a.del||{},b.del||{}),chars={},bc=b.chars||{};
  new Set([...Object.keys(a.chars),...Object.keys(bc)]).forEach(id=>{if(del[id])return;const x=a.chars[id],y=bc[id];chars[id]=!x?y:!y?x:((y.xp||0)>(x.xp||0)?Object.assign({},y,{vm:x.vm,vf:x.vf}):x)});
  const days=Object.assign({},a.days||{});Object.keys(b.days||{}).forEach(k=>{days[k]=Math.max(days[k]||0,b.days[k])});
- return{days,cur:a.cur&&chars[a.cur]?a.cur:(b.cur&&chars[b.cur]?b.cur:Object.keys(chars)[0]||null),prev:a.prev,chars,del}}
+ const seen=Object.assign({},a.seen||{},b.seen||{});
+ return{days,seen,best:Math.max(a.best||0,b.best||0),cur:a.cur&&chars[a.cur]?a.cur:(b.cur&&chars[b.cur]?b.cur:Object.keys(chars)[0]||null),prev:a.prev,chars,del}}
 let pushT=0;
 function cloudPush(){if(!cloudOn()||!sess||!(Object.keys(ALL.chars).length||Object.keys(ALL.del||{}).length))return;clearTimeout(pushT);pushT=setTimeout(async()=>{
  try{await sbFetch("/rest/v1/progress?on_conflict=user_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({user_id:sess.uid,data:stripAll(ALL),updated_at:new Date().toISOString()})})}catch(e){}},1500)}
@@ -22957,10 +22958,10 @@ if(cloudOn()&&sess)cloudPull().then(ch=>{if(ch&&getComputedStyle($("#ov")).displ
 // Impostazioni pubbliche di Supabase (la chiave "publishable" è pensata per stare nel browser).
 SB.url="https://llswrigpjwzjktdphgaf.supabase.co";SB.key="sb_publishable_Hvt4LYTYVTt29KfLuTvlew_5xBdncBD";
 // ================= MONDO =================
-function hud(){const e=$("#hud");if(!e)return;const l=S.xp%LVL_XP;
- e.innerHTML=`<span class="chip">🧑 ${S.nome} · Liv. ${level()}</span><div style="flex:1;min-width:80px"><div class="bar xpbar"><i style="width:${l/LVL_XP*100}%"></i></div></div><span class="chip">⭐ ${S.xp}</span><button class="chip" id="gb">🎯</button><button class="chip" id="mp">🗺️</button><button class="chip" id="vc">${S.voice?"🔊":"🔇"}</button><button class="chip" id="mn">⚙️</button>`;
+function hud(){const e=$("#hud");if(!e)return;if(typeof checkVisit=="function"&&S.nome&&!(ALL.seen||{})[todayKey()]){checkVisit();return}const l=S.xp%LVL_XP;
+ e.innerHTML=`<span class="chip">🧑 ${S.nome} · Liv. ${level()}</span><div style="flex:1;min-width:80px"><div class="bar xpbar"><i style="width:${l/LVL_XP*100}%"></i></div></div><span class="chip">⭐ ${S.xp}</span><button class="chip" id="sk" title="Serie di giorni di fila">🔥 ${typeof streak=="function"?streak():0}</button><button class="chip" id="gb">🎯</button><button class="chip" id="mp">🗺️</button><button class="chip" id="vc">${S.voice?"🔊":"🔇"}</button><button class="chip" id="mn">⚙️</button>`;
  $("#vc").onclick=()=>{S.voice=!S.voice;if(!S.voice)TTS.stop();save();hud()};
- $("#mp").onclick=()=>mapScreen();$("#mn").onclick=menu;$("#gb").onclick=()=>goalsScreen()}
+ $("#mp").onclick=()=>mapScreen();$("#mn").onclick=menu;$("#gb").onclick=()=>goalsScreen();$("#sk").onclick=()=>goalsScreen()}
 function menu(){
  const iv=TTS.ok?speechSynthesis.getVoices().filter(v=>/^it/i.test((v.lang||"").replace("_","-"))):[];
  const sel=(id,cur)=>`<select id="${id}" style="width:100%;padding:10px;border-radius:10px;font-size:1rem"><option value="">Automatica</option>${iv.map(v=>`<option ${v.name==cur?"selected":""}>${v.name}</option>`).join("")}</select>`;
@@ -24326,19 +24327,26 @@ function daily(){const t=todayKey();
 function dBump(k,n=1){if(!S.nome)return;const D=daily();D.p[k]=(D.p[k]||0)+n;
  D.g.forEach(x=>{const G=GOALS.find(q=>q.id==x.id);if(!x.done&&D.p[G.k]>=G.n){x.done=true;toast("🎯 Obiettivo raggiunto: "+G.t+"! Ritira il premio da ⚙️ → Obiettivi")}});save()}
 function markDay(){ALL.days=ALL.days||{};const t=todayKey();ALL.days[t]=(ALL.days[t]||0)+1;persist()}
-function streak(){const D=ALL.days||{};let d=new Date(),n=0;const k=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
- if(!D[k(d)])d.setDate(d.getDate()-1);while(D[k(d)]){n++;d.setDate(d.getDate()-1)}return n}
+// Serie (streak): conta i giorni consecutivi in cui l'utente apre il gioco (ALL.seen), oltre ai giorni con lezioni (ALL.days)
+const dKey=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
+function streak(){const A=ALL.seen||{},B=ALL.days||{},on=k=>A[k]||B[k];let d=new Date(),n=0;
+ if(!on(dKey(d)))d.setDate(d.getDate()-1);while(on(dKey(d))){n++;d.setDate(d.getDate()-1)}return n}
+function checkVisit(){if(!S.nome)return;ALL.seen=ALL.seen||{};const t=todayKey();if(ALL.seen[t])return;
+ ALL.seen[t]=1;const n=streak();ALL.best=Math.max(ALL.best||0,n);save();
+ setTimeout(()=>toast(n>1?"🔥 Serie di "+n+" giorni di fila! Torna domani per allungarla.":"🔥 Primo giorno della tua serie: torna domani per farla crescere!"),900);
+ if(typeof hud=="function")hud()}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkVisit()});setInterval(checkVisit,60000);
 function goalsScreen(back,mon){
  const D=daily(),days=ALL.days||{},now=new Date(),m=mon||new Date(now.getFullYear(),now.getMonth(),1);
  const first=(m.getDay()+6)%7,len=new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),MN=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
  let cells="";for(let i=0;i<first;i++)cells+="<div></div>";
- for(let d=1;d<=len;d++){const key=m.getFullYear()+"-"+String(m.getMonth()+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"),n=days[key],isT=key==todayKey();
-  cells+=`<div style="text-align:center;padding:5px 0;border-radius:10px;${n?"background:#d9f5e0;font-weight:800":""}${isT?";outline:2px solid var(--pri)":""}">${d}${n?"<br><small>✅</small>":""}</div>`}
+ for(let d=1;d<=len;d++){const key=m.getFullYear()+"-"+String(m.getMonth()+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"),n=days[key],sv=(ALL.seen||{})[key],isT=key==todayKey();
+  cells+=`<div style="text-align:center;padding:5px 0;border-radius:10px;${n?"background:#d9f5e0;font-weight:800":sv?"background:#ffe9d1;font-weight:800":""}${isT?";outline:2px solid var(--pri)":""}">${d}${n?"<br><small>✅</small>":sv?"<br><small>🔥</small>":""}</div>`}
  const total=Object.values(days).filter(Boolean).length,inv=S.inv;
  openOv(`<h2>🎯 Obiettivi di oggi</h2>
  ${D.g.map((x,i)=>{const G=GOALS.find(q=>q.id==x.id),R=REW[x.r],p=Math.min(D.p[G.k]||0,G.n);return `<div class="card"><b>${G.t}</b><div class="bar" style="margin:6px 0"><i style="width:${p/G.n*100}%"></i></div><small>${p}/${G.n} · Premio: ${R.e} ${R.n}</small>${x.claimed?`<div class="center">✅ Ritirato</div>`:x.done?`<button class="btn green" data-claim="${i}">🎁 Ritira ${R.e} ${R.n}</button>`:""}</div>`}).join("")}
  <div class="card"><b>🎒 I tuoi premi</b><br>${Object.keys(REW).map(k=>`<span title="${REW[k].d}" style="margin-right:10px">${REW[k].e} ${REW[k].n}: <b>${inv[k]||0}</b></span>`).join("<br>")}<p style="font-size:.85rem;margin:6px 0 0">Li usi con i pulsanti in alto durante una lezione.</p></div>
- <div class="card"><b>📅 Calendario</b> — giorni in cui hai completato almeno una lezione<br>Serie attuale: <b>${streak()}</b> ${streak()==1?"giorno":"giorni"} · Giorni totali: <b>${total}</b>
+ <div class="card"><b>📅 Calendario</b> — 🔥 giorni in cui sei entrato nel museo, ✅ giorni con almeno una lezione<br>🔥 Serie attuale: <b>${streak()}</b> ${streak()==1?"giorno":"giorni"} di fila · Record: <b>${Math.max(ALL.best||0,streak())}</b> · Giorni con lezioni: <b>${total}</b>
  <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0"><button class="chip" id="pm">◀</button><b>${MN[m.getMonth()]} ${m.getFullYear()}</b><button class="chip" id="nm">▶</button></div>
  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;font-size:.85rem"><b style="text-align:center">L</b><b style="text-align:center">M</b><b style="text-align:center">M</b><b style="text-align:center">G</b><b style="text-align:center">V</b><b style="text-align:center">S</b><b style="text-align:center">D</b>${cells}</div></div>
  <button class="btn" id="ax">Chiudi</button>`);

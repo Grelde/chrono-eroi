@@ -1,4 +1,6 @@
 # Cambiamenti
+## v0.61.2
+- La serie 🔥 conta solo i giorni in cui l'eroe completa almeno una lezione (entrare nel museo non basta). Finché oggi non hai fatto una lezione, la serie di ieri resta valida ma il 🔥 in alto è grigio, e all'ingresso un messaggio ricorda di fare una lezione per non perderla. Alla prima lezione del giorno la serie cresce e il 🔥 si colora. Nel calendario 🔥 segna i giorni con lezioni.
 ## v0.61.1
 - La serie di giorni ora è di ogni eroe: ogni personaggio ha la sua serie 🔥, il suo record e il suo calendario. I giorni con lezioni registrati prima vengono copiati negli eroi già esistenti. Con l'account, i giorni di accesso di un eroe si uniscono tra i dispositivi.
 ## v0.61.0

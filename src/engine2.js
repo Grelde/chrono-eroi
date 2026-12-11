@@ -113,9 +113,9 @@ const DL=["","🟢 Facile","🟡 Medio","🔴 Difficile"];
 function lessonList(n){
  TTS.stop();
  openOv(`<div class="top"><button class="chip" id="b">←</button><b>${n.sub}</b><span></span></div>
- ${n.lessons.map((l,i)=>{const st=S.les[n.id+i],ok=lesOpen(n,i);return `<button class="opt" data-i="${i}" ${ok?"":"disabled"} style="${ok?"":"opacity:.5"}"><b>${ok?(st?"✅":"▶️"):"🔒"} Lezione ${i+1}: ${l.t}</b><br><small>${DL[l.d]} · 15 esercizi ${st?"· "+"⭐".repeat(st)+(S.pct&&S.pct[n.id+i]!=null?" · "+S.pct[n.id+i]+"%":""):""}</small></button>`}).join("")}`);
+ ${n.lessons.map((l,i)=>{const st=S.les[n.id+i],ok=lesOpen(n,i);return `<button class="opt" data-i="${i}" ${ok?"":"disabled"} style="${ok?"":"opacity:.5"}"><b>${ok?(st?"✅":"▶️"):"🔒"} Lezione ${i+1}: ${l.t}</b><br><small>${DL[l.d]} · 15 esercizi ${st?"· "+"⭐".repeat(st)+(S.pct&&S.pct[n.id+i]!=null?" · "+S.pct[n.id+i]+"%":""):""}</small></button>`}).join("")}${typeof examCardHTML=="function"?examCardHTML(n):""}`);
  $("#b").onclick=()=>talk(n);
- document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>lessonIntro(n,+b.dataset.i));
+ document.querySelectorAll(".opt[data-i]").forEach(b=>b.onclick=()=>lessonIntro(n,+b.dataset.i));if($("#exm"))$("#exm").onclick=()=>examStart(n);
 }
 function lessonIntro(n,i){
  const l=n.lessons[i];
@@ -240,7 +240,7 @@ function winLesson(){
  const nextOpen=i+1<n.lessons.length;
  openOv(`<div class="npcrow">${portHTML(n.id)}<div class="bubble"><b>${n.name}</b><br>Bravissimo, ${S.nome}! Hai superato la lezione "${les.t}".</div></div>
  <div class="center big pop">${"⭐".repeat(stars)}</div><div class="card center">🎯 Correttezza: <b>${pct}%</b><br><small>${run.ok1||0} risposte giuste al primo tentativo su ${run.tot||0}${run.skipped?` (${run.skipped} saltate)`:""}</small><div class="bar" style="margin:6px 0"><i style="width:${pct}%"></i></div>${pct>=90?"Ottimo lavoro! 🌟":pct>=70?"Bene! Con un ripasso puoi fare ancora meglio.":"Rileggi la lezione e riprova: la prossima volta andrà meglio!"}</div><div class="card center">Vite rimaste: ${"❤️".repeat(run.hearts)}<br>Bonus lezione: <b>+${bonus} XP</b></div>
- ${nextOpen?`<button class="btn green" id="a">➡️ Lezione successiva</button>`:`<div class="card center">🏆 Hai finito tutte le lezioni di ${n.name}!</div>`}<button class="btn ghost" id="b">Elenco lezioni</button><button class="btn ghost" id="c">Torna al museo</button>`);
+ ${nextOpen?`<button class="btn green" id="a">➡️ Lezione successiva</button>`:`<div class="card center">🏆 Hai finito tutte le lezioni di ${n.name}!</div>`}${typeof examOpen=="function"&&examOpen(n)&&!(S.exam&&S.exam[n.id]>=EX_PASS)?`<button class="btn green" id="ex">🎓 Fai l'esame finale</button>`:!nextOpen&&typeof examMissing=="function"&&examMissing(n).length?`<div class="card center">🔒 Esame finale: serve almeno l'${EX_PASS}% in tutte le lezioni. Ti mancano ${examMissing(n).length} ${examMissing(n).length==1?"lezione":"lezioni"}.</div>`:""}<button class="btn ghost" id="b">Elenco lezioni</button><button class="btn ghost" id="c">Torna al museo</button>`);
  if(S.voice)TTS.say("Bravissimo "+S.nome+"! Lezione superata.",null,n.f);
- if($("#a"))$("#a").onclick=()=>lessonIntro(n,i+1);$("#b").onclick=()=>lessonList(n);$("#c").onclick=closeOv;
+ if($("#a"))$("#a").onclick=()=>lessonIntro(n,i+1);$("#b").onclick=()=>lessonList(n);$("#c").onclick=closeOv;if($("#ex"))$("#ex").onclick=()=>examStart(n);
 }

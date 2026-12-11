@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.62.0
+- Esame finale per ogni livello (tutti i 45 personaggi con lezioni): 20 domande prese da tutte le 15 lezioni (almeno una per lezione; nei livelli giallo e rosso anche domande difficili), senza spiegazioni all'inizio o a metà, senza vite né aiuti. Le risposte giuste si vedono solo alla fine, con l'elenco degli errori e la lezione da ripassare. Si supera con almeno l'80% (+50 XP la prima volta, il miglior risultato resta salvato).
+- L'esame si apre solo con almeno l'80% in tutte le lezioni del livello: in fondo all'elenco lezioni si vede quali lezioni completare o migliorare. Alla fine dell'ultima lezione compare il pulsante «Fai l'esame finale».
 ## v0.61.3
 - Serie più tollerante: un giorno senza lezioni è perdonato (la serie non cresce ma resta), due giorni di fila senza lezioni la azzerano. Se ieri non hai fatto lezioni, all'ingresso un avviso ⚠️ ricorda che oggi è l'ultimo giorno per salvarla, e il 🔥 in alto diventa rosso con ⚠️.
 ## v0.61.2

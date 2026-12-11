@@ -139,7 +139,7 @@ MK("Sobekneferu, la regina faraone",3,6,[
 `Alla fine della XII dinastia, verso il 1777 a.C., sul trono salì una donna: Sobekneferu, figlia di Amenemhat III e forse sorella di Amenemhat IV, l'ultimo re prima di lei. Non era la moglie di un re che governava al suo posto: si fece chiamare re con tutti i titoli dei faraoni. È la prima donna faraone di cui siamo sicuri.`,
 `Il suo nome significa «Sobek è bello», in onore del dio coccodrillo del Fayyum, la regione così cara a suo padre. Le sue statue la mostrano con il copricapo reale nemes e con la veste femminile, unita al gonnellino del re: un modo per unire due ruoli.`,
 `Sobekneferu regnò solo pochi anni, circa quattro, forse perché non c'erano più eredi maschi nella famiglia. Con lei finì la XII dinastia. Molti secoli dopo, un'altra donna famosa, Hatshepsut, diventerà faraone nel Nuovo Regno.`],
-[["Quando salì al trono Sobekneferu?","Verso il 1790 a.C., alla fine della XII dinastia","Verso il 2560 a.C.|Verso il 30 a.C.|Verso il 1250 a.C."],
+[["Quando salì al trono Sobekneferu?","Verso il 1777 a.C., alla fine della XII dinastia","Verso il 2560 a.C.|Verso il 30 a.C.|Verso il 1250 a.C."],
 ["Di chi era figlia Sobekneferu?","Di Amenemhat III","Di Cheope|Di Ramses II|Di Mentuhotep II"],
 ["Come si fece chiamare Sobekneferu?","Re, con tutti i titoli dei faraoni","Solo regina|Principessa|Sacerdotessa"],
 ["Che primato ha Sobekneferu?","È la prima donna faraone di cui siamo sicuri","È l'ultima regina d'Egitto|È la più giovane faraone|È l'unica regina straniera"],

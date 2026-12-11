@@ -4348,7 +4348,7 @@ three/build/three.module.js:
    *)
 */
 
-const VERSION="0.61.2";
+const VERSION="0.61.3";
 // (contenuti: vedi content.js)
 const CLOZE=[
  [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`],"r"],
@@ -22959,7 +22959,7 @@ if(cloudOn()&&sess)cloudPull().then(ch=>{if(ch&&getComputedStyle($("#ov")).displ
 SB.url="https://llswrigpjwzjktdphgaf.supabase.co";SB.key="sb_publishable_Hvt4LYTYVTt29KfLuTvlew_5xBdncBD";
 // ================= MONDO =================
 function hud(){const e=$("#hud");if(!e)return;if(typeof checkVisit=="function"&&S.nome&&!(S.seen||{})[todayKey()]){checkVisit();return}const l=S.xp%LVL_XP;
- e.innerHTML=`<span class="chip">🧑 ${S.nome} · Liv. ${level()}</span><div style="flex:1;min-width:80px"><div class="bar xpbar"><i style="width:${l/LVL_XP*100}%"></i></div></div><span class="chip">⭐ ${S.xp}</span><button class="chip" id="sk" title="Serie: giorni di fila con almeno una lezione" style="${typeof todayOk=="function"&&!todayOk()?"opacity:.55;filter:grayscale(1)":""}">🔥 ${typeof streak=="function"?streak():0}</button><button class="chip" id="gb">🎯</button><button class="chip" id="mp">🗺️</button><button class="chip" id="vc">${S.voice?"🔊":"🔇"}</button><button class="chip" id="mn">⚙️</button>`;
+ e.innerHTML=`<span class="chip">🧑 ${S.nome} · Liv. ${level()}</span><div style="flex:1;min-width:80px"><div class="bar xpbar"><i style="width:${l/LVL_XP*100}%"></i></div></div><span class="chip">⭐ ${S.xp}</span><button class="chip" id="sk" title="Serie: giorni di fila con almeno una lezione" style="${typeof todayOk=="function"&&!todayOk()?(lastChance()?"background:#fde2e2":"opacity:.55;filter:grayscale(1)"):""}">${typeof lastChance=="function"&&lastChance()?"⚠️":""}🔥 ${typeof streak=="function"?streak():0}</button><button class="chip" id="gb">🎯</button><button class="chip" id="mp">🗺️</button><button class="chip" id="vc">${S.voice?"🔊":"🔇"}</button><button class="chip" id="mn">⚙️</button>`;
  $("#vc").onclick=()=>{S.voice=!S.voice;if(!S.voice)TTS.stop();save();hud()};
  $("#mp").onclick=()=>mapScreen();$("#mn").onclick=menu;$("#gb").onclick=()=>goalsScreen();$("#sk").onclick=()=>goalsScreen()}
 function menu(){
@@ -24328,18 +24328,22 @@ function dBump(k,n=1){if(!S.nome)return;const D=daily();D.p[k]=(D.p[k]||0)+n;
  D.g.forEach(x=>{const G=GOALS.find(q=>q.id==x.id);if(!x.done&&D.p[G.k]>=G.n){x.done=true;toast("🎯 Obiettivo raggiunto: "+G.t+"! Ritira il premio da ⚙️ → Obiettivi")}});save()}
 function heroDays(){if(!S.days)S.days=Object.assign({},ALL.days||{});return S.days} // giorni con lezioni, per eroe (i vecchi dati globali vengono copiati la prima volta)
 function markDay(){const D=heroDays(),t=todayKey(),first=!D[t];D[t]=(D[t]||0)+1;
- if(first){const n=streak();S.best=Math.max(S.best||0,n);setTimeout(()=>toast(n>1?"🔥 Serie di "+n+" giorni di fila! Torna domani e fai almeno una lezione per allungarla.":"🔥 Serie iniziata! Domani fai almeno una lezione per farla crescere."),1200)}
+ if(first){const n=streak();S.best=Math.max(S.best||0,n);setTimeout(()=>toast(n>1?"🔥 Serie di "+n+" giorni! Torna domani e fai almeno una lezione per allungarla.":"🔥 Serie iniziata! Domani fai almeno una lezione per farla crescere."),1200)}
  save()}
-// Serie (streak), per ogni eroe: conta i giorni consecutivi in cui l'eroe ha completato almeno una lezione (S.days).
-// Se oggi non ha ancora fatto lezioni, la serie di ieri resta valida fino a mezzanotte (todayOk() = false).
+// Serie (streak), per ogni eroe: giorni con almeno una lezione completata (S.days).
+// Regola utente: un giorno saltato è perdonato (la serie non cresce ma resta); due giorni di fila senza lezioni la azzerano.
+// Oggi non conta come giorno saltato finché non è finito (todayOk() = false: serie ancora salvabile).
 const dKey=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
 function todayOk(){return !!heroDays()[todayKey()]}
-function streak(){const B=heroDays();let d=new Date(),n=0;
- if(!B[dKey(d)])d.setDate(d.getDate()-1);while(B[dKey(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function streak(){const B=heroDays();let d=new Date(),n=0,gap=0;
+ if(B[dKey(d)])n++;
+ for(let i=0;i<4000;i++){d.setDate(d.getDate()-1);if(B[dKey(d)]){n++;gap=0}else if(++gap>=2)break}
+ return n}
+function lastChance(){const d=new Date();d.setDate(d.getDate()-1);return !todayOk()&&!heroDays()[dKey(d)]&&streak()>0}
 // Promemoria all'ingresso di un giorno nuovo (S.seen registra solo le visite, non conta per la serie)
 function checkVisit(){if(!S.nome)return;S.seen=S.seen||{};const t=todayKey();if(S.seen[t])return;
  S.seen[t]=1;save();const n=streak();
- if(!todayOk())setTimeout(()=>toast(n>0?"🔥 "+S.nome+", hai una serie di "+n+(n==1?" giorno":" giorni")+": fai almeno una lezione oggi per non perderla!":"🔥 Fai una lezione oggi per iniziare la tua serie di giorni!"),900);
+ if(!todayOk())setTimeout(()=>toast(n>0?(lastChance()?"⚠️ "+S.nome+", ieri non hai fatto lezioni: se salti anche oggi la serie di "+n+(n==1?" giorno":" giorni")+" si azzera!":"🔥 "+S.nome+", hai una serie di "+n+(n==1?" giorno":" giorni")+": fai una lezione oggi per farla crescere!"):"🔥 Fai una lezione oggi per iniziare la tua serie di giorni!"),900);
  if(typeof hud=="function")hud()}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkVisit()});setInterval(checkVisit,60000);
 function goalsScreen(back,mon){
@@ -24352,7 +24356,7 @@ function goalsScreen(back,mon){
  openOv(`<h2>🎯 Obiettivi di oggi</h2>
  ${D.g.map((x,i)=>{const G=GOALS.find(q=>q.id==x.id),R=REW[x.r],p=Math.min(D.p[G.k]||0,G.n);return `<div class="card"><b>${G.t}</b><div class="bar" style="margin:6px 0"><i style="width:${p/G.n*100}%"></i></div><small>${p}/${G.n} · Premio: ${R.e} ${R.n}</small>${x.claimed?`<div class="center">✅ Ritirato</div>`:x.done?`<button class="btn green" data-claim="${i}">🎁 Ritira ${R.e} ${R.n}</button>`:""}</div>`}).join("")}
  <div class="card"><b>🎒 I tuoi premi</b><br>${Object.keys(REW).map(k=>`<span title="${REW[k].d}" style="margin-right:10px">${REW[k].e} ${REW[k].n}: <b>${inv[k]||0}</b></span>`).join("<br>")}<p style="font-size:.85rem;margin:6px 0 0">Li usi con i pulsanti in alto durante una lezione.</p></div>
- <div class="card"><b>📅 Calendario</b> — 🔥 giorni in cui ${S.nome} ha completato almeno una lezione<br>🔥 Serie attuale: <b>${streak()}</b> ${streak()==1?"giorno":"giorni"} di fila${todayOk()?" (oggi ✅)":" — oggi manca ancora una lezione"} · Record: <b>${Math.max(S.best||0,streak())}</b> · Giorni con lezioni: <b>${total}</b>
+ <div class="card"><b>📅 Calendario</b> — 🔥 giorni in cui ${S.nome} ha completato almeno una lezione<br>🔥 Serie attuale: <b>${streak()}</b> ${streak()==1?"giorno":"giorni"} di fila${todayOk()?" (oggi ✅)":lastChance()?" — ⚠️ ieri niente lezioni: fanne una oggi o la serie si azzera":" — oggi manca ancora una lezione"}<br><small>Un giorno senza lezioni è perdonato; due giorni di fila azzerano la serie.</small> · Record: <b>${Math.max(S.best||0,streak())}</b> · Giorni con lezioni: <b>${total}</b>
  <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0"><button class="chip" id="pm">◀</button><b>${MN[m.getMonth()]} ${m.getFullYear()}</b><button class="chip" id="nm">▶</button></div>
  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;font-size:.85rem"><b style="text-align:center">L</b><b style="text-align:center">M</b><b style="text-align:center">M</b><b style="text-align:center">G</b><b style="text-align:center">V</b><b style="text-align:center">S</b><b style="text-align:center">D</b>${cells}</div></div>
  <button class="btn" id="ax">Chiudi</button>`);

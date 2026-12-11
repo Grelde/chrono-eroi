@@ -1,4 +1,6 @@
 # Cambiamenti
+## v0.61.3
+- Serie più tollerante: un giorno senza lezioni è perdonato (la serie non cresce ma resta), due giorni di fila senza lezioni la azzerano. Se ieri non hai fatto lezioni, all'ingresso un avviso ⚠️ ricorda che oggi è l'ultimo giorno per salvarla, e il 🔥 in alto diventa rosso con ⚠️.
 ## v0.61.2
 - La serie 🔥 conta solo i giorni in cui l'eroe completa almeno una lezione (entrare nel museo non basta). Finché oggi non hai fatto una lezione, la serie di ieri resta valida ma il 🔥 in alto è grigio, e all'ingresso un messaggio ricorda di fare una lezione per non perderla. Alla prima lezione del giorno la serie cresce e il 🔥 si colora. Nel calendario 🔥 segna i giorni con lezioni.
 ## v0.61.1

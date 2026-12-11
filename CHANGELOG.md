@@ -1,4 +1,6 @@
 # Cambiamenti
+## v0.61.1
+- La serie di giorni ora è di ogni eroe: ogni personaggio ha la sua serie 🔥, il suo record e il suo calendario. I giorni con lezioni registrati prima vengono copiati negli eroi già esistenti. Con l'account, i giorni di accesso di un eroe si uniscono tra i dispositivi.
 ## v0.61.0
 - Serie di giorni (streak): ora cresce ogni giorno in cui entri nel gioco, non solo quando completi una lezione. Si vede sempre in alto (🔥 con il numero di giorni di fila; toccandola si apre il calendario), all'arrivo del giorno nuovo compare un messaggio, e se salti un giorno ricomincia da 1. Nel calendario 🔥 segna i giorni in cui sei entrato e ✅ quelli con lezioni; c'è anche il record. Funziona anche se il gioco resta aperto oltre la mezzanotte e si sincronizza con l'account.
 ## v0.60.1

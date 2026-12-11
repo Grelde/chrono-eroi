@@ -1,4 +1,6 @@
 # Cambiamenti
+## v0.63.0
+- Badge delle ali: chi supera l'esame finale di tutti i livelli di un'ala riceve una medaglia. Il metallo dipende dalla media delle percentuali di risposte giuste di tutte le lezioni dell'ala: bronzo 80-89%, argento 90-99%, oro 100%. Il badge può migliorare rifacendo le lezioni. Medaglie disegnate per periodo: mano in negativo delle grotte (Preistoria), piramidi sul Nilo (Antico Egitto), corona d'alloro con SPQR (Antica Roma). Premio: 100/150/250 XP. I badge si vedono in 🎯, con esami superati e media di ogni ala.
 ## v0.62.0
 - Esame finale per ogni livello (tutti i 45 personaggi con lezioni): 20 domande prese da tutte le 15 lezioni (almeno una per lezione; nei livelli giallo e rosso anche domande difficili), senza spiegazioni all'inizio o a metà, senza vite né aiuti. Le risposte giuste si vedono solo alla fine, con l'elenco degli errori e la lezione da ripassare. Si supera con almeno l'80% (+50 XP la prima volta, il miglior risultato resta salvato).
 - L'esame si apre solo con almeno l'80% in tutte le lezioni del livello: in fondo all'elenco lezioni si vede quali lezioni completare o migliorare. Alla fine dell'ultima lezione compare il pulsante «Fai l'esame finale».

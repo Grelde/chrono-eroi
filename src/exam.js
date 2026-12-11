@@ -30,8 +30,9 @@ function examQ(){const {n,qs,k}=exam;if(k>=qs.length)return examEnd();const {f}=
   const nx=$("#nx");nx.style.display="block";nx.textContent=k+1<qs.length?"Avanti":"Vedi il risultato";nx.onclick=()=>{exam.k++;examQ()}})}
 function examEnd(){const {n,qs,ok,wrong}=exam,pct=Math.round(ok/qs.length*100),pass=pct>=EX_PASS;S.exam=S.exam||{};
  const firstPass=pass&&!(S.exam[n.id]>=EX_PASS);S.exam[n.id]=Math.max(S.exam[n.id]||0,pct);save();if(firstPass){addXP(50);if(typeof markDay=="function"&&!todayOk())markDay()}
+ const nb=pass&&typeof badgeCheck=="function"?badgeCheck(n):"";
  openOv(`<div class="npcrow">${portHTML(n.id)}<div class="bubble"><b>${n.name}</b><br>${pass?`Complimenti, ${S.nome}! Hai superato l'esame finale.`:`Non ci siamo ancora, ${S.nome}. Ripassa le lezioni in cui hai sbagliato e riprova.`}</div></div>
- <div class="center big pop">${pass?"🎓":"📚"}</div><div class="card center">Risultato: <b>${pct}%</b> (${ok} su ${qs.length})<div class="bar" style="margin:6px 0"><i style="width:${pct}%"></i></div>${pass?(firstPass?"Esame superato! <b>+50 XP</b>":"Esame superato!"):`Serve almeno l'${EX_PASS}%.`}</div>
+ <div class="center big pop">${pass?"🎓":"📚"}</div>${nb}<div class="card center">Risultato: <b>${pct}%</b> (${ok} su ${qs.length})<div class="bar" style="margin:6px 0"><i style="width:${pct}%"></i></div>${pass?(firstPass?"Esame superato! <b>+50 XP</b>":"Esame superato!"):`Serve almeno l'${EX_PASS}%.`}</div>
  ${wrong.length?`<div class="card"><b>📝 Le risposte sbagliate</b>${wrong.map(w=>`<div style="margin-top:8px;font-size:.92rem"><b>${w.q}</b><br>❌ ${w.a}<br>✅ ${w.c} <small>(lezione ${w.i+1})</small></div>`).join("")}</div>`:""}
  ${pass?"":`<button class="btn green" id="r">🔁 Riprova l'esame</button>`}<button class="btn ghost" id="b">Elenco lezioni</button><button class="btn ghost" id="c">Torna al museo</button>`);
  if(S.voice)TTS.say(pass?"Esame superato! Complimenti.":"Esame non superato. Ripassa e riprova.",null,n.f);

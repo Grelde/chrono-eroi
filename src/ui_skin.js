@@ -34,12 +34,13 @@ const BGS=(()=>{
    `<g transform="translate(330 100)" fill="#efe3c8"><rect width="200" height="110"/><rect y="-14" width="200" height="16" fill="#e0d0ae"/><path d="M80 110 v-56 q20 -28 40 0 v56z" fill="#8a7454"/><path d="M22 110 v-36 q14 -18 28 0 v36z M150 110 v-36 q14 -18 28 0 v36z" fill="#8a7454"/></g>`+hills("#7f9a58",236,6)),
   egitto:sv(sky("#ffd27f","#fff2d0")+`<circle cx="470" cy="70" r="30" fill="#fff6d5"/><path d="M60 200 L170 80 L280 200Z" fill="#e2b85c"/><path d="M170 80 L280 200 L210 200Z" fill="#c99a3f"/><path d="M250 200 L330 112 L410 200Z" fill="#e8c26a"/><path d="M330 112 L410 200 L360 200Z" fill="#cfa04a"/>`+
    `<rect y="200" width="600" height="60" fill="#e9cf8e"/><path d="M0 222 q150 -10 300 0 t300 0 V236 q-150 10 -300 0 t-300 0z" fill="#3d8fc4"/>`+palm(470,226,70)+palm(530,230,60)),
+  sumeri:sv(sky("#ffcf8a","#fff4dc")+`<circle cx="500" cy="62" r="26" fill="#fff6d5"/><g fill="#d9b77e" stroke="#9a7640" stroke-width="2"><path d="M150 205 H450 V180 H420 V150 H390 V120 H210 V150 H180 V180 H150Z"/><rect x="270" y="92" width="60" height="28"/></g><path d="M300 205 V125" stroke="#9a7640" stroke-width="10"/><rect y="200" width="600" height="60" fill="#d8c28a"/><path d="M0 230 q150 -12 300 0 t300 0 V244 q-150 12 -300 0 t-300 0z" fill="#3d8fc4"/>`+palm(80,226,62)+palm(520,230,60)),
   egitto2:null,
   hall:sv(sky("#cfe7ff","#fff6e8")+`<g fill="#f2eadb"><path d="M150 100 L300 50 L450 100Z"/><rect x="146" y="100" width="308" height="12"/>${cols(160,215,9,14,100,"#f2eadb")}<rect x="140" y="215" width="320" height="12"/></g>`+
    `<rect x="200" y="125" width="20" height="60" fill="#d6334a" opacity=".85"/><rect x="290" y="125" width="20" height="60" fill="#c8743a" opacity=".85"/><rect x="380" y="125" width="20" height="60" fill="#d9a21b" opacity=".85"/>`+pine(80,240)+pine(530,240))
  }})();
-BGS.egitto2=BGS.egitto3=BGS.egitto4=BGS.egitto5=BGS.egitto;BGS.ext=BGS.hall;
-const BGTINT={preistoria:"#fff1dc",roma:"#fdf1e4",egitto:"#fff6dd",hall:"#f6f2ff"};
+BGS.egitto2=BGS.egitto3=BGS.egitto4=BGS.egitto5=BGS.egitto;BGS.sumeri2=BGS.sumeri3=BGS.sumeri4=BGS.sumeri5=BGS.sumeri;BGS.ext=BGS.hall;
+const BGTINT={sumeri:"#fbf0dc",preistoria:"#fff1dc",roma:"#fdf1e4",egitto:"#fff6dd",hall:"#f6f2ff"};
 function curReg(){try{return lastReg||room||"hall"}catch(e){return "hall"}}
 function skinBox(key){key=String(key||"hall");const pf=(key.match(/^[a-z]+/)||["hall"])[0],k=BGS[key]?key:BGS[pf]?pf:"hall";
  if(box.dataset.bg==k)return;box.dataset.bg=k;box.style.setProperty("--bgimg",`url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(BGS[k])}")`);

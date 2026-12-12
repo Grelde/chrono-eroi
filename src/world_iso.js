@@ -6,7 +6,7 @@ const NPCS=[
  {id:"luca",room:"ext",gx:3,gy:9,name:"Luca",chat:["Hai visto che edificio enorme?! Dicono che dentro ci siano intere epoche.","Io spero ci sia l'armatura di un gladiatore!"],look:L_LUCA},
  {id:"sofia",room:"ext",gx:9,gy:8,name:"Sofia",f:true,chat:["Non vedo l'ora di vedere le mummie!","Ho già ripassato tutto sull'antico Egitto. Chiedimi pure!"],look:L_SOFIA},
  {id:"luca2",room:"hall",gx:9,gy:11,name:"Luca",chat:["Dicono che nella Sala di Roma ci sia un vero senatore che fa le domande!","Cerca gli oggetti che si illuminano: nascondono curiosità."],look:L_LUCA},
- {id:"sofia2",room:"hall",gx:17,gy:11,name:"Sofia",f:true,chat:["La porta a destra porta all'Egitto, quella a sinistra a Roma. O forse è il contrario?","Medioevo e Rinascimento sono ancora chiusi: aprono presto!"],look:L_SOFIA},
+ {id:"sofia2",room:"hall",gx:17,gy:11,name:"Sofia",f:true,chat:["Hai visto? Hanno aperto l'ala dei Sumeri, quelli che hanno inventato la scrittura!","Medioevo e Rinascimento sono ancora chiusi: aprono presto!"],look:L_SOFIA},
  {id:"gaio",room:"roma",gx:6,gy:10,name:"Senatore Gaio",sub:"Dalle origini alla Repubblica",lessons:GAIO,look:LK("#e2b48a","#aaa","short","toga","#f5f3ee","#7b2d8e","laurel")},
  {id:"lucio",room:"roma2",gx:6,gy:10,name:"Centurione Lucio",sub:"Le legioni e le conquiste",lessons:LUCIO,look:LK("#d9a273","#3a2a1a","short","lorica","#b3282d","#b8c0cc","helmet")},
  {id:"cesare",room:"roma3",gx:10,gy:6,name:"Giulio Cesare",sub:"Cesare e la fine della Repubblica",lessons:CESARE,look:LK("#e2b48a","#777","short","toga","#6a1b9a","#f1c40f","laurel")},
@@ -71,11 +71,11 @@ const NPCS=[
  {id:"v_mattia",room:"egitto5",gx:6,gy:14,name:"Mattia, numismatico",chat:[`Dopo Alessandro, l'Egitto fu governato dalla dinastia greca dei Tolomei.`,`Cleopatra VII fu l'ultima sovrana dell'Egitto dei Tolomei.`,`Nel 30 a.C. l'Egitto diventò una provincia romana.`],look:LK("#e2b48a","#3a2a1a","short","tunic","#15803d","#fff8","none")},
  {id:"v_greta",room:"egitto5",gx:2.8,gy:10.5,name:"Greta, viaggiatrice",f:true,chat:[`Intorno al 730 a.C. i re di Kush, nell'attuale Sudan, conquistarono l'Egitto.`,`In Sudan ci sono più piramidi che in Egitto: le costruirono i re di Kush.`,`Nel 525 a.C. i Persiani conquistarono l'Egitto.`],look:LK("#f0c9a0","#e0b060","long","dress","#f59e0b","#fff8","none")}
 ];
-NPCS.push(...PRE_NPCS(LK));
+NPCS.push(...PRE_NPCS(LK));NPCS.push(...SUM_NPCS(LK));
 NPCS.push(
  {id:"recep",room:"hall",gx:13,gy:14.6,name:"Marta, reception",chat:["Benvenuto al Museo della Storia! Ecco il tuo biglietto 🎟️: vale per tutte le sale.","Ti consiglio di partire dalla Preistoria e di proseguire in ordine, come un viaggio nel tempo.","Le porte con il lucchetto aprono presto: Mesopotamia, Grecia e Medioevo sono in preparazione."],look:LK("#e2b48a","#3a2a1a","bob","dress","#2a6fd6","#f1c40f")},
  {id:"vh_anna",room:"hall",gx:10,gy:18.5,name:"Anna, in fila",f:true,chat:["Ho appena fatto il biglietto: sono venuta per vedere i dinosauri!","Dicono che la Preistoria duri quasi tutta la storia dell'umanità: la scrittura è arrivata molto dopo."],look:LK("#c98f65","#5a2a14","long","dress","#c2410c","#fff")},
- {id:"vh_marco",room:"hall",gx:16.5,gy:18,name:"Marco, 8 anni",chat:["Voglio vedere le mummie! Sai che gli antichi Egizi le facevano per conservare i morti?","Io ho preso la mappa del museo: ha tre periodi aperti."],look:LK("#e2b48a","#2a1a0a","short","tunic","#22c55e","#fff")},
+ {id:"vh_marco",room:"hall",gx:16.5,gy:18,name:"Marco, 8 anni",chat:["Voglio vedere le mummie! Sai che gli antichi Egizi le facevano per conservare i morti?","Io ho preso la mappa del museo: ha quattro ali aperte."],look:LK("#e2b48a","#2a1a0a","short","tunic","#22c55e","#fff")},
  {id:"vh_elisa",room:"hall",gx:7,gy:11.5,name:"Elisa, guida",f:true,chat:["Il nostro museo è in ordine cronologico: dalla Preistoria in poi, un'epoca alla volta.","Se ti perdi, la mappa 🗺️ in alto ti mostra dove sei."],look:LK("#d9a273","#1a1a1a","bob","dress","#7b2d8e","#f1c40f")},
  {id:"vh_piero",room:"hall",gx:20.5,gy:11.5,name:"Nonno Piero",chat:["Alla mia età ho visto tante cose, ma un fossile vero ancora no!","Una volta la storia si studiava solo sui libri: qui si passeggia dentro!"],look:LK("#e2b48a","#cccccc","bald","tunic","#8a6a3a","#fff")},
  {id:"vh_giulia",room:"hall",gx:4.5,gy:9,name:"Giulia, turista",f:true,chat:["Vengo da lontano per vedere Roma antica: il Colosseo poteva ospitare circa cinquantamila spettatori.","Questo atrio è bellissimo, con tutte queste porte!"],look:LK("#8d5a3a","#1a1a1a","long","tunic","#ec4899","#fff")}
@@ -136,11 +136,11 @@ OBJ("sfingetaharqa","egitto5","🦁","La sfinge di Taharqa",`Sfinge di granito t
 OBJ("athlit","egitto5","⚓","Il rostro di Athlit",`Rostro di bronzo di una nave da guerra, trovato nel 1980 in mare ad Athlit, in Israele. È del II secolo a.C., pesa circa 465 kg e forse apparteneva a una nave dei Tolomei: navi così si speronavano anche ad Azio.`),
 OBJ("gnomone","egitto5","☀️","Lo gnomone di Eratostene",`Un'asta verticale che fa ombra al sole. Misurando l'ombra ad Alessandria a mezzogiorno del giorno più lungo, Eratostene calcolò che la Terra gira per circa 250.000 stadi, circa 40.000 chilometri.`),
 OBJ("monetacleo","egitto5","🪙","La moneta di Cleopatra",`Moneta di bronzo coniata ad Alessandria con il ritratto di Cleopatra VII, naso aquilino e capelli raccolti; sull'altro lato l'aquila, simbolo dei Tolomei.`),
-OBJ("mappa","hall","🗺️","Mappa del museo",`Il museo ha una sala per ogni epoca. Per ora sono aperte Preistoria, Egitto e Roma: Medioevo e Rinascimento apriranno presto. In ogni sala parla con le persone per fare le lezioni e cerca gli oggetti che si illuminano!`)
+OBJ("mappa","hall","🗺️","Mappa del museo",`Il museo ha un'ala per ogni civiltà, in ordine di tempo. Per ora sono aperte Preistoria, Sumeri, Egitto e Roma: le altre apriranno presto. In ogni sala parla con le persone per fare le lezioni e cerca gli oggetti che si illuminano!`)
 ];
 
 const OBJW=(id,room,wall,wi,emoji,name,txt)=>{const p=2+3.2*wi;return{id,room,wall,wi,p,emoji,name,txt,kind:"obj",k:"wall",gx:wall=="R"?p:1.3,gy:wall=="R"?1.3:p,ax:0}};
-OBJS.push(...PRE_OBJS(OBJ,OBJW));
+OBJS.push(...PRE_OBJS(OBJ,OBJW));OBJS.push(...SUM_OBJS(OBJ,OBJW));
 OBJS.push(
  OBJW("colli","roma","R",1,"🗺️","Mappa dei sette colli",`Questa mappa mostra i sette colli di Roma: Palatino, Campidoglio, Quirinale, Viminale, Esquilino, Celio e Aventino. Le prime case sorsero proprio qui, vicino al Tevere.`),
  OBJW("fasci","roma","L",1,"🪓","I fasci littori",`I fasci erano fasci di verghe legate intorno a un'ascia, portati dai littori che accompagnavano i magistrati: simbolo del potere di comandare e di punire. Un console era scortato da dodici littori.`),
@@ -152,16 +152,20 @@ OBJS.push(
  OBJW("djoser","egitto","R",3,"🔺","La piramide a gradoni",`La più antica piramide, a gradoni, fu costruita per il faraone Djoser dall'architetto Imhotep, a Saqqara, circa quattromilaseicento anni fa.`)
 );
 const DOORS=[
- {id:"d0",room:"hall",wall:"R",p:7,name:"① Preistoria",portal:"preistoria",emoji:"🦴"},
- {id:"h2",room:"hall",wall:"R",p:13,name:"② Mesopotamia e Fenici (presto)",locked:true,emoji:"🏺"},
- {id:"d2",room:"hall",wall:"R",p:19,name:"③ Antico Egitto",portal:"egitto",emoji:"🔺"},
- {id:"h4",room:"hall",wall:"L",p:7,name:"④ Grecia e Persia (presto)",locked:true,emoji:"🏺"},
- {id:"d1",room:"hall",wall:"L",p:13,name:"⑤ Roma",portal:"roma",emoji:"🏛️"},
- {id:"h6",room:"hall",wall:"L",p:19,name:"⑥ Medioevo e Rinascimento (presto)",locked:true,emoji:"🏰"},
+ {id:"d0",room:"hall",wall:"R",p:4,name:"① Preistoria",portal:"preistoria",emoji:"🦴"},
+ {id:"d9",room:"hall",wall:"R",p:8.5,name:"② Sumeri",portal:"sumeri",emoji:"🧱"},
+ {id:"d2",room:"hall",wall:"R",p:17.5,name:"③ Antico Egitto",portal:"egitto",emoji:"🔺"},
+ {id:"h2",room:"hall",wall:"R",p:22,name:"④ Assiri (presto)",locked:true,emoji:"🦁"},
+ {id:"h3",room:"hall",wall:"L",p:4,name:"⑤ Babilonesi (presto)",locked:true,emoji:"🌟"},
+ {id:"h5",room:"hall",wall:"L",p:8.5,name:"⑥ Fenici (presto)",locked:true,emoji:"⛵"},
+ {id:"h4",room:"hall",wall:"L",p:13,name:"⑦ Grecia e Persia (presto)",locked:true,emoji:"🏺"},
+ {id:"d1",room:"hall",wall:"L",p:17.5,name:"⑧ Roma",portal:"roma",emoji:"🏛️"},
+ {id:"h6",room:"hall",wall:"L",p:22,name:"⑨ Medioevo e Rinascimento (presto)",locked:true,emoji:"🏰"},
  {id:"d5",room:"ext",wall:"R",p:6,name:"Ingresso del museo",portal:"hall",emoji:"🏛️",needs:"briefed"},
  {id:"d6",room:"roma",wall:"L",p:10,name:"Torna all'atrio",portal:"hall",emoji:"🚪"},
  {id:"d7",room:"egitto",wall:"L",p:10,name:"Torna all'atrio",portal:"hall",emoji:"🚪"},
- {id:"d8",room:"preistoria",wall:"L",p:10,name:"Torna all'atrio",portal:"hall",emoji:"🚪"}
+ {id:"d8",room:"preistoria",wall:"L",p:10,name:"Torna all'atrio",portal:"hall",emoji:"🚪"},
+ {id:"d10",room:"sumeri",wall:"L",p:10,name:"Torna all'atrio",portal:"hall",emoji:"🚪"}
 ];
 DOORS.forEach(d=>{d.kind="door";d.gx=d.wall=="R"?d.p:.8;d.gy=d.wall=="R"?.8:d.p;d.ax=-45});
 const THEMES={
@@ -184,9 +188,15 @@ const THEMES={
  egitto2:{a:"#e2c487",b:"#d4b06c",wr:"#dcb87a",wl:"#cda660",title:"EGITTO · DEI, ALDILÀ E MEDIO REGNO"},
  egitto3:{a:"#e9cf9a",b:"#dcbc80",wr:"#e6c78e",wl:"#d6b374",title:"EGITTO · IL NUOVO REGNO"},
  egitto4:{a:"#e4c890",b:"#d6b577",wr:"#dfc085",wl:"#cfab68",title:"EGITTO · RAMSES E GLI ARTIGIANI"},
- egitto5:{a:"#e6d3a8",b:"#d8c18e",wr:"#e2cb98",wl:"#d2b880",title:"EGITTO · L'ULTIMO EGITTO"}
+ egitto5:{a:"#e6d3a8",b:"#d8c18e",wr:"#e2cb98",wl:"#d2b880",title:"EGITTO · L'ULTIMO EGITTO"},
+ sumeri:{a:"#d9c3a0",b:"#cbb38e",wr:"#c9a57a",wl:"#bb966a",title:"SUMERI · LE PRIME CITTÀ"},
+ sumeri_c:{a:"#cfb894",b:"#c1a983",wr:"#bf9b70",wl:"#b08c62",title:"SUMERI · CORRIDOIO"},
+ sumeri2:{a:"#dcc9a8",b:"#cdb994",wr:"#cdae86",wl:"#bf9f76",title:"SUMERI · LA SCRITTURA E LA SCUOLA"},
+ sumeri3:{a:"#d6bf9c",b:"#c8af89",wr:"#c49c72",wl:"#b58d64",title:"SUMERI · RE, TEMPLI E GUERRE"},
+ sumeri4:{a:"#dfc8a2",b:"#d0b88e",wr:"#cfa978",wl:"#c19a6a",title:"SUMERI · L'IMPERO DI ACCAD"},
+ sumeri5:{a:"#d3c2a4",b:"#c5b391",wr:"#c3a682",wl:"#b49774",title:"SUMERI · LA RINASCITA DI UR"}
 };
-const BANNER={preistoria_c:"🚪 Corridoio della Preistoria",preistoria:"🦴 Preistoria · Prima dell'uomo",preistoria2:"🔥 Preistoria · Le origini umane",preistoria3:"🏹 Preistoria · I cacciatori dell'era glaciale",preistoria4:"🌾 Preistoria · Agricoltura e allevamento",preistoria5:"🏺 Preistoria · Villaggi, metalli e grande viaggio",roma_c:"🚪 Corridoio di Roma",egitto_c:"🚪 Corridoio dell'Egitto",roma:"🏛️ Roma · Le origini e la Repubblica",roma2:"🏛️ Roma · Le conquiste",roma3:"🏛️ Roma · La crisi della Repubblica",roma4:"🏛️ Roma · L'Impero",roma5:"🏛️ Roma · La tarda antichità",egitto:"🔺 Egitto · Il Nilo e le piramidi",egitto2:"🔺 Egitto · Dei, aldilà e Medio Regno",egitto3:"🔺 Egitto · Il Nuovo Regno",egitto4:"🔺 Egitto · Ramses e gli artigiani",egitto5:"🔺 Egitto · L'ultimo Egitto",hall:"🏛️ Atrio del museo",ext:"🚌 Piazzale del museo"};
+const BANNER={preistoria_c:"🚪 Corridoio della Preistoria",preistoria:"🦴 Preistoria · Prima dell'uomo",preistoria2:"🔥 Preistoria · Le origini umane",preistoria3:"🏹 Preistoria · I cacciatori dell'era glaciale",preistoria4:"🌾 Preistoria · Agricoltura e allevamento",preistoria5:"🏺 Preistoria · Villaggi, metalli e grande viaggio",roma_c:"🚪 Corridoio di Roma",egitto_c:"🚪 Corridoio dell'Egitto",roma:"🏛️ Roma · Le origini e la Repubblica",roma2:"🏛️ Roma · Le conquiste",roma3:"🏛️ Roma · La crisi della Repubblica",roma4:"🏛️ Roma · L'Impero",roma5:"🏛️ Roma · La tarda antichità",egitto:"🔺 Egitto · Il Nilo e le piramidi",egitto2:"🔺 Egitto · Dei, aldilà e Medio Regno",egitto3:"🔺 Egitto · Il Nuovo Regno",egitto4:"🔺 Egitto · Ramses e gli artigiani",egitto5:"🔺 Egitto · L'ultimo Egitto",hall:"🏛️ Atrio del museo",ext:"🚌 Piazzale del museo",sumeri_c:"🚪 Corridoio dei Sumeri",sumeri:"🌾 Sumeri · Le prime città",sumeri2:"✍️ Sumeri · La scrittura e la scuola",sumeri3:"👑 Sumeri · Re, templi e guerre",sumeri4:"🏹 Sumeri · L'impero di Accad",sumeri5:"⚖️ Sumeri · La rinascita di Ur"};
 let room="ext";
 const SIGNS=[];const ents=()=>[...DOORS,...NPCS,...OBJS,...SIGNS].filter(e=>e.room==room);
 const lesDone=n=>n.lessons.filter((l,i)=>S.les[n.id+i]).length;
@@ -194,7 +204,7 @@ const lesOpen=(n,i)=>i==0||!!S.les[n.id+(i-1)];
 // ================= PROIEZIONE ISOMETRICA =================
 let W=900,H=520;const OX=450,OY=150,WH=84;const WZ=.72;const cam={x:0,y:0};let NX=12,NY=12;const DIMS={ext:[14,16],hall:[26,26],roma:[18,107.6],egitto:[18,40.4],preistoria:[18,107.6]};const OFF=22.4;const REGS={roma:[[18,"roma"],[22.4,"roma_c"],[40.4,"roma2"],[44.8,"roma_c"],[62.8,"roma3"],[67.2,"roma_c"],[85.2,"roma4"],[89.6,"roma_c"],[999,"roma5"]],egitto:[[18,"egitto"],[22.4,"egitto_c"],[40.4,"egitto2"],[44.8,"egitto_c"],[62.8,"egitto3"],[67.2,"egitto_c"],[85.2,"egitto4"],[89.6,"egitto_c"],[999,"egitto5"]],preistoria:[[18,"preistoria"],[22.4,"preistoria_c"],[40.4,"preistoria2"],[44.8,"preistoria_c"],[62.8,"preistoria3"],[67.2,"preistoria_c"],[85.2,"preistoria4"],[89.6,"preistoria_c"],[999,"preistoria5"]]};
 // sale di un periodo: non più in fila, ma collegate con svolte (x = verso destra, z = verso il basso dello schermo)
-const SC=1.5,RS=18*SC,GAP=4.4,LAYDEF={roma:"zxzx",preistoria:"xzzx",egitto:"xzxz"},LAY={};
+const SC=1.5,RS=18*SC,GAP=4.4,LAYDEF={roma:"zxzx",preistoria:"xzzx",egitto:"xzxz",sumeri:"zxxz"},LAY={};
 Object.entries(LAYDEF).forEach(([f,dirs])=>{const rooms=[{key:f,ox:0,oz:0,k:1}],cors=[];let ox=0,oz=0;
  [...dirs].forEach((d,i)=>{if(d=="z"){cors.push({x0:ox+RS/2-3,x1:ox+RS/2+3,z0:oz+RS,z1:oz+RS+GAP,ax:"z",key:f+"_c"});oz+=RS+GAP}else{cors.push({x0:ox+RS,x1:ox+RS+GAP,z0:oz+RS/2-3,z1:oz+RS/2+3,ax:"x",key:f+"_c"});ox+=RS+GAP}rooms.push({key:f+(i+2),ox,oz,k:i+2})});
  rooms.forEach(r=>{r.x0=r.ox;r.z0=r.oz;r.x1=r.ox+RS;r.z1=r.oz+RS});
@@ -219,12 +229,12 @@ const unlockedDoor=d=>!d.locked&&(!d.needs||S[d.needs]);
 // ================= LAYOUT: DECORI E OGGETTI SELEZIONABILI =================
 const KIND={monetacleo:["case",2],athlit:["plinth",6],sfingetaharqa:["plinth",11],gnomone:["stand",9],ostrakon:["case",2],qadesh:["case",6],deirmedina:["plinth",11],abbott:["case",9],lettera:["case",6],punt:["case",8],asciaoro:["case",4],amarna:["plinth",11],meketre:["case",2],amuleti:["case",6],uncino:["case",10],pianta:["plinth",3],regolo:["case",9],blocco:["plinth",11],ferri:["case",0],solido:["case",4],pesce:["case",7],plastico5:["plinth",11],mura:["plinth",6],elefante:["plinth",4],fichi:["case",7],catene:["stand",6],rostri:["plinth",11],plastico:["plinth",4],mosaico:["case",2],armatura:["stand",1],anfora:["plinth",3],monete:["case",5],tavoletta:["case",6],lupa:["plinth",8],aquila:["stand",10],
  busto:["plinth",0],pugnale:["case",2],calendario:["case",4],colosseo:["stand",7],alloro:["case",9],acquedotto:["plinth",11],maschera:["case",1],corona:["plinth",3],piramide:["stand",5],barca:["case",6],rosetta:["plinth",8],usekh:["case",10],sarcofago:["plinth",0],papiro:["case",2],scarabeo:["case",4],gatto:["plinth",7],canopi:["case",9],bilancia:["stand",11],mappa:["plinth",0]};
-Object.assign(KIND,PRE_KIND);
-const POOL={preistoria:["🦴","🐚","🪨","🌿","🥚","🦕","🪶","🌋","🍃","🐾","🔶","🌴"],preistoria2:["🦴","🪨","🔥","🏹","🐘","🪶","🎨","🌿","🐾","🦌","🍖","💀"],preistoria3:["🌾","🐑","🐐","🛶","🎣","🌱","🥣","🐕","🏹","🌿","🪓","🦌"],preistoria4:["🏺","🪨","⚒️","🧵","🛖","🪙","🐂","🌾","🪵","🔨","🌿","🧶"],preistoria5:["🏺","🪨","⚒️","🧭","🛖","🪙","🛶","🌾","🪵","🔨","🌿","🗿"],roma3:["🗿","📜","⚔️","🌿","🏺","🪙","🛡️","🦅","⚖️","🔱","📅","🪓"],roma4:["🗿","🏟️","⚔️","🌿","📜","🏺","🪙","🛡️","🦅","⚖️","🔱","📅"],roma5:["🗿","⛪","⚔️","🌿","📜","🏺","🪙","🛡️","🦅","⚖️","✝️","📅"],roma2:["🗿","🏟️","⚔️","🌿","📜","🏺","🪙","🛡️","🦅","⚖️","🔱","📅"],egitto2:["⚱️","🐍","🦅","👁️","🌾","🕯️","🌙","☀️","🐊","🪶","🌿","🔑"],egitto3:["🏹","🐎","🛡️","🪷","🦅","🐍","🏺","☀️","⚱️","🐈","🍇","🌿"],egitto4:["🔨","🪓","🏺","🎨","🧱","📜","🐍","🦅","👁️","🪨","🧺","⚖️"],egitto5:["📜","🏛️","🌍","🐬","⛵","🪙","🐍","🦅","🏺","📐","🐫","🌊"],roma:["🏺","⚱️","🪙","📜","🗿","🛡️","⚔️","🪖","🐺","🦅","🔱","⚖️"],egitto:["🌾","🐊","🦅","🪨","🌊","🐍","👁️","🦛","🌿","🐄","🪶","🐟"],hall:["🗿","🏺","🖼️"],ext:["🌳","🪴"]};
+Object.assign(KIND,PRE_KIND);Object.assign(KIND,SUM_KIND);
+const POOL={preistoria:["🦴","🐚","🪨","🌿","🥚","🦕","🪶","🌋","🍃","🐾","🔶","🌴"],preistoria2:["🦴","🪨","🔥","🏹","🐘","🪶","🎨","🌿","🐾","🦌","🍖","💀"],preistoria3:["🌾","🐑","🐐","🛶","🎣","🌱","🥣","🐕","🏹","🌿","🪓","🦌"],preistoria4:["🏺","🪨","⚒️","🧵","🛖","🪙","🐂","🌾","🪵","🔨","🌿","🧶"],preistoria5:["🏺","🪨","⚒️","🧭","🛖","🪙","🛶","🌾","🪵","🔨","🌿","🗿"],roma3:["🗿","📜","⚔️","🌿","🏺","🪙","🛡️","🦅","⚖️","🔱","📅","🪓"],roma4:["🗿","🏟️","⚔️","🌿","📜","🏺","🪙","🛡️","🦅","⚖️","🔱","📅"],roma5:["🗿","⛪","⚔️","🌿","📜","🏺","🪙","🛡️","🦅","⚖️","✝️","📅"],roma2:["🗿","🏟️","⚔️","🌿","📜","🏺","🪙","🛡️","🦅","⚖️","🔱","📅"],egitto2:["⚱️","🐍","🦅","👁️","🌾","🕯️","🌙","☀️","🐊","🪶","🌿","🔑"],egitto3:["🏹","🐎","🛡️","🪷","🦅","🐍","🏺","☀️","⚱️","🐈","🍇","🌿"],egitto4:["🔨","🪓","🏺","🎨","🧱","📜","🐍","🦅","👁️","🪨","🧺","⚖️"],egitto5:["📜","🏛️","🌍","🐬","⛵","🪙","🐍","🦅","🏺","📐","🐫","🌊"],roma:["🏺","⚱️","🪙","📜","🗿","🛡️","⚔️","🪖","🐺","🦅","🔱","⚖️"],egitto:["🌾","🐊","🦅","🪨","🌊","🐍","👁️","🦛","🌿","🐄","🪶","🐟"],hall:["🗿","🏺","🖼️"],ext:["🌳","🪴"],sumeri:["🌾","🐑","🐄","🐟","🌴","🏺","🧱","🛶","🫘","🍺","🪨","🐂"],sumeri2:["✍️","🧱","🔢","📏","🪶","🏺","🌾","🐑","🍺","🪨","📐","🫙"],sumeri3:["👑","⚔️","🛡️","🐂","🎵","💍","🏺","🪙","🦁","🌙","⭐","🪨"],sumeri4:["🏹","👑","🦅","⭐","🏺","🪨","🌙","⚔️","🛡️","🐎","🪙","🌾"],sumeri5:["⚖️","🧱","👑","🏺","🌾","🐑","🌙","🪙","🛶","🔥","🪨","🦁"]};
 const SOLIDS={},DECOR={};
 const slotsFor=()=>{const s=[];[4,8,12,16].forEach(a=>[4,8,12,16].forEach(b=>{if(!(Math.abs(a-10)<3&&Math.abs(b-10)<3))s.push([a,b])}));return s};
 OBJS.forEach(o=>{if(o.k=="wall")return;const[k,i]=KIND[o.id];o.k=k;if(o.room=="hall"){o.gx=13;o.gy=1.8;o.k="stand"}else{const s=slotsFor()[i];o.gx=s[0];o.gy=s[1]}});
-["roma","roma2","roma3","roma4","roma5","egitto","egitto2","egitto3","egitto4","egitto5","preistoria","preistoria2","preistoria3","preistoria4","preistoria5"].forEach(r=>{const sl=slotsFor(),used=OBJS.filter(o=>o.room==r).map(o=>o.gx+","+o.gy);DECOR[r]=[];
+Object.values(LAY).flatMap(L=>L.rooms.map(q=>q.key)).forEach(r=>{const sl=slotsFor(),used=OBJS.filter(o=>o.room==r).map(o=>o.gx+","+o.gy);DECOR[r]=[];
  const ue=new Set(OBJS.filter(o=>o.room==r).map(o=>o.emoji)),pool=POOL[r].filter((e,j,A)=>!ue.has(e)&&A.indexOf(e)==j);let pi=0;
  sl.forEach(([a,b],i)=>{if(used.includes(a+","+b))return;if(pi>=pool.length)return;DECOR[r].push({gx:a,gy:b,k:["case","plinth","case","stand"][i%4],emoji:pool[pi++]})});
  [[2,2],[2,17],[17,2],[17,17]].forEach(([a,b],i)=>DECOR[r].push({gx:a,gy:b,k:"plant",emoji:"🪴"}));
@@ -233,17 +243,17 @@ OBJS.forEach(o=>{if(o.k=="wall")return;const[k,i]=KIND[o.id];o.k=k;if(o.room=="h
 });
 DECOR.hall=[{gx:8,gy:8,k:"bench",emoji:""},{gx:18,gy:8,k:"bench",emoji:""},{gx:8,gy:19,k:"bench",emoji:""},{gx:18,gy:19,k:"bench",emoji:""},{gx:2.5,gy:2.5,k:"plant",emoji:"🪴"},{gx:23.5,gy:2.5,k:"plant",emoji:"🪴"},{gx:2.5,gy:23.5,k:"plant",emoji:"🪴"},{gx:23.5,gy:23.5,k:"plant",emoji:"🪴"},{gx:11.7,gy:16.6,k:"desk",emoji:""},{gx:13,gy:16.6,k:"desk",emoji:"🎟️"},{gx:14.3,gy:16.6,k:"desk",emoji:""},{gx:6,gy:14,k:"plinth",emoji:"⛲"},{gx:5,gy:21,k:"plinth",emoji:"🗿"},{gx:21,gy:21,k:"plinth",emoji:"🗿"},{gx:4,gy:13,k:"plant",emoji:"🪴"},{gx:22,gy:13,k:"plant",emoji:"🪴"}];
 DECOR.ext=[{gx:1.5,gy:4,k:"plant",emoji:"🌳"},{gx:12.5,gy:4,k:"plant",emoji:"🌳"},{gx:1.5,gy:9.5,k:"plant",emoji:"🌳"},{gx:12.5,gy:9.5,k:"plant",emoji:"🌳"},{gx:4,gy:7.5,k:"bench",emoji:""},{gx:10,gy:7.5,k:"bench",emoji:""},{gx:2.5,gy:4,k:"plinth",emoji:"🗿"},{gx:11.5,gy:4,k:"plinth",emoji:"🏺"}];
-DECOR.roma_c=[];DECOR.egitto_c=[];DECOR.preistoria_c=[];
+DECOR.roma_c=[];DECOR.egitto_c=[];DECOR.preistoria_c=[];DECOR.sumeri_c=[];
 // fusione: le seconde stanze diventano la seconda parte della stessa mappa
 NPCS.forEach(n=>{n.rm0=n.room});
 // sale più grandi del 50%: si allargano le posizioni di persone, oggetti e arredi (coordinate della singola sala)
-["roma","egitto","preistoria"].forEach(f=>{const keys=LAY[f].rooms.map(r=>r.key);
+Object.keys(LAY).forEach(f=>{const keys=LAY[f].rooms.map(r=>r.key);
  NPCS.filter(n=>keys.includes(n.room)).forEach(n=>{if(n.room==f&&n.gy>18&&n.gy<22.4&&n.gx>5&&n.gx<13)n.guide=1;n.gx*=SC;n.gy*=SC;n.hx*=SC;n.hy*=SC});
  OBJS.filter(o=>keys.includes(o.room)).forEach(o=>{o.gx*=SC;o.gy*=SC;if(o.k=="wall")o.p*=SC});
  keys.forEach(k=>{(DECOR[k]||[]).forEach(d=>{d.gx*=SC;d.gy*=SC})});
  DOORS.filter(d=>d.room==f).forEach(d=>{d.p*=SC;d.gx=d.wall=="R"?d.p:.8;d.gy=d.wall=="R"?.8:d.p})});
 // Preistoria: grandi allestimenti al centro di ogni sala (mai dinosauri insieme agli esseri umani)
-{const SET={preistoria:[["trex",15,15],["eggs",21.5,21.5]],preistoria2:[["camp",15,15]],preistoria3:[["mammoth",15,15]],preistoria4:[["hut",15,15]],preistoria5:[["trilithon",15,15]],roma:[["colli",15,15]],roma2:[["ship",15,15]],roma3:[["statue",15,15]],roma4:[["colosseo",15,15]],roma5:[["colossus",15,15]],egitto:[["giza",15,15]],egitto2:[["anubis",15,15]],egitto3:[["chariot",15,15]],egitto4:[["abusimbel",15,15]],egitto5:[["faro",15,15]]};
+{const SET={preistoria:[["trex",15,15],["eggs",21.5,21.5]],preistoria2:[["camp",15,15]],preistoria3:[["mammoth",15,15]],preistoria4:[["hut",15,15]],preistoria5:[["trilithon",15,15]],roma:[["colli",15,15]],roma2:[["ship",15,15]],roma3:[["statue",15,15]],roma4:[["colosseo",15,15]],roma5:[["colossus",15,15]],egitto:[["giza",15,15]],egitto2:[["anubis",15,15]],egitto3:[["chariot",15,15]],egitto4:[["abusimbel",15,15]],egitto5:[["faro",15,15]],sumeri:[["ziggurat",15,15]]};
  const INFO={trex:["🦖","Tirannosauro","Il Tyrannosaurus rex viveva in Nord America tra circa 68 e 66 milioni di anni fa. Era lungo fino a 12 metri e il suo morso era tra i più potenti di tutti gli animali di terra mai esistiti. Nessun essere umano lo ha mai visto: noi siamo arrivati più di 65 milioni di anni dopo!"],
   eggs:["🥚","Uova di dinosauro","Tutti i dinosauri nascevano da uova, come gli uccelli di oggi. Anche i più giganteschi uscivano da uova non più grandi di un pallone da calcio: un uovo troppo grande avrebbe avuto un guscio così spesso da non lasciar respirare il piccolo."],
   camp:["🔥","Il fuoco dei primi uomini","I nostri antenati usavano già il fuoco circa un milione di anni fa: le tracce più antiche sono nella grotta di Wonderwerk, in Sudafrica. Il fuoco dava calore e luce, teneva lontani gli animali e permetteva di cuocere il cibo, più facile da masticare e digerire."],
@@ -260,10 +270,11 @@ NPCS.forEach(n=>{n.rm0=n.room});
  INFO.chariot=["🏹","Carro da guerra egizio","Il carro leggero trainato da due cavalli si diffuse in Egitto al tempo degli Hyksos, verso il XVII secolo a.C. Nel Nuovo Regno divenne l'arma più prestigiosa: su ogni carro salivano un auriga e un arciere. Nella tomba di Tutankhamon ne sono stati trovati sei."];
  INFO.abusimbel=["👑","Ramses II ad Abu Simbel","Ad Abu Simbel, in Nubia, Ramses II fece scolpire nella roccia un grande tempio con quattro sue statue sedute alte circa 20 metri. Negli anni Sessanta il tempio fu tagliato in blocchi e rimontato più in alto, per salvarlo dalle acque del lago creato dalla diga di Assuan."];
  INFO.faro=["🔥","Il Faro di Alessandria","Costruito sull'isola di Faro all'inizio del III secolo a.C., sotto i primi Tolomei, era alto forse più di 100 metri e in cima ardeva un fuoco per guidare le navi. Era una delle sette meraviglie del mondo antico; crollò per i terremoti nel Medioevo. Dal suo nome viene la parola «faro»."];
- const RAD={trex:4.2,mammoth:4.2,eggs:1.9,camp:2.6,hut:3.2,trilithon:1.3,colli:3.5,ship:3.3,statue:1.0,colosseo:3.2,colossus:2.2,giza:3.2,anubis:1.6,chariot:1.6,abusimbel:1.4,faro:1.7};
+ INFO.ziggurat=["🧱","La ziggurat di Ur","Una ziggurat era una grande torre a gradoni, fatta di mattoni, con un piccolo tempio in cima: per i Sumeri era il punto d'incontro tra la terra e il cielo. Quella di Ur fu costruita verso il 2100 a.C. dal re Ur-Nammu per il dio della Luna, Nanna. Il nucleo è di mattoni crudi, il rivestimento di mattoni cotti legati con il bitume."];
+ const RAD={ziggurat:3.2,trex:4.2,mammoth:4.2,eggs:1.9,camp:2.6,hut:3.2,trilithon:1.3,colli:3.5,ship:3.3,statue:1.0,colosseo:3.2,colossus:2.2,giza:3.2,anubis:1.6,chariot:1.6,abusimbel:1.4,faro:1.7};
  Object.entries(SET).forEach(([k,list])=>{list.forEach(([kind,x,z])=>{const I=INFO[kind];SIGNS.push({id:"sg_"+kind,kind:"sign",room:k,gx:x+(kind=="eggs"?-1.2:1.4),gy:z+RAD[kind]+1.0,emoji:I[0],name:I[1],txt:I[2],ax:-40})})});
- Object.entries(SET).forEach(([k,list])=>{DECOR[k]=(DECOR[k]||[]).filter(d=>d.k!="bench");list.forEach(([kind,x,z])=>DECOR[k].push({gx:x,gy:z,k:kind,emoji:{trex:"🦖",eggs:"🥚",camp:"🔥",mammoth:"🦣",hut:"🛖",trilithon:"🗿",colli:"🏛️",ship:"⛵",statue:"🗣️",colosseo:"🏟️",colossus:"🗿",giza:"🔺",anubis:"🐕",chariot:"🏹",abusimbel:"👑",faro:"🔥"}[kind]}))})}
-["roma","egitto","preistoria"].forEach(f=>{
+ Object.entries(SET).forEach(([k,list])=>{DECOR[k]=(DECOR[k]||[]).filter(d=>d.k!="bench");list.forEach(([kind,x,z])=>DECOR[k].push({gx:x,gy:z,k:kind,emoji:{trex:"🦖",eggs:"🥚",camp:"🔥",mammoth:"🦣",hut:"🛖",trilithon:"🗿",colli:"🏛️",ship:"⛵",statue:"🗣️",colosseo:"🏟️",colossus:"🗿",giza:"🔺",anubis:"🐕",chariot:"🏹",abusimbel:"👑",faro:"🔥",ziggurat:"🧱"}[kind]}))})}
+Object.keys(LAY).forEach(f=>{
  LAY[f].rooms.slice(1).forEach(({k,ox,oz})=>{const sfx=""+k;
   NPCS.filter(n=>n.room==f+sfx).forEach(n=>{n.room=f;n.gx+=ox;n.gy+=oz;n.hx+=ox;n.hy+=oz});
   SIGNS.filter(o=>o.room==f+sfx).forEach(o=>{o.room=f;o.gx+=ox;o.gy+=oz});
@@ -277,8 +288,8 @@ NPCS.forEach(n=>{n.rm0=n.room});
  {const c=LAY[f].cors[0];NPCS.filter(n=>n.room==f&&n.guide).forEach(n=>{if(c.ax=="z"){n.gx=n.hx=c.x0+1;n.gy=n.hy=(c.z0+c.z1)/2}else{n.gx=n.hx=(c.x0+c.x1)/2;n.gy=n.hy=c.z0+1}n.wr=Math.min(n.wr||1,.6)})}
 });
 // ingombri alla misura vera dei mobili 3D (+0,4 per il corpo della persona)
-const solidOf=(k,gx,gy)=>k=="case"||k=="plinth"?{gx,gy,hw:1.15,hh:1.15}:k=="bench"?{gx,gy,hw:1.5,hh:.8}:k=="desk"?{gx,gy,hw:1.15,hh:1.25}:k=="trex"||k=="mammoth"?{gx,gy,hw:2.1,hh:4.4}:k=="eggs"?{gx,gy,r:1.9}:k=="camp"?{gx,gy,r:2.6}:k=="hut"?{gx,gy,r:3.2}:k=="trilithon"?{gx,gy,hw:3.2,hh:1.3}:k=="colli"?{gx,gy,r:3.6}:k=="ship"?{gx,gy,hw:1.4,hh:3.5}:k=="statue"?{gx,gy,hw:1.0,hh:1.0}:k=="colosseo"?{gx,gy,r:3.3}:k=="colossus"?{gx,gy,hw:2.9,hh:1.4}:k=="giza"?{gx,gy,hw:3.1,hh:3.1}:k=="anubis"?{gx,gy,hw:1.0,hh:1.5}:k=="chariot"?{gx,gy,hw:2.2,hh:1.5}:k=="abusimbel"?{gx,gy,hw:1.5,hh:1.3}:k=="faro"?{gx,gy,hw:1.6,hh:1.6}:k=="plant"?{gx,gy,r:.75}:{gx,gy,r:.8};
-["ext","hall","roma","egitto","preistoria"].forEach(r=>{SOLIDS[r]=[...(DECOR[r]||[]).map(d=>r=="ext"&&d.k=="plant"?{gx:d.gx,gy:d.gy,r:.6}:solidOf(d.k,d.gx,d.gy)),...OBJS.filter(o=>o.room==r&&o.k!="wall").map(o=>solidOf(o.k,o.gx,o.gy)),...SIGNS.filter(o=>o.room==r).map(o=>({gx:o.gx,gy:o.gy,r:.55}))]});
+const solidOf=(k,gx,gy)=>k=="case"||k=="plinth"?{gx,gy,hw:1.15,hh:1.15}:k=="bench"?{gx,gy,hw:1.5,hh:.8}:k=="desk"?{gx,gy,hw:1.15,hh:1.25}:k=="trex"||k=="mammoth"?{gx,gy,hw:2.1,hh:4.4}:k=="eggs"?{gx,gy,r:1.9}:k=="camp"?{gx,gy,r:2.6}:k=="hut"?{gx,gy,r:3.2}:k=="trilithon"?{gx,gy,hw:3.2,hh:1.3}:k=="colli"?{gx,gy,r:3.6}:k=="ship"?{gx,gy,hw:1.4,hh:3.5}:k=="statue"?{gx,gy,hw:1.0,hh:1.0}:k=="colosseo"?{gx,gy,r:3.3}:k=="colossus"?{gx,gy,hw:2.9,hh:1.4}:k=="giza"||k=="ziggurat"?{gx,gy,hw:3.1,hh:3.1}:k=="anubis"?{gx,gy,hw:1.0,hh:1.5}:k=="chariot"?{gx,gy,hw:2.2,hh:1.5}:k=="abusimbel"?{gx,gy,hw:1.5,hh:1.3}:k=="faro"?{gx,gy,hw:1.6,hh:1.6}:k=="plant"?{gx,gy,r:.75}:{gx,gy,r:.8};
+["ext","hall",...Object.keys(LAY)].forEach(r=>{SOLIDS[r]=[...(DECOR[r]||[]).map(d=>r=="ext"&&d.k=="plant"?{gx:d.gx,gy:d.gy,r:.6}:solidOf(d.k,d.gx,d.gy)),...OBJS.filter(o=>o.room==r&&o.k!="wall").map(o=>solidOf(o.k,o.gx,o.gy)),...SIGNS.filter(o=>o.room==r).map(o=>({gx:o.gx,gy:o.gy,r:.55}))]});
 {const F=SOLIDS.ext;[5.3,6,6.7].forEach(g=>F.push({gx:g,gy:.9,r:.5}));for(let j=.3;j<11.3;j+=.7){F.push({gx:.1,gy:j,r:.55});F.push({gx:13.9,gy:j,r:.55})}for(let i=.3;i<14;i+=.7){if(i<5.4||i>8.6)F.push({gx:i,gy:11.1,r:.55})}}
 const blocked=(gx,gy)=>!walkLay(gx,gy)||(SOLIDS[room]||[]).some(s=>s.hw?Math.abs(s.gx-gx)<s.hw&&Math.abs(s.gy-gy)<s.hh:Math.hypot(s.gx-gx,s.gy-gy)<s.r)||(PART[room]||[]).some(r=>gx>r[0]-.35&&gx<r[1]+.35&&gy>r[2]-.35&&gy<r[3]+.35);
 // oggetti collegati alle lezioni (domanda che si risolve solo con l'informazione dell'oggetto)
@@ -299,6 +310,6 @@ GAIO[9].oq={obj:"monete",f:[`Di quale metallo era il denario romano?`,`Argento`,
 NPCS.find(n=>n.id=="lucio").lessons.unshift(...GAIO.splice(8,2));
 
 // sequenze didattiche per sezione: le persone delle stanze successive ripassano le lezioni precedenti
-const SEQ=[["gaio",GAIO],["thana",THANA],["fabio",FABIO],["lucio",NPCS.find(n=>n.id=="lucio").lessons],["duilio",DUILIO],["catone",CATONE],["spartaco",SPARTACO],["cesare",CESARE],["cicerone",CICERONE],["augusto",AUGUSTO],["livia",LIVIA],["vitruvio",VITRUVIO],["galeno",GALENO],["claudia",CLAUDIA],["costantino",COSTANTINO],["isi",ISI],["nefer",NEFER],["imhotep",IMHOTEP],["meret",MERET],["hori",HORI],["senusret",SENUSRET],["amosis",AMOSIS],["hatshepsut",HATSHEPSUT],["akhenaton",AKHENATON],["ramses",RAMSES],["paneb",PANEB],["paser",PASER],["taharqa",TAHARQA],["eratostene",ERATOSTENE],["cleopatra",CLEOPATRA],["elena",ELENA],["bruni",BRUNI],["noor",NOOR],["paolo",PAOLO],["tadesse",TADESSE],["amina",AMINA],["tok",TOK],["lia",LIA],["dag",DAG],["yara",YARA],["marek",MAREK],["nuria",NURIA],["bran",BRAN],["otzi",OTZI],["kemal",KEMAL]];
+const SEQ=[["gaio",GAIO],["thana",THANA],["fabio",FABIO],["lucio",NPCS.find(n=>n.id=="lucio").lessons],["duilio",DUILIO],["catone",CATONE],["spartaco",SPARTACO],["cesare",CESARE],["cicerone",CICERONE],["augusto",AUGUSTO],["livia",LIVIA],["vitruvio",VITRUVIO],["galeno",GALENO],["claudia",CLAUDIA],["costantino",COSTANTINO],["isi",ISI],["nefer",NEFER],["imhotep",IMHOTEP],["meret",MERET],["hori",HORI],["senusret",SENUSRET],["amosis",AMOSIS],["hatshepsut",HATSHEPSUT],["akhenaton",AKHENATON],["ramses",RAMSES],["paneb",PANEB],["paser",PASER],["taharqa",TAHARQA],["eratostene",ERATOSTENE],["cleopatra",CLEOPATRA],["elena",ELENA],["bruni",BRUNI],["noor",NOOR],["paolo",PAOLO],["tadesse",TADESSE],["amina",AMINA],["tok",TOK],["lia",LIA],["dag",DAG],["yara",YARA],["marek",MAREK],["nuria",NURIA],["bran",BRAN],["otzi",OTZI],["kemal",KEMAL],...SUM_SEQ()];
 function prevLessons(n,i){const flat=[];SEQ.forEach(([pid,ls])=>ls.forEach((l,k)=>flat.push({key:pid+k,les:l,who:NPCS.find(x=>x.id==pid).name,room:NPCS.find(x=>x.id==pid).rm0})));
  const idx=flat.findIndex(x=>x.key==n.id+i);return idx<0?[]:flat.slice(0,idx).filter(x=>x.room==flat[idx].room)}

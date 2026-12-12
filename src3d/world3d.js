@@ -98,12 +98,12 @@ function mergeStatic(){root.updateMatrixWorld(true);const groups=new Map(),del=[
 function clearRoom(){if(root){scene.remove(root);const ms=new Set(),gs=new Set();root.traverse(o=>{if(o.geometry&&!o.geometry.userData.keep)gs.add(o.geometry);const m=o.material;if(m)(Array.isArray(m)?m:[m]).forEach(x=>{if(!x.userData.keep)ms.add(x)})});gs.forEach(g=>g.dispose());ms.forEach(m=>{if(m.map&&!m.map.userData.keep)m.map.dispose();m.dispose()})}root=new THREE.Group();scene.add(root);pickables=[];fades=[];flames.length=0;people.clear();hero=null;spinners=[];dynObjs=[]}
 const L_=(o,x,y,z)=>{o.position.set(x,y,z);return o};
 api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.spec=spec;
- const {NX,NY,fam,regs,part,doors,objs,decor,themes,ext}=spec,WALL=3.4,add=o=>{root.add(o);return o};
- const grassC=ext||fam!='egitto'?'#86c85a':'#e8d49b';
- scene.background=new THREE.Color(fam=='egitto'?0xe6d29a:fam=='preistoria'?0x6fa152:0x86c85a);
+ const {NX,NY,fam,regs,part,doors,objs,decor,themes,ext}=spec,WALL=3.4,add=o=>{root.add(o);return o},DES=fam=='egitto'||fam=='sumeri';
+ const grassC=ext||!DES?'#86c85a':'#e8d49b';
+ scene.background=new THREE.Color(DES?0xe6d29a:fam=='preistoria'?0x6fa152:0x86c85a);
  // terreno
  OLD=false;
- const grass=tex(512,512,(x,w,h)=>{x.fillStyle=fam=='egitto'?'#e8d49b':fam=='preistoria'?'#6fa152':'#86c85a';x.fillRect(0,0,w,h);for(let i=0;i<2400;i++){x.fillStyle=fam=='egitto'?`rgba(210,${180+Math.random()*30|0},120,.3)`:`rgba(${60+Math.random()*50|0},${150+Math.random()*50|0},${50+Math.random()*30|0},.35)`;x.fillRect(Math.random()*w,Math.random()*h,3+Math.random()*5,3+Math.random()*5)}},[70,70]);
+ const grass=tex(512,512,(x,w,h)=>{x.fillStyle=DES?'#e8d49b':fam=='preistoria'?'#6fa152':'#86c85a';x.fillRect(0,0,w,h);for(let i=0;i<2400;i++){x.fillStyle=DES?`rgba(210,${180+Math.random()*30|0},120,.3)`:`rgba(${60+Math.random()*50|0},${150+Math.random()*50|0},${50+Math.random()*30|0},.35)`;x.fillRect(Math.random()*w,Math.random()*h,3+Math.random()*5,3+Math.random()*5)}},[70,70]);
  const gp=mesh(new THREE.PlaneGeometry(500,500),new THREE.MeshToonMaterial({map:grass,gradientMap:gm}),NX/2,-.03,NY/2,false,true);gp.rotation.x=-Math.PI/2;add(gp);
  const stone=tex(256,256,(x,w,h)=>{x.fillStyle='#d9d1bf';x.fillRect(0,0,w,h);x.strokeStyle='#bdb49f';x.lineWidth=3;for(let i=0;i<=4;i++){x.beginPath();x.moveTo(0,i*64);x.lineTo(w,i*64);x.stroke();x.beginPath();x.moveTo(i*64,0);x.lineTo(i*64,h);x.stroke()}},[(NX+10)/4,(NY+10)/4]);
  // stanze e corridoi come rettangoli; pareti di fondo alte, bordi davanti bassi (a spaccato)
@@ -122,7 +122,7 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
  const nearRect=(x,z,m)=>rects.some(r=>x>r.x0-m&&x<r.x1+m&&z>r.z0-m&&z<r.z1+m);
  let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
  OLD=true;
- const tree=(x,z,s=1,kind=0)=>{const g=new THREE.Group();g.position.set(x,0,z);const gr=fam=='egitto'?'palm':kind;
+ const tree=(x,z,s=1,kind=0)=>{const g=new THREE.Group();g.position.set(x,0,z);const gr=DES?'palm':kind;
   if(gr=='palm'){g.add(mesh(new THREE.CylinderGeometry(.2*s,.3*s,3.6*s,8),M(0x9a6a3a),0,1.8*s,0));for(let i=0;i<6;i++){const l=mesh(RB(.5*s,.08,2.2*s,.04),M(0x3f9d3a),Math.sin(i)*.9*s,3.6*s,Math.cos(i)*.9*s);l.rotation.y=i;l.rotation.x=.4;g.add(l)}}
   else{g.add(mesh(new THREE.CylinderGeometry(.22*s,.34*s,2.4*s,10),M(0x8a5a2b),0,1.2*s,0));
    if(kind==1){for(let i=0;i<4;i++)g.add(mesh(new THREE.ConeGeometry((1.9-i*.38)*s,1.8*s,12),M(0x2f8f4a),0,(2.2+i*1.05)*s,0))}
@@ -130,14 +130,14 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
   add(g)};
  const flower=(x,z)=>{const c=[0xff6fa5,0xffd23f,0xffffff,0xc77dff][rnd()*4|0];const g=new THREE.Group();g.position.set(x,0,z);g.add(mesh(new THREE.CylinderGeometry(.03,.03,.4,6),M(0x3a8a3a),0,.2,0,false,false,false));g.add(mesh(new THREE.SphereGeometry(.14,10,8),M(c),0,.45,0,false,false,false));add(g)};
  const per=(NX+NY)*2;
- if(!ext&&!spec.lay&&fam!='egitto'){const hm=M(0x2f9a45);for(let i=-4;i<NX+4;i++){for(const [x,z] of [[i,-4.5],[i,NY+4.5]])add(mesh(RB(1.05,1.1,1.05,.35),hm,x+.5,.55,z+.5))}
+ if(!ext&&!spec.lay&&!DES){const hm=M(0x2f9a45);for(let i=-4;i<NX+4;i++){for(const [x,z] of [[i,-4.5],[i,NY+4.5]])add(mesh(RB(1.05,1.1,1.05,.35),hm,x+.5,.55,z+.5))}
   for(let j=-4;j<NY+4;j++){for(const [x,z] of [[-4.5,j],[NX+4.5,j]])add(mesh(RB(1.05,1.1,1.05,.35),hm,x+.5,.55,z+.5))}}
  if(spec.lay){const nt=Math.min(140,(NX+30)*(NY+30)/90|0);for(let i=0;i<nt;i++){const x=-16+rnd()*(NX+32),z=-16+rnd()*(NY+32);if(nearRect(x,z,4.5))continue;tree(x,z,.9+rnd()*.7,rnd()<.3?1:0)}
-  for(let i=0;i<220;i++){const x=-10+rnd()*(NX+20),z=-10+rnd()*(NY+20);if(nearRect(x,z,2.2)||fam=='egitto')continue;flower(x,z)}}
+  for(let i=0;i<220;i++){const x=-10+rnd()*(NX+20),z=-10+rnd()*(NY+20);if(nearRect(x,z,2.2)||DES)continue;flower(x,z)}}
  else{const nt=Math.min(90,22+per/4|0);
  for(let i=0;i<nt;i++){const a=rnd()*Math.PI*2,r=Math.max(NX,NY)*.5+12+rnd()*30;let x=NX/2+Math.cos(a)*(r+NX*.3*Math.abs(Math.cos(a))),z=NY/2+Math.sin(a)*(r*.8+NY*.45*Math.abs(Math.sin(a)));
   if(x>-7&&x<NX+7&&z>-7&&z<NY+7)continue;if(ext&&z<2)continue;tree(x,z,.9+rnd()*.7,rnd()<.3?1:0)}
- for(let i=0;i<Math.min(160,40+per);i++){const x=-14+rnd()*(NX+28),z=-14+rnd()*(NY+28);if(x>-5.5&&x<NX+5.5&&z>-5.5&&z<NY+5.5&&!ext)continue;if(ext&&(z<8||(x>-1&&x<NX+1&&z<14)))continue;if(fam=='egitto')continue;flower(x,z)}}
+ for(let i=0;i<Math.min(160,40+per);i++){const x=-14+rnd()*(NX+28),z=-14+rnd()*(NY+28);if(x>-5.5&&x<NX+5.5&&z>-5.5&&z<NY+5.5&&!ext)continue;if(ext&&(z<8||(x>-1&&x<NX+1&&z<14)))continue;if(DES)continue;flower(x,z)}}
  OLD=false;
  // pavimento per regione
  const floorTex=new Map(),ftex=k=>{if(!floorTex.has(k)){const th=themes[k]||themes[Object.keys(themes)[0]];floorTex.set(k,tex(128,128,(x,w,h)=>{[[0,0],[1,1]].forEach(([a,b])=>{x.fillStyle=th.a;x.fillRect(a*64,b*64,64,64)});[[1,0],[0,1]].forEach(([a,b])=>{x.fillStyle=th.b;x.fillRect(a*64,b*64,64,64)});x.strokeStyle='rgba(80,60,30,.18)';x.lineWidth=2;x.strokeRect(0,0,128,128);x.strokeRect(64,0,64,64);x.strokeRect(0,64,64,64)}))}const t=floorTex.get(k).clone();t.needsUpdate=true;return t};
@@ -147,15 +147,15 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
   if(cc){const ax=r.cor?r.ax:'z',cw=r.cor?4.4:cc.w,cl=ax=='z'?l+(r.cor?2:0):w+2,cx=r.cor?(ax=='z'?r.x0+w/2:r.x0+w/2):cc.x,cz=r.z0+l/2;
    const C=(a,b,c2,mm,dx)=>add(mesh(ax=='z'?RB(a,b,c2,.03):RB(c2,b,a,.03),mm,ax=='z'?cx+dx:cx,.03,ax=='z'?cz:cz+dx,false,true));
    C(cw,.06,cl,new THREE.MeshToonMaterial({color:col(cc.col),gradientMap:gm}),0);C(.18,.07,cl,M('#e2b53c'),-cw/2+.2);C(.18,.07,cl,M('#e2b53c'),cw/2-.2)}
-  if(r.room&&!r.hall&&!ext){add(mesh(RB(2.4,.05,2.4,.05),M(fam=='roma'?'#7b2d8e':fam=='egitto'?'#2a9d8f':'#c2410c'),(r.x0+r.x1)/2,.03,(r.z0+r.z1)/2,false,true))}
+  if(r.room&&!r.hall&&!ext){add(mesh(RB(2.4,.05,2.4,.05),M(fam=='roma'?'#7b2d8e':fam=='egitto'?'#2a9d8f':fam=='sumeri'?'#1e40af':'#c2410c'),(r.x0+r.x1)/2,.03,(r.z0+r.z1)/2,false,true))}
   if(!ext){const tz=mesh(RB(w+2.4,.3,l+2.4,.1),new THREE.MeshToonMaterial({map:stone,gradientMap:gm}),r.x0+w/2,-.17,r.z0+l/2,false,true);add(tz)}});
  // bordi bassi davanti (a spaccato)
  const trM=M('#cdbf9f');
  const spans=(a,b,open)=>{const o=[...open].sort((u,v)=>u[0]-v[0]),out=[];let c=a;o.forEach(([p,q])=>{if(p>c)out.push([c,p]);c=Math.max(c,q)});if(b>c)out.push([c,b]);return out};
- const usedW={};const pickEm=key=>{const fpool={preistoria:['🦴','🌋','🌿','🦕','🪨','🔥','🐚','🦣','🐾','🏔️','🦌','🐟','🌾','🏹','🎨','🪶','🐘','🦬','🐺','🌲','🍄','🐗','🪵','🌙'],roma:['🏛️','🏺','🗿','⚔️','🌿','🦅','🏟️','📜','⚖️','🔱','🛡️','🪙','🍇','🫒','🐺','⛵','🏹','🌋','🐎','🍷'],egitto:['👁️','🐍','🦅','🪲','🔺','🌊','🐊','🐈','☀️','📜','🏺','🌾','🐪','⚱️','🪶','🌙','🦁','🐄'],hall:['🖼️','🌄','🏰','🎨','📜','🌳','🗺️','⛵','🌍','🏺']}[fam]||['🖼️'];
+ const usedW={};const pickEm=key=>{const fpool={sumeri:['🧱','🌾','🐂','🌙','⭐','🏺','🐑','🐟','🌴','🛶','🦁','🪙','🎵','🍺','🐐','🦅','🔥','🌊','🪨','🐄','🏹','💍','🛡️','📏'],preistoria:['🦴','🌋','🌿','🦕','🪨','🔥','🐚','🦣','🐾','🏔️','🦌','🐟','🌾','🏹','🎨','🪶','🐘','🦬','🐺','🌲','🍄','🐗','🪵','🌙'],roma:['🏛️','🏺','🗿','⚔️','🌿','🦅','🏟️','📜','⚖️','🔱','🛡️','🪙','🍇','🫒','🐺','⛵','🏹','🌋','🐎','🍷'],egitto:['👁️','🐍','🦅','🪲','🔺','🌊','🐊','🐈','☀️','📜','🏺','🌾','🐪','⚱️','🪶','🌙','🦁','🐄'],hall:['🖼️','🌄','🏰','🎨','📜','🌳','🗺️','⛵','🌍','🏺']}[fam]||['🖼️'];
   const u=usedW[key]||(usedW[key]=new Set(((spec.usedEm||{})[key]||[]).concat(objs.filter(o=>o.k=='wall').map(o=>o.emoji))));const e=fpool.find(x=>!u.has(x));if(e)u.add(e);return e||null};
  // pareti davanti: alte come le altre (finestre, quadri, stendardi), diventano trasparenti quando il personaggio ci passa dietro
- const FPAL=['#8aa7c7','#c79a6a','#7fae8a','#b46d6d','#a79ac7','#d9c27a'],FEM={roma:['🏛️','🏺','🗿','⚔️','🌿','🦅'],egitto:['👁️','🐍','🦅','🪲','🔺','🌊'],preistoria:['🦴','🌋','🌿','🦕','🪨','🔥'],hall:['🖼️','🌄','🏰','🎨','📜','🌳']};
+ const FPAL=['#8aa7c7','#c79a6a','#7fae8a','#b46d6d','#a79ac7','#d9c27a'],FEM={roma:['🏛️','🏺','🗿','⚔️','🌿','🦅'],egitto:['👁️','🐍','🦅','🪲','🔺','🌊'],sumeri:['🧱','🌾','🐂','🌙','⭐','🏺'],preistoria:['🦴','🌋','🌿','🦕','🪨','🔥'],hall:['🖼️','🌄','🏰','🎨','📜','🌳']};
  curbs.forEach(cb=>{const th=themes[cb.key]||themes[Object.keys(themes)[0]],Z=cb.axis=='z',mats=[];
   const fm=(c,o={})=>{const m=new THREE.MeshToonMaterial({color:col(c),gradientMap:gm,transparent:true,...o});mats.push(m);return m};
   const mt=fm(Z?th.wr:th.wl),cap=fm('#9a7a4a'),jm=fm('#e2d6b8'),wd=fm('#8a5a2b'),sill=fm('#e8d3a8'),base=fm('#6b4a24'),gl=new THREE.MeshPhysicalMaterial({color:0xcfeaff,transparent:true,opacity:.22,roughness:.05,clearcoat:1});gl.userData.base=.22;mats.push(gl);
@@ -173,10 +173,10 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
   // decorazioni sul lato interno (si vedono quando la parete diventa trasparente)
   let i=0;const ems=FEM[fam]||FEM.hall;
   for(let g=cb.a+2;g<cb.b-1;g+=3.2,i++){if(cb.open.some(([a,b])=>g>a-1&&g<b+1))continue;const k=(i+1)%3,[x,z]=at(g,-.06),d=new THREE.Group();d.position.set(x,0,z);d.rotation.y=Z?Math.PI:-Math.PI/2;
-   const em=k==1?null:pickEm(cb.key);if(k!=1&&!em)continue;if(k!=1){d.position.y=2.0;d.add(new THREE.Mesh(RB(1.7,1.8,.12,.04),fm('#b8801f')));const cv=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.6),fm(fam=='egitto'?'#e9d9a6':fam=='preistoria'?'#d8c7a3':FPAL[i%6]));cv.position.z=.07;d.add(cv);
+   const em=k==1?null:pickEm(cb.key);if(k!=1&&!em)continue;if(k!=1){d.position.y=2.0;d.add(new THREE.Mesh(RB(1.7,1.8,.12,.04),fm('#b8801f')));const cv=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.6),fm(fam=='egitto'?'#e9d9a6':fam=='preistoria'?'#d8c7a3':fam=='sumeri'?'#dcc6a0':FPAL[i%6]));cv.position.z=.07;d.add(cv);
     const e=new THREE.Sprite(new THREE.SpriteMaterial({map:emojiTex(em),transparent:true}));e.scale.set(1.2,1.2,1);e.position.z=.2;mats.push(e.material);d.add(e)}
    else if(k==1){d.position.y=2.1;const b=new THREE.Mesh(new THREE.PlaneGeometry(1,2.4),fm(['#7b2d8e','#b3222f','#2a6fd6'][i%3],{side:THREE.DoubleSide}));d.add(b);const r=new THREE.Mesh(RB(1.1,.12,.1,.03),fm('#d4a017'));r.position.y=1.2;d.add(r)}
-   else{d.position.y=2.3;const sh=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.12,20),fm('#d4a017'));sh.rotation.x=Math.PI/2;d.add(sh);const e=new THREE.Sprite(new THREE.SpriteMaterial({map:emojiTex(fam=='egitto'?'☀️':fam=='preistoria'?'🦴':'🛡️'),transparent:true}));e.scale.set(.7,.7,1);e.position.z=.2;mats.push(e.material);d.add(e)}
+   else{d.position.y=2.3;const sh=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.12,20),fm('#d4a017'));sh.rotation.x=Math.PI/2;d.add(sh);const e=new THREE.Sprite(new THREE.SpriteMaterial({map:emojiTex(fam=='sumeri'?'🌙':fam=='egitto'?'☀️':fam=='preistoria'?'🦴':'🛡️'),transparent:true}));e.scale.set(.7,.7,1);e.position.z=.2;mats.push(e.material);d.add(e)}
    grp.add(d)}
   mats.forEach(m=>{if(m.userData.base==null)m.userData.base=m.opacity});
   add(grp);fades.push({grp,mats,axis:cb.axis,line:cb.line,a:cb.a,b:cb.b,op:1})});
@@ -216,7 +216,7 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
  // pareti basse (partizioni tra le sale)
  OLD=true;(part||[]).forEach(r=>{const [x0,x1,ya,yb]=r;const th=themes[(regs.find(q=>ya<q.y)||regs[0]).key];add(mesh(RB(x1-x0,1.7,yb-ya,.1),M(th.wr),(x0+x1)/2,.85,(ya+yb)/2));add(mesh(RB(x1-x0+.12,.16,yb-ya+.12,.06),M(th.a),(x0+x1)/2,1.75,(ya+yb)/2))});OLD=true;
  // decorazioni alle pareti
- const PAINT=['#8aa7c7','#c79a6a','#7fae8a','#b46d6d','#a79ac7','#d9c27a'],EMF={roma:['🏛️','🏺','🗿','⚔️','🌿','🦅'],egitto:['👁️','🐍','🦅','🪲','🔺','🌊'],preistoria:['🦴','🌋','🌿','🦕','🪨','🔥'],hall:['🖼️','🌄','🏰','🎨','📜','🌳']};
+ const PAINT=['#8aa7c7','#c79a6a','#7fae8a','#b46d6d','#a79ac7','#d9c27a'],EMF={roma:['🏛️','🏺','🗿','⚔️','🌿','🦅'],egitto:['👁️','🐍','🦅','🪲','🔺','🌊'],sumeri:['🧱','🌾','🐂','🌙','⭐','🏺'],preistoria:['🦴','🌋','🌿','🦕','🪨','🔥'],hall:['🖼️','🌄','🏰','🎨','📜','🌳']};
  const place=(g3,axis,pos,h,ln=0)=>{g3.position.set(axis=='z'?pos:ln+.06,h,axis=='z'?ln+.06:pos);if(axis=='x')g3.rotation.y=Math.PI/2;if(axis=='p')g3.rotation.y=0;add(g3)};
  function picture(axis,pos,emoji,bg,wo,low,po){const g=new THREE.Group();const w=low?.9:1.5,h=low?.8:1.6;OLD=false;
   g.add(mesh(RB(w+.2,h+.2,.12,.04),M('#b8801f'),0,0,0,true,true,false));g.add(mesh(new THREE.PlaneGeometry(w,h),M(bg),0,0,.07,false,true,false));
@@ -224,12 +224,12 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
   if(axis=='p'){g.position.set(pos,1.2,po+.06)}else{const ln=po||0;g.position.set(axis=='z'?pos:ln+.06,2.0,axis=='z'?ln+.06:pos);if(axis=='x')g.rotation.y=Math.PI/2}
   add(g);if(wo){const pk=new THREE.Mesh(new THREE.BoxGeometry(2,2.2,1.4),new THREE.MeshBasicMaterial({visible:false}));pk.position.copy(g.position);pk.userData.pick={kind:'obj',id:wo.id};add(pk);pickables.push(pk);dynObjs.push({id:wo.id,wall:true,x:g.position.x,y:g.position.y,z:g.position.z,axis})}}
  const segObjs=seg=>objs.filter(o=>o.k=='wall'&&o.wall==seg.wall&&Math.abs((o.wl||0)-seg.line)<.01&&o.p>seg.a&&o.p<seg.b);
- if(!ext)segs.forEach(seg=>segObjs(seg).forEach(o=>picture(seg.axis,o.p,o.emoji,fam=='egitto'?'#e9d9a6':fam=='preistoria'?'#d8c7a3':'#d9c27a',o,false,seg.line)));
+ if(!ext)segs.forEach(seg=>segObjs(seg).forEach(o=>picture(seg.axis,o.p,o.emoji,fam=='egitto'?'#e9d9a6':fam=='preistoria'?'#d8c7a3':fam=='sumeri'?'#dcc6a0':'#d9c27a',o,false,seg.line)));
  if(!ext)segs.forEach(seg=>{const {axis,line,a,b}=seg,Z=axis=='z';let i=0;
   for(let g=a+2;g<b-1;g+=3.2,i++){if(seg.cuts.some(c=>!c.win&&g>c.a-1&&g<c.b+1))continue;
-   if(segObjs(seg).some(o=>Math.abs(o.p-g)<1.7))continue;const wo=null,k=(i+(Z?0:2)+(seg.cor?1:0))%3,pf=fam=='egitto'||fam=='preistoria';
+   if(segObjs(seg).some(o=>Math.abs(o.p-g)<1.7))continue;const wo=null,k=(i+(Z?0:2)+(seg.cor?1:0))%3,pf=fam=='egitto'||fam=='preistoria'||fam=='sumeri';
    if(k==1){const bb=new THREE.Group();bb.add(mesh(new THREE.PlaneGeometry(1,2.4),new THREE.MeshToonMaterial({color:col(['#7b2d8e','#b3222f','#2a6fd6'][i%3]),gradientMap:gm,side:THREE.DoubleSide}),0,0,0,false,true,false));bb.add(mesh(RB(1.1,.12,.1,.03),M('#d4a017'),0,1.2,0,false,false,false));place(bb,axis,g,2.1,line)}
-   else{const em=pickEm(seg.key);if(em)picture(axis,g,em,fam=='egitto'?'#e9d9a6':fam=='preistoria'?'#d8c7a3':PAINT[i%6],null,false,line)}}
+   else{const em=pickEm(seg.key);if(em)picture(axis,g,em,fam=='egitto'?'#e9d9a6':fam=='preistoria'?'#d8c7a3':fam=='sumeri'?'#dcc6a0':PAINT[i%6],null,false,line)}}
   // oggetti a parete che non cadono su uno slot (per sicurezza)
  });
  // oggetti a parete sulle partizioni
@@ -246,7 +246,7 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
   else if(kind=='plinth'){g.add(mesh(RB(1.3,1.3,1.3,.1),M('#cfc6b3'),0,.65,0));g.add(mesh(RB(1.5,.14,1.5,.05),M('#e2dac8'),0,1.35,0));const e=emojiSprite(emoji,1.7);e.position.set(0,2.35,0);g.add(e)}
   else{g.add(mesh(RB(.9,.2,.9,.06),M('#5a4a38'),0,.1,0));g.add(mesh(new THREE.CylinderGeometry(.07,.07,1.6,8),M('#6b5a45'),0,.9,0));const e=emojiSprite(emoji,1.7);e.position.set(0,2.1,0);g.add(e)}
   add(g);return g};
- decor.forEach(d=>{if(['trex','mammoth','eggs','camp','hut','trilithon','colli','ship','statue','colosseo','colossus','giza','anubis','chariot','abusimbel','faro'].includes(d.k)){OLD=true;setPiece(d.k,d.gx,d.gy,add);OLD=false;return}if(d.k=='plant'){if(d.emoji=='🌳'){OLD=true;tree(d.gx,d.gy,.8,0);OLD=false}else plantF(d.gx,d.gy,1)}else if(d.k=='bench')bench(d.gx,d.gy);else if(d.k=='desk'){const g=new THREE.Group();g.position.set(d.gx,0,d.gy);g.add(mesh(RB(1.4,1.15,1.5,.12),M('#a8672a'),0,.58,0));g.add(mesh(RB(1.5,.16,1.7,.07),M('#f1d9a8'),0,1.2,.03));if(d.emoji){const e=emojiSprite(d.emoji,1.1);e.position.set(0,1.9,0);g.add(e);const lb=label('RECEPTION',{bg:'#2a6fd6',size:22});lb.position.set(0,.65,1);g.add(lb)}add(g)}else pedestal(d.gx,d.gy,d.k,d.emoji)});
+ decor.forEach(d=>{if(['trex','mammoth','eggs','camp','hut','trilithon','colli','ship','statue','colosseo','colossus','giza','anubis','chariot','abusimbel','faro','ziggurat'].includes(d.k)){OLD=true;setPiece(d.k,d.gx,d.gy,add);OLD=false;return}if(d.k=='plant'){if(d.emoji=='🌳'){OLD=true;tree(d.gx,d.gy,.8,0);OLD=false}else plantF(d.gx,d.gy,1)}else if(d.k=='bench')bench(d.gx,d.gy);else if(d.k=='desk'){const g=new THREE.Group();g.position.set(d.gx,0,d.gy);g.add(mesh(RB(1.4,1.15,1.5,.12),M('#a8672a'),0,.58,0));g.add(mesh(RB(1.5,.16,1.7,.07),M('#f1d9a8'),0,1.2,.03));if(d.emoji){const e=emojiSprite(d.emoji,1.1);e.position.set(0,1.9,0);g.add(e);const lb=label('RECEPTION',{bg:'#2a6fd6',size:22});lb.position.set(0,.65,1);g.add(lb)}add(g)}else pedestal(d.gx,d.gy,d.k,d.emoji)});
  objs.filter(o=>o.k!='wall').forEach(o=>{const g=pedestal(o.gx,o.gy,o.k,o.emoji,o.name);const pk=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,3,10),new THREE.MeshBasicMaterial({visible:false}));pk.position.set(o.gx,1.5,o.gy);pk.userData.pick={kind:'obj',id:o.id};add(pk);pickables.push(pk);dynObjs.push({id:o.id,x:o.gx,y:0,z:o.gy})});
  // cartelli degli allestimenti: leggio con titolo, si può leggere avvicinandosi
  (spec.signs||[]).forEach(o=>{const g=new THREE.Group();g.position.set(o.gx,0,o.gy);OLD=true;g.add(mesh(new THREE.CylinderGeometry(.08,.1,1.1,8),M('#5a3d24'),0,.55,0));g.add(mesh(RB(.6,.08,.4,.03),M('#5a3d24'),0,.04,0));
@@ -325,6 +325,12 @@ function setPiece(kind,x,z,add){const g=new THREE.Group();g.position.set(x,0,z);
   [-.35,.35].forEach(q=>g.add(mesh(new THREE.SphereGeometry(.14,8,6),M(0x3a3a3a),-1.2+q,2.2,.85)));g.add(mesh(RB(.18,.4,.2,.05),mb,-1.2,1.9,.95));
   {const p=new THREE.Group();p.position.set(1.7,.7,.4);p.add(mesh(RB(.9,.5,1.0,.15),mb,0,.25,0));for(let i=0;i<4;i++)p.add(mesh(new THREE.CylinderGeometry(.11,.11,i==1?1.4:.9,8),mb,-.33+i*.22,i==1?1.1:.7,.3));g.add(p)}
   sign('🗿 Il colosso di Costantino',4.2)}
+ else if(kind=='ziggurat'){// plastico della ziggurat di Ur: tre terrazze di mattoni, scale e tempietto in cima
+  g.add(mesh(RB(6.2,.4,6.2,.15),M(0x8a6a3a),0,.2,0));g.add(mesh(RB(5.8,.1,5.8,.05),M(0xd8c28a),0,.45,0));const br=M(0xc9a26a),br2=M(0xb48a55),bl=M(0x2f5fa8);
+  g.add(mesh(RB(4.6,.9,3.8,.08),br,0,.95,.2));g.add(mesh(RB(3.2,.7,2.6,.08),br2,0,1.75,0));g.add(mesh(RB(2.0,.6,1.6,.08),br,0,2.4,-.15));g.add(mesh(RB(1.0,.55,.8,.06),bl,0,2.95,-.2));
+  g.add(mesh(RB(.6,.12,1.8,.03),M(0x9a7640),0,1.4,2.05).rotateX(-.55));[-1.6,1.6].forEach(q=>g.add(mesh(RB(.45,.12,1.4,.03),M(0x9a7640),q,1.25,2.0).rotateX(-.6)));
+  for(let i=0;i<7;i++)g.add(mesh(RB(.08,.85,.06,.02),M(0x8a6a3a),-2.0+i*.66,.95,2.12));
+  sign('🧱 La ziggurat di Ur',3.6)}
  else if(kind=='giza'){// plastico delle piramidi di Giza con la Sfinge
   g.add(mesh(RB(6.2,.4,6.2,.15),M(0x8a6a3a),0,.2,0));g.add(mesh(RB(5.8,.1,5.8,.05),M(0xe7c98a),0,.45,0));const st=M(0xe0bf7a),sh=M(0xc9a35c);
   [[-1.2,-1.1,1.55,2.5,st],[1.0,.2,1.4,2.3,sh],[2.0,1.9,.75,1.2,st]].forEach(([px,pz,r,h,m])=>{const p=mesh(new THREE.ConeGeometry(r,h,4),m,px,.5+h/2,pz);p.rotation.y=Math.PI/4;g.add(p)});

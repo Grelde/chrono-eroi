@@ -1,4 +1,8 @@
 # Cambiamenti
+## v0.69.0
+- Nuova ala dei Sumeri (② nell'atrio, tra Preistoria ed Egitto): 5 sale (Le prime città, La scrittura e la scuola, Re templi e guerre, L'impero di Accad, La rinascita di Ur) con la guida Layla, 15 visitatori, una ziggurat 3D nella prima sala, sfondi e colori propri, emblema della ziggurat nel medagliere e posto nella pianta del museo. Le porte dell'atrio annunciano anche Assiri, Babilonesi, Fenici, Grecia e Persia e Medioevo.
+- Sala 1 completa: Contadina Ennu (15 lezioni facili sul paesaggio, i canali e la vita nei villaggi), Contabile Kushim (15 lezioni medie su Uruk, razioni, sigilli, gettoni, il vaso di Warka, la Dama di Uruk, con 4 domande difficili) e Saggio Adapa (15 lezioni avanzate su Eridu, i periodi Ubaid-Uruk, la Lista reale, il diluvio, la questione sumerica, la salinità, gli apkallu e le ipotesi sulla nascita delle città, con 6 domande difficili).
+- 6 oggetti con mini giochi nella sala 1 (tavoletta di Kushim, vaso di Warka, Dama di Uruk, sigillo cilindrico, stele della caccia, falcetto d'argilla) e 3 pannelli a parete. Le sale 2-5 hanno già persone e visitatori; le loro lezioni arriveranno nei prossimi aggiornamenti.
 ## v0.68.0
 - Reazioni alle imprese degli amici: sotto ogni impresa 👏 🎉 🔥 💪 😮, con il numero e (tenendo premuto o col mouse sopra) chi ha reagito; si toccano per mettere o togliere la propria. Nelle «Tue imprese» si vedono le reazioni ricevute e chi le ha messe. Non si può reagire alle proprie imprese. Serve la tabella reactions (in fondo a supabase.sql).
 ## v0.67.1

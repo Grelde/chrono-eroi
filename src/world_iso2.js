@@ -132,9 +132,9 @@ function isoBox(c,gx,gy,w,h,col){
 const P3=(a,b,z)=>[px(a,b),py(a,b)-(z||0)];
 function wallQuad(c,wall,g,hw,z1,z2,fill,stroke,po){po=po??OFF;z1*=WZ;z2*=WZ;const A=wall=="R"?[g-hw,0]:wall=="P"?[g-hw,po]:wall=="Q"?[po,g-hw]:[0,g-hw],B=wall=="R"?[g+hw,0]:wall=="P"?[g+hw,po]:wall=="Q"?[po,g+hw]:[0,g+hw];poly(c,[P3(A[0],A[1],z1),P3(B[0],B[1],z1),P3(B[0],B[1],z2),P3(A[0],A[1],z2)],fill,stroke)}
 function paintAt(c,wall,g,i,wo,fm,low,po){po=po??OFF;
- const PAINT=["#8aa7c7","#c79a6a","#7fae8a","#b46d6d","#a79ac7","#d9c27a"],EM={roma:["🏛️","🏺","🗿","⚔️","🌿","🦅"],egitto:["👁️","🐍","🦅","🪲","🔺","🌊"],preistoria:["🦴","🌋","🌿","🦕","🪨","🔥"],hall:["🖼️","🌄","🏰","🎨","📜","🌳"],ext:["","","","","",""]};
+ const PAINT=["#8aa7c7","#c79a6a","#7fae8a","#b46d6d","#a79ac7","#d9c27a"],EM={roma:["🏛️","🏺","🗿","⚔️","🌿","🦅"],egitto:["👁️","🐍","🦅","🪲","🔺","🌊"],preistoria:["🦴","🌋","🌿","🦕","🪨","🔥"],sumeri:["🧱","🌾","🐂","🌙","⭐","🏺"],hall:["🖼️","🌄","🏰","🎨","📜","🌳"],ext:["","","","","",""]};
  const z1=low?12:38,z2=low?52:98,hw=low?.42:.95;
- wallQuad(c,wall,g,hw,z1,z2,fm=="egitto"||fm=="preistoria"?"#7a5a1f":"#6b4a1f",undefined,po);wallQuad(c,wall,g,hw*.86,z1+4,z2-5,fm=="egitto"?"#e9d9a6":fm=="preistoria"?"#d8c7a3":PAINT[i%6],undefined,po);
+ wallQuad(c,wall,g,hw,z1,z2,fm=="egitto"||fm=="preistoria"||fm=="sumeri"?"#7a5a1f":"#6b4a1f",undefined,po);wallQuad(c,wall,g,hw*.86,z1+4,z2-5,fm=="egitto"?"#e9d9a6":fm=="preistoria"?"#d8c7a3":fm=="sumeri"?"#dcc6a0":PAINT[i%6],undefined,po);
  const gx=wall=="L"?0:wall=="Q"?po:g,gy=wall=="R"?0:wall=="P"?po:g,x=px(gx,gy),y=py(gx,gy);c.fillStyle="#000";c.font=(low?18:24)+"px serif";c.textAlign="center";c.fillText(wo?wo.emoji:EM[fm][i%6],x,y-(low?26:44)+ (low?8:0));c.textAlign="left"}
 function wallDecor(c){
  const th0=THEMES[regKey(room,0)],fm=fam(),isMap=!!REGS[room];
@@ -154,7 +154,7 @@ function wallDecor(c){
   }});
  drawWindows(c);
  (room=="ext"?[[0,0,NX,0]]:[[0,0,NX,0],[0,0,0,NY]]).forEach(([a,b,a2,b2])=>{poly(c,[P3(a,b,0),P3(a2,b2,0),P3(a2,b2,12),P3(a,b,12)],shade(th0.wr,.8));poly(c,[P3(a,b,WH-8),P3(a2,b2,WH-8),P3(a2,b2,WH),P3(a,b,WH)],shade(th0.wr,.85))});
- const st=fm=="roma"?["#7b2d8e",WH-24,WH-16]:fm=="egitto"?["#2a9d8f",WH-24,WH-14]:fm=="preistoria"?["#c2410c",WH-24,WH-14]:null;
+ const st=fm=="roma"?["#7b2d8e",WH-24,WH-16]:fm=="egitto"?["#2a9d8f",WH-24,WH-14]:fm=="preistoria"?["#c2410c",WH-24,WH-14]:fm=="sumeri"?["#1e40af",WH-24,WH-14]:null;
  if(st)[[0,0,NX,0],[0,0,0,NY]].forEach(([a,b,a2,b2])=>poly(c,[P3(a,b,st[1]),P3(a2,b2,st[1]),P3(a2,b2,st[2]),P3(a,b,st[2])],st[0]));
 }
 function isoRect(c,x0,x1,y0,y1,h,col){
@@ -162,7 +162,7 @@ function isoRect(c,x0,x1,y0,y1,h,col){
  poly(c,[P3(x1,y0,0),P3(x1,y1,0),P3(x1,y1,h),P3(x1,y0,h)],shade(col,.66));
  poly(c,[P3(x0,y0,h),P3(x1,y0,h),P3(x1,y1,h),P3(x0,y1,h)],shade(col,1.08))}
 function drawSlab(c,x0,x1,y0,y1,fm){
- const th=THEMES[regKey(room,y1+.5)],h=62;isoRect(c,x0,x1,y0,y1,h,fm=="egitto"?"#d8c08a":fm=="preistoria"?"#a89478":"#d9d0c0");
+ const th=THEMES[regKey(room,y1+.5)],h=62;isoRect(c,x0,x1,y0,y1,h,fm=="egitto"?"#d8c08a":fm=="preistoria"?"#a89478":fm=="sumeri"?"#c9b08a":"#d9d0c0");
  const PG=[1.2,2.6,4,5.2,13,14.4,15.8,17];
  PG.forEach((g,i)=>{if(g<x0||g>=x1)return;const wo=OBJS.find(o=>o.room==room&&o.k=="wall"&&o.wall=="P"&&(o.po||OFF)==y1&&Math.abs(o.p-g)<.05);
   if(wo&&(near==wo||hover==wo))wallQuad(c,"P",g,.6,8,56,"rgba(255,226,120,.95)",undefined,y1);paintAt(c,"P",g,i,wo,fm,true,y1)})}
@@ -188,7 +188,7 @@ function drawRoom(c,t){
   if(room=="ext"){if(j>=12)col=((i+j)%2?"#50535b":"#494c54");else if(j==11)col="#cfc9ba";else col=((i>>1)+(j>>1))%2?"#ddd6c4":"#d3ccb9"}
   if(room=="hall"&&i>=11&&i<15)col=(i+j)%2?"#b3222f":"#a41e2a";if(room=="ext"&&(i>=5&&i<8))col=(i+j)%2?"#d9d3c3":"#cdc6b4";
   if(key.endsWith("_c")&&i>=6&&i<12)col=key.startsWith("roma")?((i+j)%2?"#b3222f":"#a41e2a"):key.startsWith("pre")?((i+j)%2?"#9a4a2a":"#8c4122"):((i+j)%2?"#2a9d8f":"#248a7e");
-  if((key.startsWith("roma")&&!key.endsWith("_c")||key=="egitto"||key.startsWith("preistoria")&&!key.endsWith("_c"))&&i>=8&&i<10&&j>=8&&j<10)col=key.startsWith("roma")?"#7b2d8e":key=="egitto"?"#2a9d8f":"#c2410c";
+  if((key.startsWith("roma")&&!key.endsWith("_c")||key=="egitto"||key.startsWith("preistoria")&&!key.endsWith("_c")||key=="sumeri")&&i>=8&&i<10&&j>=8&&j<10)col=key.startsWith("roma")?"#7b2d8e":key=="egitto"?"#2a9d8f":key=="sumeri"?"#1e40af":"#c2410c";
   poly(c,[[px(i,j),py(i,j)],[px(i+1,j),py(i+1,j)],[px(i+1,j+1),py(i+1,j+1)],[px(i,j+1),py(i,j+1)]],col,"rgba(0,0,0,.07)")}
  drawBeams(c);
  if(room=="ext"){drawRoad(c);return}

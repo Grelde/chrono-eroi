@@ -1,4 +1,6 @@
 # Cambiamenti
+## v0.64.1
+- Badge del mese senza metalli: è un riconoscimento alla costanza, uno per mese, che si ottiene superando (almeno l'80%) 20 lezioni diverse nello stesso mese (+100 XP). Nel medagliere: avanzamento del mese in corso e badge dei mesi passati.
 ## v0.64.0
 - Serie con 3 bonus 🛡️: ogni giorno senza lezioni consuma un bonus e la serie resta; senza bonus, o con due giorni di fila senza lezioni, la serie finisce. Ogni 5 giorni di fila con lezioni si ricarica un bonus (massimo 3). Una serie nuova riparte con 3 bonus. I bonus si vedono nel calendario.
 - Medagliere 🏅 (in alto e nel menu): badge delle ali con esami superati, lezioni fatte e media, cosa manca per il metallo successivo, e «Rigioca per migliorare» con gli esami pronti e le lezioni sotto il 100% dalla più bassa.

@@ -1,4 +1,6 @@
 # Cambiamenti
+## v0.75.1
+- 4 reperti dell'atrio hanno ora un minigioco: amigdala di selce (scavo), gatto in bronzo (scova l'intruso sull'Antico Egitto), alfabeto fenicio (metti in ordine il viaggio dell'alfabeto), anfora a figure nere (trova le differenze nella bottega del vasaio).
 ## v0.75.0
 - Atrio molto più grande (40 × 44 invece di 26 × 26): le porte dei periodi sono distanziate di 8-12 passi invece di 4-5 e si visitano in ordine a «U», dalla Preistoria in fondo a destra fino al Medioevo vicino all'ingresso. La reception è vicino all'ingresso, con panchine, piante e fontana nello spazio centrale.
 - 9 nuovi reperti nell'atrio, uno davanti a ogni porta come assaggio dell'ala: amigdala di selce, mattone con il nome del re, statuetta di gatto, caccia al leone di Assurbanipal, mattone della Porta di Ishtar, alfabeto fenicio, anfora a figure nere, elmo da legionario, pagina miniata. Si esaminano avvicinandosi, come gli altri oggetti.

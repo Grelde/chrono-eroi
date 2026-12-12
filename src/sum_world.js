@@ -8,9 +8,9 @@ const SUM_NPCS=LK=>[
  {id:"kushim",room:"sumeri",gx:10,gy:6,name:"Kushim, contabile del tempio",sub:"Uruk, la prima grande città",lessons:KUSHIM,look:LK("#b98250","#1a1a1a","bald","kilt","#efe3c8","#a16207","none")},
  {id:"adapa",room:"sumeri",gx:10,gy:14,name:"Saggio Adapa",sub:"Eridu, Uruk e la nascita delle città",lessons:ADAPA,look:LK("#b98250","#222","short","kilt","#f4f1ea","#0e7490","band")},
  // sala 2 · La scrittura e la scuola
- {id:"ludingir",room:"sumeri2",gx:6,gy:10,name:"Scolaro Ludingir",sub:"Il cuneiforme",lessons:[],look:LK("#c68642","#111","short","kilt","#efe3c8","#2563eb","none")},
- {id:"dudu",room:"sumeri2",gx:10,gy:6,name:"Scriba Dudu",sub:"Numeri, conti e tavolette",lessons:[],look:LK("#b98250","#1a1a1a","bald","kilt","#f4f1ea","#7c3aed","none")},
- {id:"urutu",room:"sumeri2",gx:10,gy:14,name:"Maestro Ur-Utu",sub:"La casa delle tavolette",lessons:[],look:LK("#a8693f","#ccc","bald","kilt","#efe3c8","#b45309","none")},
+ {id:"ludingir",room:"sumeri2",gx:6,gy:10,name:"Scolaro Ludingir",sub:"Il cuneiforme",lessons:LUDINGIR,look:LK("#c68642","#111","short","kilt","#efe3c8","#2563eb","none")},
+ {id:"dudu",room:"sumeri2",gx:10,gy:6,name:"Scriba Dudu",sub:"Numeri, conti e tavolette",lessons:DUDU,look:LK("#b98250","#1a1a1a","bald","kilt","#f4f1ea","#7c3aed","none")},
+ {id:"urutu",room:"sumeri2",gx:10,gy:14,name:"Maestro Ur-Utu",sub:"La casa delle tavolette",lessons:URUTU,look:LK("#a8693f","#ccc","bald","kilt","#efe3c8","#b45309","none")},
  // sala 3 · Re, templi e guerre
  {id:"puabi",room:"sumeri3",gx:6,gy:10,name:"Regina Puabi",f:true,sub:"Le tombe reali di Ur",lessons:[],look:LK("#c68642","#111","long","dress","#1e3a8a","#d4a017","crown")},
  {id:"eannatum",room:"sumeri3",gx:10,gy:6,name:"Re Eannatum",sub:"Città-stato in guerra",lessons:[],look:LK("#b98250","#1a1a1a","short","kilt","#efe3c8","#9aa3ae","helmet")},
@@ -50,6 +50,12 @@ const SUM_OBJS=(OBJ,OBJW)=>[
  OBJ("falcettoubaid","sumeri","🌙","Falcetto d'argilla",`Un falcetto di argilla cotta del periodo Ubaid. Nella pianura del sud mancava la pietra, così i contadini cuocevano l'argilla fino a renderla dura e tagliente, abbastanza per mietere l'orzo.`),
  OBJW("paludi","sumeri","R",1,"🦆","Dipinto delle paludi",`Settemila anni fa il Golfo arrivava molto più all'interno e Eridu e Ur sorgevano vicino a paludi e lagune piene di pesci, canne e uccelli. Oggi le loro rovine sono nel deserto.`),
  OBJW("apkallu","sumeri","R",3,"🐟","Rilievo di un apkallu",`Un saggio apkallu con il mantello a forma di pesce, un secchiello e una pigna. Per i Mesopotamici i sette saggi mandati da Enki insegnarono agli uomini le arti prima del diluvio. Rilievi così ornavano i palazzi assiri.`),
+ OBJ("statuadudu","sumeri2","🗿","Statuetta di Dudu",`Statuetta di pietra scura da Girsu, verso il 2400 a.C.: uno scriba seduto, a mani giunte, con la testa rasata. L'iscrizione dice che si chiamava Dudu ed era sacerdote del dio Ningirsu. Oggi è al Museo dell'Iraq.`),
+ OBJ("tavolettatonda","sumeri2","🥏","Tavoletta rotonda di esercizio",`Una tavoletta a forma di lenticchia, usata a scuola: il maestro scriveva un modello e l'allievo lo copiava sotto, poi si cancellava tutto lisciando l'argilla e si ricominciava.`),
+ OBJ("bustaargilla","sumeri2","✉️","Busta d'argilla",`Una tavoletta chiusa in una busta d'argilla con i sigilli dei testimoni. Il testo era ripetuto anche fuori: in caso di lite, davanti al giudice, si rompeva la busta per confrontarlo con quello interno.`),
+ OBJ("tabellina","sumeri2","🔢","Tavoletta di moltiplicazione",`Una tavoletta scolastica con una tabellina in base sessanta. Gli scolari copiavano tabelline e tabelle dei reciproci finché non le sapevano a memoria: servivano per i conti di ogni giorno.`),
+ OBJ("pesoanatra","sumeri2","🦆","Peso a forma di anatra",`Un peso di pietra levigata a forma di anatra addormentata, con la testa girata sul dorso. Pesi come questo, in sicli e mine, servivano a pesare l'argento al posto delle monete, che non esistevano ancora.`),
+ OBJ("behistun","sumeri2","🏔️","Calco dell'iscrizione di Behistun",`Il re persiano Dario I fece incidere su una parete di roccia in Iran lo stesso testo in tre lingue cuneiformi. Copiata da Henry Rawlinson tra il 1835 e il 1847, fu la chiave per decifrare il cuneiforme.`),
  OBJW("listareale","sumeri","L",1,"👑","La Lista reale sumerica",`«Quando la regalità discese dal cielo, la regalità fu a Eridu». La Lista reale sumerica dà ai primi re regni di decine di migliaia di anni: è un racconto mitico, non una cronologia.`)
 ];
-const SUM_KIND={tavkushim:["case",2],vasowarka:["plinth",3],damauruk:["plinth",5],sigillosum:["case",6],stelecaccia:["stand",9],falcettoubaid:["case",11]};
+const SUM_KIND={tavkushim:["case",2],vasowarka:["plinth",3],damauruk:["plinth",5],sigillosum:["case",6],stelecaccia:["stand",9],falcettoubaid:["case",11],statuadudu:["plinth",3],tavolettatonda:["case",2],bustaargilla:["case",6],tabellina:["case",5],pesoanatra:["case",9],behistun:["stand",11]};

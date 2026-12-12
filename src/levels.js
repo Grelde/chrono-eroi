@@ -2,6 +2,7 @@
 const LV_ORDER={
  roma:["gaio","thana","fabio","lucio","duilio","catone","spartaco","cesare","cicerone","augusto","livia","vitruvio","galeno","claudia","costantino"],
  egitto:["isi","nefer","imhotep","meret","hori","senusret","amosis","hatshepsut","akhenaton","ramses","paneb","paser","taharqa","eratostene","cleopatra"],
+ assiri:["pushuken","lamassi","shamshiadad","assuruballit","tukultininurta","tiglatpileser1","assurnasirpal","salmanassar","sammuramat","tiglatpileser3","sargon2","sennacherib","assurbanipal","naqia","assuruballit2"],
  sumeri:["ennu","kushim","adapa","ludingir","dudu","urutu","puabi","eannatum","gilgamesh","sargon","enheduanna","naramsin","urnammu","gudea","ibbisin"],
  preistoria:["elena","bruni","noor","paolo","tadesse","amina","tok","lia","dag","yara","marek","nuria","bran","otzi","kemal"]};
 Object.entries(LV_ORDER).forEach(([sec,ids])=>ids.forEach((id,i)=>{const n=NPCS.find(x=>x.id==id);if(n){n.lv=i+1;n.sect=n.room;n.tier=i%3}}));

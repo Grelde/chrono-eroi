@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.76.0
+- Aperta l'ala degli Assiri (porta ④ nell'atrio), con 5 sale: Assur e i mercanti, Il regno di mezzo, La macchina da guerra, Palazzi e re, Assurbanipal e la caduta. Ci sono la guida Nahrin, i 15 insegnanti (Pushu-ken, Lamassi, Shamshi-Adad; Assur-uballit I, Tukulti-Ninurta I, Tiglat-Pileser I; Assurnasirpal II, Salmanassar III, Sammuramat; Tiglat-Pileser III, Sargon II, Sennacherib; Assurbanipal, Naqia, Assur-uballit II) e 15 visitatori con curiosità. Le lezioni arriveranno sala per sala.
+- Allestimento della prima sala: un toro alato (lamassu) con il suo cartello. Sfondo delle lezioni, colori e badge dell'ala; l'ala compare nella mappa.
 ## v0.75.1
 - 4 reperti dell'atrio hanno ora un minigioco: amigdala di selce (scavo), gatto in bronzo (scova l'intruso sull'Antico Egitto), alfabeto fenicio (metti in ordine il viaggio dell'alfabeto), anfora a figure nere (trova le differenze nella bottega del vasaio).
 ## v0.75.0

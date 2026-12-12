@@ -1,4 +1,6 @@
 # Cambiamenti
+## v0.71.2
+- App Android: l'accesso con Google si apre in una scheda interna e poi torna nell'app, invece di lasciarti nel browser con la barra degli indirizzi.
 ## v0.71.1
 - La voce non dice più «Giusto!» a ogni risposta corretta: parla solo per spiegare un errore o leggere una curiosità.
 ## v0.71.0

@@ -55,6 +55,9 @@ jobs:
           cp ../../icon-512.png assets/icon-only.png && cp ../../icon-512.png assets/splash.png
           npm install --no-audit --no-fund
           npx cap add android
+          # ritorno nell'app dopo l'accesso con Google (io.github.grelde.chronoeroi://login)
+          sed -i '0,/<\/activity>/s##<intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="io.github.grelde.chronoeroi" android:host="login"/></intent-filter></activity>#' android/app/src/main/AndroidManifest.xml
+          grep -n "chronoeroi" android/app/src/main/AndroidManifest.xml
           npx capacitor-assets generate --android --iconBackgroundColor '#fff8ec' --splashBackgroundColor '#fff8ec' || true
           npx cap sync android
       - name: Costruisci l'APK

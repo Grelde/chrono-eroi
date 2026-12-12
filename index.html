@@ -4348,7 +4348,7 @@ three/build/three.module.js:
    *)
 */
 
-const VERSION="0.71.1";
+const VERSION="0.71.2";
 // (contenuti: vedi content.js)
 const CLOZE=[
  [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`],"r"],
@@ -26496,12 +26496,21 @@ async function authCall(mode,email,pw){
   throw new Error(/invalid login/.test(m)?"Email o password non corrette.":/already|registered/.test(m)?"Esiste già un account con questa email: usa «Accedi».":/password/.test(m)?"La password deve avere almeno 6 caratteri.":/email.*(confirm|verif)/.test(m)?"Prima conferma l'email: controlla la posta.":"Operazione non riuscita. Riprova.")}
  if(!j.access_token)return null; // serve conferma email
  setSess({access_token:j.access_token,refresh_token:j.refresh_token,email,uid:j.user.id});return true}
-function googleLogin(){location.href=SB.url+"/auth/v1/authorize?provider=google&redirect_to="+encodeURIComponent(location.origin+location.pathname)}
+const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+const APPCB="io.github.grelde.chronoeroi://login";
+const capP=n=>NATIVE&&window.Capacitor.Plugins&&window.Capacitor.Plugins[n];
+function googleLogin(){
+ const br=capP("Browser"); // nell'app Android: login in una scheda interna, poi si torna nell'app
+ if(br){br.open({url:SB.url+"/auth/v1/authorize?provider=google&redirect_to="+encodeURIComponent(APPCB)});return}
+ location.href=SB.url+"/auth/v1/authorize?provider=google&redirect_to="+encodeURIComponent(location.origin+location.pathname)}
 // ritorno dall'accesso con Google: i dati arrivano nell'indirizzo (#access_token=...)
-(async()=>{if(!cloudOn()||!/access_token=/.test(location.hash))return;
- const q=new URLSearchParams(location.hash.slice(1));const at=q.get("access_token"),rt=q.get("refresh_token");history.replaceState(null,"",location.pathname+location.search);
+async function finishOAuth(h){if(!cloudOn()||!/access_token=/.test(h))return;
+ const q=new URLSearchParams(h);const at=q.get("access_token"),rt=q.get("refresh_token");
  try{const r=await fetch(SB.url+"/auth/v1/user",{headers:{apikey:SB.key,Authorization:"Bearer "+at}});if(!r.ok)return;const u=await r.json();
-  setSess({access_token:at,refresh_token:rt,email:u.email,uid:u.id});const ch=await cloudPull();if(ch)location.reload();else{cloudPush();if(typeof accountScreen=="function"&&S.nome)accountScreen()}}catch(e){}})();
+  setSess({access_token:at,refresh_token:rt,email:u.email,uid:u.id});const ch=await cloudPull();if(ch)location.reload();else{cloudPush();if(typeof accountScreen=="function"&&S.nome)accountScreen()}}catch(e){}}
+if(/access_token=/.test(location.hash)){const h=location.hash.slice(1);history.replaceState(null,"",location.pathname+location.search);finishOAuth(h)}
+if(capP("App")){const onUrl=url=>{if(url&&url.indexOf(APPCB)==0){const br=capP("Browser");if(br)br.close().catch(()=>{});finishOAuth((url.split("#")[1]||url.split("?")[1]||""))}};
+ try{capP("App").addListener("appUrlOpen",e=>onUrl(e.url));capP("App").getLaunchUrl().then(r=>onUrl(r&&r.url)).catch(()=>{})}catch(e){}}
 function accountScreen(after){
  const close=()=>{closeOv();if(after)after()};
  if(!cloudOn()){openOv(`<h2>👤 Account</h2><div class="card">L'accesso con email non è ancora attivo in questa versione. I tuoi progressi restano salvati su questo dispositivo.</div><button class="btn" id="ax">Chiudi</button>`);$("#ax").onclick=close;return}

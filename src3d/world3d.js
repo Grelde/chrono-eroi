@@ -188,7 +188,7 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
   const at=(u,off)=>Z?[u,line+off]:[line+off,u],box=(L,H,D,r)=>Z?RB(L,H,D,r):RB(D,H,L,r);
   const ds=doors.filter(d=>d.wall==seg.wall&&Math.abs((d.line||0)-line)<.01&&d.p>a&&d.p<b),cuts=[];
   ds.forEach(d=>cuts.push({a:d.p-1.15,b:d.p+1.15,door:d}));seg.open.forEach(([p,q])=>cuts.push({a:p,b:q,open:1}));
-  const busy=p=>cuts.some(c=>p>c.a-1.4&&p<c.b+1.4);
+  const busy=p=>cuts.some(c=>{const m=c.door&&c.door.per?2.4:1.4;return p>c.a-m&&p<c.b+m});
   if(!seg.cor)for(let p=a+3.6;p<b-1;p+=3.2){if(busy(p))continue;cuts.push({a:p-.85,b:p+.85,win:1})}
   cuts.sort((u,v)=>u.a-v.a);seg.cuts=cuts;
   const put=(p,q,y0,y1)=>{if(q-p<.01)return;const m=(p+q)/2,[x,z]=at(m,-T/2);add(mesh(box(q-p,y1-y0,T,.06),M(wc),x,(y0+y1)/2,z))};
@@ -206,7 +206,12 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
     {const[x,z]=at(mid,-T/2+.1);add(mesh(box(2.0,2.7,.14,.05),M(d.locked?'#7a7a80':'#4a2c14'),x,1.35,z))}
     const fr=(l,h,dx,y)=>{const[x,z]=at(mid+dx,-T/2+.02);add(mesh(box(l,h,.28,.04),M('#e2d6b8'),x,y,z))};
     fr(.2,2.9,-1.2,1.45);fr(.2,2.9,1.2,1.45);fr(2.6,.25,0,2.85);OLD=false;
-    {const lb=label(d.label,{size:24,sc:62}),[x,z]=at(mid,.4);lb.position.set(x,4.0,z);add(lb)}
+    if(d.per){const P=d.per;{const lb=label(d.label,{size:30,sc:58,bg:P.bg}),[x,z]=at(mid,.4);lb.position.set(x,4.25,z);add(lb)}
+     {const lb=label(P.era,{size:20,sc:66,bg:'rgba(30,25,20,.78)'}),[x,z]=at(mid,.4);lb.position.set(x,3.72,z);add(lb)}
+     {const[x,z]=at(mid,.02);add(mesh(box(2.7,.42,.12,.04),M(P.c),x,3.12,z))}
+     [-1,1].forEach((sg,k)=>{const u=mid+sg*1.72;{const[x,z]=at(u,.03);add(mesh(box(.92,1.95,.1,.04),M(P.c),x,1.75,z))}{const[x,z]=at(u,.09);add(mesh(box(.76,1.79,.04,.02),M(d.locked?'#e7e2da':'#fbf3df'),x,1.75,z))}
+      const e=emojiSprite(P.em[k],1.0),[x,z]=at(u,.4);e.position.set(x,2.2,z);add(e);const e2=emojiSprite(P.em[k+2]||P.em[k],.62),[x2,z2]=at(u,.4);e2.position.set(x2,1.2,z2);add(e2)})}
+    else{const lb=label(d.label,{size:24,sc:62}),[x,z]=at(mid,.4);lb.position.set(x,4.0,z);add(lb)}
     {const[x,z]=at(mid,.55);add(mesh(box(2.6,.12,1.1,.05),M('#e6dcc6'),x,.06,z))}
     const pk=new THREE.Mesh(box(2.4,3,1.6,.01),new THREE.MeshBasicMaterial({visible:false}));const[x,z]=at(mid,.8);pk.position.set(x,1.5,z);pk.userData.pick={kind:'door',id:d.id};add(pk);pickables.push(pk);d.gx3=x;d.gy3=z}});
   put(cur,b,0,WALL);
@@ -226,7 +231,7 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
  const segObjs=seg=>objs.filter(o=>o.k=='wall'&&o.wall==seg.wall&&Math.abs((o.wl||0)-seg.line)<.01&&o.p>seg.a&&o.p<seg.b);
  if(!ext)segs.forEach(seg=>segObjs(seg).forEach(o=>picture(seg.axis,o.p,o.emoji,fam=='egitto'?'#e9d9a6':fam=='preistoria'?'#d8c7a3':fam=='sumeri'?'#dcc6a0':'#d9c27a',o,false,seg.line)));
  if(!ext)segs.forEach(seg=>{const {axis,line,a,b}=seg,Z=axis=='z';let i=0;
-  for(let g=a+2;g<b-1;g+=3.2,i++){if(seg.cuts.some(c=>!c.win&&g>c.a-1&&g<c.b+1))continue;
+  for(let g=a+2;g<b-1;g+=3.2,i++){if(seg.cuts.some(c=>!c.win&&g>c.a-(c.door&&c.door.per?2.3:1)&&g<c.b+(c.door&&c.door.per?2.3:1)))continue;
    if(segObjs(seg).some(o=>Math.abs(o.p-g)<1.7))continue;const wo=null,k=(i+(Z?0:2)+(seg.cor?1:0))%3,pf=fam=='egitto'||fam=='preistoria'||fam=='sumeri';
    if(k==1){const bb=new THREE.Group();bb.add(mesh(new THREE.PlaneGeometry(1,2.4),new THREE.MeshToonMaterial({color:col(['#7b2d8e','#b3222f','#2a6fd6'][i%3]),gradientMap:gm,side:THREE.DoubleSide}),0,0,0,false,true,false));bb.add(mesh(RB(1.1,.12,.1,.03),M('#d4a017'),0,1.2,0,false,false,false));place(bb,axis,g,2.1,line)}
    else{const em=pickEm(seg.key);if(em)picture(axis,g,em,fam=='egitto'?'#e9d9a6':fam=='preistoria'?'#d8c7a3':fam=='sumeri'?'#dcc6a0':PAINT[i%6],null,false,line)}}
@@ -443,7 +448,7 @@ api.frame=function(st,dt){if(!api.ok||!api.room)return;const t=st.t;
  sun.position.set(cam.x-14,26,cam.z-8);sun.target.position.set(cam.x,0,cam.z);
  renderer.render(scene,camera)};
 api.snap=()=>{snapCam=true};api.where=id=>{const o=dynObjs.find(q=>q.id==id);return o?[o.x,o.y,o.z]:null};api.gl=()=>renderer&&renderer.info;
-api.zoom=d=>{cam.zoom=Math.max(.6,Math.min(1.6,cam.zoom*d))};
+api.zoom=d=>{cam.zoom=Math.max(.45,Math.min(1.6,cam.zoom*d));return cam.zoom};api.setZoom=z=>{cam.zoom=Math.max(.45,Math.min(1.6,+z||1))};
 // ritratti 3D per le schermate (lezioni, dialoghi): stesso modello del museo, inquadrato a mezzo busto
 let prR=null,prS=null,prC=null;const prCache=new Map();
 api.portrait=(look,pose)=>{const key=JSON.stringify(look)+(pose||'');if(prCache.has(key))return prCache.get(key);

@@ -1,12 +1,17 @@
+// immagini e date accanto alle porte dei periodi nell'atrio
+const PER3={preistoria:["Prima della scrittura",["🦣","🔥","🪨","🦴"]],sumeri:["3500 – 2000 a.C.",["🧱","✍️","🌾","🐂"]],egitto:["3100 – 30 a.C.",["🔺","🪲","🐊","👁️"]],assiri:["2000 – 612 a.C.",["🦁","🏹","🐎","📚"]],babilonesi:["1900 – 539 a.C.",["⚖️","🐉","⭐","🌙"]],fenici:["1200 – 146 a.C.",["⛵","🐚","🔤","🌊"]],grecia:["800 – 30 a.C.",["🏺","🦉","🎭","🏅"]],roma:["753 a.C. – 476 d.C.",["🏛️","🦅","⚔️","🛞"]],medioevo:["476 – 1600 d.C.",["🏰","🛡️","📖","🎨"]]};
 // ===== Aggancio della grafica 3D (W3D) al gioco: il canvas 2D diventa lo strato dei testi =====
 let G3=false,g3dirty=true;const g3fc=new Map();
 const gfxPref=()=>{try{return localStorage.getItem("gfx")||"auto"}catch(e){return"auto"}};
 const g3want=()=>typeof W3D!="undefined"&&!/[?&]2d\b/.test(location.search)&&gfxPref()!="2d";
 function g3quality(){const g=gfxPref();if(g=="auto"){W3D.auto=true}else{W3D.auto=false;W3D.setQ(+g)}}
-function g3init(wr){G3=false;if(!g3want())return;try{if(W3D.attach(wr)){G3=true;g3dirty=true;g3quality();fitQ();cv.style.position="relative";cv.style.zIndex=1;cv.addEventListener("wheel",e=>{e.preventDefault();W3D.zoom(e.deltaY>0?1.1:.9)},{passive:false})}}catch(e){console.warn(e);G3=false}}
+function g3init(wr){G3=false;if(!g3want())return;try{if(W3D.attach(wr)){G3=true;g3dirty=true;g3quality();fitQ();cv.style.position="relative";cv.style.zIndex=1;zoomUI(wr)}}catch(e){console.warn(e);G3=false}}
 function spec3(){
  const regs=[{y:NY,key:room,carpet:room=="hall"?{w:4,x:13,col:"#b3222f"}:null}];
- const doors=DOORS.filter(d=>d.room==room).map(d=>{const lk=!unlockedDoor(d),dn=d.portal&&LV_ORDER[d.portal]?d.name+" · "+secPct(d.portal)+"%":d.name;return{id:d.id,wall:d.wall,p:d.p,locked:lk,label:(lk?"🔒 ":d.emoji+" ")+dn}});
+ const doors=DOORS.filter(d=>d.room==room).map(d=>{const lk=!unlockedDoor(d),dn=d.portal&&LV_ORDER[d.portal]?d.name+" · "+secPct(d.portal)+"%":d.name,r={id:d.id,wall:d.wall,p:d.p,locked:lk,label:(lk?"🔒 ":d.emoji+" ")+dn};
+  const sc=room=="hall"&&typeof SECS!="undefined"&&(SECS.find(x=>x.id==d.portal)||SECS.find(x=>d.name.includes(x.name))),pe=sc&&PER3[sc.id];
+  if(pe){const c=(typeof WCOL!="undefined"&&WCOL[sc.id])||"#8a6a3a",nm=sc.name;r.label=(lk?"🔒 ":d.emoji+" ")+nm+(d.portal&&LV_ORDER[d.portal]?" · "+secPct(d.portal)+"%":"");r.per={c,bg:c+"ee",era:pe[0]+(lk?" · apre presto":""),em:pe[1]}}
+  return r});
  return{room,NX,NY,fam:fam(),ext:room=="ext",regs,themes:THEMES,part:[],doors,lay:LAY[room]||null,
   decor:(DECOR[room]||[]).map(d=>({...d})),
   objs:OBJS.filter(o=>o.room==room).map(o=>({id:o.id,k:o.k,gx:o.gx,gy:o.gy,emoji:o.emoji,name:o.name,wall:o.wall,wi:o.wi,p:o.p,po:o.po,wl:o.wl||0})),
@@ -40,3 +45,15 @@ function staffLook(n){const L={...n.look};
  else if(/^Guida /.test(n.name)||n.id=="recep"){L.outfit="uniform";L.staff="guide";if(L.head=="crown"||L.head=="laurel")L.head="none"}
  else if(n.lessons&&n.lessons.length!==undefined&&!n.chat||n.id=="prof")L.staff="teacher";
  return L}
+
+// zoom: rotellina, pizzico con due dita e pulsanti + / − (il livello resta salvato)
+function zoomBy(f){const z=W3D.zoom(f);try{localStorage.setItem("zoom3",z)}catch(e){}g3dirty=true}
+let PINCH=null;
+function zoomUI(wr){try{const z=localStorage.getItem("zoom3");if(z)W3D.setZoom(z)}catch(e){}
+ cv.addEventListener("wheel",e=>{e.preventDefault();zoomBy(e.deltaY>0?1.1:.9)},{passive:false});
+ const pts=new Map(),dist=()=>{const[a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+ cv.addEventListener("pointerdown",e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size>=2){e.stopImmediatePropagation();if(pts.size==2)PINCH=dist();hero.tx=null;hero.path=[];pending=null}},true);
+ cv.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size==2&&PINCH){const d=dist();if(d>8&&Math.abs(d/PINCH-1)>.04){zoomBy(PINCH/d);PINCH=d}}});
+ const up=e=>{pts.delete(e.pointerId);if(pts.size<2)setTimeout(()=>{if(pts.size<2)PINCH=null},250)};["pointerup","pointercancel","pointerleave"].forEach(t=>cv.addEventListener(t,up));
+ const bx=document.createElement("div");bx.id="zoombox";bx.innerHTML='<button aria-label="Avvicina" data-z=".85">＋</button><button aria-label="Allontana" data-z="1.18">－</button>';
+ bx.onclick=e=>{const b=e.target.closest("button");if(b){e.stopPropagation();zoomBy(+b.dataset.z)}};bx.onpointerdown=e=>e.stopPropagation();wr.appendChild(bx)}

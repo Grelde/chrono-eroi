@@ -21,7 +21,7 @@ function mergeAll(a,b){const del=Object.assign({},a.del||{},b.del||{}),chars={},
  return{days,cur:a.cur&&chars[a.cur]?a.cur:(b.cur&&chars[b.cur]?b.cur:Object.keys(chars)[0]||null),prev:a.prev,chars,del}}
 let pushT=0;
 function cloudPush(){if(!cloudOn()||!sess||!(Object.keys(ALL.chars).length||Object.keys(ALL.del||{}).length))return;clearTimeout(pushT);pushT=setTimeout(async()=>{
- try{await sbFetch("/rest/v1/progress?on_conflict=user_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({user_id:sess.uid,data:stripAll(ALL),updated_at:new Date().toISOString()})})}catch(e){}},1500)}
+ try{await sbFetch("/rest/v1/progress?on_conflict=user_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({user_id:sess.uid,data:stripAll(ALL),updated_at:new Date().toISOString()})})}catch(e){}if(typeof statsPush=="function")statsPush()},1500)}
 async function cloudPull(){ // true se i dati locali sono cambiati (serve ricaricare)
  const r=await sbFetch("/rest/v1/progress?select=data&user_id=eq."+sess.uid);if(!r.ok)throw new Error("lettura");
  const rows=await r.json(),r0=rows[0]&&rows[0].data;let rem=null;
@@ -47,7 +47,7 @@ function accountScreen(after){
  const close=()=>{closeOv();if(after)after()};
  if(!cloudOn()){openOv(`<h2>👤 Account</h2><div class="card">L'accesso con email non è ancora attivo in questa versione. I tuoi progressi restano salvati su questo dispositivo.</div><button class="btn" id="ax">Chiudi</button>`);$("#ax").onclick=close;return}
  if(sess){openOv(`<h2>👤 Account</h2><div class="card">Sei collegato come <b>${sess.email}</b>.<br>I progressi si salvano da soli e li ritrovi su ogni dispositivo.</div><button class="btn" id="asy">🔄 Sincronizza ora</button><button class="btn ghost" id="alo">Esci dall'account</button><button class="btn" id="ax">Chiudi</button><div id="afb"></div>`);
-  $("#ax").onclick=close;$("#alo").onclick=()=>{setSess(null);accountScreen(after)};
+  $("#ax").onclick=close;$("#alo").onclick=()=>{setSess(null);if(typeof setNick=="function")setNick(null);accountScreen(after)};
   $("#asy").onclick=async()=>{$("#afb").textContent="Sincronizzo…";try{const ch=await cloudPull();if(ch){location.reload();return}cloudPush();$("#afb").textContent="✅ Tutto sincronizzato."}catch(e){$("#afb").textContent="Connessione non riuscita. Riprova."}};return}
  let mode="login";
  const draw=(msg)=>{openOv(`<h2>👤 ${mode=="login"?"Accedi":"Crea un account"}</h2><div class="card"><p style="margin:0 0 8px">Con un account i tuoi progressi si salvano online e puoi continuare da telefono, tablet o computer.</p>

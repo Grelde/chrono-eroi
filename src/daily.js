@@ -28,7 +28,7 @@ function daily(){const t=todayKey();
   S.daily={d:t,g:g.map((id,i)=>({id,r:rw[i],done:false,claimed:false})),p:Object.assign({},keep)};save();if(Object.keys(keep).length)dBump("les",0)}
  S.inv=S.inv||{x2:0,life:0,skip:0};return S.daily}
 function dBump(k,n=1){if(!S.nome)return;const D=daily();D.p[k]=(D.p[k]||0)+n;
- D.g.forEach(x=>{const G=GOALS.find(q=>q.id==x.id);if(!x.done&&(D.p[G.k]||0)>=G.n){x.done=true;if(typeof monthPoint=="function")monthPoint();toast("🎯 Missione completata: "+G.t+"! Ritira il premio da 🎯")}});save()}
+ D.g.forEach(x=>{const G=GOALS.find(q=>q.id==x.id);if(!x.done&&(D.p[G.k]||0)>=G.n){x.done=true;if(typeof monthPoint=="function")monthPoint();toast("🎯 Missione completata: "+G.t+"! Ritira il premio da 🎯")}});save();if(typeof achTick=="function")achTick()}
 // conta una sola volta al giorno la stessa cosa (oggetto, visitatore)
 function dOnce(k,id){if(!S.nome)return;const D=daily();D.once=D.once||{};if(D.once[k+":"+id])return;D.once[k+":"+id]=1;dBump(k)}
 // tempo di studio: ogni risposta aggiunge il tempo dalla risposta precedente (al massimo 2 minuti, per non contare le pause)

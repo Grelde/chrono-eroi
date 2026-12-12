@@ -4348,7 +4348,7 @@ three/build/three.module.js:
    *)
 */
 
-const VERSION="0.66.0";
+const VERSION="0.67.0";
 // (contenuti: vedi content.js)
 const CLOZE=[
  [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`],"r"],
@@ -22914,7 +22914,7 @@ function mergeAll(a,b){const del=Object.assign({},a.del||{},b.del||{}),chars={},
  return{days,cur:a.cur&&chars[a.cur]?a.cur:(b.cur&&chars[b.cur]?b.cur:Object.keys(chars)[0]||null),prev:a.prev,chars,del}}
 let pushT=0;
 function cloudPush(){if(!cloudOn()||!sess||!(Object.keys(ALL.chars).length||Object.keys(ALL.del||{}).length))return;clearTimeout(pushT);pushT=setTimeout(async()=>{
- try{await sbFetch("/rest/v1/progress?on_conflict=user_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({user_id:sess.uid,data:stripAll(ALL),updated_at:new Date().toISOString()})})}catch(e){}},1500)}
+ try{await sbFetch("/rest/v1/progress?on_conflict=user_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({user_id:sess.uid,data:stripAll(ALL),updated_at:new Date().toISOString()})})}catch(e){}if(typeof statsPush=="function")statsPush()},1500)}
 async function cloudPull(){ // true se i dati locali sono cambiati (serve ricaricare)
  const r=await sbFetch("/rest/v1/progress?select=data&user_id=eq."+sess.uid);if(!r.ok)throw new Error("lettura");
  const rows=await r.json(),r0=rows[0]&&rows[0].data;let rem=null;
@@ -22940,7 +22940,7 @@ function accountScreen(after){
  const close=()=>{closeOv();if(after)after()};
  if(!cloudOn()){openOv(`<h2>👤 Account</h2><div class="card">L'accesso con email non è ancora attivo in questa versione. I tuoi progressi restano salvati su questo dispositivo.</div><button class="btn" id="ax">Chiudi</button>`);$("#ax").onclick=close;return}
  if(sess){openOv(`<h2>👤 Account</h2><div class="card">Sei collegato come <b>${sess.email}</b>.<br>I progressi si salvano da soli e li ritrovi su ogni dispositivo.</div><button class="btn" id="asy">🔄 Sincronizza ora</button><button class="btn ghost" id="alo">Esci dall'account</button><button class="btn" id="ax">Chiudi</button><div id="afb"></div>`);
-  $("#ax").onclick=close;$("#alo").onclick=()=>{setSess(null);accountScreen(after)};
+  $("#ax").onclick=close;$("#alo").onclick=()=>{setSess(null);if(typeof setNick=="function")setNick(null);accountScreen(after)};
   $("#asy").onclick=async()=>{$("#afb").textContent="Sincronizzo…";try{const ch=await cloudPull();if(ch){location.reload();return}cloudPush();$("#afb").textContent="✅ Tutto sincronizzato."}catch(e){$("#afb").textContent="Connessione non riuscita. Riprova."}};return}
  let mode="login";
  const draw=(msg)=>{openOv(`<h2>👤 ${mode=="login"?"Accedi":"Crea un account"}</h2><div class="card"><p style="margin:0 0 8px">Con un account i tuoi progressi si salvano online e puoi continuare da telefono, tablet o computer.</p>
@@ -22958,17 +22958,17 @@ if(cloudOn()&&sess)cloudPull().then(ch=>{if(ch&&getComputedStyle($("#ov")).displ
 // Impostazioni pubbliche di Supabase (la chiave "publishable" è pensata per stare nel browser).
 SB.url="https://llswrigpjwzjktdphgaf.supabase.co";SB.key="sb_publishable_Hvt4LYTYVTt29KfLuTvlew_5xBdncBD";
 // ================= MONDO =================
-function hud(){const e=$("#hud");if(!e)return;if(typeof checkVisit=="function"&&S.nome&&!(S.seen||{})[todayKey()]){checkVisit();return}const l=S.xp%LVL_XP;
+function hud(){const e=$("#hud");if(!e)return;if(typeof achTick=="function"&&S.nome&&!S.achInit)achTick();if(typeof checkVisit=="function"&&S.nome&&!(S.seen||{})[todayKey()]){checkVisit();return}const l=S.xp%LVL_XP;
  e.innerHTML=`<span class="chip">🧑 ${S.nome} · Liv. ${level()}</span><div style="flex:1;min-width:80px"><div class="bar xpbar"><i style="width:${l/LVL_XP*100}%"></i></div></div><span class="chip">⭐ ${S.xp}</span><button class="chip" id="sk" title="Serie: giorni di fila con almeno una lezione" style="${typeof todayOk=="function"&&!todayOk()?(lastChance()?"background:#fde2e2":"opacity:.55;filter:grayscale(1)"):""}">${typeof lastChance=="function"&&lastChance()?"⚠️":""}🔥 ${typeof streak=="function"?streak():0}</button><button class="chip" id="gb">🎯</button><button class="chip" id="md" title="Medagliere">🏅</button><button class="chip" id="mp">🗺️</button><button class="chip" id="vc">${S.voice?"🔊":"🔇"}</button><button class="chip" id="mn">⚙️</button>`;
  $("#vc").onclick=()=>{S.voice=!S.voice;if(!S.voice)TTS.stop();save();hud()};
- $("#mp").onclick=()=>mapScreen();$("#mn").onclick=menu;$("#gb").onclick=()=>goalsScreen();$("#md").onclick=()=>medalScreen();$("#sk").onclick=()=>goalsScreen()}
+ $("#mp").onclick=()=>mapScreen();$("#mn").onclick=menu;$("#gb").onclick=()=>goalsScreen();$("#md").onclick=()=>medalScreen();if(typeof achTick=="function"&&!S.achInit)achTick();$("#sk").onclick=()=>goalsScreen()}
 function menu(){
  const iv=TTS.ok?speechSynthesis.getVoices().filter(v=>/^it/i.test((v.lang||"").replace("_","-"))):[];
  const sel=(id,cur)=>`<select id="${id}" style="width:100%;padding:10px;border-radius:10px;font-size:1rem"><option value="">Automatica</option>${iv.map(v=>`<option ${v.name==cur?"selected":""}>${v.name}</option>`).join("")}</select>`;
- openOv(`<h2>Menu</h2>${iv.length?`<div class="card"><b>🎙️ Voci</b><p style="font-size:.85rem;margin:4px 0">Scegli la voce più naturale tra quelle del tuo dispositivo (cerca nomi con "Natural", "Premium" o "Enhanced").</p>Voce maschile${sel("vm",S.vm)}<div style="height:8px"></div>Voce femminile${sel("vf",S.vf)}<button class="btn ghost" id="tv">▶️ Prova le voci</button></div>`:`<div class="card">Nessuna voce italiana trovata su questo dispositivo.</div>`}<div class="card"><b>🖥️ Grafica</b><select id="gfx" style="width:100%;padding:10px;border-radius:10px;font-size:1rem;margin-top:6px">${[["auto","Automatica (si adatta al dispositivo)"],["2","Alta"],["1","Media"],["0","Bassa (più veloce)"],["2d","Classica 2D"]].map(([v,t])=>`<option value="${v}" ${gfxPref()==v?"selected":""}>${t}</option>`).join("")}</select></div><button class="btn ghost" id="gl">🎯 Obiettivi e calendario</button><button class="btn ghost" id="ml">🏅 Medagliere</button><button class="btn ghost" id="ac">👤 Account e salvataggio</button><button class="btn ghost" id="a">✏️ Modifica l'aspetto</button><button class="btn ghost" id="pg">👥 I miei personaggi</button><button class="btn" id="c">Chiudi</button><p class="center" style="color:var(--mut);font-size:.8rem">Chrono Eroi · versione ${VERSION}</p>`);
+ openOv(`<h2>Menu</h2>${iv.length?`<div class="card"><b>🎙️ Voci</b><p style="font-size:.85rem;margin:4px 0">Scegli la voce più naturale tra quelle del tuo dispositivo (cerca nomi con "Natural", "Premium" o "Enhanced").</p>Voce maschile${sel("vm",S.vm)}<div style="height:8px"></div>Voce femminile${sel("vf",S.vf)}<button class="btn ghost" id="tv">▶️ Prova le voci</button></div>`:`<div class="card">Nessuna voce italiana trovata su questo dispositivo.</div>`}<div class="card"><b>🖥️ Grafica</b><select id="gfx" style="width:100%;padding:10px;border-radius:10px;font-size:1rem;margin-top:6px">${[["auto","Automatica (si adatta al dispositivo)"],["2","Alta"],["1","Media"],["0","Bassa (più veloce)"],["2d","Classica 2D"]].map(([v,t])=>`<option value="${v}" ${gfxPref()==v?"selected":""}>${t}</option>`).join("")}</select></div><button class="btn ghost" id="gl">🎯 Obiettivi e calendario</button><button class="btn ghost" id="ml">🏅 Medagliere</button><button class="btn ghost" id="fr">👥 Amici</button><button class="btn ghost" id="ac">👤 Account e salvataggio</button><button class="btn ghost" id="a">✏️ Modifica l'aspetto</button><button class="btn ghost" id="pg">👥 I miei personaggi</button><button class="btn" id="c">Chiudi</button><p class="center" style="color:var(--mut);font-size:.8rem">Chrono Eroi · versione ${VERSION}</p>`);
  if(iv.length){$("#vm").onchange=e=>{S.vm=e.target.value;save()};$("#vf").onchange=e=>{S.vf=e.target.value;save()};$("#tv").onclick=()=>{TTS.say("Salve, sono un legionario di Roma.",()=>TTS.say("E io sono una sacerdotessa d'Egitto.",null,true),false)}}
  $("#gfx").onchange=e=>{const was=gfxPref();try{localStorage.setItem("gfx",e.target.value)}catch(_){}if((was=="2d")!=(e.target.value=="2d")){closeOv();screenWorld()}else if(G3)g3quality()};
- $("#gl").onclick=()=>goalsScreen(menu);$("#ml").onclick=()=>medalScreen(menu);
+ $("#gl").onclick=()=>goalsScreen(menu);$("#ml").onclick=()=>medalScreen(menu);$("#fr").onclick=()=>friendsScreen(menu);
  $("#ac").onclick=()=>accountScreen(menu);
  $("#a").onclick=()=>{closeOv();cancelAnimationFrame(raf);screenCreate()};
  $("#pg").onclick=()=>charsScreen(menu);
@@ -24338,7 +24338,7 @@ function daily(){const t=todayKey();
   S.daily={d:t,g:g.map((id,i)=>({id,r:rw[i],done:false,claimed:false})),p:Object.assign({},keep)};save();if(Object.keys(keep).length)dBump("les",0)}
  S.inv=S.inv||{x2:0,life:0,skip:0};return S.daily}
 function dBump(k,n=1){if(!S.nome)return;const D=daily();D.p[k]=(D.p[k]||0)+n;
- D.g.forEach(x=>{const G=GOALS.find(q=>q.id==x.id);if(!x.done&&(D.p[G.k]||0)>=G.n){x.done=true;if(typeof monthPoint=="function")monthPoint();toast("🎯 Missione completata: "+G.t+"! Ritira il premio da 🎯")}});save()}
+ D.g.forEach(x=>{const G=GOALS.find(q=>q.id==x.id);if(!x.done&&(D.p[G.k]||0)>=G.n){x.done=true;if(typeof monthPoint=="function")monthPoint();toast("🎯 Missione completata: "+G.t+"! Ritira il premio da 🎯")}});save();if(typeof achTick=="function")achTick()}
 // conta una sola volta al giorno la stessa cosa (oggetto, visitatore)
 function dOnce(k,id){if(!S.nome)return;const D=daily();D.once=D.once||{};if(D.once[k+":"+id])return;D.once[k+":"+id]=1;dBump(k)}
 // tempo di studio: ogni risposta aggiunge il tempo dalla risposta precedente (al massimo 2 minuti, per non contare le pause)
@@ -24510,13 +24510,13 @@ function monthCheck(){const k=S.mnew;if(!k)return"";delete S.mnew;save();
 function medalScreen(back){delete S.mnew;S.badges=S.badges||{};S.mbad=S.mbad||{};const k=monKey(),c=monCount(k);
  const wings=Object.keys(WINGS).filter(w=>wingNpcs(w).length).map(w=>{const t=S.badges[w]||0,s=wingStat(w);
   const hint=t==3?"🏆 Massimo raggiunto!":s.ex<s.levels?`Supera ancora ${s.levels-s.ex} esami finali.`:t==0?"Porta la media all'80% per il bronzo.":t==1?"Porta la media al 90% per l'argento.":"Porta tutte le lezioni al 100% per l'oro.";
-  return `<div class="card" style="display:flex;gap:10px;align-items:center">${badgeSVG(w,t,70)}<div style="flex:1"><b>${WINGS[w].n}</b> · ${t?TIERS[t].n:"non ancora"}<br><small>Esami ${s.ex}/${s.levels} · lezioni fatte ${s.done}/${s.lessons} · media ${s.avg}%</small><div class="bar" style="margin:4px 0"><i style="width:${s.avg}%"></i></div><small>${hint}</small>${t<3&&s.done?`<button class="btn ghost" data-rp="${w}" style="margin-top:6px">🔁 Rigioca per migliorare</button>`:""}</div></div>`}).join("");
+  return `<div class="card" style="display:flex;gap:10px;align-items:center">${badgeSVG(w,t,70)}<div style="flex:1"><b>${WINGS[w].n}</b> · ${t?TIERS[t].n:"non ancora"}<br><small>${typeof wingTitle=="function"?(wingTitle(w)?"🎓 <b>"+titleTxt(w,wingTitle(w))+"</b> · ":"")+titleHint(w)+"<br>":""}Esami ${s.ex}/${s.levels} · lezioni fatte ${s.done}/${s.lessons} · media ${s.avg}%</small><div class="bar" style="margin:4px 0"><i style="width:${s.avg}%"></i></div><small>${hint}</small>${t<3&&s.done?`<button class="btn ghost" data-rp="${w}" style="margin-top:6px">🔁 Rigioca per migliorare</button>`:""}</div></div>`}).join("");
  const past=Object.keys(S.mbad).filter(x=>x!=k&&S.mbad[x]).sort().reverse();
  openOv(`<div class="top"><button class="chip" id="mb">←</button><b>🏅 Medagliere di ${S.nome}</b><span></span></div>
  <div class="card"><small>Badge d'ala: supera l'esame finale di tutti i livelli dell'ala. Il metallo dipende dalla media di risposte giuste di tutte le lezioni: bronzo 80-89%, argento 90-99%, oro 100%. Rigiocando puoi migliorarlo.</small></div>${wings}
  <h3>📆 Badge del mese</h3><div class="card" style="display:flex;gap:10px;align-items:center">${monthSVG(k,S.mbad[k],70)}<div style="flex:1"><b>${monName(k)}</b> · ${S.mbad[k]?"ottenuto ✅":"in corso"}<br><small>Punti del mese: <b>${Math.min(c,MON_GOAL)}/${MON_GOAL}</b>${c>MON_GOAL?" (in tutto "+c+")":""}</small><div class="bar" style="margin:4px 0"><i style="width:${Math.min(100,c/MON_GOAL*100)}%"></i></div><small>Un riconoscimento alla costanza: ogni missione giornaliera 🎯 completata vale 1 punto. Con ${MON_GOAL} punti nello stesso mese ottieni il badge.</small></div></div>
  ${past.length?`<div class="card"><b>Mesi passati</b> · ${past.length} ${past.length==1?"badge":"badge"}<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">${past.map(x=>`<div style="text-align:center;width:90px">${monthSVG(x,1,56)}<br><small>${monName(x)}<br>${monCount(x)} punti</small></div>`).join("")}</div></div>`:""}
- <button class="btn" id="mc">Chiudi</button>`);
+ <button class="btn ghost" id="mfr">👥 Amici e imprese</button><button class="btn" id="mc">Chiudi</button>`);$("#mfr").onclick=()=>friendsScreen(()=>medalScreen(back));
  $("#mb").onclick=$("#mc").onclick=()=>{closeOv();if(back)back()};
  document.querySelectorAll("[data-rp]").forEach(b=>b.onclick=()=>replayScreen(b.dataset.rp,back))}
 // lezioni dell'ala da migliorare: prima gli esami mancanti, poi le lezioni con la percentuale più bassa
@@ -24529,6 +24529,99 @@ function replayScreen(w,back){S.pct=S.pct||{};const L=wingNpcs(w),ex=L.filter(n=
  $("#rb").onclick=$("#rc").onclick=()=>medalScreen(back);
  document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>examStart(NPCS.find(n=>n.id==b.dataset.ex)));
  document.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>lessonIntro(NPCS.find(n=>n.id==b.dataset.n),+b.dataset.i))}
+// ===== Titoli, imprese e amici (regole utente 12/12) =====
+// Titolo per ala: sale superate in ordine (tutti gli esami della sala passati e media delle sue lezioni >=80%):
+// 1 Neofita, 2 Principiante, 3 Studioso, 4 Esperto, 5 Maestro; tutte e 5 le sale al 100% = Gran Maestro.
+const TITLES=["","Neofita","Principiante","Studioso","Esperto","Maestro","Gran Maestro"];
+function wingRooms(w){const R={};wingNpcs(w).forEach(n=>{const m=(n.rm0||n.room).match(/(\d+)$/),r=m?+m[1]:1;(R[r]=R[r]||[]).push(n)});return R}
+function roomAvg(L){let sum=0,c=0;L.forEach(n=>n.lessons.forEach((l,i)=>{c++;sum+=S.les[n.id+i]?(S.pct[n.id+i]||0):0}));return c?sum/c:0}
+function roomPassed(L,full){if(!L||!L.every(n=>S.exam[n.id]>=EX_PASS))return false;const a=roomAvg(L);return full?a>=100:a>=80}
+function wingTitle(w){S.exam=S.exam||{};S.pct=S.pct||{};const R=wingRooms(w);let k=0;
+ for(let r=1;r<=5;r++){if(roomPassed(R[r]))k=r;else break}
+ if(k==5&&[1,2,3,4,5].every(r=>roomPassed(R[r],true)))k=6;return k}
+const titleTxt=(w,k)=>TITLES[k]+" in "+WINGS[w].n;
+function titleHint(w){const k=wingTitle(w),R=wingRooms(w);if(k==6)return"Hai il titolo più alto!";
+ if(k==5)return"Porta tutte le lezioni delle 5 sale al 100% per diventare Gran Maestro.";
+ const L=R[k+1]||[],ex=L.filter(n=>S.exam[n.id]>=EX_PASS).length;
+ return `Per diventare ${TITLES[k+1]}: sala ${k+1}, esami ${ex}/${L.length}, media ${Math.round(roomAvg(L))}% (serve l'80%).`}
+// riassunto pubblico dell'eroe attuale (lo vedono gli amici)
+function pubOf(){const t={};Object.keys(WINGS).forEach(w=>{const k=wingTitle(w);if(k)t[w]=k});
+ return{nome:S.nome,lv:level(),xp:S.xp,streak:streak(),best:Math.max(S.best||0,streak()),titles:t,badges:Object.assign({},S.badges||{}),
+  months:Object.keys(S.mbad||{}).filter(k=>S.mbad[k]).length,lessons:Object.keys(S.les||{}).length,exams:Object.keys(S.exam||{}).filter(k=>S.exam[k]>=EX_PASS).length}}
+// ----- Imprese (achievement): nascono dall'attività dell'eroe, si vedono nel proprio profilo e dagli amici -----
+function achCheck(silent){if(!S.nome)return;S.achK=S.achK||{};S.exam=S.exam||{};const out=[];
+ const add=(k,t)=>{if(S.achK[k])return;S.achK[k]=1;if(!silent)out.push(t)};
+ const today=todayKey(),D=heroDays();
+ if((D[today]||0)>10)add("l10:"+today,"oggi ha fatto più di 10 lezioni! 📚");
+ if(S.daily&&S.daily.d==today&&(S.daily.p.xp||0)>=1000)add("x1000:"+today,"oggi ha guadagnato 1000 XP! ⭐");
+ Object.keys(WINGS).forEach(w=>{const k=wingTitle(w);for(let j=1;j<=k;j++)add("tit:"+w+j,(S.sex=="f"?"è diventata ":"è diventato ")+titleTxt(w,j)+"! 🎓");
+  const b=(S.badges||{})[w]||0;for(let j=1;j<=b;j++)add("bad:"+w+j,"ha vinto la medaglia "+["","di bronzo","d'argento","d'oro"][j]+" dell'ala "+WINGS[w].n+"! 🏅")});
+ Object.keys(S.mbad||{}).forEach(m=>{if(S.mbad[m])add("mon:"+m,"ha ottenuto il badge di "+monName(m)+" per la costanza! 📆")});
+ const best=Math.max(S.best||0,streak());[7,30,100,365].forEach(x=>{if(best>=x)add("str"+x,"ha una serie di "+x+" giorni di fila! 🔥")});
+ for(let k=10;k<=level();k+=10)add("lv"+k,"ha raggiunto il livello "+k+"! 🚀");
+ Object.keys(S.exam).forEach(id=>{if(S.exam[id]>=EX_PASS){const n=NPCS.find(x=>x.id==id);if(n)add("ex:"+id,"ha superato l'esame finale di "+n.name+"! 🎓")}});
+ const pv=JSON.stringify(S.pub);S.pub=pubOf();const chg=pv!=JSON.stringify(S.pub);
+ if(out.length){S.ach=S.ach||[];out.forEach(t=>S.ach.unshift({t:Date.now(),txt:t}));S.ach=S.ach.slice(0,60);
+  out.forEach((t,i)=>setTimeout(()=>toast("🏆 "+S.nome+" "+t),3500+i*2500));feedPush(out)}
+ if(out.length||chg||silent)save()}
+let achBusy=false;function achTick(){if(achBusy||!S.nome)return;achBusy=true;try{if(!S.achInit){achCheck(true);S.achInit=1;save()}else achCheck()}finally{achBusy=false}}
+// ----- Online: nome pubblico, chi segui, progressi e imprese degli amici -----
+const NICKK="chrono_nick";let myNick=null;try{myNick=localStorage.getItem(NICKK)}catch(e){}
+const setNick=n=>{myNick=n;try{n?localStorage.setItem(NICKK,n):localStorage.removeItem(NICKK)}catch(e){}};
+async function feedPush(list){if(!cloudOn()||!sess||!myNick)return;
+ try{await sbFetch("/rest/v1/feed",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify(list.map(t=>({user_id:sess.uid,hero:S.nome,txt:t})))})}catch(e){}}
+let statT=0;
+function statsPush(){if(!cloudOn()||!sess||!myNick)return;clearTimeout(statT);statT=setTimeout(async()=>{
+ const heroes=Object.values(ALL.chars).filter(c=>c.nome&&c.pub).map(c=>c._id==S._id?S.pub:c.pub);
+ try{await sbFetch("/rest/v1/public_stats?on_conflict=user_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({user_id:sess.uid,data:{nick:myNick,heroes},updated_at:new Date().toISOString()})})}catch(e){}},2500)}
+async function sbJson(path){const r=await sbFetch(path);if(!r.ok)throw new Error("rete "+r.status);return r.json()}
+async function loadNick(){const j=await sbJson("/rest/v1/profiles?select=nick&user_id=eq."+sess.uid);setNick(j[0]?j[0].nick:null);return myNick}
+const hEsc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fAgo=t=>{const m=Math.round((Date.now()-new Date(t))/60000);return m<1?"adesso":m<60?m+" min fa":m<1440?Math.round(m/60)+" h fa":Math.round(m/1440)+" g fa"};
+function myAchHTML(){const A=(S.ach||[]).slice(0,8);return `<div class="card"><b>🏆 Le imprese di ${hEsc(S.nome)}</b>${A.length?A.map(a=>`<div style="margin-top:6px">${hEsc(S.nome)} ${hEsc(a.txt)} <small style="color:var(--mut)">· ${fAgo(a.t)}</small></div>`).join(""):`<br><small>Ancora nessuna: lezioni, esami, titoli e medaglie diventano imprese che i tuoi amici vedono.</small>`}</div>`}
+function heroCard(h){const t=Object.keys(h.titles||{}).map(w=>WINGS[w]?`🎓 ${titleTxt(w,h.titles[w])}`:"").filter(Boolean),b=Object.keys(h.badges||{}).filter(w=>h.badges[w]&&WINGS[w]).map(w=>`🏅 ${WINGS[w].n} ${TIERS[h.badges[w]].n.toLowerCase()}`);
+ return `<div style="margin-top:6px;padding:8px;border-radius:10px;background:#f7f4ff"><b>${hEsc(h.nome)}</b> · Liv. ${h.lv} · ⭐ ${h.xp} · 🔥 ${h.streak}<br><small>Lezioni ${h.lessons} · esami ${h.exams} · badge del mese ${h.months}</small>${t.length||b.length?`<br><small>${t.concat(b).join(" · ")}</small>`:""}</div>`}
+async function friendsScreen(back){const close=()=>{closeOv();if(back)back()};
+ const head=`<div class="top"><button class="chip" id="fb0">←</button><b>👥 Amici</b><span></span></div>`;
+ if(!cloudOn()||!sess){openOv(head+`<div class="card">Per avere amici serve un account: così gli altri giocatori possono trovarti.</div>${myAchHTML()}<button class="btn green" id="fac">👤 Accedi o crea un account</button><button class="btn ghost" id="fcl">Chiudi</button>`);
+  $("#fb0").onclick=$("#fcl").onclick=close;$("#fac").onclick=()=>accountScreen(()=>friendsScreen(back));return}
+ openOv(head+`<div class="card center">Carico gli amici…</div>`);$("#fb0").onclick=close;
+ try{if(!myNick)await loadNick()}catch(e){openOv(head+`<div class="card">Non riesco a collegarmi. Controlla la connessione e riprova.</div><button class="btn" id="fcl">Chiudi</button>`);$("#fb0").onclick=$("#fcl").onclick=close;return}
+ if(!myNick)return nickScreen(back);
+ let fol=[],fan=[],prof={},stats={},feed=[];
+ try{const F=await sbJson("/rest/v1/follows?select=follower,followee&or=(follower.eq."+sess.uid+",followee.eq."+sess.uid+")");
+  fol=F.filter(x=>x.follower==sess.uid).map(x=>x.followee);fan=F.filter(x=>x.followee==sess.uid).map(x=>x.follower);
+  const ids=[...new Set(fol.concat(fan))];
+  if(ids.length){(await sbJson("/rest/v1/profiles?select=user_id,nick&user_id=in.("+ids.join(",")+")")).forEach(p=>prof[p.user_id]=p.nick);
+   const mu=ids.filter(id=>fol.includes(id)&&fan.includes(id));
+   if(mu.length){(await sbJson("/rest/v1/public_stats?select=user_id,data&user_id=in.("+mu.join(",")+")")).forEach(s=>stats[s.user_id]=s.data);
+    feed=await sbJson("/rest/v1/feed?select=user_id,hero,txt,created_at&user_id=in.("+mu.join(",")+")&order=created_at.desc&limit=40")}}}
+ catch(e){openOv(head+`<div class="card">Non riesco a leggere gli amici (${hEsc(e.message)}). Se l'errore continua, il database non ha ancora le tabelle degli amici.</div><button class="btn" id="fcl">Chiudi</button>`);$("#fb0").onclick=$("#fcl").onclick=close;return}
+ const mutual=fol.filter(id=>fan.includes(id)),pend=fol.filter(id=>!fan.includes(id)),fans=fan.filter(id=>!fol.includes(id)),nk=id=>hEsc(prof[id]||"giocatore");
+ openOv(head+`<div class="card">Il tuo nome da giocatore: <b>${hEsc(myNick)}</b><br><small>Segui altri giocatori. Quando vi seguite a vicenda diventate amici e vedete progressi, titoli e imprese l'uno dell'altro.</small></div>
+ <div class="card"><b>🔎 Cerca un giocatore</b><div style="display:flex;gap:6px;margin-top:6px"><input id="fq" placeholder="nome da giocatore" style="flex:1;padding:10px;border:2px solid #e3dccf;border-radius:12px;font-size:1rem"><button class="chip" id="fgo">Cerca</button></div><div id="fres"></div></div>
+ ${fans.length?`<div class="card"><b>🙋 Ti seguono</b>${fans.map(id=>`<div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="flex:1">${nk(id)}</span><button class="chip" data-fo="${id}">➕ Segui anche tu</button></div>`).join("")}</div>`:""}
+ <h3>🤝 Amici (${mutual.length})</h3>${mutual.length?mutual.map(id=>{const d=stats[id];return `<div class="card"><div style="display:flex;align-items:center"><b style="flex:1">👤 ${nk(id)}</b><button class="chip" data-un="${id}">Non seguire più</button></div>${d&&d.heroes&&d.heroes.length?d.heroes.map(heroCard).join(""):`<small>Nessun progresso pubblicato per ora.</small>`}</div>`}).join(""):`<div class="card"><small>Nessun amico ancora: cerca un giocatore e seguilo. Diventate amici quando ti segue anche lui.</small></div>`}
+ ${pend.length?`<div class="card"><b>⏳ Segui, in attesa che ti seguano</b>${pend.map(id=>`<div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="flex:1">${nk(id)}</span><button class="chip" data-un="${id}">Annulla</button></div>`).join("")}</div>`:""}
+ <h3>📣 Imprese degli amici</h3>${feed.length?`<div class="card">${feed.map(f=>`<div style="margin:4px 0">🏆 <b>${hEsc(f.hero)}</b> <small>(${nk(f.user_id)})</small> ${hEsc(f.txt)} <small style="color:var(--mut)">· ${fAgo(f.created_at)}</small></div>`).join("")}</div>`:`<div class="card"><small>Qui compariranno le imprese dei tuoi amici.</small></div>`}
+ ${myAchHTML()}<button class="btn ghost" id="fnk">✏️ Cambia nome da giocatore</button><button class="btn" id="fcl">Chiudi</button>`);
+ $("#fb0").onclick=$("#fcl").onclick=close;$("#fnk").onclick=()=>nickScreen(back,true);
+ const act=async(id,del)=>{try{await sbFetch(del?`/rest/v1/follows?follower=eq.${sess.uid}&followee=eq.${id}`:"/rest/v1/follows",del?{method:"DELETE"}:{method:"POST",headers:{Prefer:"resolution=ignore-duplicates,return=minimal"},body:JSON.stringify({follower:sess.uid,followee:id})});statsPush()}catch(e){}friendsScreen(back)};
+ const bind=()=>{document.querySelectorAll("[data-fo]").forEach(b=>b.onclick=()=>act(b.dataset.fo));document.querySelectorAll("[data-un]").forEach(b=>b.onclick=()=>act(b.dataset.un,true))};bind();
+ const search=async()=>{const q=$("#fq").value.trim().replace(/[^A-Za-z0-9_.-]/g,"");if(q.length<2){$("#fres").innerHTML="<small>Scrivi almeno 2 lettere.</small>";return}
+  try{const R=(await sbJson("/rest/v1/profiles?select=user_id,nick&nick=ilike.*"+encodeURIComponent(q)+"*&limit=10")).filter(p=>p.user_id!=sess.uid);
+   $("#fres").innerHTML=R.length?R.map(p=>`<div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="flex:1">${hEsc(p.nick)}</span>${fol.includes(p.user_id)?`<small>${fan.includes(p.user_id)?"🤝 amico":"⏳ già seguito"}</small>`:`<button class="chip" data-fo="${p.user_id}">➕ Segui</button>`}</div>`).join(""):"<small>Nessun giocatore trovato.</small>";bind()}
+  catch(e){$("#fres").innerHTML="<small>Ricerca non riuscita. Riprova.</small>"}};
+ $("#fgo").onclick=search;$("#fq").onkeydown=e=>{if(e.key=="Enter")search()}}
+function nickScreen(back,change){openOv(`<h2>👥 Il tuo nome da giocatore</h2><div class="card">${change?"Scegli il nuovo nome.":"Per trovare amici scegli un nome pubblico: gli altri giocatori ti cercheranno così."}<br><small>Da 3 a 20 caratteri: lettere, numeri, punto, trattino, trattino basso. Non usare il tuo nome e cognome veri.</small>
+ <input id="nk" maxlength="20" value="${hEsc(change?myNick:"")}" style="display:block;width:100%;box-sizing:border-box;padding:12px;margin-top:8px;border:2px solid #e3dccf;border-radius:12px;font-size:1rem"></div><div id="nfb"></div><button class="btn green" id="nok">Salva</button><button class="btn ghost" id="nx">Non ora</button>`);
+ $("#nx").onclick=()=>{closeOv();if(back)back()};
+ $("#nok").onclick=async()=>{const v=$("#nk").value.trim();if(!/^[A-Za-z0-9_.-]{3,20}$/.test(v)){$("#nfb").innerHTML=`<div class="fb bad">Da 3 a 20 caratteri: lettere, numeri, . - _</div>`;return}
+  $("#nok").disabled=true;try{const r=await sbFetch(change?"/rest/v1/profiles?user_id=eq."+sess.uid:"/rest/v1/profiles",change?{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({nick:v,updated_at:new Date().toISOString()})}:{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({user_id:sess.uid,nick:v})});
+   if(r.status==409){$("#nok").disabled=false;$("#nfb").innerHTML=`<div class="fb bad">Questo nome è già preso: provane un altro.</div>`;return}
+   if(!r.ok)throw new Error(r.status);setNick(v);achTick();statsPush();friendsScreen(back)}
+  catch(e){$("#nok").disabled=false;$("#nfb").innerHTML=`<div class="fb bad">Salvataggio non riuscito. Riprova.</div>`}}}
+if(cloudOn()&&sess&&!myNick)setTimeout(()=>loadNick().then(()=>statsPush()).catch(()=>{}),3000);
 // ================= MINIGIOCO: OBELISCO =================
 function gObelisk(n){
  let hearts=3,placed=0;const order=shuffle(OBE.map((_,i)=>i));

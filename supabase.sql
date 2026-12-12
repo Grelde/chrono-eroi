@@ -66,3 +66,22 @@ alter table public.feed enable row level security;
 create policy "imprese visibili agli amici" on public.feed for select to authenticated using (auth.uid() = user_id or public.mutual(auth.uid(), user_id));
 create policy "pubblica le tue imprese" on public.feed for insert to authenticated with check (auth.uid() = user_id);
 create policy "cancella le tue imprese" on public.feed for delete to authenticated using (auth.uid() = user_id);
+
+-- ===== Reazioni alle imprese (v0.68.0): le mettono gli amici, le vede chi può vedere l'impresa =====
+create or replace function public.can_see_feed(f bigint) returns boolean
+language sql security definer stable set search_path = public as $$
+  select exists (select 1 from public.feed where id = f and (user_id = auth.uid() or public.mutual(auth.uid(), user_id)))
+$$;
+create table if not exists public.reactions (
+  feed_id bigint not null references public.feed(id) on delete cascade,
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  emoji text not null check (emoji in ('👏','🎉','🔥','💪','😮')),
+  created_at timestamptz not null default now(),
+  primary key (feed_id, user_id, emoji)
+);
+alter table public.reactions enable row level security;
+create policy "vedi le reazioni delle imprese visibili" on public.reactions for select to authenticated using (public.can_see_feed(feed_id));
+create policy "reagisci alle imprese degli amici" on public.reactions for insert to authenticated
+  with check (auth.uid() = user_id and public.can_see_feed(feed_id)
+              and not exists (select 1 from public.feed f where f.id = reactions.feed_id and f.user_id = auth.uid()));
+create policy "togli le tue reazioni" on public.reactions for delete to authenticated using (auth.uid() = user_id);

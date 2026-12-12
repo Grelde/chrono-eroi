@@ -57,14 +57,18 @@ async function friendsScreen(back){const close=()=>{closeOv();if(back)back()};
  openOv(head+`<div class="card center">Carico gli amici…</div>`);$("#fb0").onclick=close;
  try{if(!myNick)await loadNick()}catch(e){openOv(head+`<div class="card">Non riesco a collegarmi. Controlla la connessione e riprova.</div><button class="btn" id="fcl">Chiudi</button>`);$("#fb0").onclick=$("#fcl").onclick=close;return}
  if(!myNick)return nickScreen(back);
- let fol=[],fan=[],prof={},stats={},feed=[];
+ let fol=[],fan=[],prof={},stats={},feed=[],mine=[],RX=[];
  try{const F=await sbJson("/rest/v1/follows?select=follower,followee&or=(follower.eq."+sess.uid+",followee.eq."+sess.uid+")");
   fol=F.filter(x=>x.follower==sess.uid).map(x=>x.followee);fan=F.filter(x=>x.followee==sess.uid).map(x=>x.follower);
   const ids=[...new Set(fol.concat(fan))];
   if(ids.length){(await sbJson("/rest/v1/profiles?select=user_id,nick&user_id=in.("+ids.join(",")+")")).forEach(p=>prof[p.user_id]=p.nick);
    const mu=ids.filter(id=>fol.includes(id)&&fan.includes(id));
    if(mu.length){(await sbJson("/rest/v1/public_stats?select=user_id,data&user_id=in.("+mu.join(",")+")")).forEach(s=>stats[s.user_id]=s.data);
-    feed=await sbJson("/rest/v1/feed?select=user_id,hero,txt,created_at&user_id=in.("+mu.join(",")+")&order=created_at.desc&limit=40")}}}
+}
+   feed=await sbJson("/rest/v1/feed?select=id,user_id,hero,txt,created_at&user_id=in.("+mu.concat([sess.uid]).join(",")+")&order=created_at.desc&limit=60")}
+  else feed=await sbJson("/rest/v1/feed?select=id,user_id,hero,txt,created_at&user_id=eq."+sess.uid+"&order=created_at.desc&limit=20");
+  mine=feed.filter(f=>f.user_id==sess.uid).slice(0,15);feed=feed.filter(f=>f.user_id!=sess.uid).slice(0,40);
+  const fids=feed.concat(mine).map(f=>f.id);if(fids.length)try{RX=await sbJson("/rest/v1/reactions?select=feed_id,user_id,emoji&feed_id=in.("+fids.join(",")+")")}catch(e){RX=[]}}
  catch(e){openOv(head+`<div class="card">Non riesco a leggere gli amici (${hEsc(e.message)}). Se l'errore continua, il database non ha ancora le tabelle degli amici.</div><button class="btn" id="fcl">Chiudi</button>`);$("#fb0").onclick=$("#fcl").onclick=close;return}
  const mutual=fol.filter(id=>fan.includes(id)),pend=fol.filter(id=>!fan.includes(id)),fans=fan.filter(id=>!fol.includes(id)),nk=id=>hEsc(prof[id]||"giocatore");
  openOv(head+`<div class="card">Il tuo nome da giocatore: <b>${hEsc(myNick)}</b><br><small>Segui altri giocatori. Quando vi seguite a vicenda diventate amici e vedete progressi, titoli e imprese l'uno dell'altro.</small></div>
@@ -72,10 +76,11 @@ async function friendsScreen(back){const close=()=>{closeOv();if(back)back()};
  ${fans.length?`<div class="card"><b>🙋 Ti seguono</b>${fans.map(id=>`<div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="flex:1">${nk(id)}</span><button class="chip" data-fo="${id}">➕ Segui anche tu</button></div>`).join("")}</div>`:""}
  <h3>🤝 Amici (${mutual.length})</h3>${mutual.length?mutual.map(id=>{const d=stats[id];return `<div class="card"><div style="display:flex;align-items:center"><b style="flex:1">👤 ${nk(id)}</b><button class="chip" data-un="${id}">Non seguire più</button></div>${d&&d.heroes&&d.heroes.length?d.heroes.map(heroCard).join(""):`<small>Nessun progresso pubblicato per ora.</small>`}</div>`}).join(""):`<div class="card"><small>Nessun amico ancora: cerca un giocatore e seguilo. Diventate amici quando ti segue anche lui.</small></div>`}
  ${pend.length?`<div class="card"><b>⏳ Segui, in attesa che ti seguano</b>${pend.map(id=>`<div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="flex:1">${nk(id)}</span><button class="chip" data-un="${id}">Annulla</button></div>`).join("")}</div>`:""}
- <h3>📣 Imprese degli amici</h3>${feed.length?`<div class="card">${feed.map(f=>`<div style="margin:4px 0">🏆 <b>${hEsc(f.hero)}</b> <small>(${nk(f.user_id)})</small> ${hEsc(f.txt)} <small style="color:var(--mut)">· ${fAgo(f.created_at)}</small></div>`).join("")}</div>`:`<div class="card"><small>Qui compariranno le imprese dei tuoi amici.</small></div>`}
- ${myAchHTML()}<button class="btn ghost" id="fnk">✏️ Cambia nome da giocatore</button><button class="btn" id="fcl">Chiudi</button>`);
+ <h3>📣 Imprese degli amici</h3>${feed.length?`<div class="card">${feed.map(f=>`<div style="margin:4px 0 12px">🏆 <b>${hEsc(f.hero)}</b> <small>(${nk(f.user_id)})</small> ${hEsc(f.txt)} <small style="color:var(--mut)">· ${fAgo(f.created_at)}</small><div id="rx${f.id}">${rxBar(f,RX,true,nk)}</div></div>`).join("")}</div>`:`<div class="card"><small>Qui compariranno le imprese dei tuoi amici.</small></div>`}
+ ${mine.length?`<div class="card"><b>🏆 Le tue imprese</b>${mine.map(f=>`<div style="margin:6px 0"><b>${hEsc(f.hero)}</b> ${hEsc(f.txt)} <small style="color:var(--mut)">· ${fAgo(f.created_at)}</small><div>${rxBar(f,RX,false,nk)}</div></div>`).join("")}</div>`:myAchHTML()}<button class="btn ghost" id="fnk">✏️ Cambia nome da giocatore</button><button class="btn" id="fcl">Chiudi</button>`);
  $("#fb0").onclick=$("#fcl").onclick=close;$("#fnk").onclick=()=>nickScreen(back,true);
  const act=async(id,del)=>{try{await sbFetch(del?`/rest/v1/follows?follower=eq.${sess.uid}&followee=eq.${id}`:"/rest/v1/follows",del?{method:"DELETE"}:{method:"POST",headers:{Prefer:"resolution=ignore-duplicates,return=minimal"},body:JSON.stringify({follower:sess.uid,followee:id})});statsPush()}catch(e){}friendsScreen(back)};
+ document.querySelectorAll("[data-rx]").forEach(b=>b.onclick=()=>rxToggle(b,RX,nk));
  const bind=()=>{document.querySelectorAll("[data-fo]").forEach(b=>b.onclick=()=>act(b.dataset.fo));document.querySelectorAll("[data-un]").forEach(b=>b.onclick=()=>act(b.dataset.un,true))};bind();
  const search=async()=>{const q=$("#fq").value.trim().replace(/[^A-Za-z0-9_.-]/g,"");if(q.length<2){$("#fres").innerHTML="<small>Scrivi almeno 2 lettere.</small>";return}
   try{const R=(await sbJson("/rest/v1/profiles?select=user_id,nick&nick=ilike.*"+encodeURIComponent(q)+"*&limit=10")).filter(p=>p.user_id!=sess.uid);
@@ -91,3 +96,16 @@ function nickScreen(back,change){openOv(`<h2>👥 Il tuo nome da giocatore</h2><
    if(!r.ok)throw new Error(r.status);setNick(v);achTick();statsPush();friendsScreen(back)}
   catch(e){$("#nok").disabled=false;$("#nfb").innerHTML=`<div class="fb bad">Salvataggio non riuscito. Riprova.</div>`}}}
 if(cloudOn()&&sess&&!myNick)setTimeout(()=>loadNick().then(()=>statsPush()).catch(()=>{}),3000);
+// ----- Reazioni alle imprese degli amici (richiesta utente 12/12) -----
+const REACTS=["👏","🎉","🔥","💪","😮"];
+function rxBar(f,RX,can,nk){const R=RX.filter(r=>r.feed_id==f.id);
+ const cnt=e=>R.filter(r=>r.emoji==e),who=e=>cnt(e).map(r=>r.user_id==sess.uid?"tu":nk(r.user_id)).join(", ");
+ if(!can){const got=REACTS.filter(e=>cnt(e).length);return got.length?`<small>${got.map(e=>`<span title="${who(e)}" style="margin-right:8px">${e} ${cnt(e).length} <span style="color:var(--mut)">${who(e)}</span></span>`).join("")}</small>`:""}
+ return `<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:3px">${REACTS.map(e=>{const c=cnt(e),me=c.some(r=>r.user_id==sess.uid);
+  return `<button class="chip" data-rx="${f.id}|${e}" title="${who(e)}" style="padding:2px 8px;font-size:.9rem;${me?"background:#ede4ff;outline:2px solid #7c3aed":"opacity:"+(c.length?1:.6)}">${e}${c.length?" "+c.length:""}</button>`}).join("")}</div>`}
+async function rxToggle(b,RX,nk){if(b.disabled)return;const [id,e]=b.dataset.rx.split("|"),fid=+id,me=RX.findIndex(r=>r.feed_id==fid&&r.emoji==e&&r.user_id==sess.uid);
+ b.disabled=true;let ok=false;
+ try{const r=me>=0?await sbFetch(`/rest/v1/reactions?feed_id=eq.${fid}&user_id=eq.${sess.uid}&emoji=eq.${encodeURIComponent(e)}`,{method:"DELETE"}):await sbFetch("/rest/v1/reactions",{method:"POST",headers:{Prefer:"resolution=ignore-duplicates,return=minimal"},body:JSON.stringify({feed_id:fid,user_id:sess.uid,emoji:e})});ok=r.ok}catch(_){}
+ if(!ok){b.disabled=false;toast("Reazione non riuscita. Riprova.");return}
+ if(me>=0)RX.splice(me,1);else RX.push({feed_id:fid,user_id:sess.uid,emoji:e});
+ const box=$("#rx"+fid);if(box){box.innerHTML=rxBar({id:fid},RX,true,nk);box.querySelectorAll("[data-rx]").forEach(x=>x.onclick=()=>rxToggle(x,RX,nk))}}

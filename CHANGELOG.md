@@ -1,4 +1,6 @@
 # Cambiamenti
+## v0.68.0
+- Reazioni alle imprese degli amici: sotto ogni impresa 👏 🎉 🔥 💪 😮, con il numero e (tenendo premuto o col mouse sopra) chi ha reagito; si toccano per mettere o togliere la propria. Nelle «Tue imprese» si vedono le reazioni ricevute e chi le ha messe. Non si può reagire alle proprie imprese. Serve la tabella reactions (in fondo a supabase.sql).
 ## v0.67.1
 - Correzione medagliere: la medaglia d'ala viene ricalcolata all'apertura (prima un'ala con tutti gli esami e il 100% poteva risultare «non ancora» finché non si finiva un altro esame). «Rigioca per migliorare» compare solo se c'è davvero qualcosa da migliorare (lezioni sotto il 100% o esami da fare) e mai con l'oro.
 ## v0.67.0

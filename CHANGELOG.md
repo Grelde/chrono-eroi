@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.72.0
+- Sumeri, sala 4 «L'impero di Accad» completa: Sargon di Accad (15 lezioni facili: il re legittimo, il bambino nel cesto, il coppiere di Kish, la vittoria su Lugalzagesi, Accad città perduta, dal Golfo al Mediterraneo, l'esercito permanente, le navi di Dilmun, Magan e Meluhha, la lingua e le misure comuni, la testa di bronzo, i figli Rimush e Manishtushu, la leggenda), Sacerdotessa Enheduanna (15 lezioni medie con 4 domande difficili: la sacerdotessa en, il gipar di Ur, Nanna, il disco, i sigilli dei servitori, Inanna e Ishtar, il Nin-me-shara, la cacciata, Inanna ed Ebih, gli inni ai templi, il dibattito sull'autrice, le sacerdotesse dopo di lei, la riscoperta) e Re Naram-Sin (15 lezioni avanzate con 6 domande difficili: la grande rivolta, il re dio, le quattro parti del mondo, la Stele della Vittoria, Ebla, Magan, Tell Brak, il trattato con l'Elam, la Maledizione di Accad, il restauro dell'Ekur, la caduta, la siccità del 2200 a.C., Nabonedo).
+- 6 oggetti con mini giochi nella sala 4: sigillo accadico (intruso), tavoletta con nomi d'anno (ordine), disco di Enheduanna (scavo), vaso del bottino di Magan (classifica: fonte del tempo o racconto di dopo), testa di bronzo (differenze), Stele della Vittoria (metti al posto giusto).
 ## v0.71.2
 - App Android: l'accesso con Google si apre in una scheda interna e poi torna nell'app, invece di lasciarti nel browser con la barra degli indirizzi.
 ## v0.71.1

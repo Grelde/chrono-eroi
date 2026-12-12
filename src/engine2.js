@@ -98,6 +98,7 @@ function draw(t){
 }
 // ================= DIALOGO CON LE PERSONE =================
 function talk(n){
+ if(n.chat&&!(n.lessons&&n.lessons.length)&&typeof dOnce=="function")dOnce("vis",n.id);
  keys.clear();hero.tx=null;
  const L=n.lessons,has=L.length>0,d=lesDone(n);
  const hi=has?(d==L.length?`Complimenti ${S.nome}, hai superato tutte le mie lezioni!`:d?`Bentornato ${S.nome}! Riprendiamo da dove eravamo.`:`Salve, ${S.nome}! Sono ${n.name}. Ti insegnerò: ${n.sub}.`):n.game?`Salve, ${S.nome}! Sono ${n.name}. Vuoi giocare con me?`:`Salve, ${S.nome}! Sono ${n.name}. Sto ancora preparando le mie lezioni su "${n.sub}": torna presto!`;
@@ -164,14 +165,14 @@ function makeItems(les,n,li){
  return items;
 }
 let run=null;
-function startLesson(n,i){const les=n.lessons[i];run={n,i,les,hearts:5,queue:makeItems(les,n,i),total:15,done:0,right:0,rep:0};nextItem()}
+function startLesson(n,i){if(typeof studyLast!="undefined")studyLast=Date.now();const les=n.lessons[i];run={n,i,les,hearts:5,queue:makeItems(les,n,i),total:15,done:0,right:0,rep:0};nextItem()}
 function hdr(){return `<div class="top"><button class="chip" id="x">✕</button><div style="flex:1"><div class="bar"><i style="width:${run.done/run.total*100}%"></i></div></div><span class="chip" id="hh">${"❤️".repeat(Math.max(0,run.hearts))||"💔"}</span></div>`+pwHTML()}
 function bubbleHTML(it,body){const kind=it.lab?it.lab:it.sc?"🎭 Cosa avresti fatto?":it.t=="ord"?"🎮 Metti in ordine":it.t=="mc"?"Domanda":it.t=="vf"?"Vero o falso":it.t=="cloze"?"Completa la frase":"Abbina";
  return `<div class="npcrow">${portHTML(run.n.id)}<div class="bubble"><span class="tag">${DL[run.les.d]}</span><span class="tag">${it.t=="match"||it.t=="cloze"?"🎮 ":""}${kind}</span>${it.oq?`<span class="tag" style="background:#fff3c4;color:#8a6200">🔎 Dall'oggetto</span>`:""}${it.rev?(it.rev.done?`<span class="tag rep">🧠 Ripasso</span>`:`<span class="tag" style="background:#fde8e8;color:#a3262a">🔒 Lezione precedente</span>`):""}${it.rep?`<span class="tag rep">🔁 Ripetizione</span>`:""}<br>${body}</div></div>`}
 function finishItem(ok,msg,gain,it){
  const st=run;
  if(!it.rep){st.tot=(st.tot||0)+1;if(ok)st.ok1=(st.ok1||0)+1}
- if(ok&&typeof dBump=="function")dBump("ok");
+ if(typeof dBump=="function"){studyTick();if(ok)dBump("ok");if(!it.rep){st.row=ok?(st.row||0)+1:0;if(st.row==10)dBump("row")}}
  const g2=(ok&&gain&&st.x2)?gain*2:gain;
  if(ok){st.done++;st.right++;if(g2)addXP(g2)}else{st.hearts--;st.queue.splice(Math.min(3,st.queue.length),0,{...it,rep:true})}
  $("#hh").textContent="❤️".repeat(Math.max(0,st.hearts))||"💔";
@@ -235,8 +236,8 @@ function nextItem(){
 function winLesson(){
  const {n,i,les}=run,first=!S.les[n.id+i],stars=run.hearts>=5?3:run.hearts>=3?2:1;
  const bonus=first?20:5;addXP(bonus);S.les[n.id+i]=Math.max(S.les[n.id+i]||0,stars);
- const pct=run.tot?Math.round(run.ok1/run.tot*100):100;S.pct=S.pct||{};S.pct[n.id+i]=Math.max(S.pct[n.id+i]||0,pct);save();
- if(typeof markDay=="function"){markDay();dBump("les");if(pct>=80)dBump("p80")}
+ const pct=run.tot?Math.round(run.ok1/run.tot*100):100;S.pct=S.pct||{};const oldP=S.pct[n.id+i];S.pct[n.id+i]=Math.max(S.pct[n.id+i]||0,pct);save();
+ if(typeof markDay=="function"){markDay();dBump("les");if(pct>=80)dBump("p80");if(pct>=90)dBump("p90");if(pct>=100)dBump("p100");if(first)dBump("new");else if(oldP!=null&&pct>oldP)dBump("imp")}
  const nextOpen=i+1<n.lessons.length;
  openOv(`<div class="npcrow">${portHTML(n.id)}<div class="bubble"><b>${n.name}</b><br>Bravissimo, ${S.nome}! Hai superato la lezione "${les.t}".</div></div>
  <div class="center big pop">${"⭐".repeat(stars)}</div>${typeof badgeCheck=="function"?badgeCheck(n):""}${typeof monthCheck=="function"?monthCheck():""}<div class="card center">🎯 Correttezza: <b>${pct}%</b><br><small>${run.ok1||0} risposte giuste al primo tentativo su ${run.tot||0}${run.skipped?` (${run.skipped} saltate)`:""}</small><div class="bar" style="margin:6px 0"><i style="width:${pct}%"></i></div>${pct>=90?"Ottimo lavoro! 🌟":pct>=70?"Bene! Con un ripasso puoi fare ancora meglio.":"Rileggi la lezione e riprova: la prossima volta andrà meglio!"}</div><div class="card center">Vite rimaste: ${"❤️".repeat(run.hearts)}<br>Bonus lezione: <b>+${bonus} XP</b></div>

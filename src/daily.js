@@ -1,22 +1,56 @@
 // ===== Calendario, obiettivi giornalieri e premi =====
 const todayKey=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+// Missioni giornaliere (regola utente 12/12): ogni giorno 3 a caso tra queste; ognuna completata vale 1 punto per il badge del mese.
+// need: "done" = serve almeno una lezione già fatta; "todo" = serve una lezione ancora da fare.
 const GOALS=[
- {id:"les1",t:"Completa 1 lezione",k:"les",n:1},{id:"les2",t:"Completa 2 lezioni",k:"les",n:2},
- {id:"ok15",t:"Rispondi bene a 15 domande",k:"ok",n:15},{id:"ok25",t:"Rispondi bene a 25 domande",k:"ok",n:25},
- {id:"obj2",t:"Esamina 2 oggetti nel museo",k:"obj",n:2},{id:"obj3",t:"Esamina 3 oggetti nel museo",k:"obj",n:3},
- {id:"p80",t:"Finisci una lezione con almeno l'80% di risposte giuste",k:"p80",n:1},
- {id:"xp60",t:"Guadagna 60 punti XP",k:"xp",n:60},{id:"mg1",t:"Gioca a un mini gioco degli oggetti",k:"mg",n:1}];
+ {id:"les5",t:"Completa 5 lezioni",k:"les",n:5},
+ {id:"rev3",t:"Rispondi bene a 3 domande a sorpresa su lezioni già fatte",k:"rev",n:3,need:"done"},
+ {id:"min10",t:"Studia per 10 minuti",k:"min",n:10},
+ {id:"p100",t:"Completa 2 lezioni perfette (100% di risposte giuste)",k:"p100",n:2},
+ {id:"p90",t:"Completa 3 lezioni con almeno il 90% di risposte giuste",k:"p90",n:3},
+ {id:"p80",t:"Completa 4 lezioni con almeno l'80% di risposte giuste",k:"p80",n:4},
+ {id:"obj3",t:"Esamina 3 oggetti diversi nel museo",k:"obj",n:3},
+ {id:"mg2",t:"Gioca a 2 mini giochi degli oggetti",k:"mg",n:2},
+ {id:"vis2",t:"Parla con 2 visitatori del museo",k:"vis",n:2},
+ {id:"imp1",t:"Rifai una lezione già fatta e migliora la percentuale",k:"imp",n:1,need:"done"},
+ {id:"row10",t:"Rispondi bene a 10 domande di fila in una lezione",k:"row",n:1},
+ {id:"new1",t:"Completa una lezione mai fatta prima",k:"new",n:1,need:"todo"},
+ {id:"xp100",t:"Guadagna 100 punti XP",k:"xp",n:100}];
 const REW={x2:{e:"✖️2",n:"Doppio dei punti",d:"Per una lezione, ogni punto XP guadagnato vale il doppio."},
  life:{e:"❤️",n:"Recupero vita",d:"Durante una lezione ti restituisce una vita."},
  skip:{e:"⏭️",n:"Salta domanda",d:"Durante una lezione salta una domanda senza penalità."}};
+const goalOk=G=>!G.need||(G.need=="done"?Object.keys(S.les||{}).length>0:NPCS.some(n=>(n.lessons||[]).some((l,i)=>!S.les[n.id+i])));
 function daily(){const t=todayKey();
- if(!S.daily||S.daily.d!=t){let s=[...t].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);const nx=()=>(s=(s*1103515245+12345)>>>0);
-  const g=[],used=new Set();while(g.length<3){const c=GOALS[nx()%GOALS.length];if(!used.has(c.k)){used.add(c.k);g.push(c.id)}}
+ if(!S.daily||S.daily.d!=t||S.daily.g.some(x=>!GOALS.find(q=>q.id==x.id))){let s=[...t].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);const nx=()=>(s=(s*1103515245+12345)>>>0);
+  const pool=GOALS.filter(goalOk),g=[],used=new Set();while(g.length<3&&used.size<pool.length){const c=pool[nx()%pool.length];if(!used.has(c.id)){used.add(c.id);g.push(c.id)}}
   const rw=["x2","life","skip"];for(let i=2;i>0;i--){const j=nx()%(i+1);[rw[i],rw[j]]=[rw[j],rw[i]]}
-  S.daily={d:t,g:g.map((id,i)=>({id,r:rw[i],done:false,claimed:false})),p:{les:0,ok:0,obj:0,p80:0,xp:0,mg:0}};save()}
+  const keep=S.daily&&S.daily.d==t?S.daily.p:{}; // stesso giorno, missioni vecchie: si tiene quanto già fatto
+  S.daily={d:t,g:g.map((id,i)=>({id,r:rw[i],done:false,claimed:false})),p:Object.assign({},keep)};save();if(Object.keys(keep).length)dBump("les",0)}
  S.inv=S.inv||{x2:0,life:0,skip:0};return S.daily}
 function dBump(k,n=1){if(!S.nome)return;const D=daily();D.p[k]=(D.p[k]||0)+n;
- D.g.forEach(x=>{const G=GOALS.find(q=>q.id==x.id);if(!x.done&&D.p[G.k]>=G.n){x.done=true;if(typeof monthPoint=="function")monthPoint();toast("🎯 Obiettivo raggiunto: "+G.t+"! Ritira il premio da ⚙️ → Obiettivi")}});save()}
+ D.g.forEach(x=>{const G=GOALS.find(q=>q.id==x.id);if(!x.done&&(D.p[G.k]||0)>=G.n){x.done=true;if(typeof monthPoint=="function")monthPoint();toast("🎯 Missione completata: "+G.t+"! Ritira il premio da 🎯")}});save()}
+// conta una sola volta al giorno la stessa cosa (oggetto, visitatore)
+function dOnce(k,id){if(!S.nome)return;const D=daily();D.once=D.once||{};if(D.once[k+":"+id])return;D.once[k+":"+id]=1;dBump(k)}
+// tempo di studio: ogni risposta aggiunge il tempo dalla risposta precedente (al massimo 2 minuti, per non contare le pause)
+let studyLast=0;
+function studyTick(){const now=Date.now(),dt=studyLast?Math.min(now-studyLast,120000):20000;studyLast=now;if(!S.nome)return;const D=daily();
+ const before=Math.floor((D.p.sec||0)/60);D.p.sec=(D.p.sec||0)+dt/1000;const m=Math.floor(D.p.sec/60)-before;if(m>0)dBump("min",m);else save()}
+// «Domande a sorpresa»: 3 domande prese a caso dalle lezioni già fatte
+let rq=null;
+function revQuiz(back){const pool=[];NPCS.forEach(n=>(n.lessons||[]).forEach((l,i)=>{if(S.les[n.id+i])(l.f||[]).forEach(f=>pool.push({n,i,f}))}));
+ if(!pool.length){toast("Fai prima almeno una lezione!");return}rq={qs:shuffle(pool).slice(0,3),k:0,ok:0,back};studyLast=Date.now();revQ()}
+function revQ(){const {qs,k}=rq;if(k>=qs.length){const r=rq;rq=null;
+  openOv(`<div class="center big pop">${r.ok==3?"🌟":"❓"}</div><div class="card center"><b>Domande a sorpresa: ${r.ok}/3 giuste</b><br><small>${r.ok<3?"Riprova: ogni risposta giusta conta per la missione.":"Ottima memoria!"}</small></div><button class="btn green" id="ra">❓ Altre 3 domande</button><button class="btn ghost" id="rb">Torna alle missioni</button>`);
+  $("#ra").onclick=()=>revQuiz(r.back);$("#rb").onclick=()=>goalsScreen(r.back);return}
+ const {n,i,f}=qs[k],opts=shuffle([f[1],...shuffle(f[2]).slice(0,3)]);
+ openOv(`<div class="top"><button class="chip" id="x">✕</button><div style="flex:1"><div class="bar"><i style="width:${k/qs.length*100}%"></i></div></div><span class="chip">❓ ${k+1}/3</span></div>
+ <div class="npcrow">${portHTML(n.id)}<div class="bubble"><span class="tag" style="background:#e6f7fb;color:#0e7490">❓ A sorpresa</span><span class="tag">${n.name}, lezione ${i+1}</span><br>${f[0]}</div></div>
+ <div class="optlist">${opts.map((o,j)=>`<button class="opt" data-o="${j}">${o}</button>`).join("")}</div><div id="fb"></div><button class="btn" id="nx" style="display:none">Avanti</button>`);
+ $("#x").onclick=()=>{const b=rq.back;rq=null;goalsScreen(b)};if(S.voice)TTS.say(f[0],null,n.f);
+ document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{if(b.disabled)return;document.querySelectorAll("[data-o]").forEach(x=>x.disabled=true);
+  const ok=opts[+b.dataset.o]==f[1];b.classList.add(ok?"ok":"bad");studyTick();if(ok){rq.ok++;dBump("rev");addXP(2)}
+  $("#fb").innerHTML=`<div class="fb ${ok?"ok":"bad"} pop">${ok?"✅ Giusto! +2 XP":"❌ Era: "+f[1]}${f[3]?"<br><small>"+f[3]+"</small>":""}</div>`;TTS.stop();
+  const nx=$("#nx");nx.style.display="block";nx.onclick=()=>{rq.k++;revQ()}})}
 function heroDays(){if(!S.days)S.days=Object.assign({},ALL.days||{});return S.days} // giorni con lezioni, per eroe (i vecchi dati globali vengono copiati la prima volta)
 function markDay(){const D=heroDays(),t=todayKey(),first=!D[t];D[t]=(D[t]||0)+1;
  if(first){const n=streak();S.best=Math.max(S.best||0,n);setTimeout(()=>toast(n>1?"🔥 Serie di "+n+" giorni! Torna domani e fai almeno una lezione per allungarla.":"🔥 Serie iniziata! Domani fai almeno una lezione per farla crescere."),1200)}
@@ -53,8 +87,8 @@ function goalsScreen(back,mon){
  for(let d=1;d<=len;d++){const key=m.getFullYear()+"-"+String(m.getMonth()+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"),n=days[key],sv=(S.seen||{})[key],isT=key==todayKey();
   cells+=`<div style="text-align:center;padding:5px 0;border-radius:10px;${n?"background:#ffe9d1;font-weight:800":""}${isT?";outline:2px solid var(--pri)":""}">${d}${n?"<br><small>🔥</small>":""}</div>`}
  const total=Object.values(days).filter(Boolean).length,inv=S.inv;
- openOv(`<h2>🎯 Obiettivi di oggi</h2>
- ${D.g.map((x,i)=>{const G=GOALS.find(q=>q.id==x.id),R=REW[x.r],p=Math.min(D.p[G.k]||0,G.n);return `<div class="card"><b>${G.t}</b><div class="bar" style="margin:6px 0"><i style="width:${p/G.n*100}%"></i></div><small>${p}/${G.n} · Premio: ${R.e} ${R.n}</small>${x.claimed?`<div class="center">✅ Ritirato</div>`:x.done?`<button class="btn green" data-claim="${i}">🎁 Ritira ${R.e} ${R.n}</button>`:""}</div>`}).join("")}
+ openOv(`<h2>🎯 Missioni di oggi</h2><small>Ogni missione completata vale 1 punto per il badge del mese 📆 (${typeof monCount=="function"?monCount(monKey()):0}/${typeof MON_GOAL!="undefined"?MON_GOAL:30}).</small>
+ ${D.g.map((x,i)=>{const G=GOALS.find(q=>q.id==x.id),R=REW[x.r],p=Math.min(D.p[G.k]||0,G.n);return `<div class="card"><b>${G.t}</b><div class="bar" style="margin:6px 0"><i style="width:${p/G.n*100}%"></i></div><small>${p}/${G.n}${G.k=="min"?" minuti":""} · Premio: ${R.e} ${R.n}</small>${G.k=="rev"&&!x.done?`<button class="btn ghost" data-rev="1">❓ Rispondi alle domande a sorpresa</button>`:""}${x.claimed?`<div class="center">✅ Ritirato</div>`:x.done?`<button class="btn green" data-claim="${i}">🎁 Ritira ${R.e} ${R.n}</button>`:""}</div>`}).join("")}
  <button class="btn ghost" id="mdl">🏅 Medagliere</button><div class="card"><b>🎒 I tuoi premi</b><br>${Object.keys(REW).map(k=>`<span title="${REW[k].d}" style="margin-right:10px">${REW[k].e} ${REW[k].n}: <b>${inv[k]||0}</b></span>`).join("<br>")}<p style="font-size:.85rem;margin:6px 0 0">Li usi con i pulsanti in alto durante una lezione.</p></div>
  <div class="card"><b>📅 Calendario</b> — 🔥 giorni in cui ${S.nome} ha completato almeno una lezione<br>🔥 Serie attuale: <b>${streak()}</b> ${streak()==1?"giorno":"giorni"}${todayOk()?" (oggi ✅)":lastChance()?" — ⚠️ fai una lezione oggi o la serie finisce":" — oggi manca ancora una lezione"}<br>Bonus: ${bonusHTML()} <small>(${streakState().bonus}/3)</small><br><small>Ogni giorno senza lezioni usa un bonus 🛡️; senza bonus, o con due giorni di fila saltati, la serie finisce. 5 giorni di fila con lezioni ricaricano un bonus (massimo 3).</small><br>Record: <b>${Math.max(S.best||0,streak())}</b> · Giorni con lezioni: <b>${total}</b>
  <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0"><button class="chip" id="pm">◀</button><b>${MN[m.getMonth()]} ${m.getFullYear()}</b><button class="chip" id="nm">▶</button></div>
@@ -62,7 +96,7 @@ function goalsScreen(back,mon){
  <button class="btn" id="ax">Chiudi</button>`);
  $("#ax").onclick=()=>{closeOv();if(back)back()};$("#mdl").onclick=()=>medalScreen(()=>goalsScreen(back,m));
  $("#pm").onclick=()=>goalsScreen(back,new Date(m.getFullYear(),m.getMonth()-1,1));$("#nm").onclick=()=>goalsScreen(back,new Date(m.getFullYear(),m.getMonth()+1,1));
- document.querySelectorAll("[data-claim]").forEach(b=>b.onclick=()=>{const x=D.g[+b.dataset.claim];x.claimed=true;S.inv[x.r]=(S.inv[x.r]||0)+1;save();toast(REW[x.r].e+" "+REW[x.r].n+" aggiunto ai tuoi premi!");goalsScreen(back,m)})}
+ document.querySelectorAll("[data-rev]").forEach(b=>b.onclick=()=>revQuiz(back));document.querySelectorAll("[data-claim]").forEach(b=>b.onclick=()=>{const x=D.g[+b.dataset.claim];x.claimed=true;S.inv[x.r]=(S.inv[x.r]||0)+1;save();toast(REW[x.r].e+" "+REW[x.r].n+" aggiunto ai tuoi premi!");goalsScreen(back,m)})}
 function pwHTML(){const i=S.inv||{},a=[];
  if(run.x2)a.push(`<span class="chip" style="background:#fff3c4">✖️2 attivo</span>`);else if(i.x2>0)a.push(`<button class="chip" data-pw="x2">✖️2 ×${i.x2}</button>`);
  if(i.life>0&&run.hearts<5)a.push(`<button class="chip" data-pw="life">❤️+ ×${i.life}</button>`);

@@ -67,7 +67,7 @@ function readSign(o){keys.clear();hero.tx=null;
  openOv(`<div class="center big pop">${o.emoji}</div><h2 class="center">${o.name}</h2><div class="card lesson" style="font-size:1.05rem;line-height:1.55"><span class="s">💡 ${o.txt}</span></div>${TTS.ok?`<button class="btn" id="sp">🔊 Ascolta</button>`:""}<button class="btn ghost" id="x">Chiudi</button>`);
  $("#x").onclick=()=>{TTS.stop();closeOv()};const sp=$("#sp");if(sp)sp.onclick=()=>TTS.say(o.name+". "+o.txt,null,false);if(S.voice)TTS.say(o.name+". "+o.txt,null,false)}
 function inspect(o){
- const first=!S.found[o.id];if(first){S.found[o.id]=1;save();addXP(4);if(typeof dBump=="function")dBump("obj")}
+ const first=!S.found[o.id];if(first){S.found[o.id]=1;save();addXP(4)}if(typeof dOnce=="function")dOnce("obj",o.id);
  const newPh=PH_OBJ[o.id]&&learnPh(PH_OBJ[o.id]);
  const here=OBJS.filter(x=>x.room==o.room&&regKey(o.room,x.gx,x.gy)==regKey(o.room,o.gx,o.gy)),tot=here.length,got=here.filter(x=>S.found[x.id]).length,mg=MG[o.id]&&UQ[o.id];
  const done=S.games["og_"+o.id];

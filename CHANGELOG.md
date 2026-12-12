@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.66.0
+- Nuove missioni giornaliere: ogni giorno 3 a caso tra 13. Completa 5 lezioni; rispondi bene a 3 domande a sorpresa su lezioni già fatte (nuovo pulsante «Domande a sorpresa»); studia per 10 minuti; 2 lezioni perfette; 3 lezioni con almeno il 90%; 4 lezioni con almeno l'80%; esamina 3 oggetti diversi; gioca a 2 mini giochi; parla con 2 visitatori; migliora la percentuale di una lezione già fatta; 10 risposte giuste di fila; completa una lezione mai fatta; guadagna 100 XP. Le missioni impossibili (es. domande a sorpresa senza lezioni fatte) non vengono estratte.
+- Il tempo di studio conta le risposte in lezioni, esami e domande a sorpresa (le pause oltre 2 minuti non contano). Esaminare un oggetto conta ogni giorno, anche se già scoperto.
 ## v0.65.0
 - Badge del mese a punti: ogni missione giornaliera 🎯 completata vale 1 punto; con 30 punti nello stesso mese arriva il badge (+100 XP). Un messaggio segnala ogni punto (es. «12/30») e il badge appena ottenuto; nel medagliere si vedono i punti del mese e i badge dei mesi passati.
 ## v0.64.1

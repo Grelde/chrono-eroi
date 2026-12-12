@@ -25,7 +25,7 @@ function examQ(){const {n,qs,k}=exam;if(k>=qs.length)return examEnd();const {f}=
  $("#x").onclick=()=>{if(confirm("Vuoi davvero abbandonare l'esame? Il risultato non verrà salvato.")){exam=null;lessonList(n)}};
  if(S.voice)TTS.say(f[0],null,n.f);
  document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{if(b.disabled)return;document.querySelectorAll("[data-o]").forEach(x=>x.disabled=true);
-  const ok=opts[+b.dataset.o]==f[1];b.classList.add(ok?"ok":"bad");if(ok)exam.ok++;else exam.wrong.push({q:f[0],a:opts[+b.dataset.o],c:f[1],i:qs[k].i});
+  const ok=opts[+b.dataset.o]==f[1];b.classList.add(ok?"ok":"bad");if(typeof studyTick=="function")studyTick();if(ok)exam.ok++;else exam.wrong.push({q:f[0],a:opts[+b.dataset.o],c:f[1],i:qs[k].i});
   $("#fb").innerHTML=`<div class="fb ${ok?"ok":"bad"} pop">${ok?"✅ Giusto":"❌ Sbagliato"}</div>`;TTS.stop();
   const nx=$("#nx");nx.style.display="block";nx.textContent=k+1<qs.length?"Avanti":"Vedi il risultato";nx.onclick=()=>{exam.k++;examQ()}})}
 function examEnd(){const {n,qs,ok,wrong}=exam,pct=Math.round(ok/qs.length*100),pass=pct>=EX_PASS;S.exam=S.exam||{};

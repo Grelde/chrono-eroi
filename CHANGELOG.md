@@ -1,4 +1,6 @@
 # Cambiamenti
+## v0.67.1
+- Correzione medagliere: la medaglia d'ala viene ricalcolata all'apertura (prima un'ala con tutti gli esami e il 100% poteva risultare «non ancora» finché non si finiva un altro esame). «Rigioca per migliorare» compare solo se c'è davvero qualcosa da migliorare (lezioni sotto il 100% o esami da fare) e mai con l'oro.
 ## v0.67.0
 - Amici 👥 (menu e medagliere): con l'account scegli un nome da giocatore, cerchi altri giocatori e li segui. Quando vi seguite a vicenda diventate amici e vedete eroi, livello, serie, titoli, medaglie e imprese l'uno dell'altro; chi segue senza essere ricambiato resta «in attesa». Richiede le nuove tabelle in supabase.sql (profiles, follows, public_stats, feed, con accesso limitato agli amici).
 - Titoli per ogni ala: superare una sala (tutti i suoi esami finali e media delle sue lezioni almeno all'80%), in ordine, dà Neofita, Principiante, Studioso, Esperto, Maestro; tutte e 5 le sale al 100% danno Gran Maestro. Nel medagliere si vedono il titolo e cosa manca per il prossimo.

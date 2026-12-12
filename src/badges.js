@@ -49,10 +49,14 @@ function monthPoint(){const k=monKey();S.mpt=S.mpt||{};S.mbad=S.mbad||{};S.mpt[k
 function monthCheck(){const k=S.mnew;if(!k)return"";delete S.mnew;save();
  return `<div class="card center pop" style="background:#e6f7fb">${monthSVG(k,1,100)}<br><b>📆 Badge di ${monName(k)}!</b><br><small>Premio alla costanza: hai completato ${monCount(k)} missioni giornaliere questo mese. +${MON_XP} XP</small></div>`}
 // ===== Medagliere =====
-function medalScreen(back){delete S.mnew;S.badges=S.badges||{};S.mbad=S.mbad||{};const k=monKey(),c=monCount(k);
+// assegna le medaglie già meritate ma non ancora registrate (es. medie migliorate senza un nuovo esame)
+function badgeSync(){Object.keys(WINGS).forEach(w=>{const n=wingNpcs(w)[0];if(n&&wingTier(w)>((S.badges||{})[w]||0)){const t=wingTier(w);badgeCheck(n);toast("🏅 Medaglia "+TIERS[t].n.toLowerCase()+": "+WINGS[w].n+"!")}})}
+// c'è qualcosa da rigiocare? lezioni fatte sotto il 100% o esami pronti
+function canImprove(w){S.pct=S.pct||{};S.exam=S.exam||{};return wingNpcs(w).some(n=>(!(S.exam[n.id]>=EX_PASS)&&examOpen(n))||n.lessons.some((l,i)=>S.les[n.id+i]&&(S.pct[n.id+i]||0)<100))}
+function medalScreen(back){delete S.mnew;badgeSync();S.badges=S.badges||{};S.mbad=S.mbad||{};const k=monKey(),c=monCount(k);
  const wings=Object.keys(WINGS).filter(w=>wingNpcs(w).length).map(w=>{const t=S.badges[w]||0,s=wingStat(w);
   const hint=t==3?"🏆 Massimo raggiunto!":s.ex<s.levels?`Supera ancora ${s.levels-s.ex} esami finali.`:t==0?"Porta la media all'80% per il bronzo.":t==1?"Porta la media al 90% per l'argento.":"Porta tutte le lezioni al 100% per l'oro.";
-  return `<div class="card" style="display:flex;gap:10px;align-items:center">${badgeSVG(w,t,70)}<div style="flex:1"><b>${WINGS[w].n}</b> · ${t?TIERS[t].n:"non ancora"}<br><small>${typeof wingTitle=="function"?(wingTitle(w)?"🎓 <b>"+titleTxt(w,wingTitle(w))+"</b> · ":"")+titleHint(w)+"<br>":""}Esami ${s.ex}/${s.levels} · lezioni fatte ${s.done}/${s.lessons} · media ${s.avg}%</small><div class="bar" style="margin:4px 0"><i style="width:${s.avg}%"></i></div><small>${hint}</small>${t<3&&s.done?`<button class="btn ghost" data-rp="${w}" style="margin-top:6px">🔁 Rigioca per migliorare</button>`:""}</div></div>`}).join("");
+  return `<div class="card" style="display:flex;gap:10px;align-items:center">${badgeSVG(w,t,70)}<div style="flex:1"><b>${WINGS[w].n}</b> · ${t?TIERS[t].n:"non ancora"}<br><small>${typeof wingTitle=="function"?(wingTitle(w)?"🎓 <b>"+titleTxt(w,wingTitle(w))+"</b> · ":"")+titleHint(w)+"<br>":""}Esami ${s.ex}/${s.levels} · lezioni fatte ${s.done}/${s.lessons} · media ${s.avg}%</small><div class="bar" style="margin:4px 0"><i style="width:${s.avg}%"></i></div><small>${hint}</small>${t<3&&canImprove(w)?`<button class="btn ghost" data-rp="${w}" style="margin-top:6px">🔁 Rigioca per migliorare</button>`:""}</div></div>`}).join("");
  const past=Object.keys(S.mbad).filter(x=>x!=k&&S.mbad[x]).sort().reverse();
  openOv(`<div class="top"><button class="chip" id="mb">←</button><b>🏅 Medagliere di ${S.nome}</b><span></span></div>
  <div class="card"><small>Badge d'ala: supera l'esame finale di tutti i livelli dell'ala. Il metallo dipende dalla media di risposte giuste di tutte le lezioni: bronzo 80-89%, argento 90-99%, oro 100%. Rigiocando puoi migliorarlo.</small></div>${wings}

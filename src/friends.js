@@ -18,7 +18,7 @@ function pubOf(){const t={};Object.keys(WINGS).forEach(w=>{const k=wingTitle(w);
  return{nome:S.nome,lv:level(),xp:S.xp,streak:streak(),best:Math.max(S.best||0,streak()),titles:t,badges:Object.assign({},S.badges||{}),
   months:Object.keys(S.mbad||{}).filter(k=>S.mbad[k]).length,lessons:Object.keys(S.les||{}).length,exams:Object.keys(S.exam||{}).filter(k=>S.exam[k]>=EX_PASS).length}}
 // ----- Imprese (achievement): nascono dall'attività dell'eroe, si vedono nel proprio profilo e dagli amici -----
-function achCheck(silent){if(!S.nome)return;S.achK=S.achK||{};S.exam=S.exam||{};const out=[];
+function achCheck(silent){if(!S.nome)return;if(typeof badgeSync=="function")badgeSync();S.achK=S.achK||{};S.exam=S.exam||{};const out=[];
  const add=(k,t)=>{if(S.achK[k])return;S.achK[k]=1;if(!silent)out.push(t)};
  const today=todayKey(),D=heroDays();
  if((D[today]||0)>10)add("l10:"+today,"oggi ha fatto più di 10 lezioni! 📚");

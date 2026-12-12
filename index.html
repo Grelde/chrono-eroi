@@ -4348,7 +4348,7 @@ three/build/three.module.js:
    *)
 */
 
-const VERSION="0.64.1";
+const VERSION="0.65.0";
 // (contenuti: vedi content.js)
 const CLOZE=[
  [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`],"r"],
@@ -22909,7 +22909,7 @@ async function sbFetch(path,opt={},retry=true){
 const stripAll=A=>{const o={cur:A.cur,del:A.del||{},days:A.days||{},chars:{}};Object.keys(A.chars).forEach(id=>{const c=Object.assign({},A.chars[id]);delete c.vm;delete c.vf;o.chars[id]=c});return o};
 function mergeAll(a,b){const del=Object.assign({},a.del||{},b.del||{}),chars={},bc=b.chars||{};
  new Set([...Object.keys(a.chars),...Object.keys(bc)]).forEach(id=>{if(del[id])return;const x=a.chars[id],y=bc[id];chars[id]=!x?y:!y?x:((y.xp||0)>(x.xp||0)?Object.assign({},y,{vm:x.vm,vf:x.vf}):Object.assign({},x));
-  if(x&&y){const c=chars[id];c.seen=Object.assign({},x.seen||{},y.seen||{});c.best=Math.max(x.best||0,y.best||0);if(x.days||y.days){const dd=Object.assign({},x.days||{});Object.keys(y.days||{}).forEach(k=>{dd[k]=Math.max(dd[k]||0,y.days[k])});c.days=dd}if(x.mon||y.mon){const mm={};[x.mon,y.mon].forEach(M=>Object.keys(M||{}).forEach(k=>{mm[k]=Object.assign(mm[k]||{},M[k])}));c.mon=mm}if(x.mbad||y.mbad){const mb=Object.assign({},x.mbad||{});Object.keys(y.mbad||{}).forEach(k=>{mb[k]=Math.max(mb[k]||0,y.mbad[k])});c.mbad=mb}}});
+  if(x&&y){const c=chars[id];c.seen=Object.assign({},x.seen||{},y.seen||{});c.best=Math.max(x.best||0,y.best||0);if(x.days||y.days){const dd=Object.assign({},x.days||{});Object.keys(y.days||{}).forEach(k=>{dd[k]=Math.max(dd[k]||0,y.days[k])});c.days=dd}if(x.mpt||y.mpt){const mp=Object.assign({},x.mpt||{});Object.keys(y.mpt||{}).forEach(k=>{mp[k]=Math.max(mp[k]||0,y.mpt[k])});c.mpt=mp}if(x.mbad||y.mbad){const mb=Object.assign({},x.mbad||{});Object.keys(y.mbad||{}).forEach(k=>{mb[k]=Math.max(mb[k]||0,y.mbad[k])});c.mbad=mb}}});
  const days=Object.assign({},a.days||{});Object.keys(b.days||{}).forEach(k=>{days[k]=Math.max(days[k]||0,b.days[k])});
  return{days,cur:a.cur&&chars[a.cur]?a.cur:(b.cur&&chars[b.cur]?b.cur:Object.keys(chars)[0]||null),prev:a.prev,chars,del}}
 let pushT=0;
@@ -23693,7 +23693,7 @@ function winLesson(){
  if(typeof markDay=="function"){markDay();dBump("les");if(pct>=80)dBump("p80")}
  const nextOpen=i+1<n.lessons.length;
  openOv(`<div class="npcrow">${portHTML(n.id)}<div class="bubble"><b>${n.name}</b><br>Bravissimo, ${S.nome}! Hai superato la lezione "${les.t}".</div></div>
- <div class="center big pop">${"⭐".repeat(stars)}</div>${typeof badgeCheck=="function"?badgeCheck(n):""}${typeof monthCheck=="function"?monthCheck(n,i,pct):""}<div class="card center">🎯 Correttezza: <b>${pct}%</b><br><small>${run.ok1||0} risposte giuste al primo tentativo su ${run.tot||0}${run.skipped?` (${run.skipped} saltate)`:""}</small><div class="bar" style="margin:6px 0"><i style="width:${pct}%"></i></div>${pct>=90?"Ottimo lavoro! 🌟":pct>=70?"Bene! Con un ripasso puoi fare ancora meglio.":"Rileggi la lezione e riprova: la prossima volta andrà meglio!"}</div><div class="card center">Vite rimaste: ${"❤️".repeat(run.hearts)}<br>Bonus lezione: <b>+${bonus} XP</b></div>
+ <div class="center big pop">${"⭐".repeat(stars)}</div>${typeof badgeCheck=="function"?badgeCheck(n):""}${typeof monthCheck=="function"?monthCheck():""}<div class="card center">🎯 Correttezza: <b>${pct}%</b><br><small>${run.ok1||0} risposte giuste al primo tentativo su ${run.tot||0}${run.skipped?` (${run.skipped} saltate)`:""}</small><div class="bar" style="margin:6px 0"><i style="width:${pct}%"></i></div>${pct>=90?"Ottimo lavoro! 🌟":pct>=70?"Bene! Con un ripasso puoi fare ancora meglio.":"Rileggi la lezione e riprova: la prossima volta andrà meglio!"}</div><div class="card center">Vite rimaste: ${"❤️".repeat(run.hearts)}<br>Bonus lezione: <b>+${bonus} XP</b></div>
  ${nextOpen?`<button class="btn green" id="a">➡️ Lezione successiva</button>`:`<div class="card center">🏆 Hai finito tutte le lezioni di ${n.name}!</div>`}${typeof examOpen=="function"&&examOpen(n)&&!(S.exam&&S.exam[n.id]>=EX_PASS)?`<button class="btn green" id="ex">🎓 Fai l'esame finale</button>`:!nextOpen&&typeof examMissing=="function"&&examMissing(n).length?`<div class="card center">🔒 Esame finale: serve almeno l'${EX_PASS}% in tutte le lezioni. Ti mancano ${examMissing(n).length} ${examMissing(n).length==1?"lezione":"lezioni"}.</div>`:""}<button class="btn ghost" id="b">Elenco lezioni</button><button class="btn ghost" id="c">Torna al museo</button>`);
  if(S.voice)TTS.say("Bravissimo "+S.nome+"! Lezione superata.",null,n.f);
  if($("#a"))$("#a").onclick=()=>lessonIntro(n,i+1);$("#b").onclick=()=>lessonList(n);$("#c").onclick=closeOv;if($("#ex"))$("#ex").onclick=()=>examStart(n);
@@ -24325,7 +24325,7 @@ function daily(){const t=todayKey();
   S.daily={d:t,g:g.map((id,i)=>({id,r:rw[i],done:false,claimed:false})),p:{les:0,ok:0,obj:0,p80:0,xp:0,mg:0}};save()}
  S.inv=S.inv||{x2:0,life:0,skip:0};return S.daily}
 function dBump(k,n=1){if(!S.nome)return;const D=daily();D.p[k]=(D.p[k]||0)+n;
- D.g.forEach(x=>{const G=GOALS.find(q=>q.id==x.id);if(!x.done&&D.p[G.k]>=G.n){x.done=true;toast("🎯 Obiettivo raggiunto: "+G.t+"! Ritira il premio da ⚙️ → Obiettivi")}});save()}
+ D.g.forEach(x=>{const G=GOALS.find(q=>q.id==x.id);if(!x.done&&D.p[G.k]>=G.n){x.done=true;if(typeof monthPoint=="function")monthPoint();toast("🎯 Obiettivo raggiunto: "+G.t+"! Ritira il premio da ⚙️ → Obiettivi")}});save()}
 function heroDays(){if(!S.days)S.days=Object.assign({},ALL.days||{});return S.days} // giorni con lezioni, per eroe (i vecchi dati globali vengono copiati la prima volta)
 function markDay(){const D=heroDays(),t=todayKey(),first=!D[t];D[t]=(D[t]||0)+1;
  if(first){const n=streak();S.best=Math.max(S.best||0,n);setTimeout(()=>toast(n>1?"🔥 Serie di "+n+" giorni! Torna domani e fai almeno una lezione per allungarla.":"🔥 Serie iniziata! Domani fai almeno una lezione per farla crescere."),1200)}
@@ -24452,34 +24452,35 @@ function badgesCardHTML(){S.badges=S.badges||{};
  <div style="display:flex;justify-content:space-around;flex-wrap:wrap;margin-top:8px">${Object.keys(WINGS).filter(w=>wingNpcs(w).length).map(w=>{const t=S.badges[w]||0,s=wingStat(w);
  return `<div style="text-align:center;width:150px">${badgeSVG(w,t,80)}<br><b>${WINGS[w].n}</b><br><small>${t?TIERS[t].n:"Non ancora"} · esami ${s.ex}/${s.levels}<br>media ${s.avg}%</small></div>`}).join("")}</div></div>`}
 // ===== Badge del mese (regola utente 12/12) =====
-// Riconoscimento alla costanza: un solo badge per mese (senza metalli), ottenuto superando (almeno l'80%)
-// MON_GOAL lezioni diverse nello stesso mese. Per eroe: S.mon["AAAA-MM"]={chiaveLezione:1}, S.mbad["AAAA-MM"]=1.
-const MON_GOAL=20,MON_XP=100,MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+// Riconoscimento alla costanza: un solo badge per mese (senza metalli). Ogni missione giornaliera completata
+// vale 1 punto (regola utente 12/12); con MON_GOAL punti nel mese arriva il badge. Per eroe: S.mpt["AAAA-MM"]=punti, S.mbad["AAAA-MM"]=1.
+const MON_GOAL=30,MON_XP=100,MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
 const monKey=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
 const monName=k=>{const[y,m]=k.split("-");return MESI[+m-1]+" "+y};
-const monCount=k=>Object.keys((S.mon||{})[k]||{}).length;
+const monCount=k=>(S.mpt||{})[k]||0;
 function monthSVG(k,got,size=80){const id="m"+k+(got?1:0)+(Math.random()*1e6|0),m=+k.split("-")[1];
  return `<svg viewBox="0 0 120 150" width="${size}" height="${size*1.25}" style="${got?"":"filter:grayscale(1);opacity:.45"}"><defs><radialGradient id="${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#a5f3fc"/><stop offset=".6" stop-color="#22b8cf"/><stop offset="1" stop-color="#0e7490"/></radialGradient></defs>
  <path d="M38 96 L28 148 L46 138 L56 150 L60 104Z" fill="#f59e0b"/><path d="M82 96 L92 148 L74 138 L64 150 L60 104Z" fill="#d97706"/>
  <circle cx="60" cy="62" r="52" fill="url(#${id})" stroke="#0e7490" stroke-width="3"/><rect x="30" y="34" width="60" height="56" rx="8" fill="#fff" stroke="#0e7490" stroke-width="2.5"/><rect x="30" y="34" width="60" height="16" rx="8" fill="#e0533d"/><rect x="30" y="44" width="60" height="6" fill="#e0533d"/>
  <rect x="42" y="28" width="5" height="12" rx="2.5" fill="#555"/><rect x="73" y="28" width="5" height="12" rx="2.5" fill="#555"/>
  <text x="60" y="47" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="sans-serif">${MESI[m-1].slice(0,3).toUpperCase()}</text><text x="60" y="80" text-anchor="middle" font-size="24" font-weight="800" fill="#333" font-family="sans-serif">${k.slice(2,4)}</text></svg>`}
-// da chiamare alla fine di una lezione: registra la lezione superata nel mese e restituisce l'HTML del badge nuovo (o un promemoria)
-function monthCheck(n,i,pct){if(pct<EX_PASS)return"";const k=monKey();S.mon=S.mon||{};S.mbad=S.mbad||{};(S.mon[k]=S.mon[k]||{})[n.id+i]=1;
- const c=monCount(k);save();
- if(S.mbad[k]||c<MON_GOAL)return S.mbad[k]?"":`<div class="card center"><small>📆 Lezioni superate a ${MESI[new Date().getMonth()]}: <b>${c}/${MON_GOAL}</b> per il badge del mese</small></div>`;
- S.mbad[k]=1;addXP(MON_XP);save();
- return `<div class="card center pop" style="background:#e6f7fb">${monthSVG(k,1,100)}<br><b>📆 Badge di ${monName(k)}!</b><br><small>Premio alla costanza: hai superato ${c} lezioni diverse questo mese con almeno l'80%. +${MON_XP} XP</small></div>`}
+// chiamata quando una missione giornaliera è completata: +1 punto nel mese; a MON_GOAL punti assegna il badge
+function monthPoint(){const k=monKey();S.mpt=S.mpt||{};S.mbad=S.mbad||{};S.mpt[k]=(S.mpt[k]||0)+1;const c=S.mpt[k];
+ if(c>=MON_GOAL&&!S.mbad[k]){S.mbad[k]=1;S.mnew=k;addXP(MON_XP);setTimeout(()=>toast("📆 Badge di "+monName(k)+" ottenuto! "+c+" missioni giornaliere completate questo mese. +"+MON_XP+" XP"),2400)}
+ else if(!S.mbad[k])setTimeout(()=>toast("📆 +1 punto per il badge del mese: "+c+"/"+MON_GOAL),2400)}
+// a fine lezione: mostra la card del badge del mese appena ottenuto (una volta)
+function monthCheck(){const k=S.mnew;if(!k)return"";delete S.mnew;save();
+ return `<div class="card center pop" style="background:#e6f7fb">${monthSVG(k,1,100)}<br><b>📆 Badge di ${monName(k)}!</b><br><small>Premio alla costanza: hai completato ${monCount(k)} missioni giornaliere questo mese. +${MON_XP} XP</small></div>`}
 // ===== Medagliere =====
-function medalScreen(back){S.badges=S.badges||{};S.mbad=S.mbad||{};const k=monKey(),c=monCount(k);
+function medalScreen(back){delete S.mnew;S.badges=S.badges||{};S.mbad=S.mbad||{};const k=monKey(),c=monCount(k);
  const wings=Object.keys(WINGS).filter(w=>wingNpcs(w).length).map(w=>{const t=S.badges[w]||0,s=wingStat(w);
   const hint=t==3?"🏆 Massimo raggiunto!":s.ex<s.levels?`Supera ancora ${s.levels-s.ex} esami finali.`:t==0?"Porta la media all'80% per il bronzo.":t==1?"Porta la media al 90% per l'argento.":"Porta tutte le lezioni al 100% per l'oro.";
   return `<div class="card" style="display:flex;gap:10px;align-items:center">${badgeSVG(w,t,70)}<div style="flex:1"><b>${WINGS[w].n}</b> · ${t?TIERS[t].n:"non ancora"}<br><small>Esami ${s.ex}/${s.levels} · lezioni fatte ${s.done}/${s.lessons} · media ${s.avg}%</small><div class="bar" style="margin:4px 0"><i style="width:${s.avg}%"></i></div><small>${hint}</small>${t<3&&s.done?`<button class="btn ghost" data-rp="${w}" style="margin-top:6px">🔁 Rigioca per migliorare</button>`:""}</div></div>`}).join("");
  const past=Object.keys(S.mbad).filter(x=>x!=k&&S.mbad[x]).sort().reverse();
  openOv(`<div class="top"><button class="chip" id="mb">←</button><b>🏅 Medagliere di ${S.nome}</b><span></span></div>
  <div class="card"><small>Badge d'ala: supera l'esame finale di tutti i livelli dell'ala. Il metallo dipende dalla media di risposte giuste di tutte le lezioni: bronzo 80-89%, argento 90-99%, oro 100%. Rigiocando puoi migliorarlo.</small></div>${wings}
- <h3>📆 Badge del mese</h3><div class="card" style="display:flex;gap:10px;align-items:center">${monthSVG(k,S.mbad[k],70)}<div style="flex:1"><b>${monName(k)}</b> · ${S.mbad[k]?"ottenuto ✅":"in corso"}<br><small>Lezioni diverse superate con almeno l'80%: <b>${Math.min(c,MON_GOAL)}/${MON_GOAL}</b>${c>MON_GOAL?" (in tutto "+c+")":""}</small><div class="bar" style="margin:4px 0"><i style="width:${Math.min(100,c/MON_GOAL*100)}%"></i></div><small>Un riconoscimento alla costanza: supera ${MON_GOAL} lezioni diverse in un mese. Una lezione rifatta nello stesso mese conta una volta.</small></div></div>
- ${past.length?`<div class="card"><b>Mesi passati</b> · ${past.length} ${past.length==1?"badge":"badge"}<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">${past.map(x=>`<div style="text-align:center;width:90px">${monthSVG(x,1,56)}<br><small>${monName(x)}<br>${monCount(x)} lezioni</small></div>`).join("")}</div></div>`:""}
+ <h3>📆 Badge del mese</h3><div class="card" style="display:flex;gap:10px;align-items:center">${monthSVG(k,S.mbad[k],70)}<div style="flex:1"><b>${monName(k)}</b> · ${S.mbad[k]?"ottenuto ✅":"in corso"}<br><small>Punti del mese: <b>${Math.min(c,MON_GOAL)}/${MON_GOAL}</b>${c>MON_GOAL?" (in tutto "+c+")":""}</small><div class="bar" style="margin:4px 0"><i style="width:${Math.min(100,c/MON_GOAL*100)}%"></i></div><small>Un riconoscimento alla costanza: ogni missione giornaliera 🎯 completata vale 1 punto. Con ${MON_GOAL} punti nello stesso mese ottieni il badge.</small></div></div>
+ ${past.length?`<div class="card"><b>Mesi passati</b> · ${past.length} ${past.length==1?"badge":"badge"}<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">${past.map(x=>`<div style="text-align:center;width:90px">${monthSVG(x,1,56)}<br><small>${monName(x)}<br>${monCount(x)} punti</small></div>`).join("")}</div></div>`:""}
  <button class="btn" id="mc">Chiudi</button>`);
  $("#mb").onclick=$("#mc").onclick=()=>{closeOv();if(back)back()};
  document.querySelectorAll("[data-rp]").forEach(b=>b.onclick=()=>replayScreen(b.dataset.rp,back))}

@@ -1,4 +1,6 @@
 # Cambiamenti
+## v0.65.0
+- Badge del mese a punti: ogni missione giornaliera 🎯 completata vale 1 punto; con 30 punti nello stesso mese arriva il badge (+100 XP). Un messaggio segnala ogni punto (es. «12/30») e il badge appena ottenuto; nel medagliere si vedono i punti del mese e i badge dei mesi passati.
 ## v0.64.1
 - Badge del mese senza metalli: è un riconoscimento alla costanza, uno per mese, che si ottiene superando (almeno l'80%) 20 lezioni diverse nello stesso mese (+100 XP). Nel medagliere: avanzamento del mese in corso e badge dei mesi passati.
 ## v0.64.0

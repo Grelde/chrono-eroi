@@ -29,34 +29,35 @@ function badgesCardHTML(){S.badges=S.badges||{};
  <div style="display:flex;justify-content:space-around;flex-wrap:wrap;margin-top:8px">${Object.keys(WINGS).filter(w=>wingNpcs(w).length).map(w=>{const t=S.badges[w]||0,s=wingStat(w);
  return `<div style="text-align:center;width:150px">${badgeSVG(w,t,80)}<br><b>${WINGS[w].n}</b><br><small>${t?TIERS[t].n:"Non ancora"} · esami ${s.ex}/${s.levels}<br>media ${s.avg}%</small></div>`}).join("")}</div></div>`}
 // ===== Badge del mese (regola utente 12/12) =====
-// Riconoscimento alla costanza: un solo badge per mese (senza metalli), ottenuto superando (almeno l'80%)
-// MON_GOAL lezioni diverse nello stesso mese. Per eroe: S.mon["AAAA-MM"]={chiaveLezione:1}, S.mbad["AAAA-MM"]=1.
-const MON_GOAL=20,MON_XP=100,MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+// Riconoscimento alla costanza: un solo badge per mese (senza metalli). Ogni missione giornaliera completata
+// vale 1 punto (regola utente 12/12); con MON_GOAL punti nel mese arriva il badge. Per eroe: S.mpt["AAAA-MM"]=punti, S.mbad["AAAA-MM"]=1.
+const MON_GOAL=30,MON_XP=100,MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
 const monKey=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
 const monName=k=>{const[y,m]=k.split("-");return MESI[+m-1]+" "+y};
-const monCount=k=>Object.keys((S.mon||{})[k]||{}).length;
+const monCount=k=>(S.mpt||{})[k]||0;
 function monthSVG(k,got,size=80){const id="m"+k+(got?1:0)+(Math.random()*1e6|0),m=+k.split("-")[1];
  return `<svg viewBox="0 0 120 150" width="${size}" height="${size*1.25}" style="${got?"":"filter:grayscale(1);opacity:.45"}"><defs><radialGradient id="${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#a5f3fc"/><stop offset=".6" stop-color="#22b8cf"/><stop offset="1" stop-color="#0e7490"/></radialGradient></defs>
  <path d="M38 96 L28 148 L46 138 L56 150 L60 104Z" fill="#f59e0b"/><path d="M82 96 L92 148 L74 138 L64 150 L60 104Z" fill="#d97706"/>
  <circle cx="60" cy="62" r="52" fill="url(#${id})" stroke="#0e7490" stroke-width="3"/><rect x="30" y="34" width="60" height="56" rx="8" fill="#fff" stroke="#0e7490" stroke-width="2.5"/><rect x="30" y="34" width="60" height="16" rx="8" fill="#e0533d"/><rect x="30" y="44" width="60" height="6" fill="#e0533d"/>
  <rect x="42" y="28" width="5" height="12" rx="2.5" fill="#555"/><rect x="73" y="28" width="5" height="12" rx="2.5" fill="#555"/>
  <text x="60" y="47" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="sans-serif">${MESI[m-1].slice(0,3).toUpperCase()}</text><text x="60" y="80" text-anchor="middle" font-size="24" font-weight="800" fill="#333" font-family="sans-serif">${k.slice(2,4)}</text></svg>`}
-// da chiamare alla fine di una lezione: registra la lezione superata nel mese e restituisce l'HTML del badge nuovo (o un promemoria)
-function monthCheck(n,i,pct){if(pct<EX_PASS)return"";const k=monKey();S.mon=S.mon||{};S.mbad=S.mbad||{};(S.mon[k]=S.mon[k]||{})[n.id+i]=1;
- const c=monCount(k);save();
- if(S.mbad[k]||c<MON_GOAL)return S.mbad[k]?"":`<div class="card center"><small>📆 Lezioni superate a ${MESI[new Date().getMonth()]}: <b>${c}/${MON_GOAL}</b> per il badge del mese</small></div>`;
- S.mbad[k]=1;addXP(MON_XP);save();
- return `<div class="card center pop" style="background:#e6f7fb">${monthSVG(k,1,100)}<br><b>📆 Badge di ${monName(k)}!</b><br><small>Premio alla costanza: hai superato ${c} lezioni diverse questo mese con almeno l'80%. +${MON_XP} XP</small></div>`}
+// chiamata quando una missione giornaliera è completata: +1 punto nel mese; a MON_GOAL punti assegna il badge
+function monthPoint(){const k=monKey();S.mpt=S.mpt||{};S.mbad=S.mbad||{};S.mpt[k]=(S.mpt[k]||0)+1;const c=S.mpt[k];
+ if(c>=MON_GOAL&&!S.mbad[k]){S.mbad[k]=1;S.mnew=k;addXP(MON_XP);setTimeout(()=>toast("📆 Badge di "+monName(k)+" ottenuto! "+c+" missioni giornaliere completate questo mese. +"+MON_XP+" XP"),2400)}
+ else if(!S.mbad[k])setTimeout(()=>toast("📆 +1 punto per il badge del mese: "+c+"/"+MON_GOAL),2400)}
+// a fine lezione: mostra la card del badge del mese appena ottenuto (una volta)
+function monthCheck(){const k=S.mnew;if(!k)return"";delete S.mnew;save();
+ return `<div class="card center pop" style="background:#e6f7fb">${monthSVG(k,1,100)}<br><b>📆 Badge di ${monName(k)}!</b><br><small>Premio alla costanza: hai completato ${monCount(k)} missioni giornaliere questo mese. +${MON_XP} XP</small></div>`}
 // ===== Medagliere =====
-function medalScreen(back){S.badges=S.badges||{};S.mbad=S.mbad||{};const k=monKey(),c=monCount(k);
+function medalScreen(back){delete S.mnew;S.badges=S.badges||{};S.mbad=S.mbad||{};const k=monKey(),c=monCount(k);
  const wings=Object.keys(WINGS).filter(w=>wingNpcs(w).length).map(w=>{const t=S.badges[w]||0,s=wingStat(w);
   const hint=t==3?"🏆 Massimo raggiunto!":s.ex<s.levels?`Supera ancora ${s.levels-s.ex} esami finali.`:t==0?"Porta la media all'80% per il bronzo.":t==1?"Porta la media al 90% per l'argento.":"Porta tutte le lezioni al 100% per l'oro.";
   return `<div class="card" style="display:flex;gap:10px;align-items:center">${badgeSVG(w,t,70)}<div style="flex:1"><b>${WINGS[w].n}</b> · ${t?TIERS[t].n:"non ancora"}<br><small>Esami ${s.ex}/${s.levels} · lezioni fatte ${s.done}/${s.lessons} · media ${s.avg}%</small><div class="bar" style="margin:4px 0"><i style="width:${s.avg}%"></i></div><small>${hint}</small>${t<3&&s.done?`<button class="btn ghost" data-rp="${w}" style="margin-top:6px">🔁 Rigioca per migliorare</button>`:""}</div></div>`}).join("");
  const past=Object.keys(S.mbad).filter(x=>x!=k&&S.mbad[x]).sort().reverse();
  openOv(`<div class="top"><button class="chip" id="mb">←</button><b>🏅 Medagliere di ${S.nome}</b><span></span></div>
  <div class="card"><small>Badge d'ala: supera l'esame finale di tutti i livelli dell'ala. Il metallo dipende dalla media di risposte giuste di tutte le lezioni: bronzo 80-89%, argento 90-99%, oro 100%. Rigiocando puoi migliorarlo.</small></div>${wings}
- <h3>📆 Badge del mese</h3><div class="card" style="display:flex;gap:10px;align-items:center">${monthSVG(k,S.mbad[k],70)}<div style="flex:1"><b>${monName(k)}</b> · ${S.mbad[k]?"ottenuto ✅":"in corso"}<br><small>Lezioni diverse superate con almeno l'80%: <b>${Math.min(c,MON_GOAL)}/${MON_GOAL}</b>${c>MON_GOAL?" (in tutto "+c+")":""}</small><div class="bar" style="margin:4px 0"><i style="width:${Math.min(100,c/MON_GOAL*100)}%"></i></div><small>Un riconoscimento alla costanza: supera ${MON_GOAL} lezioni diverse in un mese. Una lezione rifatta nello stesso mese conta una volta.</small></div></div>
- ${past.length?`<div class="card"><b>Mesi passati</b> · ${past.length} ${past.length==1?"badge":"badge"}<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">${past.map(x=>`<div style="text-align:center;width:90px">${monthSVG(x,1,56)}<br><small>${monName(x)}<br>${monCount(x)} lezioni</small></div>`).join("")}</div></div>`:""}
+ <h3>📆 Badge del mese</h3><div class="card" style="display:flex;gap:10px;align-items:center">${monthSVG(k,S.mbad[k],70)}<div style="flex:1"><b>${monName(k)}</b> · ${S.mbad[k]?"ottenuto ✅":"in corso"}<br><small>Punti del mese: <b>${Math.min(c,MON_GOAL)}/${MON_GOAL}</b>${c>MON_GOAL?" (in tutto "+c+")":""}</small><div class="bar" style="margin:4px 0"><i style="width:${Math.min(100,c/MON_GOAL*100)}%"></i></div><small>Un riconoscimento alla costanza: ogni missione giornaliera 🎯 completata vale 1 punto. Con ${MON_GOAL} punti nello stesso mese ottieni il badge.</small></div></div>
+ ${past.length?`<div class="card"><b>Mesi passati</b> · ${past.length} ${past.length==1?"badge":"badge"}<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">${past.map(x=>`<div style="text-align:center;width:90px">${monthSVG(x,1,56)}<br><small>${monName(x)}<br>${monCount(x)} punti</small></div>`).join("")}</div></div>`:""}
  <button class="btn" id="mc">Chiudi</button>`);
  $("#mb").onclick=$("#mc").onclick=()=>{closeOv();if(back)back()};
  document.querySelectorAll("[data-rp]").forEach(b=>b.onclick=()=>replayScreen(b.dataset.rp,back))}

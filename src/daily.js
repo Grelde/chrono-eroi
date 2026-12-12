@@ -16,7 +16,7 @@ function daily(){const t=todayKey();
   S.daily={d:t,g:g.map((id,i)=>({id,r:rw[i],done:false,claimed:false})),p:{les:0,ok:0,obj:0,p80:0,xp:0,mg:0}};save()}
  S.inv=S.inv||{x2:0,life:0,skip:0};return S.daily}
 function dBump(k,n=1){if(!S.nome)return;const D=daily();D.p[k]=(D.p[k]||0)+n;
- D.g.forEach(x=>{const G=GOALS.find(q=>q.id==x.id);if(!x.done&&D.p[G.k]>=G.n){x.done=true;toast("🎯 Obiettivo raggiunto: "+G.t+"! Ritira il premio da ⚙️ → Obiettivi")}});save()}
+ D.g.forEach(x=>{const G=GOALS.find(q=>q.id==x.id);if(!x.done&&D.p[G.k]>=G.n){x.done=true;if(typeof monthPoint=="function")monthPoint();toast("🎯 Obiettivo raggiunto: "+G.t+"! Ritira il premio da ⚙️ → Obiettivi")}});save()}
 function heroDays(){if(!S.days)S.days=Object.assign({},ALL.days||{});return S.days} // giorni con lezioni, per eroe (i vecchi dati globali vengono copiati la prima volta)
 function markDay(){const D=heroDays(),t=todayKey(),first=!D[t];D[t]=(D[t]||0)+1;
  if(first){const n=streak();S.best=Math.max(S.best||0,n);setTimeout(()=>toast(n>1?"🔥 Serie di "+n+" giorni! Torna domani e fai almeno una lezione per allungarla.":"🔥 Serie iniziata! Domani fai almeno una lezione per farla crescere."),1200)}

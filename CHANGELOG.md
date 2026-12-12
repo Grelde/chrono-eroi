@@ -1,4 +1,6 @@
 # Cambiamenti
+## v0.71.1
+- La voce non dice più «Giusto!» a ogni risposta corretta: parla solo per spiegare un errore o leggere una curiosità.
 ## v0.71.0
 - Sumeri, sala 3 «Re, templi e guerre» completa: Regina Puabi (15 lezioni facili: Ur, il cimitero reale, la sua tomba, il copricapo d'oro, le pietre da lontano, la lira con la testa di toro, la capra nel cespuglio, lo Stendardo, il Gioco reale di Ur, il grande pozzo, banchetti, carri e asini), Re Eannatum (15 lezioni medie con 4 domande difficili: Lagash e Umma, Ur-Nanshe, il campo conteso, Mesalim, la Stele degli Avvoltoi, la falange, i giuramenti, Enmetena, le riforme di Urukagina, Lugalzagesi) e Re Gilgamesh (15 lezioni avanzate con 6 domande difficili: re storico o leggenda, i cinque poemi sumerici, l'Epopea in dodici tavolette, le mura di Uruk, Enkidu, Humbaba, il Toro del Cielo, la morte dell'amico, il viaggio, il diluvio, la pianta e il serpente, il ritorno, la riscoperta da George Smith alla tavoletta restituita all'Iraq nel 2021).
 - 6 oggetti con mini giochi nella sala 3: Stele degli Avvoltoi (intruso), tavoletta del diluvio (ordine dell'Epopea), copricapo di Puabi (scavo), lira con la testa di toro (classifica dei materiali), Gioco reale di Ur (differenze), Stendardo di Ur (metti al posto giusto).

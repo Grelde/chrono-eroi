@@ -4348,7 +4348,7 @@ three/build/three.module.js:
    *)
 */
 
-const VERSION="0.71.0";
+const VERSION="0.71.1";
 // (contenuti: vedi content.js)
 const CLOZE=[
  [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`],"r"],
@@ -27199,7 +27199,7 @@ function finishItem(ok,msg,gain,it){
  $("#hh").textContent="❤️".repeat(Math.max(0,st.hearts))||"💔";
  const cu=st.les.cur,showCu=ok&&cu&&(st.curI||0)<cu.length&&st.done%3==2?cu[st.curI=(st.curI||0)+1-1]:null;if(showCu)st.curI++;
  $("#fb").innerHTML=`<div class="fb ${ok?"ok":"bad"} pop">${msg}</div>`+(ok&&gain&&st.x2?`<div class="fb pop" style="background:#fff3c4;color:#7a5a00;margin-top:6px">✖️2 attivo: +${g2} XP in totale!</div>`:"")+(showCu?`<div class="fb pop" style="background:#e8f5ff;color:#0b4a7a;margin-top:6px">💡 <b>Lo sapevi che…</b> ${showCu}</div>`:"");
- if(S.voice)TTS.say((ok?"Giusto!":"Non proprio. "+(it.f?it.f[3]:""))+(showCu?" Lo sapevi che. "+showCu:""),null,st.n.f);
+ if(S.voice){const sp=(ok?"":"Non proprio. "+(it.f?it.f[3]:""))+(showCu?" Lo sapevi che. "+showCu:"");if(sp.trim())TTS.say(sp.trim(),null,st.n.f);else TTS.stop()}
  const nx=$("#nx");nx.style.display="block";nx.onclick=()=>{TTS.stop();nextItem()};nx.scrollIntoView&&nx.scrollIntoView({block:"nearest"});
 }
 function nextItem(){

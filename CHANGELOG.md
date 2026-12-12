@@ -1,4 +1,8 @@
 # Cambiamenti
+## v0.75.0
+- Atrio molto più grande (40 × 44 invece di 26 × 26): le porte dei periodi sono distanziate di 8-12 passi invece di 4-5 e si visitano in ordine a «U», dalla Preistoria in fondo a destra fino al Medioevo vicino all'ingresso. La reception è vicino all'ingresso, con panchine, piante e fontana nello spazio centrale.
+- 9 nuovi reperti nell'atrio, uno davanti a ogni porta come assaggio dell'ala: amigdala di selce, mattone con il nome del re, statuetta di gatto, caccia al leone di Assurbanipal, mattone della Porta di Ishtar, alfabeto fenicio, anfora a figure nere, elmo da legionario, pagina miniata. Si esaminano avvicinandosi, come gli altri oggetti.
+- La mappa del museo segue il nuovo atrio.
 ## v0.74.0
 - Atrio: accanto a ogni porta dei periodi ci sono due pannelli con immagini del periodo (per esempio mammut e fuoco per la Preistoria, mattoni e scrittura per i Sumeri, piramide e scarabeo per l'Egitto), una fascia del colore dell'ala sopra la porta e le date del periodo sotto il nome. Le scritte delle porte sono più semplici e grandi, senza numeri.
 - Zoom mentre si gira per il museo: pulsanti + e − in basso a destra, pizzico con due dita sul telefono o rotellina del mouse. Si può avvicinare più di prima e il livello di zoom resta salvato.

@@ -5,8 +5,8 @@ const NPCS=[
  {id:"prof",room:"ext",gx:6,gy:6,name:"Prof.ssa Rossi",f:true,chat:"prof",look:L_PROF},
  {id:"luca",room:"ext",gx:3,gy:9,name:"Luca",chat:["Hai visto che edificio enorme?! Dicono che dentro ci siano intere epoche.","Io spero ci sia l'armatura di un gladiatore!"],look:L_LUCA},
  {id:"sofia",room:"ext",gx:9,gy:8,name:"Sofia",f:true,chat:["Non vedo l'ora di vedere le mummie!","Ho già ripassato tutto sull'antico Egitto. Chiedimi pure!"],look:L_SOFIA},
- {id:"luca2",room:"hall",gx:9,gy:11,name:"Luca",chat:["Dicono che nella Sala di Roma ci sia un vero senatore che fa le domande!","Cerca gli oggetti che si illuminano: nascondono curiosità."],look:L_LUCA},
- {id:"sofia2",room:"hall",gx:17,gy:11,name:"Sofia",f:true,chat:["Hai visto? Hanno aperto l'ala dei Sumeri, quelli che hanno inventato la scrittura!","Medioevo e Rinascimento sono ancora chiusi: aprono presto!"],look:L_SOFIA},
+ {id:"luca2",room:"hall",gx:14,gy:13,name:"Luca",chat:["Dicono che nella Sala di Roma ci sia un vero senatore che fa le domande!","Cerca gli oggetti che si illuminano: nascondono curiosità."],look:L_LUCA},
+ {id:"sofia2",room:"hall",gx:27,gy:13,name:"Sofia",f:true,chat:["Hai visto? Hanno aperto l'ala dei Sumeri, quelli che hanno inventato la scrittura!","Medioevo e Rinascimento sono ancora chiusi: aprono presto!"],look:L_SOFIA},
  {id:"gaio",room:"roma",gx:6,gy:10,name:"Senatore Gaio",sub:"Dalle origini alla Repubblica",lessons:GAIO,look:LK("#e2b48a","#aaa","short","toga","#f5f3ee","#7b2d8e","laurel")},
  {id:"lucio",room:"roma2",gx:6,gy:10,name:"Centurione Lucio",sub:"Le legioni e le conquiste",lessons:LUCIO,look:LK("#d9a273","#3a2a1a","short","lorica","#b3282d","#b8c0cc","helmet")},
  {id:"cesare",room:"roma3",gx:10,gy:6,name:"Giulio Cesare",sub:"Cesare e la fine della Repubblica",lessons:CESARE,look:LK("#e2b48a","#777","short","toga","#6a1b9a","#f1c40f","laurel")},
@@ -73,12 +73,12 @@ const NPCS=[
 ];
 NPCS.push(...PRE_NPCS(LK));NPCS.push(...SUM_NPCS(LK));
 NPCS.push(
- {id:"recep",room:"hall",gx:13,gy:14.6,name:"Marta, reception",chat:["Benvenuto al Museo della Storia! Ecco il tuo biglietto 🎟️: vale per tutte le sale.","Ti consiglio di partire dalla Preistoria e di proseguire in ordine, come un viaggio nel tempo.","Le porte con il lucchetto aprono presto: Mesopotamia, Grecia e Medioevo sono in preparazione."],look:LK("#e2b48a","#3a2a1a","bob","dress","#2a6fd6","#f1c40f")},
- {id:"vh_anna",room:"hall",gx:10,gy:18.5,name:"Anna, in fila",f:true,chat:["Ho appena fatto il biglietto: sono venuta per vedere i dinosauri!","Dicono che la Preistoria duri quasi tutta la storia dell'umanità: la scrittura è arrivata molto dopo."],look:LK("#c98f65","#5a2a14","long","dress","#c2410c","#fff")},
- {id:"vh_marco",room:"hall",gx:16.5,gy:18,name:"Marco, 8 anni",chat:["Voglio vedere le mummie! Sai che gli antichi Egizi le facevano per conservare i morti?","Io ho preso la mappa del museo: ha quattro ali aperte."],look:LK("#e2b48a","#2a1a0a","short","tunic","#22c55e","#fff")},
- {id:"vh_elisa",room:"hall",gx:7,gy:11.5,name:"Elisa, guida",f:true,chat:["Il nostro museo è in ordine cronologico: dalla Preistoria in poi, un'epoca alla volta.","Se ti perdi, la mappa 🗺️ in alto ti mostra dove sei."],look:LK("#d9a273","#1a1a1a","bob","dress","#7b2d8e","#f1c40f")},
- {id:"vh_piero",room:"hall",gx:20.5,gy:11.5,name:"Nonno Piero",chat:["Alla mia età ho visto tante cose, ma un fossile vero ancora no!","Una volta la storia si studiava solo sui libri: qui si passeggia dentro!"],look:LK("#e2b48a","#cccccc","bald","tunic","#8a6a3a","#fff")},
- {id:"vh_giulia",room:"hall",gx:4.5,gy:9,name:"Giulia, turista",f:true,chat:["Vengo da lontano per vedere Roma antica: il Colosseo poteva ospitare circa cinquantamila spettatori.","Questo atrio è bellissimo, con tutte queste porte!"],look:LK("#8d5a3a","#1a1a1a","long","tunic","#ec4899","#fff")}
+ {id:"recep",room:"hall",gx:20,gy:35.6,name:"Marta, reception",chat:["Benvenuto al Museo della Storia! Ecco il tuo biglietto 🎟️: vale per tutte le sale.","Ti consiglio di partire dalla Preistoria e di proseguire in ordine, come un viaggio nel tempo.","Le porte con il lucchetto aprono presto: Mesopotamia, Grecia e Medioevo sono in preparazione."],look:LK("#e2b48a","#3a2a1a","bob","dress","#2a6fd6","#f1c40f")},
+ {id:"vh_anna",room:"hall",gx:16.5,gy:40,name:"Anna, in fila",f:true,chat:["Ho appena fatto il biglietto: sono venuta per vedere i dinosauri!","Dicono che la Preistoria duri quasi tutta la storia dell'umanità: la scrittura è arrivata molto dopo."],look:LK("#c98f65","#5a2a14","long","dress","#c2410c","#fff")},
+ {id:"vh_marco",room:"hall",gx:23.5,gy:39.5,name:"Marco, 8 anni",chat:["Voglio vedere le mummie! Sai che gli antichi Egizi le facevano per conservare i morti?","Io ho preso la mappa del museo: ha quattro ali aperte."],look:LK("#e2b48a","#2a1a0a","short","tunic","#22c55e","#fff")},
+ {id:"vh_elisa",room:"hall",gx:10,gy:22,name:"Elisa, guida",f:true,chat:["Il nostro museo è in ordine cronologico: dalla Preistoria in poi, un'epoca alla volta.","Se ti perdi, la mappa 🗺️ in alto ti mostra dove sei."],look:LK("#d9a273","#1a1a1a","bob","dress","#7b2d8e","#f1c40f")},
+ {id:"vh_piero",room:"hall",gx:31,gy:22,name:"Nonno Piero",chat:["Alla mia età ho visto tante cose, ma un fossile vero ancora no!","Una volta la storia si studiava solo sui libri: qui si passeggia dentro!"],look:LK("#e2b48a","#cccccc","bald","tunic","#8a6a3a","#fff")},
+ {id:"vh_giulia",room:"hall",gx:9,gy:31,name:"Giulia, turista",f:true,chat:["Vengo da lontano per vedere Roma antica: il Colosseo poteva ospitare circa cinquantamila spettatori.","Questo atrio è bellissimo, con tutte queste porte!"],look:LK("#8d5a3a","#1a1a1a","long","tunic","#ec4899","#fff")}
 );
 NPCS.forEach(n=>{n.kind="npc";n.ax=-34;n.hx=n.gx;n.hy=n.gy;n.wr=n.id=="recep"?.4:n.id=="prof"||n.id=="marta"||n.id=="omar"?1.1:2;n.wait=Math.random()*3;n.tx=null;n.mv=false;n.flip=false});
 const OBJ=(id,room,emoji,name,txt)=>({id,room,gx:0,gy:0,emoji,name,txt,kind:"obj",ax:-30,k:"case"});
@@ -136,6 +136,15 @@ OBJ("sfingetaharqa","egitto5","🦁","La sfinge di Taharqa",`Sfinge di granito t
 OBJ("athlit","egitto5","⚓","Il rostro di Athlit",`Rostro di bronzo di una nave da guerra, trovato nel 1980 in mare ad Athlit, in Israele. È del II secolo a.C., pesa circa 465 kg e forse apparteneva a una nave dei Tolomei: navi così si speronavano anche ad Azio.`),
 OBJ("gnomone","egitto5","☀️","Lo gnomone di Eratostene",`Un'asta verticale che fa ombra al sole. Misurando l'ombra ad Alessandria a mezzogiorno del giorno più lungo, Eratostene calcolò che la Terra gira per circa 250.000 stadi, circa 40.000 chilometri.`),
 OBJ("monetacleo","egitto5","🪙","La moneta di Cleopatra",`Moneta di bronzo coniata ad Alessandria con il ritratto di Cleopatra VII, naso aquilino e capelli raccolti; sull'altro lato l'aquila, simbolo dei Tolomei.`),
+OBJ("h_bifacciale","hall","🪨","Amigdala di selce",`Una pietra a forma di mandorla, scheggiata con cura su entrambi i lati: i nostri antenati fabbricarono strumenti così per più di un milione di anni. Nell'ala della Preistoria scoprirai chi li faceva e come.`),
+OBJ("h_mattone","hall","🧱","Mattone con il nome del re",`Un mattone cotto con un timbro in caratteri cuneiformi: i re sumeri facevano stampare il proprio nome sui mattoni dei templi, perché gli dei lo ricordassero per sempre. Nell'ala dei Sumeri vedrai nascere la scrittura.`),
+OBJ("h_gatto","hall","🐈","Statuetta di gatto in bronzo",`Gli Egizi amavano i gatti e veneravano la dea Bastet, con la testa di gatta. Nell'ultimo millennio prima di Cristo si offrivano ai templi migliaia di statuette come questa. Nell'ala dell'Antico Egitto ti aspettano piramidi e faraoni.`),
+OBJ("h_leoni","hall","🦁","Calco della caccia al leone",`Nei palazzi di Ninive il re assiro Assurbanipal si fece ritrarre mentre caccia i leoni, verso il 645 a.C.: i rilievi oggi sono al British Museum. L'ala degli Assiri aprirà presto.`),
+OBJ("h_ishtar","hall","🐉","Mattone smaltato della Porta di Ishtar",`La Porta di Ishtar, voluta dal re Nabucodonosor II a Babilonia verso il 575 a.C., era coperta di mattoni blu lucidi con draghi e tori. Una sua ricostruzione si trova oggi a Berlino. L'ala dei Babilonesi aprirà presto.`),
+OBJ("h_alfabeto","hall","🔤","Le lettere dei Fenici",`I Fenici scrivevano con un alfabeto di 22 lettere, tutte consonanti. I Greci lo copiarono aggiungendo le vocali, e da quello greco nacque l'alfabeto latino che usi anche tu. L'ala dei Fenici aprirà presto.`),
+OBJ("h_anfora","hall","🏺","Anfora a figure nere",`Ad Atene, nel VI secolo a.C., i vasai dipingevano figure nere sull'argilla arancione; verso il 530 a.C. inventarono anche le figure rosse. Sui vasi vedi dei, eroi e atleti. L'ala di Grecia e Persia aprirà presto.`),
+OBJ("h_elmo","hall","🪖","Elmo da legionario",`I legionari romani portavano un elmo di metallo con le paraguance e una tesa sulla nuca per proteggersi dai colpi. Nell'ala di Roma scoprirai come una piccola città diventò un impero.`),
+OBJ("h_miniatura","hall","📖","Pagina miniata",`Nel Medioevo i libri si copiavano a mano, su pergamena, spesso nei monasteri, e si decoravano con lettere dorate e piccole pitture chiamate miniature. L'ala del Medioevo e del Rinascimento aprirà presto.`),
 OBJ("mappa","hall","🗺️","Mappa del museo",`Il museo ha un'ala per ogni civiltà, in ordine di tempo. Per ora sono aperte Preistoria, Sumeri, Egitto e Roma: le altre apriranno presto. In ogni sala parla con le persone per fare le lezioni e cerca gli oggetti che si illuminano!`)
 ];
 
@@ -152,15 +161,15 @@ OBJS.push(
  OBJW("djoser","egitto","R",3,"🔺","La piramide a gradoni",`La più antica piramide, a gradoni, fu costruita per il faraone Djoser dall'architetto Imhotep, a Saqqara, circa quattromilaseicento anni fa.`)
 );
 const DOORS=[
- {id:"d0",room:"hall",wall:"R",p:4,name:"① Preistoria",portal:"preistoria",emoji:"🦴"},
- {id:"d9",room:"hall",wall:"R",p:8.5,name:"② Sumeri",portal:"sumeri",emoji:"🧱"},
- {id:"d2",room:"hall",wall:"R",p:17.5,name:"③ Antico Egitto",portal:"egitto",emoji:"🔺"},
- {id:"h2",room:"hall",wall:"R",p:22,name:"④ Assiri (presto)",locked:true,emoji:"🦁"},
- {id:"h3",room:"hall",wall:"L",p:4,name:"⑤ Babilonesi (presto)",locked:true,emoji:"🌟"},
- {id:"h5",room:"hall",wall:"L",p:8.5,name:"⑥ Fenici (presto)",locked:true,emoji:"⛵"},
- {id:"h4",room:"hall",wall:"L",p:13,name:"⑦ Grecia e Persia (presto)",locked:true,emoji:"🏺"},
- {id:"d1",room:"hall",wall:"L",p:17.5,name:"⑧ Roma",portal:"roma",emoji:"🏛️"},
- {id:"h6",room:"hall",wall:"L",p:22,name:"⑨ Medioevo e Rinascimento (presto)",locked:true,emoji:"🏰"},
+ {id:"d0",room:"hall",wall:"R",p:35,name:"① Preistoria",portal:"preistoria",emoji:"🦴"},
+ {id:"d9",room:"hall",wall:"R",p:26,name:"② Sumeri",portal:"sumeri",emoji:"🧱"},
+ {id:"d2",room:"hall",wall:"R",p:14,name:"③ Antico Egitto",portal:"egitto",emoji:"🔺"},
+ {id:"h2",room:"hall",wall:"R",p:5,name:"④ Assiri (presto)",locked:true,emoji:"🦁"},
+ {id:"h3",room:"hall",wall:"L",p:8,name:"⑤ Babilonesi (presto)",locked:true,emoji:"🌟"},
+ {id:"h5",room:"hall",wall:"L",p:16,name:"⑥ Fenici (presto)",locked:true,emoji:"⛵"},
+ {id:"h4",room:"hall",wall:"L",p:24,name:"⑦ Grecia e Persia (presto)",locked:true,emoji:"🏺"},
+ {id:"d1",room:"hall",wall:"L",p:32,name:"⑧ Roma",portal:"roma",emoji:"🏛️"},
+ {id:"h6",room:"hall",wall:"L",p:40,name:"⑨ Medioevo e Rinascimento (presto)",locked:true,emoji:"🏰"},
  {id:"d5",room:"ext",wall:"R",p:6,name:"Ingresso del museo",portal:"hall",emoji:"🏛️",needs:"briefed"},
  {id:"d6",room:"roma",wall:"L",p:10,name:"Torna all'atrio",portal:"hall",emoji:"🚪"},
  {id:"d7",room:"egitto",wall:"L",p:10,name:"Torna all'atrio",portal:"hall",emoji:"🚪"},
@@ -202,7 +211,7 @@ const SIGNS=[];const ents=()=>[...DOORS,...NPCS,...OBJS,...SIGNS].filter(e=>e.ro
 const lesDone=n=>n.lessons.filter((l,i)=>S.les[n.id+i]).length;
 const lesOpen=(n,i)=>i==0||!!S.les[n.id+(i-1)];
 // ================= PROIEZIONE ISOMETRICA =================
-let W=900,H=520;const OX=450,OY=150,WH=84;const WZ=.72;const cam={x:0,y:0};let NX=12,NY=12;const DIMS={ext:[14,16],hall:[26,26],roma:[18,107.6],egitto:[18,40.4],preistoria:[18,107.6]};const OFF=22.4;const REGS={roma:[[18,"roma"],[22.4,"roma_c"],[40.4,"roma2"],[44.8,"roma_c"],[62.8,"roma3"],[67.2,"roma_c"],[85.2,"roma4"],[89.6,"roma_c"],[999,"roma5"]],egitto:[[18,"egitto"],[22.4,"egitto_c"],[40.4,"egitto2"],[44.8,"egitto_c"],[62.8,"egitto3"],[67.2,"egitto_c"],[85.2,"egitto4"],[89.6,"egitto_c"],[999,"egitto5"]],preistoria:[[18,"preistoria"],[22.4,"preistoria_c"],[40.4,"preistoria2"],[44.8,"preistoria_c"],[62.8,"preistoria3"],[67.2,"preistoria_c"],[85.2,"preistoria4"],[89.6,"preistoria_c"],[999,"preistoria5"]]};
+let W=900,H=520;const OX=450,OY=150,WH=84;const WZ=.72;const cam={x:0,y:0};let NX=12,NY=12;const DIMS={ext:[14,16],hall:[40,44],roma:[18,107.6],egitto:[18,40.4],preistoria:[18,107.6]};const OFF=22.4;const REGS={roma:[[18,"roma"],[22.4,"roma_c"],[40.4,"roma2"],[44.8,"roma_c"],[62.8,"roma3"],[67.2,"roma_c"],[85.2,"roma4"],[89.6,"roma_c"],[999,"roma5"]],egitto:[[18,"egitto"],[22.4,"egitto_c"],[40.4,"egitto2"],[44.8,"egitto_c"],[62.8,"egitto3"],[67.2,"egitto_c"],[85.2,"egitto4"],[89.6,"egitto_c"],[999,"egitto5"]],preistoria:[[18,"preistoria"],[22.4,"preistoria_c"],[40.4,"preistoria2"],[44.8,"preistoria_c"],[62.8,"preistoria3"],[67.2,"preistoria_c"],[85.2,"preistoria4"],[89.6,"preistoria_c"],[999,"preistoria5"]]};
 // sale di un periodo: non più in fila, ma collegate con svolte (x = verso destra, z = verso il basso dello schermo)
 const SC=1.5,RS=18*SC,GAP=4.4,LAYDEF={roma:"zxzx",preistoria:"xzzx",egitto:"xzxz",sumeri:"zxxz"},LAY={};
 Object.entries(LAYDEF).forEach(([f,dirs])=>{const rooms=[{key:f,ox:0,oz:0,k:1}],cors=[];let ox=0,oz=0;
@@ -233,7 +242,9 @@ Object.assign(KIND,PRE_KIND);Object.assign(KIND,SUM_KIND);
 const POOL={preistoria:["🦴","🐚","🪨","🌿","🥚","🦕","🪶","🌋","🍃","🐾","🔶","🌴"],preistoria2:["🦴","🪨","🔥","🏹","🐘","🪶","🎨","🌿","🐾","🦌","🍖","💀"],preistoria3:["🌾","🐑","🐐","🛶","🎣","🌱","🥣","🐕","🏹","🌿","🪓","🦌"],preistoria4:["🏺","🪨","⚒️","🧵","🛖","🪙","🐂","🌾","🪵","🔨","🌿","🧶"],preistoria5:["🏺","🪨","⚒️","🧭","🛖","🪙","🛶","🌾","🪵","🔨","🌿","🗿"],roma3:["🗿","📜","⚔️","🌿","🏺","🪙","🛡️","🦅","⚖️","🔱","📅","🪓"],roma4:["🗿","🏟️","⚔️","🌿","📜","🏺","🪙","🛡️","🦅","⚖️","🔱","📅"],roma5:["🗿","⛪","⚔️","🌿","📜","🏺","🪙","🛡️","🦅","⚖️","✝️","📅"],roma2:["🗿","🏟️","⚔️","🌿","📜","🏺","🪙","🛡️","🦅","⚖️","🔱","📅"],egitto2:["⚱️","🐍","🦅","👁️","🌾","🕯️","🌙","☀️","🐊","🪶","🌿","🔑"],egitto3:["🏹","🐎","🛡️","🪷","🦅","🐍","🏺","☀️","⚱️","🐈","🍇","🌿"],egitto4:["🔨","🪓","🏺","🎨","🧱","📜","🐍","🦅","👁️","🪨","🧺","⚖️"],egitto5:["📜","🏛️","🌍","🐬","⛵","🪙","🐍","🦅","🏺","📐","🐫","🌊"],roma:["🏺","⚱️","🪙","📜","🗿","🛡️","⚔️","🪖","🐺","🦅","🔱","⚖️"],egitto:["🌾","🐊","🦅","🪨","🌊","🐍","👁️","🦛","🌿","🐄","🪶","🐟"],hall:["🗿","🏺","🖼️"],ext:["🌳","🪴"],sumeri:["🌾","🐑","🐄","🐟","🌴","🏺","🧱","🛶","🫘","🍺","🪨","🐂"],sumeri2:["✍️","🧱","🔢","📏","🪶","🏺","🌾","🐑","🍺","🪨","📐","🫙"],sumeri3:["👑","⚔️","🛡️","🐂","🎵","💍","🏺","🪙","🦁","🌙","⭐","🪨"],sumeri4:["🏹","👑","🦅","⭐","🏺","🪨","🌙","⚔️","🛡️","🐎","🪙","🌾"],sumeri5:["⚖️","🧱","👑","🏺","🌾","🐑","🌙","🪙","🛶","🔥","🪨","🦁"]};
 const SOLIDS={},DECOR={};
 const slotsFor=()=>{const s=[];[4,8,12,16].forEach(a=>[4,8,12,16].forEach(b=>{if(!(Math.abs(a-10)<3&&Math.abs(b-10)<3))s.push([a,b])}));return s};
-OBJS.forEach(o=>{if(o.k=="wall")return;const[k,i]=KIND[o.id];o.k=k;if(o.room=="hall"){o.gx=13;o.gy=1.8;o.k="stand"}else{const s=slotsFor()[i];o.gx=s[0];o.gy=s[1]}});
+// reperti dell'atrio: un assaggio di ogni ala, davanti alla sua porta
+const HALLPOS={mappa:[20,5,"stand"],h_bifacciale:[37.6,4.5,"case"],h_mattone:[28.6,4.5,"plinth"],h_gatto:[16.6,4.5,"plinth"],h_leoni:[7.6,4.5,"stand"],h_ishtar:[4.5,5.4,"stand"],h_alfabeto:[4.5,13.4,"case"],h_anfora:[4.5,21.4,"plinth"],h_elmo:[4.5,29.4,"case"],h_miniatura:[4.5,37.4,"case"]};
+OBJS.forEach(o=>{if(o.k=="wall")return;if(o.room=="hall"){const h=HALLPOS[o.id]||[20,5,"stand"];o.gx=h[0];o.gy=h[1];o.k=h[2];return}const[k,i]=KIND[o.id];o.k=k;{const s=slotsFor()[i];o.gx=s[0];o.gy=s[1]}});
 Object.values(LAY).flatMap(L=>L.rooms.map(q=>q.key)).forEach(r=>{const sl=slotsFor(),used=OBJS.filter(o=>o.room==r).map(o=>o.gx+","+o.gy);DECOR[r]=[];
  const ue=new Set(OBJS.filter(o=>o.room==r).map(o=>o.emoji)),pool=POOL[r].filter((e,j,A)=>!ue.has(e)&&A.indexOf(e)==j);let pi=0;
  sl.forEach(([a,b],i)=>{if(used.includes(a+","+b))return;if(pi>=pool.length)return;DECOR[r].push({gx:a,gy:b,k:["case","plinth","case","stand"][i%4],emoji:pool[pi++]})});
@@ -241,7 +252,7 @@ Object.values(LAY).flatMap(L=>L.rooms.map(q=>q.key)).forEach(r=>{const sl=slotsF
  [[6,10],[14,10],[10,6],[10,14]].forEach(([a,b],i)=>{});
  DECOR[r].push({gx:10,gy:10,k:"bench",emoji:""});
 });
-DECOR.hall=[{gx:8,gy:8,k:"bench",emoji:""},{gx:18,gy:8,k:"bench",emoji:""},{gx:8,gy:19,k:"bench",emoji:""},{gx:18,gy:19,k:"bench",emoji:""},{gx:2.5,gy:2.5,k:"plant",emoji:"🪴"},{gx:23.5,gy:2.5,k:"plant",emoji:"🪴"},{gx:2.5,gy:23.5,k:"plant",emoji:"🪴"},{gx:23.5,gy:23.5,k:"plant",emoji:"🪴"},{gx:11.7,gy:16.6,k:"desk",emoji:""},{gx:13,gy:16.6,k:"desk",emoji:"🎟️"},{gx:14.3,gy:16.6,k:"desk",emoji:""},{gx:6,gy:14,k:"plinth",emoji:"⛲"},{gx:5,gy:21,k:"plinth",emoji:"🗿"},{gx:21,gy:21,k:"plinth",emoji:"🗿"},{gx:4,gy:13,k:"plant",emoji:"🪴"},{gx:22,gy:13,k:"plant",emoji:"🪴"}];
+DECOR.hall=[{gx:14,gy:19,k:"bench",emoji:""},{gx:26,gy:19,k:"bench",emoji:""},{gx:14,gy:28,k:"bench",emoji:""},{gx:26,gy:28,k:"bench",emoji:""},{gx:2.5,gy:2.5,k:"plant",emoji:"🪴"},{gx:37.5,gy:2.5,k:"plant",emoji:"🪴"},{gx:2.5,gy:41.5,k:"plant",emoji:"🪴"},{gx:37.5,gy:41.5,k:"plant",emoji:"🪴"},{gx:11,gy:24,k:"plant",emoji:"🪴"},{gx:29,gy:24,k:"plant",emoji:"🪴"},{gx:10,gy:9,k:"plant",emoji:"🪴"},{gx:31,gy:9,k:"plant",emoji:"🪴"},{gx:18.7,gy:37.6,k:"desk",emoji:""},{gx:20,gy:37.6,k:"desk",emoji:"🎟️"},{gx:21.3,gy:37.6,k:"desk",emoji:""},{gx:9,gy:37,k:"plinth",emoji:"⛲"},{gx:31,gy:37,k:"plinth",emoji:"🗿"}];
 DECOR.ext=[{gx:1.5,gy:4,k:"plant",emoji:"🌳"},{gx:12.5,gy:4,k:"plant",emoji:"🌳"},{gx:1.5,gy:9.5,k:"plant",emoji:"🌳"},{gx:12.5,gy:9.5,k:"plant",emoji:"🌳"},{gx:4,gy:7.5,k:"bench",emoji:""},{gx:10,gy:7.5,k:"bench",emoji:""},{gx:2.5,gy:4,k:"plinth",emoji:"🗿"},{gx:11.5,gy:4,k:"plinth",emoji:"🏺"}];
 DECOR.roma_c=[];DECOR.egitto_c=[];DECOR.preistoria_c=[];DECOR.sumeri_c=[];
 // fusione: le seconde stanze diventano la seconda parte della stessa mappa

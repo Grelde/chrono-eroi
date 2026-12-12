@@ -58,23 +58,23 @@ function mapGo(f,gx,gy,label){
 const WCOL={preistoria:"#c8743a",sumeri:"#2563eb",assiri:"#0f766e",babilonesi:"#1d4ed8",fenici:"#7e22ce",egitto:"#d9a21b",grecia:"#3b8fd9",roma:"#d6334a",medioevo:"#9b4dca"};
 let mapZ=1;
 function museumPlan(){
- const A=13,els=[],tiles=[],labs=[],bb=[1e9,1e9,-1e9,-1e9];const ext=(x,z)=>{bb[0]=Math.min(bb[0],x);bb[1]=Math.min(bb[1],z);bb[2]=Math.max(bb[2],x);bb[3]=Math.max(bb[3],z)};
+ const AX=DIMS.hall[0]/2,AY=DIMS.hall[1]/2,A=AY,els=[],tiles=[],labs=[],bb=[1e9,1e9,-1e9,-1e9];const ext=(x,z)=>{bb[0]=Math.min(bb[0],x);bb[1]=Math.min(bb[1],z);bb[2]=Math.max(bb[2],x);bb[3]=Math.max(bb[3],z)};
  const tit=k=>(THEMES[k]&&THEMES[k].title||"").replace(/^[^·]*·\s*/,"");
  const hd=DOORS.filter(d=>d.room=="hall"),secOf=d=>SECS.find(x=>x.id==d.portal)||SECS.find(x=>d.name.includes(x.name));
  // ali: in alto le porte della parete R, a sinistra quelle della parete L
  const wings=hd.map(d=>{const s=secOf(d),open=!d.locked&&LAY[d.portal];let w,h;
   if(open){const L=LAY[d.portal];w=L.NY;h=L.NX}else{w=46;h=28}
   return {d,s,open,id:s.id,top:d.wall=="R",w:d.wall=="R"||!open?w:h,h:d.wall=="R"||!open?h:w}});
- const top=wings.filter(w=>w.top),left=wings.filter(w=>!w.top),G=14;
- let tw=top.reduce((t,w)=>t+w.w,0)+G*(top.length-1),x=-tw/2+20;top.forEach(w=>{w.x0=x;w.z0=-A-26-w.h;x+=w.w+G});
- let z=-A+2;left.forEach(w=>{w.x0=-A-26-w.w;w.z0=z;z+=w.h+G});
+ const top=wings.filter(w=>w.top).sort((a,b)=>a.d.p-b.d.p),left=wings.filter(w=>!w.top).sort((a,b)=>a.d.p-b.d.p),G=14;
+ let tw=top.reduce((t,w)=>t+w.w,0)+G*(top.length-1),x=-tw/2+20;top.forEach(w=>{w.x0=x;w.z0=-AY-26-w.h;x+=w.w+G});
+ let z=-AY+2;left.forEach(w=>{w.x0=-AX-26-w.w;w.z0=z;z+=w.h+G});
  const R=(x,y,w,h,f,st,sw,extra="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${st?`stroke="${st}" stroke-width="${sw}"`:""} ${extra}/>`;
  const walls=[],fills=[],cors=[];
  // atrio
- walls.push(R(-A,-A,2*A,2*A,"#4a4a4a","#4a4a4a",3));fills.push(`<g class="mgo" data-f="hall" data-x="13" data-z="16" data-l="Atrio del museo" style="cursor:pointer">${R(-A,-A,2*A,2*A,"#e8dcc2")}<text x="0" y="1.5" font-size="5" font-weight="800" text-anchor="middle" fill="#6b4a24" letter-spacing=".6">ATRIO</text></g>`);ext(-A,-A);ext(A,A);
+ walls.push(R(-AX,-AY,2*AX,2*AY,"#4a4a4a","#4a4a4a",3));fills.push(`<g class="mgo" data-f="hall" data-x="${AX}" data-z="${AY*2-6}" data-l="Atrio del museo" style="cursor:pointer">${R(-AX,-AY,2*AX,2*AY,"#e8dcc2")}<text x="0" y="1.5" font-size="5" font-weight="800" text-anchor="middle" fill="#6b4a24" letter-spacing=".6">ATRIO</text></g>`);ext(-AX,-AY);ext(AX,AY);
  // ingresso
  fills.push(`<g class="mgo" data-f="ext" style="cursor:pointer">${R(-10,A,20,9,"#4a4a4a")}<text x="0" y="${A+6.4}" font-size="3.4" font-weight="700" text-anchor="middle" fill="#fff">🚪 Ingresso</text></g>`);ext(0,A+12);
- wings.forEach(w=>{const col=WCOL[w.id]||"#888",ad=w.d.wall=="R"?[-A+w.d.p,-A]:[-A,-A+w.d.p];
+ wings.forEach(w=>{const col=WCOL[w.id]||"#888",ad=w.d.wall=="R"?[-AX+w.d.p,-AY]:[-AX,-AY+w.d.p];
   // trasforma le coordinate della pianta del periodo: l'ingresso (parete L) guarda verso l'atrio
   let T,E;
   if(w.open){const L=LAY[w.id];T=w.top?(px,pz)=>[w.x0+pz,w.z0+(L.NX-px)]:(px,pz)=>[w.x0+(L.NX-px),w.z0+(L.NY-pz)];
@@ -119,7 +119,7 @@ function museumPlan(){
   labs.push(`<polyline points="${t.w.top?`${ax},${ay} ${t.cx},${t.cz}`:`${bx},${ay} ${t.cx},${t.cz}`}" fill="none" stroke="${t.col}" stroke-width=".5"/>`);
   labs.push(`<g class="mgo" data-f="${t.f}" data-x="${t.gx}" data-z="${t.gz}" data-l="${t.num} · ${t.nm}" style="cursor:pointer">${R(t.tx,t.ty,TW,TH-7,"#fff","#ddd",.4)}${R(t.tx+TW-1.4,t.ty,1.4,TH-7,t.col)}<text x="${t.tx+TW/2-.7}" y="${t.ty+10}" font-size="9" text-anchor="middle">${t.em}</text>${R(t.tx,t.ty+TH-7,TW,7,t.col)}<text x="${t.tx+TW/2}" y="${t.ty+TH-3.9}" font-size="2.5" font-weight="700" text-anchor="middle" fill="#fff">${t.nm.length>19?t.nm.slice(0,18)+"…":t.nm}</text><text x="${t.tx+TW/2}" y="${t.ty+TH-1.1}" font-size="2.3" text-anchor="middle" fill="#fff">Sala ${t.num} · ${t.q}%</text></g>`);
   ext(t.tx,t.ty);ext(t.tx+TW,t.ty+TH)});
- if(room=="hall"){els.push(`<text x="${-A+hero.gy*0+hero.gx}" y="${-A+hero.gy}" font-size="6" text-anchor="middle">📍</text>`)}
+ if(room=="hall"){els.push(`<text x="${-AX+hero.gx}" y="${-AY+hero.gy}" font-size="6" text-anchor="middle">📍</text>`)}
  const m=8,X0=bb[0]-m,Y0=bb[1]-m,Wd=bb[2]-bb[0]+2*m,Hd=bb[3]-bb[1]+2*m;
  return {svg:`<svg viewBox="${X0} ${Y0} ${Wd} ${Hd}" style="width:${Math.round(mapZ*100)}%;display:block;background:#fbeef0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif">${walls.join("")}${cors.join("")}${fills.join("")}${labs.join("")}${els.join("")}</svg>`,X0,Y0,Wd,Hd}}
 function mapScreen(back){
@@ -140,7 +140,7 @@ function mapScreen(back){
  document.querySelectorAll(".mz").forEach(b=>b.onclick=()=>{mapZ=Math.max(1,Math.min(4,mapZ*+b.dataset.z));mapScreen(back)});
  document.querySelectorAll(".mgo").forEach(g=>g.onclick=()=>{const f=g.dataset.f;
   if(f=="ext"){enterRoom("ext");closeOv();return}
-  if(f=="hall"){if(!S.briefed){toast("📣 Prima ascolta la professoressa!");return}const pr=room;enterRoom("hall");if(!LAY[pr]){hero.gx=13;hero.gy=16}snapCam();closeOv();toast("🏛️ Atrio del museo");return}
+  if(f=="hall"){if(!S.briefed){toast("📣 Prima ascolta la professoressa!");return}const pr=room;enterRoom("hall");if(!LAY[pr]){hero.gx=NX/2;hero.gy=NY-6}snapCam();closeOv();toast("🏛️ Atrio del museo");return}
   mapGo(f,+g.dataset.x,+g.dataset.z,g.dataset.l)});
  $("#mc").onclick=()=>closeOv()}
 

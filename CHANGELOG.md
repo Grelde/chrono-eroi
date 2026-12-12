@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.77.0
+- Assiri, sala 1 «Assur e i mercanti» completa: 45 lezioni. Il mercante Pushu-ken (verde: carovane, Kanesh, karum, sacco degli investitori, tasse, incendio e scoperta delle tavolette), sua moglie Lamassi (giallo: telaio, stoffe, lettere, donne d'affari, sacerdotesse, matrimoni, prezzi, anni con il nome del limmum) e il re Shamshi-Adad (rosso: Amorrei, conquista di Assur, Shubat-Enlil, i figli, le lettere di Mari, Hammurabi, la Lista reale assira).
+- 6 reperti con minigiochi: lettera nella busta (scavo), asino con il carico (dividi), contratto del sacco (metti in ordine), bilancia e pesi (trova le differenze), sigillo del mercante (scova l'intruso), plastico da Assur a Kanesh (metti al posto giusto).
 ## v0.76.0
 - Aperta l'ala degli Assiri (porta ④ nell'atrio), con 5 sale: Assur e i mercanti, Il regno di mezzo, La macchina da guerra, Palazzi e re, Assurbanipal e la caduta. Ci sono la guida Nahrin, i 15 insegnanti (Pushu-ken, Lamassi, Shamshi-Adad; Assur-uballit I, Tukulti-Ninurta I, Tiglat-Pileser I; Assurnasirpal II, Salmanassar III, Sammuramat; Tiglat-Pileser III, Sargon II, Sennacherib; Assurbanipal, Naqia, Assur-uballit II) e 15 visitatori con curiosità. Le lezioni arriveranno sala per sala.
 - Allestimento della prima sala: un toro alato (lamassu) con il suo cartello. Sfondo delle lezioni, colori e badge dell'ala; l'ala compare nella mappa.

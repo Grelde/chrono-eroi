@@ -4,9 +4,9 @@
 const ASS_NPCS=LK=>[
  {id:"nahrin",room:"assiri",gx:9,gy:20.2,name:"Guida Nahrin",f:true,chat:["Benvenuto tra gli Assiri, il popolo della città di Assur, sul fiume Tigri! Cinque sale: Assur e i mercanti, il regno di mezzo, la macchina da guerra, palazzi e re, Assurbanipal e la caduta.","In ogni sala i tre livelli ripropongono lo stesso periodo con domande sempre più difficili: verde, giallo, rosso.","La storia degli Assiri dura più di mille anni, dal 2000 al 609 a.C. circa: qui tutte le date sono avanti Cristo (a.C.)."],look:LK("#c68642","#111","long","dress","#0f766e","#f1c40f","none")},
  // sala 1 · Assur e i mercanti
- {id:"pushuken",room:"assiri",gx:6,gy:10,name:"Mercante Pushu-ken",sub:"Le carovane di Assur",lessons:[],look:LK("#b98250","#1a1a1a","short","kilt","#efe3c8","#a16207","none")},
- {id:"lamassi",room:"assiri",gx:10,gy:6,name:"Lamassi, moglie di mercante",f:true,sub:"Lettere da Assur a Kanesh",lessons:[],look:LK("#c68642","#111","long","dress","#e8d9b0","#0e7490","band")},
- {id:"shamshiadad",room:"assiri",gx:10,gy:14,name:"Re Shamshi-Adad",sub:"Il re dell'alta Mesopotamia",lessons:[],look:LK("#a8693f","#111","long","kilt","#f4f1ea","#d4a017","crown")},
+ {id:"pushuken",room:"assiri",gx:6,gy:10,name:"Mercante Pushu-ken",sub:"Le carovane di Assur",lessons:PUSHUKEN,look:LK("#b98250","#1a1a1a","short","kilt","#efe3c8","#a16207","none")},
+ {id:"lamassi",room:"assiri",gx:10,gy:6,name:"Lamassi, moglie di mercante",f:true,sub:"Lettere da Assur a Kanesh",lessons:LAMASSI,look:LK("#c68642","#111","long","dress","#e8d9b0","#0e7490","band")},
+ {id:"shamshiadad",room:"assiri",gx:10,gy:14,name:"Re Shamshi-Adad",sub:"Il re dell'alta Mesopotamia",lessons:SHAMSHIADAD,look:LK("#a8693f","#111","long","kilt","#f4f1ea","#d4a017","crown")},
  // sala 2 · Il regno di mezzo
  {id:"assuruballit",room:"assiri2",gx:6,gy:10,name:"Re Assur-uballit I",sub:"Le lettere al faraone",lessons:[],look:LK("#b98250","#111","long","kilt","#efe3c8","#d4a017","crown")},
  {id:"tukultininurta",room:"assiri2",gx:10,gy:6,name:"Re Tukulti-Ninurta I",sub:"Babilonia conquistata",lessons:[],look:LK("#a8693f","#111","long","kilt","#efe3c8","#9aa3ae","helmet")},
@@ -41,5 +41,12 @@ const ASS_NPCS=LK=>[
  {id:"v_hassan",room:"assiri5",gx:2.8,gy:10.5,name:"Hassan, studente",chat:[`Ninive fu distrutta nel 612 a.C. da Babilonesi e Medi alleati.`,`Le rovine di Ninive si trovano oggi nella città irachena di Mosul.`,`Ancora oggi vivono in Iraq, in Siria e nel mondo comunità che si chiamano assire e parlano lingue aramaiche.`],look:LK("#a8693f","#111","short","tunic","#2563eb","#fff8","none")}
 ];
 const ASS_SEQ=()=>["pushuken","lamassi","shamshiadad","assuruballit","tukultininurta","tiglatpileser1","assurnasirpal","salmanassar","sammuramat","tiglatpileser3","sargon2","sennacherib","assurbanipal","naqia","assuruballit2"].map(id=>[id,NPCS.find(n=>n.id==id).lessons]);
-const ASS_OBJS=(OBJ,OBJW)=>[];
-const ASS_KIND={};
+const ASS_OBJS=(OBJ,OBJW)=>[
+ OBJ("bustakanesh","assiri","📨","Lettera nella sua busta",`Una lettera di Kanesh ancora chiusa nella busta d'argilla, verso il 1900 a.C. Sulla busta ci sono il nome del destinatario e l'impronta del sigillo: solo chi la rompeva poteva leggere il messaggio.`),
+ OBJ("caricoasino","assiri","🫏","Asino nero con il suo carico",`Modello di un asino nero della carovana: portava circa 65 chili, cioè due pacchi di stagno e stoffe sui fianchi e uno in mezzo. Da Assur a Kanesh servivano circa sei settimane.`),
+ OBJ("viaggiocarovana","assiri","🧾","Contratto di un «sacco» d'affari",`Tavoletta che registra un naruqqum: alcuni investitori mettono oro in un «sacco» affidato a un mercante per una decina d'anni, e alla fine dividono il guadagno. Una delle prime società d'affari conosciute.`),
+ OBJ("pesiassur","assiri","⚖️","Bilancia e pesi di pietra",`Pesi a forma di oliva e di anatra usati per pesare l'argento. Prima delle monete si pagava a peso: un siclo era circa 8 grammi, una mina circa mezzo chilo.`),
+ OBJ("sigillokanesh","assiri","🔘","Sigillo cilindrico di un mercante",`Piccolo cilindro di pietra con figure di dèi e di un re: rotolato sull'argilla lasciava la «firma» del mercante su buste, contratti e pacchi. A Kanesh si usavano stili assiri, babilonesi, siriani e anatolici.`),
+ OBJ("mappakanesh","assiri","🗺️","Plastico: da Assur a Kanesh",`Le vie dei mercanti e del regno di Shamshi-Adad: lo stagno dall'est, Assur sul Tigri, Kanesh in Anatolia, Mari sull'Eufrate e la capitale Shubat-Enlil nella pianura del Khabur.`)
+];
+const ASS_KIND={bustakanesh:["case",2],caricoasino:["plinth",3],pesiassur:["case",6],viaggiocarovana:["case",5],sigillokanesh:["case",9],mappakanesh:["stand",11]};

@@ -1,4 +1,8 @@
 # Cambiamenti
+## v0.64.0
+- Serie con 3 bonus 🛡️: ogni giorno senza lezioni consuma un bonus e la serie resta; senza bonus, o con due giorni di fila senza lezioni, la serie finisce. Ogni 5 giorni di fila con lezioni si ricarica un bonus (massimo 3). Una serie nuova riparte con 3 bonus. I bonus si vedono nel calendario.
+- Medagliere 🏅 (in alto e nel menu): badge delle ali con esami superati, lezioni fatte e media, cosa manca per il metallo successivo, e «Rigioca per migliorare» con gli esami pronti e le lezioni sotto il 100% dalla più bassa.
+- Badge del mese: lezioni diverse superate (almeno l'80%) nel mese, bronzo 15, argento 30, oro 50 (+50/80/120 XP). Il medagliere mostra il mese in corso e quelli passati.
 ## v0.63.0
 - Badge delle ali: chi supera l'esame finale di tutti i livelli di un'ala riceve una medaglia. Il metallo dipende dalla media delle percentuali di risposte giuste di tutte le lezioni dell'ala: bronzo 80-89%, argento 90-99%, oro 100%. Il badge può migliorare rifacendo le lezioni. Medaglie disegnate per periodo: mano in negativo delle grotte (Preistoria), piramidi sul Nilo (Antico Egitto), corona d'alloro con SPQR (Antica Roma). Premio: 100/150/250 XP. I badge si vedono in 🎯, con esami superati e media di ogni ala.
 ## v0.62.0

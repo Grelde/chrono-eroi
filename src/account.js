@@ -16,7 +16,7 @@ async function sbFetch(path,opt={},retry=true){
 const stripAll=A=>{const o={cur:A.cur,del:A.del||{},days:A.days||{},chars:{}};Object.keys(A.chars).forEach(id=>{const c=Object.assign({},A.chars[id]);delete c.vm;delete c.vf;o.chars[id]=c});return o};
 function mergeAll(a,b){const del=Object.assign({},a.del||{},b.del||{}),chars={},bc=b.chars||{};
  new Set([...Object.keys(a.chars),...Object.keys(bc)]).forEach(id=>{if(del[id])return;const x=a.chars[id],y=bc[id];chars[id]=!x?y:!y?x:((y.xp||0)>(x.xp||0)?Object.assign({},y,{vm:x.vm,vf:x.vf}):Object.assign({},x));
-  if(x&&y){const c=chars[id];c.seen=Object.assign({},x.seen||{},y.seen||{});c.best=Math.max(x.best||0,y.best||0);if(x.days||y.days){const dd=Object.assign({},x.days||{});Object.keys(y.days||{}).forEach(k=>{dd[k]=Math.max(dd[k]||0,y.days[k])});c.days=dd}}});
+  if(x&&y){const c=chars[id];c.seen=Object.assign({},x.seen||{},y.seen||{});c.best=Math.max(x.best||0,y.best||0);if(x.days||y.days){const dd=Object.assign({},x.days||{});Object.keys(y.days||{}).forEach(k=>{dd[k]=Math.max(dd[k]||0,y.days[k])});c.days=dd}if(x.mon||y.mon){const mm={};[x.mon,y.mon].forEach(M=>Object.keys(M||{}).forEach(k=>{mm[k]=Object.assign(mm[k]||{},M[k])}));c.mon=mm}if(x.mbad||y.mbad){const mb=Object.assign({},x.mbad||{});Object.keys(y.mbad||{}).forEach(k=>{mb[k]=Math.max(mb[k]||0,y.mbad[k])});c.mbad=mb}}});
  const days=Object.assign({},a.days||{});Object.keys(b.days||{}).forEach(k=>{days[k]=Math.max(days[k]||0,b.days[k])});
  return{days,cur:a.cur&&chars[a.cur]?a.cur:(b.cur&&chars[b.cur]?b.cur:Object.keys(chars)[0]||null),prev:a.prev,chars,del}}
 let pushT=0;

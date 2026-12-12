@@ -4348,7 +4348,7 @@ three/build/three.module.js:
    *)
 */
 
-const VERSION="0.63.0";
+const VERSION="0.64.0";
 // (contenuti: vedi content.js)
 const CLOZE=[
  [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`],"r"],
@@ -22909,7 +22909,7 @@ async function sbFetch(path,opt={},retry=true){
 const stripAll=A=>{const o={cur:A.cur,del:A.del||{},days:A.days||{},chars:{}};Object.keys(A.chars).forEach(id=>{const c=Object.assign({},A.chars[id]);delete c.vm;delete c.vf;o.chars[id]=c});return o};
 function mergeAll(a,b){const del=Object.assign({},a.del||{},b.del||{}),chars={},bc=b.chars||{};
  new Set([...Object.keys(a.chars),...Object.keys(bc)]).forEach(id=>{if(del[id])return;const x=a.chars[id],y=bc[id];chars[id]=!x?y:!y?x:((y.xp||0)>(x.xp||0)?Object.assign({},y,{vm:x.vm,vf:x.vf}):Object.assign({},x));
-  if(x&&y){const c=chars[id];c.seen=Object.assign({},x.seen||{},y.seen||{});c.best=Math.max(x.best||0,y.best||0);if(x.days||y.days){const dd=Object.assign({},x.days||{});Object.keys(y.days||{}).forEach(k=>{dd[k]=Math.max(dd[k]||0,y.days[k])});c.days=dd}}});
+  if(x&&y){const c=chars[id];c.seen=Object.assign({},x.seen||{},y.seen||{});c.best=Math.max(x.best||0,y.best||0);if(x.days||y.days){const dd=Object.assign({},x.days||{});Object.keys(y.days||{}).forEach(k=>{dd[k]=Math.max(dd[k]||0,y.days[k])});c.days=dd}if(x.mon||y.mon){const mm={};[x.mon,y.mon].forEach(M=>Object.keys(M||{}).forEach(k=>{mm[k]=Object.assign(mm[k]||{},M[k])}));c.mon=mm}if(x.mbad||y.mbad){const mb=Object.assign({},x.mbad||{});Object.keys(y.mbad||{}).forEach(k=>{mb[k]=Math.max(mb[k]||0,y.mbad[k])});c.mbad=mb}}});
  const days=Object.assign({},a.days||{});Object.keys(b.days||{}).forEach(k=>{days[k]=Math.max(days[k]||0,b.days[k])});
  return{days,cur:a.cur&&chars[a.cur]?a.cur:(b.cur&&chars[b.cur]?b.cur:Object.keys(chars)[0]||null),prev:a.prev,chars,del}}
 let pushT=0;
@@ -22959,16 +22959,16 @@ if(cloudOn()&&sess)cloudPull().then(ch=>{if(ch&&getComputedStyle($("#ov")).displ
 SB.url="https://llswrigpjwzjktdphgaf.supabase.co";SB.key="sb_publishable_Hvt4LYTYVTt29KfLuTvlew_5xBdncBD";
 // ================= MONDO =================
 function hud(){const e=$("#hud");if(!e)return;if(typeof checkVisit=="function"&&S.nome&&!(S.seen||{})[todayKey()]){checkVisit();return}const l=S.xp%LVL_XP;
- e.innerHTML=`<span class="chip">🧑 ${S.nome} · Liv. ${level()}</span><div style="flex:1;min-width:80px"><div class="bar xpbar"><i style="width:${l/LVL_XP*100}%"></i></div></div><span class="chip">⭐ ${S.xp}</span><button class="chip" id="sk" title="Serie: giorni di fila con almeno una lezione" style="${typeof todayOk=="function"&&!todayOk()?(lastChance()?"background:#fde2e2":"opacity:.55;filter:grayscale(1)"):""}">${typeof lastChance=="function"&&lastChance()?"⚠️":""}🔥 ${typeof streak=="function"?streak():0}</button><button class="chip" id="gb">🎯</button><button class="chip" id="mp">🗺️</button><button class="chip" id="vc">${S.voice?"🔊":"🔇"}</button><button class="chip" id="mn">⚙️</button>`;
+ e.innerHTML=`<span class="chip">🧑 ${S.nome} · Liv. ${level()}</span><div style="flex:1;min-width:80px"><div class="bar xpbar"><i style="width:${l/LVL_XP*100}%"></i></div></div><span class="chip">⭐ ${S.xp}</span><button class="chip" id="sk" title="Serie: giorni di fila con almeno una lezione" style="${typeof todayOk=="function"&&!todayOk()?(lastChance()?"background:#fde2e2":"opacity:.55;filter:grayscale(1)"):""}">${typeof lastChance=="function"&&lastChance()?"⚠️":""}🔥 ${typeof streak=="function"?streak():0}</button><button class="chip" id="gb">🎯</button><button class="chip" id="md" title="Medagliere">🏅</button><button class="chip" id="mp">🗺️</button><button class="chip" id="vc">${S.voice?"🔊":"🔇"}</button><button class="chip" id="mn">⚙️</button>`;
  $("#vc").onclick=()=>{S.voice=!S.voice;if(!S.voice)TTS.stop();save();hud()};
- $("#mp").onclick=()=>mapScreen();$("#mn").onclick=menu;$("#gb").onclick=()=>goalsScreen();$("#sk").onclick=()=>goalsScreen()}
+ $("#mp").onclick=()=>mapScreen();$("#mn").onclick=menu;$("#gb").onclick=()=>goalsScreen();$("#md").onclick=()=>medalScreen();$("#sk").onclick=()=>goalsScreen()}
 function menu(){
  const iv=TTS.ok?speechSynthesis.getVoices().filter(v=>/^it/i.test((v.lang||"").replace("_","-"))):[];
  const sel=(id,cur)=>`<select id="${id}" style="width:100%;padding:10px;border-radius:10px;font-size:1rem"><option value="">Automatica</option>${iv.map(v=>`<option ${v.name==cur?"selected":""}>${v.name}</option>`).join("")}</select>`;
- openOv(`<h2>Menu</h2>${iv.length?`<div class="card"><b>🎙️ Voci</b><p style="font-size:.85rem;margin:4px 0">Scegli la voce più naturale tra quelle del tuo dispositivo (cerca nomi con "Natural", "Premium" o "Enhanced").</p>Voce maschile${sel("vm",S.vm)}<div style="height:8px"></div>Voce femminile${sel("vf",S.vf)}<button class="btn ghost" id="tv">▶️ Prova le voci</button></div>`:`<div class="card">Nessuna voce italiana trovata su questo dispositivo.</div>`}<div class="card"><b>🖥️ Grafica</b><select id="gfx" style="width:100%;padding:10px;border-radius:10px;font-size:1rem;margin-top:6px">${[["auto","Automatica (si adatta al dispositivo)"],["2","Alta"],["1","Media"],["0","Bassa (più veloce)"],["2d","Classica 2D"]].map(([v,t])=>`<option value="${v}" ${gfxPref()==v?"selected":""}>${t}</option>`).join("")}</select></div><button class="btn ghost" id="gl">🎯 Obiettivi e calendario</button><button class="btn ghost" id="ac">👤 Account e salvataggio</button><button class="btn ghost" id="a">✏️ Modifica l'aspetto</button><button class="btn ghost" id="pg">👥 I miei personaggi</button><button class="btn" id="c">Chiudi</button><p class="center" style="color:var(--mut);font-size:.8rem">Chrono Eroi · versione ${VERSION}</p>`);
+ openOv(`<h2>Menu</h2>${iv.length?`<div class="card"><b>🎙️ Voci</b><p style="font-size:.85rem;margin:4px 0">Scegli la voce più naturale tra quelle del tuo dispositivo (cerca nomi con "Natural", "Premium" o "Enhanced").</p>Voce maschile${sel("vm",S.vm)}<div style="height:8px"></div>Voce femminile${sel("vf",S.vf)}<button class="btn ghost" id="tv">▶️ Prova le voci</button></div>`:`<div class="card">Nessuna voce italiana trovata su questo dispositivo.</div>`}<div class="card"><b>🖥️ Grafica</b><select id="gfx" style="width:100%;padding:10px;border-radius:10px;font-size:1rem;margin-top:6px">${[["auto","Automatica (si adatta al dispositivo)"],["2","Alta"],["1","Media"],["0","Bassa (più veloce)"],["2d","Classica 2D"]].map(([v,t])=>`<option value="${v}" ${gfxPref()==v?"selected":""}>${t}</option>`).join("")}</select></div><button class="btn ghost" id="gl">🎯 Obiettivi e calendario</button><button class="btn ghost" id="ml">🏅 Medagliere</button><button class="btn ghost" id="ac">👤 Account e salvataggio</button><button class="btn ghost" id="a">✏️ Modifica l'aspetto</button><button class="btn ghost" id="pg">👥 I miei personaggi</button><button class="btn" id="c">Chiudi</button><p class="center" style="color:var(--mut);font-size:.8rem">Chrono Eroi · versione ${VERSION}</p>`);
  if(iv.length){$("#vm").onchange=e=>{S.vm=e.target.value;save()};$("#vf").onchange=e=>{S.vf=e.target.value;save()};$("#tv").onclick=()=>{TTS.say("Salve, sono un legionario di Roma.",()=>TTS.say("E io sono una sacerdotessa d'Egitto.",null,true),false)}}
  $("#gfx").onchange=e=>{const was=gfxPref();try{localStorage.setItem("gfx",e.target.value)}catch(_){}if((was=="2d")!=(e.target.value=="2d")){closeOv();screenWorld()}else if(G3)g3quality()};
- $("#gl").onclick=()=>goalsScreen(menu);
+ $("#gl").onclick=()=>goalsScreen(menu);$("#ml").onclick=()=>medalScreen(menu);
  $("#ac").onclick=()=>accountScreen(menu);
  $("#a").onclick=()=>{closeOv();cancelAnimationFrame(raf);screenCreate()};
  $("#pg").onclick=()=>charsScreen(menu);
@@ -23693,7 +23693,7 @@ function winLesson(){
  if(typeof markDay=="function"){markDay();dBump("les");if(pct>=80)dBump("p80")}
  const nextOpen=i+1<n.lessons.length;
  openOv(`<div class="npcrow">${portHTML(n.id)}<div class="bubble"><b>${n.name}</b><br>Bravissimo, ${S.nome}! Hai superato la lezione "${les.t}".</div></div>
- <div class="center big pop">${"⭐".repeat(stars)}</div>${typeof badgeCheck=="function"?badgeCheck(n):""}<div class="card center">🎯 Correttezza: <b>${pct}%</b><br><small>${run.ok1||0} risposte giuste al primo tentativo su ${run.tot||0}${run.skipped?` (${run.skipped} saltate)`:""}</small><div class="bar" style="margin:6px 0"><i style="width:${pct}%"></i></div>${pct>=90?"Ottimo lavoro! 🌟":pct>=70?"Bene! Con un ripasso puoi fare ancora meglio.":"Rileggi la lezione e riprova: la prossima volta andrà meglio!"}</div><div class="card center">Vite rimaste: ${"❤️".repeat(run.hearts)}<br>Bonus lezione: <b>+${bonus} XP</b></div>
+ <div class="center big pop">${"⭐".repeat(stars)}</div>${typeof badgeCheck=="function"?badgeCheck(n):""}${typeof monthCheck=="function"?monthCheck(n,i,pct):""}<div class="card center">🎯 Correttezza: <b>${pct}%</b><br><small>${run.ok1||0} risposte giuste al primo tentativo su ${run.tot||0}${run.skipped?` (${run.skipped} saltate)`:""}</small><div class="bar" style="margin:6px 0"><i style="width:${pct}%"></i></div>${pct>=90?"Ottimo lavoro! 🌟":pct>=70?"Bene! Con un ripasso puoi fare ancora meglio.":"Rileggi la lezione e riprova: la prossima volta andrà meglio!"}</div><div class="card center">Vite rimaste: ${"❤️".repeat(run.hearts)}<br>Bonus lezione: <b>+${bonus} XP</b></div>
  ${nextOpen?`<button class="btn green" id="a">➡️ Lezione successiva</button>`:`<div class="card center">🏆 Hai finito tutte le lezioni di ${n.name}!</div>`}${typeof examOpen=="function"&&examOpen(n)&&!(S.exam&&S.exam[n.id]>=EX_PASS)?`<button class="btn green" id="ex">🎓 Fai l'esame finale</button>`:!nextOpen&&typeof examMissing=="function"&&examMissing(n).length?`<div class="card center">🔒 Esame finale: serve almeno l'${EX_PASS}% in tutte le lezioni. Ti mancano ${examMissing(n).length} ${examMissing(n).length==1?"lezione":"lezioni"}.</div>`:""}<button class="btn ghost" id="b">Elenco lezioni</button><button class="btn ghost" id="c">Torna al museo</button>`);
  if(S.voice)TTS.say("Bravissimo "+S.nome+"! Lezione superata.",null,n.f);
  if($("#a"))$("#a").onclick=()=>lessonIntro(n,i+1);$("#b").onclick=()=>lessonList(n);$("#c").onclick=closeOv;if($("#ex"))$("#ex").onclick=()=>examStart(n);
@@ -24331,19 +24331,28 @@ function markDay(){const D=heroDays(),t=todayKey(),first=!D[t];D[t]=(D[t]||0)+1;
  if(first){const n=streak();S.best=Math.max(S.best||0,n);setTimeout(()=>toast(n>1?"🔥 Serie di "+n+" giorni! Torna domani e fai almeno una lezione per allungarla.":"🔥 Serie iniziata! Domani fai almeno una lezione per farla crescere."),1200)}
  save()}
 // Serie (streak), per ogni eroe: giorni con almeno una lezione completata (S.days).
-// Regola utente: un giorno saltato è perdonato (la serie non cresce ma resta); due giorni di fila senza lezioni la azzerano.
-// Oggi non conta come giorno saltato finché non è finito (todayOk() = false: serie ancora salvabile).
+// Regole utente: la serie ha 3 bonus (scudi 🛡️). Ogni giorno senza lezioni consuma un bonus e la serie resta;
+// senza bonus, o con due giorni di fila senza lezioni, la serie finisce. 5 giorni di fila con lezioni
+// ricaricano un bonus (massimo 3). Una serie nuova riparte con 3 bonus.
+// Oggi non conta come giorno saltato finché non è finito.
 const dKey=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
+const BONUS_MAX=3,BONUS_RUN=5;
 function todayOk(){return !!heroDays()[todayKey()]}
-function streak(){const B=heroDays();let d=new Date(),n=0,gap=0;
- if(B[dKey(d)])n++;
- for(let i=0;i<4000;i++){d.setDate(d.getDate()-1);if(B[dKey(d)]){n++;gap=0}else if(++gap>=2)break}
- return n}
-function lastChance(){const d=new Date();d.setDate(d.getDate()-1);return !todayOk()&&!heroDays()[dKey(d)]&&streak()>0}
+function streakState(){const B=heroDays(),ks=Object.keys(B).filter(k=>B[k]).sort(),st={n:0,bonus:BONUS_MAX,run:0,gap:0};
+ if(!ks.length)return st;const [y,m,d]=ks[0].split("-").map(Number),x=new Date(y,m-1,d),t=todayKey();
+ for(let i=0;i<4000;i++){const k=dKey(x);if(k>t)break;
+  if(B[k]){if(!st.n)st.bonus=BONUS_MAX;st.n++;st.run++;st.gap=0;if(st.run%BONUS_RUN==0&&st.bonus<BONUS_MAX)st.bonus++}
+  else if(k!=t&&st.n){st.run=0;st.gap++;if(st.gap>=2||st.bonus<=0){st.n=0;st.bonus=BONUS_MAX;st.gap=0}else st.bonus--}
+  x.setDate(x.getDate()+1)}
+ return st}
+function streak(){return streakState().n}
+// oggi è l'ultima occasione: un altro giorno saltato chiuderebbe la serie
+function lastChance(){if(todayOk())return false;const s=streakState();return s.n>0&&(s.gap>=1||s.bonus<=0)}
+function bonusHTML(s){s=s||streakState();return "🛡️".repeat(s.bonus)+`<span style="opacity:.3">${"🛡️".repeat(BONUS_MAX-s.bonus)}</span>`}
 // Promemoria all'ingresso di un giorno nuovo (S.seen registra solo le visite, non conta per la serie)
 function checkVisit(){if(!S.nome)return;S.seen=S.seen||{};const t=todayKey();if(S.seen[t])return;
  S.seen[t]=1;save();const n=streak();
- if(!todayOk())setTimeout(()=>toast(n>0?(lastChance()?"⚠️ "+S.nome+", ieri non hai fatto lezioni: se salti anche oggi la serie di "+n+(n==1?" giorno":" giorni")+" si azzera!":"🔥 "+S.nome+", hai una serie di "+n+(n==1?" giorno":" giorni")+": fai una lezione oggi per farla crescere!"):"🔥 Fai una lezione oggi per iniziare la tua serie di giorni!"),900);
+ if(!todayOk())setTimeout(()=>toast(n>0?(lastChance()?"⚠️ "+S.nome+", "+(streakState().gap?"ieri non hai fatto lezioni":"non hai più bonus 🛡️")+": se salti oggi la serie di "+n+(n==1?" giorno":" giorni")+" finisce!":"🔥 "+S.nome+", hai una serie di "+n+(n==1?" giorno":" giorni")+": fai una lezione oggi per farla crescere!"):"🔥 Fai una lezione oggi per iniziare la tua serie di giorni!"),900);
  if(typeof hud=="function")hud()}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkVisit()});setInterval(checkVisit,60000);
 function goalsScreen(back,mon){
@@ -24355,12 +24364,12 @@ function goalsScreen(back,mon){
  const total=Object.values(days).filter(Boolean).length,inv=S.inv;
  openOv(`<h2>🎯 Obiettivi di oggi</h2>
  ${D.g.map((x,i)=>{const G=GOALS.find(q=>q.id==x.id),R=REW[x.r],p=Math.min(D.p[G.k]||0,G.n);return `<div class="card"><b>${G.t}</b><div class="bar" style="margin:6px 0"><i style="width:${p/G.n*100}%"></i></div><small>${p}/${G.n} · Premio: ${R.e} ${R.n}</small>${x.claimed?`<div class="center">✅ Ritirato</div>`:x.done?`<button class="btn green" data-claim="${i}">🎁 Ritira ${R.e} ${R.n}</button>`:""}</div>`}).join("")}
- ${typeof badgesCardHTML=="function"?badgesCardHTML():""}<div class="card"><b>🎒 I tuoi premi</b><br>${Object.keys(REW).map(k=>`<span title="${REW[k].d}" style="margin-right:10px">${REW[k].e} ${REW[k].n}: <b>${inv[k]||0}</b></span>`).join("<br>")}<p style="font-size:.85rem;margin:6px 0 0">Li usi con i pulsanti in alto durante una lezione.</p></div>
- <div class="card"><b>📅 Calendario</b> — 🔥 giorni in cui ${S.nome} ha completato almeno una lezione<br>🔥 Serie attuale: <b>${streak()}</b> ${streak()==1?"giorno":"giorni"} di fila${todayOk()?" (oggi ✅)":lastChance()?" — ⚠️ ieri niente lezioni: fanne una oggi o la serie si azzera":" — oggi manca ancora una lezione"}<br><small>Un giorno senza lezioni è perdonato; due giorni di fila azzerano la serie.</small> · Record: <b>${Math.max(S.best||0,streak())}</b> · Giorni con lezioni: <b>${total}</b>
+ <button class="btn ghost" id="mdl">🏅 Medagliere</button><div class="card"><b>🎒 I tuoi premi</b><br>${Object.keys(REW).map(k=>`<span title="${REW[k].d}" style="margin-right:10px">${REW[k].e} ${REW[k].n}: <b>${inv[k]||0}</b></span>`).join("<br>")}<p style="font-size:.85rem;margin:6px 0 0">Li usi con i pulsanti in alto durante una lezione.</p></div>
+ <div class="card"><b>📅 Calendario</b> — 🔥 giorni in cui ${S.nome} ha completato almeno una lezione<br>🔥 Serie attuale: <b>${streak()}</b> ${streak()==1?"giorno":"giorni"}${todayOk()?" (oggi ✅)":lastChance()?" — ⚠️ fai una lezione oggi o la serie finisce":" — oggi manca ancora una lezione"}<br>Bonus: ${bonusHTML()} <small>(${streakState().bonus}/3)</small><br><small>Ogni giorno senza lezioni usa un bonus 🛡️; senza bonus, o con due giorni di fila saltati, la serie finisce. 5 giorni di fila con lezioni ricaricano un bonus (massimo 3).</small><br>Record: <b>${Math.max(S.best||0,streak())}</b> · Giorni con lezioni: <b>${total}</b>
  <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0"><button class="chip" id="pm">◀</button><b>${MN[m.getMonth()]} ${m.getFullYear()}</b><button class="chip" id="nm">▶</button></div>
  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;font-size:.85rem"><b style="text-align:center">L</b><b style="text-align:center">M</b><b style="text-align:center">M</b><b style="text-align:center">G</b><b style="text-align:center">V</b><b style="text-align:center">S</b><b style="text-align:center">D</b>${cells}</div></div>
  <button class="btn" id="ax">Chiudi</button>`);
- $("#ax").onclick=()=>{closeOv();if(back)back()};
+ $("#ax").onclick=()=>{closeOv();if(back)back()};$("#mdl").onclick=()=>medalScreen(()=>goalsScreen(back,m));
  $("#pm").onclick=()=>goalsScreen(back,new Date(m.getFullYear(),m.getMonth()-1,1));$("#nm").onclick=()=>goalsScreen(back,new Date(m.getFullYear(),m.getMonth()+1,1));
  document.querySelectorAll("[data-claim]").forEach(b=>b.onclick=()=>{const x=D.g[+b.dataset.claim];x.claimed=true;S.inv[x.r]=(S.inv[x.r]||0)+1;save();toast(REW[x.r].e+" "+REW[x.r].n+" aggiunto ai tuoi premi!");goalsScreen(back,m)})}
 function pwHTML(){const i=S.inv||{},a=[];
@@ -24442,6 +24451,49 @@ function badgesCardHTML(){S.badges=S.badges||{};
  return `<div class="card"><b>🏅 I badge delle ali</b><br><small>Supera l'esame finale di tutti i livelli di un'ala. Il metallo dipende dalla media di risposte giuste di tutte le lezioni: bronzo 80-89%, argento 90-99%, oro 100%.</small>
  <div style="display:flex;justify-content:space-around;flex-wrap:wrap;margin-top:8px">${Object.keys(WINGS).filter(w=>wingNpcs(w).length).map(w=>{const t=S.badges[w]||0,s=wingStat(w);
  return `<div style="text-align:center;width:150px">${badgeSVG(w,t,80)}<br><b>${WINGS[w].n}</b><br><small>${t?TIERS[t].n:"Non ancora"} · esami ${s.ex}/${s.levels}<br>media ${s.avg}%</small></div>`}).join("")}</div></div>`}
+// ===== Badge del mese (regola utente 12/12) =====
+// Conta le lezioni diverse superate (almeno l'80% di risposte giuste) nel mese, per eroe: S.mon["AAAA-MM"]={chiaveLezione:1}.
+// Soglie: bronzo 15, argento 30, oro 50 lezioni. S.mbad["AAAA-MM"] = metallo ottenuto.
+const MON_T=[0,15,30,50],MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+const monKey=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
+const monName=k=>{const[y,m]=k.split("-");return MESI[+m-1]+" "+y};
+const monCount=k=>Object.keys((S.mon||{})[k]||{}).length;
+const monTier=c=>c>=MON_T[3]?3:c>=MON_T[2]?2:c>=MON_T[1]?1:0;
+function monthSVG(k,t,size=80){const T=TIERS[t]||{c:["#ddd","#aaa","#777"]},id="m"+k+t+(Math.random()*1e6|0),m=+k.split("-")[1];
+ return `<svg viewBox="0 0 120 150" width="${size}" height="${size*1.25}" style="${t?"":"filter:grayscale(1);opacity:.45"}"><defs><radialGradient id="${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${T.c[0]}"/><stop offset=".6" stop-color="${T.c[1]}"/><stop offset="1" stop-color="${T.c[2]}"/></radialGradient></defs>
+ <path d="M38 96 L28 148 L46 138 L56 150 L60 104Z" fill="#0e7490"/><path d="M82 96 L92 148 L74 138 L64 150 L60 104Z" fill="#155e75"/>
+ <circle cx="60" cy="62" r="52" fill="url(#${id})" stroke="${T.c[2]}" stroke-width="3"/><rect x="30" y="34" width="60" height="56" rx="8" fill="#fff" stroke="${T.c[2]}" stroke-width="2.5"/><rect x="30" y="34" width="60" height="16" rx="8" fill="#e0533d"/><rect x="30" y="44" width="60" height="6" fill="#e0533d"/>
+ <rect x="42" y="28" width="5" height="12" rx="2.5" fill="#555"/><rect x="73" y="28" width="5" height="12" rx="2.5" fill="#555"/>
+ <text x="60" y="47" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="sans-serif">${MESI[m-1].slice(0,3).toUpperCase()}</text><text x="60" y="80" text-anchor="middle" font-size="24" font-weight="800" fill="#333" font-family="sans-serif">${k.slice(2,4)}</text></svg>`}
+// da chiamare alla fine di una lezione: registra la lezione superata nel mese e restituisce l'HTML del badge nuovo (o "")
+function monthCheck(n,i,pct){if(pct<EX_PASS)return"";const k=monKey();S.mon=S.mon||{};S.mbad=S.mbad||{};(S.mon[k]=S.mon[k]||{})[n.id+i]=1;
+ const c=monCount(k),t=monTier(c),old=S.mbad[k]||0;save();
+ if(t<=old)return c<MON_T[3]?`<div class="card center"><small>📆 Lezioni superate a ${MESI[new Date().getMonth()]}: <b>${c}</b> · prossimo badge del mese a ${MON_T[monTier(c)+1]}</small></div>`:"";
+ S.mbad[k]=t;const xp=[0,50,80,120][t];addXP(xp);save();
+ return `<div class="card center pop" style="background:#e6f7fb">${monthSVG(k,t,100)}<br><b>📆 Badge di ${monName(k)}: ${TIERS[t].n}</b><br><small>Hai superato ${c} lezioni diverse questo mese con almeno l'80%. +${xp} XP</small>${t<3?`<br><small>Arriva a ${MON_T[t+1]} per il ${TIERS[t+1].n.toLowerCase()}.</small>`:""}</div>`}
+// ===== Medagliere =====
+function medalScreen(back){S.badges=S.badges||{};S.mbad=S.mbad||{};const k=monKey(),c=monCount(k),nt=Math.min(3,monTier(c)+1);
+ const wings=Object.keys(WINGS).filter(w=>wingNpcs(w).length).map(w=>{const t=S.badges[w]||0,s=wingStat(w);
+  const hint=t==3?"🏆 Massimo raggiunto!":s.ex<s.levels?`Supera ancora ${s.levels-s.ex} esami finali.`:t==0?"Porta la media all'80% per il bronzo.":t==1?"Porta la media al 90% per l'argento.":"Porta tutte le lezioni al 100% per l'oro.";
+  return `<div class="card" style="display:flex;gap:10px;align-items:center">${badgeSVG(w,t,70)}<div style="flex:1"><b>${WINGS[w].n}</b> · ${t?TIERS[t].n:"non ancora"}<br><small>Esami ${s.ex}/${s.levels} · lezioni fatte ${s.done}/${s.lessons} · media ${s.avg}%</small><div class="bar" style="margin:4px 0"><i style="width:${s.avg}%"></i></div><small>${hint}</small>${t<3&&s.done?`<button class="btn ghost" data-rp="${w}" style="margin-top:6px">🔁 Rigioca per migliorare</button>`:""}</div></div>`}).join("");
+ const past=Object.keys(S.mbad).filter(x=>x!=k&&S.mbad[x]).sort().reverse();
+ openOv(`<div class="top"><button class="chip" id="mb">←</button><b>🏅 Medagliere di ${S.nome}</b><span></span></div>
+ <div class="card"><small>Badge d'ala: supera l'esame finale di tutti i livelli dell'ala. Il metallo dipende dalla media di risposte giuste di tutte le lezioni: bronzo 80-89%, argento 90-99%, oro 100%. Rigiocando puoi migliorarlo.</small></div>${wings}
+ <h3>📆 Badge del mese</h3><div class="card" style="display:flex;gap:10px;align-items:center">${monthSVG(k,S.mbad[k]||0,70)}<div style="flex:1"><b>${monName(k)}</b> · ${S.mbad[k]?TIERS[S.mbad[k]].n:"in corso"}<br><small>Lezioni diverse superate con almeno l'80%: <b>${c}</b>${c<MON_T[3]?` · ${TIERS[nt].n.toLowerCase()} a ${MON_T[nt]}`:""}</small><div class="bar" style="margin:4px 0"><i style="width:${Math.min(100,c/MON_T[3]*100)}%"></i></div><small>Bronzo ${MON_T[1]} · Argento ${MON_T[2]} · Oro ${MON_T[3]}. Contano anche le lezioni rifatte, una volta al mese.</small></div></div>
+ ${past.length?`<div class="card"><b>Mesi passati</b><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">${past.map(x=>`<div style="text-align:center;width:90px">${monthSVG(x,S.mbad[x],56)}<br><small>${monName(x)}<br>${TIERS[S.mbad[x]].n} · ${monCount(x)}</small></div>`).join("")}</div></div>`:""}
+ <button class="btn" id="mc">Chiudi</button>`);
+ $("#mb").onclick=$("#mc").onclick=()=>{closeOv();if(back)back()};
+ document.querySelectorAll("[data-rp]").forEach(b=>b.onclick=()=>replayScreen(b.dataset.rp,back))}
+// lezioni dell'ala da migliorare: prima gli esami mancanti, poi le lezioni con la percentuale più bassa
+function replayScreen(w,back){S.pct=S.pct||{};const L=wingNpcs(w),ex=L.filter(n=>!(S.exam[n.id]>=EX_PASS)&&examOpen(n)),ls=[];
+ L.forEach(n=>n.lessons.forEach((l,i)=>{if(S.les[n.id+i]&&(S.pct[n.id+i]||0)<100)ls.push({n,i,l,p:S.pct[n.id+i]||0})}));ls.sort((a,b)=>a.p-b.p);
+ openOv(`<div class="top"><button class="chip" id="rb">←</button><b>🔁 ${WINGS[w].n}: da migliorare</b><span></span></div>
+ ${ex.length?`<h3>🎓 Esami pronti</h3>${ex.map(n=>`<button class="opt" data-ex="${n.id}"><b>🎓 Esame finale di ${n.name}</b><br><small>${n.sub||""}</small></button>`).join("")}`:""}
+ <h3>📚 Lezioni sotto il 100%</h3>${ls.length?ls.slice(0,40).map(x=>`<button class="opt" data-n="${x.n.id}" data-i="${x.i}"><b>${x.p<EX_PASS?"🔴":x.p<90?"🟠":"🟡"} ${x.p}% · ${x.n.name}, lezione ${x.i+1}</b><br><small>${x.l.t}</small></button>`).join("")+(ls.length>40?`<div class="card center"><small>…e altre ${ls.length-40}</small></div>`:""):`<div class="card center">Tutte le lezioni fatte sono al 100%! 🌟</div>`}
+ <button class="btn" id="rc">Torna al medagliere</button>`);
+ $("#rb").onclick=$("#rc").onclick=()=>medalScreen(back);
+ document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>examStart(NPCS.find(n=>n.id==b.dataset.ex)));
+ document.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>lessonIntro(NPCS.find(n=>n.id==b.dataset.n),+b.dataset.i))}
 // ================= MINIGIOCO: OBELISCO =================
 function gObelisk(n){
  let hearts=3,placed=0;const order=shuffle(OBE.map((_,i)=>i));

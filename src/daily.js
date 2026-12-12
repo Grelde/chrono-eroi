@@ -22,19 +22,28 @@ function markDay(){const D=heroDays(),t=todayKey(),first=!D[t];D[t]=(D[t]||0)+1;
  if(first){const n=streak();S.best=Math.max(S.best||0,n);setTimeout(()=>toast(n>1?"🔥 Serie di "+n+" giorni! Torna domani e fai almeno una lezione per allungarla.":"🔥 Serie iniziata! Domani fai almeno una lezione per farla crescere."),1200)}
  save()}
 // Serie (streak), per ogni eroe: giorni con almeno una lezione completata (S.days).
-// Regola utente: un giorno saltato è perdonato (la serie non cresce ma resta); due giorni di fila senza lezioni la azzerano.
-// Oggi non conta come giorno saltato finché non è finito (todayOk() = false: serie ancora salvabile).
+// Regole utente: la serie ha 3 bonus (scudi 🛡️). Ogni giorno senza lezioni consuma un bonus e la serie resta;
+// senza bonus, o con due giorni di fila senza lezioni, la serie finisce. 5 giorni di fila con lezioni
+// ricaricano un bonus (massimo 3). Una serie nuova riparte con 3 bonus.
+// Oggi non conta come giorno saltato finché non è finito.
 const dKey=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
+const BONUS_MAX=3,BONUS_RUN=5;
 function todayOk(){return !!heroDays()[todayKey()]}
-function streak(){const B=heroDays();let d=new Date(),n=0,gap=0;
- if(B[dKey(d)])n++;
- for(let i=0;i<4000;i++){d.setDate(d.getDate()-1);if(B[dKey(d)]){n++;gap=0}else if(++gap>=2)break}
- return n}
-function lastChance(){const d=new Date();d.setDate(d.getDate()-1);return !todayOk()&&!heroDays()[dKey(d)]&&streak()>0}
+function streakState(){const B=heroDays(),ks=Object.keys(B).filter(k=>B[k]).sort(),st={n:0,bonus:BONUS_MAX,run:0,gap:0};
+ if(!ks.length)return st;const [y,m,d]=ks[0].split("-").map(Number),x=new Date(y,m-1,d),t=todayKey();
+ for(let i=0;i<4000;i++){const k=dKey(x);if(k>t)break;
+  if(B[k]){if(!st.n)st.bonus=BONUS_MAX;st.n++;st.run++;st.gap=0;if(st.run%BONUS_RUN==0&&st.bonus<BONUS_MAX)st.bonus++}
+  else if(k!=t&&st.n){st.run=0;st.gap++;if(st.gap>=2||st.bonus<=0){st.n=0;st.bonus=BONUS_MAX;st.gap=0}else st.bonus--}
+  x.setDate(x.getDate()+1)}
+ return st}
+function streak(){return streakState().n}
+// oggi è l'ultima occasione: un altro giorno saltato chiuderebbe la serie
+function lastChance(){if(todayOk())return false;const s=streakState();return s.n>0&&(s.gap>=1||s.bonus<=0)}
+function bonusHTML(s){s=s||streakState();return "🛡️".repeat(s.bonus)+`<span style="opacity:.3">${"🛡️".repeat(BONUS_MAX-s.bonus)}</span>`}
 // Promemoria all'ingresso di un giorno nuovo (S.seen registra solo le visite, non conta per la serie)
 function checkVisit(){if(!S.nome)return;S.seen=S.seen||{};const t=todayKey();if(S.seen[t])return;
  S.seen[t]=1;save();const n=streak();
- if(!todayOk())setTimeout(()=>toast(n>0?(lastChance()?"⚠️ "+S.nome+", ieri non hai fatto lezioni: se salti anche oggi la serie di "+n+(n==1?" giorno":" giorni")+" si azzera!":"🔥 "+S.nome+", hai una serie di "+n+(n==1?" giorno":" giorni")+": fai una lezione oggi per farla crescere!"):"🔥 Fai una lezione oggi per iniziare la tua serie di giorni!"),900);
+ if(!todayOk())setTimeout(()=>toast(n>0?(lastChance()?"⚠️ "+S.nome+", "+(streakState().gap?"ieri non hai fatto lezioni":"non hai più bonus 🛡️")+": se salti oggi la serie di "+n+(n==1?" giorno":" giorni")+" finisce!":"🔥 "+S.nome+", hai una serie di "+n+(n==1?" giorno":" giorni")+": fai una lezione oggi per farla crescere!"):"🔥 Fai una lezione oggi per iniziare la tua serie di giorni!"),900);
  if(typeof hud=="function")hud()}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkVisit()});setInterval(checkVisit,60000);
 function goalsScreen(back,mon){
@@ -46,12 +55,12 @@ function goalsScreen(back,mon){
  const total=Object.values(days).filter(Boolean).length,inv=S.inv;
  openOv(`<h2>🎯 Obiettivi di oggi</h2>
  ${D.g.map((x,i)=>{const G=GOALS.find(q=>q.id==x.id),R=REW[x.r],p=Math.min(D.p[G.k]||0,G.n);return `<div class="card"><b>${G.t}</b><div class="bar" style="margin:6px 0"><i style="width:${p/G.n*100}%"></i></div><small>${p}/${G.n} · Premio: ${R.e} ${R.n}</small>${x.claimed?`<div class="center">✅ Ritirato</div>`:x.done?`<button class="btn green" data-claim="${i}">🎁 Ritira ${R.e} ${R.n}</button>`:""}</div>`}).join("")}
- ${typeof badgesCardHTML=="function"?badgesCardHTML():""}<div class="card"><b>🎒 I tuoi premi</b><br>${Object.keys(REW).map(k=>`<span title="${REW[k].d}" style="margin-right:10px">${REW[k].e} ${REW[k].n}: <b>${inv[k]||0}</b></span>`).join("<br>")}<p style="font-size:.85rem;margin:6px 0 0">Li usi con i pulsanti in alto durante una lezione.</p></div>
- <div class="card"><b>📅 Calendario</b> — 🔥 giorni in cui ${S.nome} ha completato almeno una lezione<br>🔥 Serie attuale: <b>${streak()}</b> ${streak()==1?"giorno":"giorni"} di fila${todayOk()?" (oggi ✅)":lastChance()?" — ⚠️ ieri niente lezioni: fanne una oggi o la serie si azzera":" — oggi manca ancora una lezione"}<br><small>Un giorno senza lezioni è perdonato; due giorni di fila azzerano la serie.</small> · Record: <b>${Math.max(S.best||0,streak())}</b> · Giorni con lezioni: <b>${total}</b>
+ <button class="btn ghost" id="mdl">🏅 Medagliere</button><div class="card"><b>🎒 I tuoi premi</b><br>${Object.keys(REW).map(k=>`<span title="${REW[k].d}" style="margin-right:10px">${REW[k].e} ${REW[k].n}: <b>${inv[k]||0}</b></span>`).join("<br>")}<p style="font-size:.85rem;margin:6px 0 0">Li usi con i pulsanti in alto durante una lezione.</p></div>
+ <div class="card"><b>📅 Calendario</b> — 🔥 giorni in cui ${S.nome} ha completato almeno una lezione<br>🔥 Serie attuale: <b>${streak()}</b> ${streak()==1?"giorno":"giorni"}${todayOk()?" (oggi ✅)":lastChance()?" — ⚠️ fai una lezione oggi o la serie finisce":" — oggi manca ancora una lezione"}<br>Bonus: ${bonusHTML()} <small>(${streakState().bonus}/3)</small><br><small>Ogni giorno senza lezioni usa un bonus 🛡️; senza bonus, o con due giorni di fila saltati, la serie finisce. 5 giorni di fila con lezioni ricaricano un bonus (massimo 3).</small><br>Record: <b>${Math.max(S.best||0,streak())}</b> · Giorni con lezioni: <b>${total}</b>
  <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0"><button class="chip" id="pm">◀</button><b>${MN[m.getMonth()]} ${m.getFullYear()}</b><button class="chip" id="nm">▶</button></div>
  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;font-size:.85rem"><b style="text-align:center">L</b><b style="text-align:center">M</b><b style="text-align:center">M</b><b style="text-align:center">G</b><b style="text-align:center">V</b><b style="text-align:center">S</b><b style="text-align:center">D</b>${cells}</div></div>
  <button class="btn" id="ax">Chiudi</button>`);
- $("#ax").onclick=()=>{closeOv();if(back)back()};
+ $("#ax").onclick=()=>{closeOv();if(back)back()};$("#mdl").onclick=()=>medalScreen(()=>goalsScreen(back,m));
  $("#pm").onclick=()=>goalsScreen(back,new Date(m.getFullYear(),m.getMonth()-1,1));$("#nm").onclick=()=>goalsScreen(back,new Date(m.getFullYear(),m.getMonth()+1,1));
  document.querySelectorAll("[data-claim]").forEach(b=>b.onclick=()=>{const x=D.g[+b.dataset.claim];x.claimed=true;S.inv[x.r]=(S.inv[x.r]||0)+1;save();toast(REW[x.r].e+" "+REW[x.r].n+" aggiunto ai tuoi premi!");goalsScreen(back,m)})}
 function pwHTML(){const i=S.inv||{},a=[];

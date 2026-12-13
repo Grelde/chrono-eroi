@@ -9,9 +9,9 @@ const CIN_NPCS=LK=>[
  {id:"jin",room:"cina",gx:10,gy:6,name:"Jin, intagliatore di giada",sub:"Liangzhu e le prime città",lessons:JIN,look:LK("#dcb088","#111","short","tunic","#15803d","#e5e7eb","none")},
  {id:"yu",room:"cina",gx:10,gy:14,name:"Yu il Grande",sub:"Diluvi, leggende e Xia",lessons:YU,look:LK("#d9a877","#111","long","tunic","#78350f","#fbbf24","band")},
  // sala 2 · Gli Shang e le ossa oracolari
- {id:"fuhao",room:"cina2",gx:6,gy:10,name:"Regina Fu Hao",f:true,sub:"Regina e generale",lessons:[],look:LK("#e8c49a","#111","long","dress","#7f1d1d","#d4a017","crown")},
- {id:"bin",room:"cina2",gx:10,gy:6,name:"Bin, indovino del re",sub:"Le ossa oracolari",lessons:[],look:LK("#dcb088","#111","long","tunic","#f5f5f4","#57534e","band")},
- {id:"zhang",room:"cina2",gx:10,gy:14,name:"Zhang, fonditore di bronzo",sub:"Bronzi, Sanxingdui e fine degli Shang",lessons:[],look:LK("#d9a877","#111","short","tunic","#92400e","#b45309","none")},
+ {id:"fuhao",room:"cina2",gx:6,gy:10,name:"Regina Fu Hao",f:true,sub:"Regina e generale",lessons:FUHAO,look:LK("#e8c49a","#111","long","dress","#7f1d1d","#d4a017","crown")},
+ {id:"bin",room:"cina2",gx:10,gy:6,name:"Bin, indovino del re",sub:"Le ossa oracolari",lessons:BIN,look:LK("#dcb088","#111","long","tunic","#f5f5f4","#57534e","band")},
+ {id:"zhang",room:"cina2",gx:10,gy:14,name:"Zhang, fonditore di bronzo",sub:"Bronzi, Sanxingdui e fine degli Shang",lessons:ZHANG,look:LK("#d9a877","#111","short","tunic","#92400e","#b45309","none")},
  // sala 3 · I Zhou e il Mandato del Cielo
  {id:"wuzhou",room:"cina3",gx:6,gy:10,name:"Re Wu di Zhou",sub:"La vittoria di Muye",lessons:[],look:LK("#e2b48a","#111","long","tunic","#1e3a8a","#d4a017","crown")},
  {id:"zhougong",room:"cina3",gx:10,gy:6,name:"Duca di Zhou",sub:"Il Mandato del Cielo",lessons:[],look:LK("#dcb088","#111","long","tunic","#14532d","#d4a017","band")},
@@ -48,6 +48,12 @@ const CIN_OBJS=(OBJ,OBJW)=>[
  OBJ("racconticina","cina","📜","Linea del tempo delle prime culture",`Una lunga striscia di seta dipinta: da Banpo e Liangzhu a Taosi ed Erlitou, fino alle mura degli Shang a Zhengzhou e agli storici moderni che discutono dei Xia.`),
  OBJ("dragoerlitou","cina","🐉","Scavo del drago di turchese",`Ricostruzione della tomba di Erlitou scavata nel 2002: sul corpo di un uomo adulto c'era un drago di oltre 2.000 tessere di turchese, lungo circa 70 centimetri.`),
  OBJ("vasibanpo","cina","🏺","Vasi dipinti di Banpo",`Copie di vasi rossi di Banpo dipinti di nero: pesci, rombi e il famoso volto umano con i pesci ai lati. Alcuni vasi servivano da bare per i bambini. Originali al Museo di Banpo, a Xi'an.`),
- OBJ("mappafiumegiallo","cina","🗺️","Plastico del Fiume Giallo e del Fiume Azzurro",`Le terre della sala: Banpo, Hemudu e Jiahu dei villaggi; Liangzhu, Taosi e Shimao delle prime città; Erlitou, la gola di Jishi e Shaoxing di Yu e dei Xia.`)
+ OBJ("mappafiumegiallo","cina","🗺️","Plastico del Fiume Giallo e del Fiume Azzurro",`Le terre della sala: Banpo, Hemudu e Jiahu dei villaggi; Liangzhu, Taosi e Shimao delle prime città; Erlitou, la gola di Jishi e Shaoxing di Yu e dei Xia.`),
+ OBJ("ossaoracolari","cina2","🐢","Vetrina delle ossa oracolari",`Copie di una scapola di bue e di un piastrone di tartaruga del regno di Wu Ding, con le cavità sul retro, le crepe e le domande incise. Le iscrizioni complete hanno preambolo, domanda, pronostico e verifica.`),
+ OBJ("shangsanxingdui","cina2","👁️","Anyang e Sanxingdui a confronto",`Due vetrine una di fronte all'altra: a sinistra ossa scritte e bronzi della capitale Shang; a destra una maschera dagli occhi sporgenti di Sanxingdui, nel Sichuan, una civiltà dello stesso tempo ma senza scrittura.`),
+ OBJ("scoperteanyang","cina2","📜","Linea del tempo delle scoperte",`Fotografie e documenti: le «ossa di drago» riconosciute nel 1899, il libro di Liu E del 1903, la conferma di Wang Guowei del 1917, gli scavi di Anyang dal 1928, la fossa YH127 e la tomba di Fu Hao del 1976.`),
+ OBJ("ascefuhao","cina2","🪓","Ascia yue di Fu Hao",`Copia di una delle due grandi asce di bronzo della tomba di Fu Hao, decorata con due tigri e una testa umana e incisa con il nome della regina. Pesa circa 9 chili. Originale al Museo Nazionale della Cina.`),
+ OBJ("fonderiashang","cina2","🔥","Ricostruzione della fonderia di Yin",`Plastico di un laboratorio come quello di Miaopu: forni, crogioli, stampi di argilla in più pezzi e, al centro, una copia ridotta del calderone Houmuwu, 833 chili di bronzo.`),
+ OBJ("mappashang","cina2","🗺️","Plastico dell'età degli Shang",`Le terre della sala: Yin con la tomba di Fu Hao, la fossa YH127 e Wuguan; Ningxiang, Sanxingdui e Tonglüshan dei bronzi del sud e dell'ovest; Yin, il fiume Huai e Song della fine degli Shang.`)
 ];
-const CIN_KIND={giadeliangzhu:["case",2],banpoliangzhu:["plinth",3],vasibanpo:["case",6],racconticina:["case",5],dragoerlitou:["case",9],mappafiumegiallo:["stand",11]};
+const CIN_KIND={giadeliangzhu:["case",2],banpoliangzhu:["plinth",3],vasibanpo:["case",6],racconticina:["case",5],dragoerlitou:["case",9],mappafiumegiallo:["stand",11],ossaoracolari:["case",2],shangsanxingdui:["plinth",3],fonderiashang:["case",6],scoperteanyang:["case",5],ascefuhao:["case",9],mappashang:["stand",11]};

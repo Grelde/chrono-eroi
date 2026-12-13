@@ -8,9 +8,9 @@ const ASS_NPCS=LK=>[
  {id:"lamassi",room:"assiri",gx:10,gy:6,name:"Lamassi, moglie di mercante",f:true,sub:"Lettere da Assur a Kanesh",lessons:LAMASSI,look:LK("#c68642","#111","long","dress","#e8d9b0","#0e7490","band")},
  {id:"shamshiadad",room:"assiri",gx:10,gy:14,name:"Re Shamshi-Adad",sub:"Il re dell'alta Mesopotamia",lessons:SHAMSHIADAD,look:LK("#a8693f","#111","long","kilt","#f4f1ea","#d4a017","crown")},
  // sala 2 · Il regno di mezzo
- {id:"assuruballit",room:"assiri2",gx:6,gy:10,name:"Re Assur-uballit I",sub:"Le lettere al faraone",lessons:[],look:LK("#b98250","#111","long","kilt","#efe3c8","#d4a017","crown")},
- {id:"tukultininurta",room:"assiri2",gx:10,gy:6,name:"Re Tukulti-Ninurta I",sub:"Babilonia conquistata",lessons:[],look:LK("#a8693f","#111","long","kilt","#efe3c8","#9aa3ae","helmet")},
- {id:"tiglatpileser1",room:"assiri2",gx:10,gy:14,name:"Re Tiglat-Pileser I",sub:"Fino al Mediterraneo",lessons:[],look:LK("#b98250","#222","long","kilt","#f4f1ea","#b45309","crown")},
+ {id:"assuruballit",room:"assiri2",gx:6,gy:10,name:"Re Assur-uballit I",sub:"Le lettere al faraone",lessons:ASSURUBALLIT,look:LK("#b98250","#111","long","kilt","#efe3c8","#d4a017","crown")},
+ {id:"tukultininurta",room:"assiri2",gx:10,gy:6,name:"Re Tukulti-Ninurta I",sub:"Babilonia conquistata",lessons:TUKULTININURTA,look:LK("#a8693f","#111","long","kilt","#efe3c8","#9aa3ae","helmet")},
+ {id:"tiglatpileser1",room:"assiri2",gx:10,gy:14,name:"Re Tiglat-Pileser I",sub:"Fino al Mediterraneo",lessons:TIGLATPILESER1,look:LK("#b98250","#222","long","kilt","#f4f1ea","#b45309","crown")},
  // sala 3 · La macchina da guerra
  {id:"assurnasirpal",room:"assiri3",gx:6,gy:10,name:"Re Assurnasirpal II",sub:"La nuova capitale Kalhu",lessons:[],look:LK("#b98250","#111","long","kilt","#efe3c8","#d4a017","crown")},
  {id:"salmanassar",room:"assiri3",gx:10,gy:6,name:"Re Salmanassar III",sub:"Campagne e tributi",lessons:[],look:LK("#a8693f","#111","long","kilt","#efe3c8","#9aa3ae","helmet")},
@@ -48,5 +48,12 @@ const ASS_OBJS=(OBJ,OBJW)=>[
  OBJ("pesiassur","assiri","⚖️","Bilancia e pesi di pietra",`Pesi a forma di oliva e di anatra usati per pesare l'argento. Prima delle monete si pagava a peso: un siclo era circa 8 grammi, una mina circa mezzo chilo.`),
  OBJ("sigillokanesh","assiri","🔘","Sigillo cilindrico di un mercante",`Piccolo cilindro di pietra con figure di dèi e di un re: rotolato sull'argilla lasciava la «firma» del mercante su buste, contratti e pacchi. A Kanesh si usavano stili assiri, babilonesi, siriani e anatolici.`),
  OBJ("mappakanesh","assiri","🗺️","Plastico: da Assur a Kanesh",`Le vie dei mercanti e del regno di Shamshi-Adad: lo stagno dall'est, Assur sul Tigri, Kanesh in Anatolia, Mari sull'Eufrate e la capitale Shubat-Enlil nella pianura del Khabur.`)
+,
+ OBJ("letteraamarna","assiri2","📨","Lettera di Amarna",`Copia di una delle circa 380 lettere trovate nel 1887 a Tell el-Amarna, in Egitto. Sono in accadico cuneiforme: due le scrisse Assur-uballit I al faraone, chiamandolo «fratello» e chiedendo oro.`),
+ OBJ("carroguerra","assiri2","🏹","Modello di carro da guerra",`Carro leggero con ruote a raggi, tirato da due cavalli, con guidatore e arciere: l'arma più moderna del suo tempo. Assur-uballit ne mandò uno in dono al faraone.`),
+ OBJ("epopeatukulti","assiri2","📜","Tavoletta dell'Epopea di Tukulti-Ninurta",`Frammento del poema in accadico sulla guerra contro Kashtiliash IV di Babilonia (verso il 1225 a.C.). Il re babilonese è descritto come traditore abbandonato dagli dèi: propaganda in versi.`),
+ OBJ("prismatiglat","assiri2","🔷","Prisma di Tiglat-Pileser I",`Prisma ottagonale d'argilla sepolto nelle fondamenta del tempio di Anu e Adad ad Assur. Contiene i primi annali assiri; nel 1857 servì a dimostrare che il cuneiforme era stato decifrato.`),
+ OBJ("altarenusku","assiri2","🧎","Altare di Tukulti-Ninurta",`Copia dell'altare di pietra trovato nel tempio di Ishtar ad Assur (originale a Berlino): il re è scolpito in piedi e poi in ginocchio davanti al simbolo del dio Nusku, una tavoletta con stilo.`),
+ OBJ("mappamedio","assiri2","🗺️","Plastico del regno medio-assiro",`Le terre del regno di mezzo: Mittani, Assur e l'Egitto delle lettere; Nihriya, Babilonia e Kar-Tukulti-Ninurta; le montagne di Nairi, l'Eufrate degli Aramei e la costa del Mediterraneo.`)
 ];
-const ASS_KIND={bustakanesh:["case",2],caricoasino:["plinth",3],pesiassur:["case",6],viaggiocarovana:["case",5],sigillokanesh:["case",9],mappakanesh:["stand",11]};
+const ASS_KIND={bustakanesh:["case",2],caricoasino:["plinth",3],pesiassur:["case",6],viaggiocarovana:["case",5],sigillokanesh:["case",9],mappakanesh:["stand",11],letteraamarna:["case",2],carroguerra:["plinth",3],altarenusku:["case",6],epopeatukulti:["case",5],prismatiglat:["case",9],mappamedio:["stand",11]};

@@ -12,7 +12,7 @@ const ASS_NPCS=LK=>[
  {id:"tukultininurta",room:"assiri2",gx:10,gy:6,name:"Re Tukulti-Ninurta I",sub:"Babilonia conquistata",lessons:TUKULTININURTA,look:LK("#a8693f","#111","long","kilt","#efe3c8","#9aa3ae","helmet")},
  {id:"tiglatpileser1",room:"assiri2",gx:10,gy:14,name:"Re Tiglat-Pileser I",sub:"Fino al Mediterraneo",lessons:TIGLATPILESER1,look:LK("#b98250","#222","long","kilt","#f4f1ea","#b45309","crown")},
  // sala 3 · La macchina da guerra
- {id:"assurnasirpal",room:"assiri3",gx:6,gy:10,name:"Re Assurnasirpal II",sub:"La nuova capitale Kalhu",lessons:[],look:LK("#b98250","#111","long","kilt","#efe3c8","#d4a017","crown")},
+ {id:"assurnasirpal",room:"assiri3",gx:6,gy:10,name:"Re Assurnasirpal II",sub:"La nuova capitale Kalhu",lessons:ASSURNASIRPAL,look:LK("#b98250","#111","long","kilt","#efe3c8","#d4a017","crown")},
  {id:"salmanassar",room:"assiri3",gx:10,gy:6,name:"Re Salmanassar III",sub:"Campagne e tributi",lessons:[],look:LK("#a8693f","#111","long","kilt","#efe3c8","#9aa3ae","helmet")},
  {id:"sammuramat",room:"assiri3",gx:10,gy:14,name:"Regina Sammuramat",f:true,sub:"Regina e leggenda",lessons:[],look:LK("#c68642","#111","long","dress","#1e3a8a","#d4a017","crown")},
  // sala 4 · Palazzi e re

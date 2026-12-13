@@ -1,4 +1,8 @@
 # Cambiamenti
+## v0.78.1
+- Nuova mappa del museo: una pianta compatta, con l'atrio al centro e le ali incastrate sui due lati come in un vero museo. Le sale di ogni ala stanno una accanto all'altra a serpentina (1-2-3-4-5), con nome, insegnanti, percentuale e reperti scoperti; niente più miniature e linee. Nell'atrio si vedono i suoi reperti e l'accoglienza.
+- La mappa si sposta trascinando con un dito e si ingrandisce o rimpicciolisce con due dita (o con la rotella e i pulsanti ➕ ➖ ⤢). Si apre centrata su dove ti trovi e ricorda lo zoom.
+- Sala 3 degli Assiri: le prime 15 lezioni (Assurnasirpal II).
 ## v0.78.0
 - Assiri, sala 2 «Il regno di mezzo» completa: 45 lezioni. Assur-uballit I (verde: Assur libera da Mittani, lettere di Amarna al faraone, la protesta di Babilonia, il nipote ucciso, «re del paese di Assur», carri e cavalli), Tukulti-Ninurta I (giallo: Nihriya contro gli Ittiti, deportazioni, conquista di Babilonia e statua di Marduk, l'Epopea, Kar-Tukulti-Ninurta, l'altare di Nusku, la congiura del figlio) e Tiglat-Pileser I (rosso: crollo dell'età del bronzo, Mushki, Nairi, Aramei, Mediterraneo, cacce e giardini, primi annali, prova di decifrazione del 1857, leggi medio-assire, carestia).
 - 6 reperti con minigiochi: lettera di Amarna (scova l'intruso), carro da guerra (dividi: carro o carovana?), Epopea di Tukulti-Ninurta (metti in ordine), prisma di Tiglat-Pileser (scavo), altare di Nusku (trova le differenze), plastico del regno medio-assiro (metti al posto giusto).

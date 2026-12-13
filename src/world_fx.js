@@ -54,90 +54,92 @@ function mapGo(f,gx,gy,label){
  // cerca un punto libero vicino a quello scelto
  let best=null;for(let r=0;r<9&&!best;r+=.5)for(let a=0;a<16&&!best;a++){const x=gx+Math.cos(a/16*6.283)*r,y=gy+Math.sin(a/16*6.283)*r;if(!blocked(x,y)&&!(typeof npcAt=="function"&&npcAt(x,y)))best=[x,y]}
  if(best){hero.gx=best[0];hero.gy=best[1]}hero.path=[];hero.tx=null;pending=null;lastReg=regKey(room,hero.gx,hero.gy);snapCam();closeOv();if(label)toast("📍 "+label)}
-// pianta unica del museo, stile pianta del Louvre: atrio al centro, ali colorate per periodo
+// pianta unica del museo: atrio al centro, ali compatte incastrate sui due lati, sale a serpentina
 const WCOL={preistoria:"#c8743a",sumeri:"#2563eb",assiri:"#0f766e",babilonesi:"#1d4ed8",fenici:"#7e22ce",egitto:"#d9a21b",grecia:"#3b8fd9",roma:"#d6334a",medioevo:"#9b4dca"};
-let mapZ=1;
+let mapV=null;
 function museumPlan(){
- const AX=DIMS.hall[0]/2,AY=DIMS.hall[1]/2,A=AY,els=[],tiles=[],labs=[],bb=[1e9,1e9,-1e9,-1e9];const ext=(x,z)=>{bb[0]=Math.min(bb[0],x);bb[1]=Math.min(bb[1],z);bb[2]=Math.max(bb[2],x);bb[3]=Math.max(bb[3],z)};
+ const RW=34,RH=22,TD=3*RH,LD=3*RW,TT=9,out=[],cl=[];
  const tit=k=>(THEMES[k]&&THEMES[k].title||"").replace(/^[^·]*·\s*/,"");
  const hd=DOORS.filter(d=>d.room=="hall"),secOf=d=>SECS.find(x=>x.id==d.portal)||SECS.find(x=>d.name.includes(x.name));
- // ali: in alto le porte della parete R, a sinistra quelle della parete L
- const wings=hd.map(d=>{const s=secOf(d),open=!d.locked&&LAY[d.portal];let w,h;
-  if(open){const L=LAY[d.portal];w=L.NY;h=L.NX}else{w=46;h=28}
-  return {d,s,open,id:s.id,top:d.wall=="R",w:d.wall=="R"||!open?w:h,h:d.wall=="R"||!open?h:w}});
- const top=wings.filter(w=>w.top).sort((a,b)=>a.d.p-b.d.p),left=wings.filter(w=>!w.top).sort((a,b)=>a.d.p-b.d.p),G=14;
- let tw=top.reduce((t,w)=>t+w.w,0)+G*(top.length-1),x=-tw/2+20;top.forEach(w=>{w.x0=x;w.z0=-AY-26-w.h;x+=w.w+G});
- let z=-AY+2;left.forEach(w=>{w.x0=-AX-26-w.w;w.z0=z;z+=w.h+G});
- const R=(x,y,w,h,f,st,sw,extra="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${st?`stroke="${st}" stroke-width="${sw}"`:""} ${extra}/>`;
- const walls=[],fills=[],cors=[];
- // atrio
- walls.push(R(-AX,-AY,2*AX,2*AY,"#4a4a4a","#4a4a4a",3));fills.push(`<g class="mgo" data-f="hall" data-x="${AX}" data-z="${AY*2-6}" data-l="Atrio del museo" style="cursor:pointer">${R(-AX,-AY,2*AX,2*AY,"#e8dcc2")}<text x="0" y="1.5" font-size="5" font-weight="800" text-anchor="middle" fill="#6b4a24" letter-spacing=".6">ATRIO</text></g>`);ext(-AX,-AY);ext(AX,AY);
- // ingresso
- fills.push(`<g class="mgo" data-f="ext" style="cursor:pointer">${R(-10,A,20,9,"#4a4a4a")}<text x="0" y="${A+6.4}" font-size="3.4" font-weight="700" text-anchor="middle" fill="#fff">🚪 Ingresso</text></g>`);ext(0,A+12);
- wings.forEach(w=>{const col=WCOL[w.id]||"#888",ad=w.d.wall=="R"?[-AX+w.d.p,-AY]:[-AX,-AY+w.d.p];
-  // trasforma le coordinate della pianta del periodo: l'ingresso (parete L) guarda verso l'atrio
-  let T,E;
-  if(w.open){const L=LAY[w.id];T=w.top?(px,pz)=>[w.x0+pz,w.z0+(L.NX-px)]:(px,pz)=>[w.x0+(L.NX-px),w.z0+(L.NY-pz)];
-   const dd=DOORS.find(q=>q.room==w.id&&q.portal=="hall");E=T(0,dd?dd.p:15)}
-  else E=w.top?[w.x0+w.w/2,w.z0+w.h]:[w.x0+w.w,w.z0+w.h/2];
-  // corridoio dall'atrio all'ala
-  const pts=w.top?[ad,[ad[0],(ad[1]+E[1])/2],[E[0],(ad[1]+E[1])/2],E]:[ad,[(ad[0]+E[0])/2,ad[1]],[(ad[0]+E[0])/2,E[1]],E];
-  const pl=pts.map(q=>q.join(",")).join(" ");walls.push(`<polyline points="${pl}" fill="none" stroke="#4a4a4a" stroke-width="9" stroke-linejoin="round"/>`);cors.push(`<polyline points="${pl}" fill="none" stroke="#8a8a8a" stroke-width="5" stroke-linejoin="round"/>`);
-  const rr=(r)=>{const a=T(r.x0,r.z0),b=T(r.x1,r.z1);return [Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1])]};
-  if(!w.open){walls.push(R(w.x0,w.z0,w.w,w.h,"#4a4a4a","#4a4a4a",3));fills.push(R(w.x0,w.z0,w.w,w.h,"#d9d4cc")+`<text x="${w.x0+w.w/2}" y="${w.z0+w.h/2-4}" font-size="6" text-anchor="middle">${w.d.emoji}</text><text x="${w.x0+w.w/2}" y="${w.z0+w.h/2+2.5}" font-size="3.3" font-weight="700" text-anchor="middle" fill="#7a7368">${w.s.n}. ${w.s.name}</text><text x="${w.x0+w.w/2}" y="${w.z0+w.h/2+7}" font-size="3" text-anchor="middle" fill="#8a8378">🔒 in arrivo</text>`);ext(w.x0,w.z0);ext(w.x0+w.w,w.z0+w.h);return}
-  const L=LAY[w.id];
-  L.cors.forEach(c=>{const [x,y,ww,hh]=rr(c);walls.push(R(x,y,ww,hh,"#4a4a4a","#4a4a4a",3));cors.push(R(x,y,ww,hh,"#8a8a8a"))});
-  const n0=w.s.n*100;let wx0=1e9,wz0=1e9,wx1=-1e9,wz1=-1e9;
-  L.rooms.forEach((r,i)=>{const [x,y,ww,hh]=rr(r);wx0=Math.min(wx0,x);wz0=Math.min(wz0,y);wx1=Math.max(wx1,x+ww);wz1=Math.max(wz1,y+hh);
-   const inside=o=>o.room==w.id&&inR(r,o.gx,o.gy,-.3),tea=NPCS.filter(n=>inside(n)&&n.lessons&&n.lv),q=tea.length?lvPct(tea.map(n=>n.id)):0,here=room==w.id&&inR(r,hero.gx,hero.gy,-.01);
-   const shade=i%2?"cc":"ff";
-   walls.push(R(x,y,ww,hh,"#4a4a4a","#4a4a4a",3));
-   let g=`<g class="mgo" data-f="${w.id}" data-x="${(r.x0+r.x1)/2}" data-z="${r.z0+RS*.8}" data-l="${n0+i+1} · ${tit(r.key)}" style="cursor:pointer">${R(x,y,ww,hh,col+shade)}`;
-   if(here)g+=R(x+1,y+1,ww-2,hh-2,"none","#fff",1.2,'stroke-dasharray="3 2"');
-   NPCS.filter(inside).forEach(n=>{const [a,b]=T(n.gx-r.x0+r.x0,n.gy);g+=n.lv?`<circle cx="${a}" cy="${b}" r="1.4" fill="${lvCol(n)}" stroke="#fff" stroke-width=".5"/>`:`<circle cx="${a}" cy="${b}" r=".8" fill="#fff" opacity=".7"/>`});
-   OBJS.filter(o=>inside(o)&&o.k!="wall").forEach(o=>{const [a,b]=T(o.gx,o.gy);g+=R(a-1,b-1,2,2,S.found&&S.found[o.id]?"#ffe27a":"#fff8e8","#3b2a14",.3,'rx=".4"')});
-   const c=T((r.x0+r.x1)/2,(r.z0+r.z1)/2);
-   g+=`<text x="${x+2.5}" y="${y+7}" font-size="5.5" font-weight="800" fill="#fff" stroke="${col}" stroke-width="1" paint-order="stroke">${n0+i+1}</text>`;
-   if(here){const [a,b]=T(hero.gx,hero.gy);g+=`<text x="${a}" y="${b}" font-size="7" text-anchor="middle">📍</text>`}
-   fills.push(g+`</g>`);
-   // didascalia con "immagine" (allestimento o primo oggetto della sala)
-   const sp=(DECOR[w.id]||[]).find(d=>["trex","eggs","camp","mammoth","hut","trilithon","colli","ship","statue","colosseo","colossus","giza","anubis","chariot","abusimbel","faro","ziggurat","lamassu"].includes(d.k)&&inR(r,d.gx,d.gy,0)),ob=OBJS.find(o=>inside(o)&&o.k!="wall");
-   tiles.push({w,col,cx:c[0],cz:c[1],em:sp?sp.emoji:ob?ob.emoji:w.d.emoji,nm:tit(r.key),num:n0+i+1,q,f:w.id,gx:(r.x0+r.x1)/2,gz:r.z0+RS*.8})});
-  w.bb=[wx0,wz0,wx1,wz1];ext(wx0,wz0);ext(wx1,wz1);
-  if(room==w.id&&!L.rooms.some(r=>inR(r,hero.gx,hero.gy,-.01))){const [a,b]=T(hero.gx,hero.gy);fills.push(`<text x="${a}" y="${b}" font-size="6" text-anchor="middle">📍</text>`)}
-  // titolo dell'ala, come RICHELIEU / DENON
-  w.n0=n0;w.nr=L.rooms.length});
- // didascalie: in alto per le ali in alto, a sinistra per le ali a sinistra
- const TW=26,TH=21;
- wings.filter(w=>w.open).forEach(w=>{const ts=tiles.filter(t=>t.w===w);
-  if(w.top){const y=w.bb[1]-TH-16,span=Math.max(w.bb[2]-w.bb[0],ts.length*(TW+3)),x0=(w.bb[0]+w.bb[2])/2-span/2;ts.sort((a,b)=>a.cx-b.cx).forEach((t,i)=>{t.tx=x0+i*span/ts.length+(span/ts.length-TW)/2;t.ty=y})}
-  else{const x=w.bb[0]-TW-16,span=Math.max(w.bb[3]-w.bb[1],ts.length*(TH+9)),y0=(w.bb[1]+w.bb[3])/2-span/2;ts.sort((a,b)=>a.cz-b.cz).forEach((t,i)=>{t.tx=x;t.ty=y0+i*span/ts.length})}});
- // titolo dell'ala sopra le didascalie, come RICHELIEU / DENON
- wings.filter(w=>w.open).forEach(w=>{const ts=tiles.filter(t=>t.w===w),tx=Math.min(...ts.map(t=>t.tx)),tz=Math.min(...ts.map(t=>t.ty))-9,nm=w.s.name.toUpperCase();
-  labs.push(`<text x="${tx}" y="${tz}" font-size="6.5" font-weight="800" letter-spacing="1.4" fill="#2b2b2b">${nm}</text><text x="${tx}" y="${tz+5}" font-size="3.6" fill="#555">Sale ${w.n0+1}–${w.n0+w.nr} · ${secPct(w.id)}% completato</text>`);ext(tx,tz-7);ext(tx+nm.length*5.6,tz)});
- tiles.forEach(t=>{const ax=t.tx+TW/2,ay=t.w.top?t.ty+TH:t.ty+TH/2,bx=t.w.top?ax:t.tx+TW;
-  labs.push(`<polyline points="${t.w.top?`${ax},${ay} ${t.cx},${t.cz}`:`${bx},${ay} ${t.cx},${t.cz}`}" fill="none" stroke="${t.col}" stroke-width=".5"/>`);
-  labs.push(`<g class="mgo" data-f="${t.f}" data-x="${t.gx}" data-z="${t.gz}" data-l="${t.num} · ${t.nm}" style="cursor:pointer">${R(t.tx,t.ty,TW,TH-7,"#fff","#ddd",.4)}${R(t.tx+TW-1.4,t.ty,1.4,TH-7,t.col)}<text x="${t.tx+TW/2-.7}" y="${t.ty+10}" font-size="9" text-anchor="middle">${t.em}</text>${R(t.tx,t.ty+TH-7,TW,7,t.col)}<text x="${t.tx+TW/2}" y="${t.ty+TH-3.9}" font-size="2.5" font-weight="700" text-anchor="middle" fill="#fff">${t.nm.length>19?t.nm.slice(0,18)+"…":t.nm}</text><text x="${t.tx+TW/2}" y="${t.ty+TH-1.1}" font-size="2.3" text-anchor="middle" fill="#fff">Sala ${t.num} · ${t.q}%</text></g>`);
-  ext(t.tx,t.ty);ext(t.tx+TW,t.ty+TH)});
- if(room=="hall"){els.push(`<text x="${-AX+hero.gx}" y="${-AY+hero.gy}" font-size="6" text-anchor="middle">📍</text>`)}
- const m=8,X0=bb[0]-m,Y0=bb[1]-m,Wd=bb[2]-bb[0]+2*m,Hd=bb[3]-bb[1]+2*m;
- return {svg:`<svg viewBox="${X0} ${Y0} ${Wd} ${Hd}" style="width:${Math.round(mapZ*100)}%;display:block;background:#fbeef0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif">${walls.join("")}${cors.join("")}${fills.join("")}${labs.join("")}${els.join("")}</svg>`,X0,Y0,Wd,Hd}}
+ const R=(x,y,w,h,f,st,sw,ex="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${st?`stroke="${st}" stroke-width="${sw}"`:""} ${ex}/>`;
+ const T=(x,y,t,fs,ex="")=>`<text x="${x}" y="${y}" font-size="${fs}" ${ex}>${t}</text>`;
+ const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+ const wrap=(t,n)=>{const w=t.split(" "),L=[""];w.forEach(x=>{if((L[L.length-1]+" "+x).trim().length>n&&L[L.length-1])L.push(x);else L[L.length-1]=(L[L.length-1]+" "+x).trim()});if(L.length>2){L[1]=L.slice(1).join(" ");L.length=2;if(L[1].length>n)L[1]=L[1].slice(0,n-1)+"…"}return L};
+ const ol='stroke="rgba(0,0,0,.4)" stroke-width=".5" paint-order="stroke"';
+ const wings=hd.map(d=>({d,s:secOf(d),top:d.wall=="R"})).filter(w=>w.s);
+ const top=wings.filter(w=>w.top).sort((a,b)=>a.d.p-b.d.p),left=wings.filter(w=>!w.top).sort((a,b)=>a.d.p-b.d.p);
+ const AW=top.length*2*RW,AH=left.length*2*RH;
+ // angolo: targa del museo
+ out.push(R(-LD-TT,-TD-TT,LD+TT,TD+TT,"#efe6d4","#3d3d3d",1.6)+T(-(LD+TT)/2,-(TD+TT)/2-4,"🏛️",12,'text-anchor="middle"')+T(-(LD+TT)/2,-(TD+TT)/2+6,"MUSEO DELLA STORIA",4.4,'text-anchor="middle" font-weight="800" fill="#6b4a24" letter-spacing=".8"')+T(-(LD+TT)/2,-(TD+TT)/2+11.5,"Pianta del piano",3.2,'text-anchor="middle" fill="#8a6a3a"'));
+ // atrio con i suoi reperti
+ const hx=x=>x/DIMS.hall[0]*AW,hy=y=>y/DIMS.hall[1]*AH;
+ let at=`<g class="mgo" data-f="hall" data-x="${DIMS.hall[0]/2}" data-z="${DIMS.hall[1]-6}" data-l="Atrio del museo" style="cursor:pointer">${R(0,0,AW,AH,"#f3e9d2","#3d3d3d",2.2)}`;
+ at+=T(AW/2,AH*.55,"ATRIO",14,'font-weight="800" text-anchor="middle" fill="#c9b27f" letter-spacing="3"');
+ OBJS.filter(o=>o.room=="hall"&&o.k!="wall").forEach(o=>{const x=hx(o.gx),y=hy(o.gy);at+=`<circle cx="${x}" cy="${y}" r="5.2" fill="${S.found&&S.found[o.id]?"#ffe27a":"#fff8e8"}" stroke="#b39a6a" stroke-width=".6"/>`+T(x,y+2.2,o.emoji,6,'text-anchor="middle"')});
+ at+=T(AW/2,AH-10,"🛎️ Accoglienza",4,'text-anchor="middle" fill="#8a6a3a" font-weight="700"');
+ out.push(at+"</g>");
+ out.push(`<g class="mgo" data-f="ext" style="cursor:pointer">${R(AW/2-16,AH,32,10,"#3d3d3d")}${T(AW/2,AH+6.8,"🚪 Ingresso",4.4,'font-weight="700" text-anchor="middle" fill="#fff"')}</g>`);
+ // sale di un'ala a serpentina: 1 2 / 4 3 / 5, partendo dal lato dell'atrio
+ const grid=[[0,0,1],[1,0,1],[1,1,1],[0,1,1],[0,2,2]];
+ const cells=(n,isTop)=>Array.from({length:n},(_,i)=>{const [c,r,sp]=grid[Math.min(i,4)];return isTop?{x:c*RW,y:-(r+1)*RH,w:sp*RW,h:RH}:{x:-(r+1)*RW,y:c*RH,w:RW,h:sp*RH}});
+ const place=(list,isTop)=>list.forEach((w,k)=>{const col=WCOL[w.s.id]||"#888",L=LAY[w.s.id],open=!w.d.locked&&L;
+  const ox=isTop?k*2*RW:0,oy=isTop?0:k*2*RH,bx=isTop?ox:-LD,by=isTop?-TD:oy,bw=isTop?2*RW:LD,bh=isTop?TD:2*RH;
+  const door=isTop?R(ox+RW/2-4,-1.4,8,2.8,"#f3e9d2"):R(-1.4,oy+RH/2-4,2.8,8,"#f3e9d2");
+  const nm=w.s.name.toUpperCase(),sub=open?`Sale ${w.s.n}01–${w.s.n}0${L.rooms.length} · ${secPct(w.s.id)}%`:"in arrivo",len=isTop?2*RW:2*RH,fs=nm.length>14?2.5:nm.length>10?3:3.6;
+  const ttl=isTop?`${R(ox,-TD-TT,len,TT,col,"#3d3d3d",1.2)}${T(ox+len/2,-TD-TT+4.3,esc(nm),fs,'font-weight="800" text-anchor="middle" fill="#fff" letter-spacing=".4"')}${T(ox+len/2,-TD-TT+7.7,sub,2.5,'text-anchor="middle" fill="#fff"')}`
+   :`<g transform="translate(${-LD-TT/2},${oy+len/2}) rotate(-90)">${R(-len/2,-TT/2,len,TT,col,"#3d3d3d",1.2)}${T(0,-.3,esc(nm),fs,'font-weight="800" text-anchor="middle" fill="#fff" letter-spacing=".4"')}${T(0,3.2,sub,2.5,'text-anchor="middle" fill="#fff"')}</g>`;
+  if(!open){out.push(R(bx,by,bw,bh,"#dcd6cc","#3d3d3d",1.6)+T(bx+bw/2,by+bh/2-1,w.d.emoji||"🔒",10,'text-anchor="middle"')+T(bx+bw/2,by+bh/2+7,`${w.s.n}. ${esc(w.s.name)}`,3.4,'text-anchor="middle" font-weight="700" fill="#6f6a60"')+T(bx+bw/2,by+bh/2+11.5,"🔒 in arrivo",3,'text-anchor="middle" fill="#8a8378"')+ttl);cl.push(door);return}
+  const cs=cells(L.rooms.length,isTop);
+  L.rooms.forEach((r,i)=>{const c=cs[i],x=ox+c.x,y=oy+c.y,num=w.s.n*100+i+1;
+   const inside=o=>o.room==w.s.id&&inR(r,o.gx,o.gy,-.3),tea=NPCS.filter(n=>inside(n)&&n.lessons&&n.lv),here=room==w.s.id&&inR(r,hero.gx,hero.gy,-.01);
+   const q=tea.length?lvPct(tea.map(n=>n.id)):0,ob=OBJS.filter(o=>inside(o)&&o.k!="wall"),fd=ob.filter(o=>S.found&&S.found[o.id]).length;
+   let g=`<g class="mgo" data-f="${w.s.id}" data-x="${(r.x0+r.x1)/2}" data-z="${r.z0+RS*.8}" data-l="${num} · ${esc(tit(r.key))}" style="cursor:pointer">`+R(x,y,c.w,c.h,col+(i%2?"d0":"f2"),"#3d3d3d",1.4);
+   if(here)g+=R(x+1.4,y+1.4,c.w-2.8,c.h-2.8,"none","#fff",1,'stroke-dasharray="2.5 1.6"');
+   g+=T(x+1.8,y+4.6,num,3.6,`font-weight="800" fill="#fff" ${ol}`);
+   const cy=y+c.h/2-(c.h>RH?4:0),lines=wrap(tit(r.key),c.w>RW?24:15);
+   lines.forEach((l,j)=>g+=T(x+c.w/2,cy-1+j*3.2-(lines.length-1)*1.6,esc(l),2.6,`text-anchor="middle" font-weight="700" fill="#fff" ${ol}`));
+   tea.forEach((n,j)=>g+=`<circle cx="${x+c.w/2+(j-(tea.length-1)/2)*3.2}" cy="${y+c.h-5.6}" r="1.2" fill="${lvCol(n)}" stroke="#fff" stroke-width=".45"/>`);
+   g+=T(x+c.w/2,y+c.h-1.5,`${q}% · 🔎${fd}/${ob.length}`,2.2,`text-anchor="middle" fill="#fff" ${ol}`);
+   if(here)g+=T(x+c.w-3.5,y+5.5,"📍",5.5,'text-anchor="middle" class="pin"');
+   out.push(g+"</g>");
+   if(i<L.rooms.length-1){const d=cs[i+1],ax=Math.max(c.x,d.x),bx2=Math.min(c.x+c.w,d.x+d.w),ay=Math.max(c.y,d.y),by2=Math.min(c.y+c.h,d.y+d.h);
+    if(Math.abs(bx2-ax)<.01)cl.push(R(ox+ax-1.2,oy+(ay+by2)/2-3.5,2.4,7,col+"e0"));else cl.push(R(ox+(ax+bx2)/2-3.5,oy+ay-1.2,7,2.4,col+"e0"))}});
+  if(room==w.s.id&&!L.rooms.some(r=>inR(r,hero.gx,hero.gy,-.01)))out.push(T(bx+bw/2,by+bh/2,"📍",6,'text-anchor="middle" class="pin"'));
+  out.push(ttl);cl.push(door)});
+ place(top,true);place(left,false);out.push(...cl);
+ if(room=="hall")out.push(T(hx(hero.gx),hy(hero.gy),"📍",8,'text-anchor="middle" class="pin"'));
+ const m=5,X0=-LD-TT-m,Y0=-TD-TT-m,Wd=AW+LD+TT+2*m,Hd=AH+TD+TT+10+2*m;
+ return {svg:`<svg viewBox="${X0} ${Y0} ${Wd} ${Hd}" width="${Wd*4}" height="${Hd*4}" style="display:block;background:#fbeef0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;transform-origin:0 0">${out.join("")}</svg>`,X0,Y0,Wd,Hd}}
 function mapScreen(back){
  const P=museumPlan();
  openOv(`<h2>🗺️ Mappa del museo</h2>
- <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><button class="mz" data-z="1.6" style="border:2px solid #c9b98f;background:#fff8e8;border-radius:10px;padding:4px 10px">➕</button><button class="mz" data-z=".625" style="border:2px solid #c9b98f;background:#fff8e8;border-radius:10px;padding:4px 10px">➖</button><small style="color:var(--mut)">Trascina per scorrere · tocca una sala per andarci</small></div>
- <div id="mapw" style="overflow:auto;max-height:64vh;border-radius:12px;border:3px solid #e2c9cf;touch-action:pan-x pan-y">${P.svg}</div>
+ <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><button class="mz" data-z="1.4" style="border:2px solid #c9b98f;background:#fff8e8;border-radius:10px;padding:4px 10px">➕</button><button class="mz" data-z=".714" style="border:2px solid #c9b98f;background:#fff8e8;border-radius:10px;padding:4px 10px">➖</button><button class="mz" data-z="0" style="border:2px solid #c9b98f;background:#fff8e8;border-radius:10px;padding:4px 10px">⤢</button><small style="color:var(--mut)">Trascina per spostare · due dita per ingrandire · tocca una sala</small></div>
+ <div id="mapw" style="position:relative;overflow:hidden;height:62vh;border-radius:12px;border:3px solid #e2c9cf;background:#fbeef0;touch-action:none;user-select:none;-webkit-user-select:none">${P.svg}</div>
  <div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;font-size:.75rem">${SECS.map(s=>`<span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${LAY[s.id]?WCOL[s.id]:"#d9d4cc"}"></i> ${s.name}</span>`).join("")}</div>
- <p style="font-size:.75rem;color:var(--mut);margin:0 0 8px">Pallini: insegnanti (verde, giallo, rosso = livello), bianchi = visitatori; quadratini = teche (gialle se già scoperte). 📍 = dove ti trovi.</p><button class="btn" id="mc">Chiudi</button>`);
- const wr=$("#mapw"),sv=wr.querySelector("svg");
- // centra la vista su dove ti trovi
- const fx=(room=="hall"||room=="ext")?0:null;let cx=0,cz=0;const pin=[...sv.querySelectorAll("text")].find(t=>t.textContent=="📍");if(pin){cx=+pin.getAttribute("x");cz=+pin.getAttribute("y")}
- const sc=sv.getBoundingClientRect().width/P.Wd;wr.scrollLeft=(cx-P.X0)*sc-wr.clientWidth/2;wr.scrollTop=(cz-P.Y0)*sc-wr.clientHeight/2;
- // trascinare con il mouse per scorrere (un clic senza movimento resta un clic)
- {let d=null;wr.addEventListener("pointerdown",e=>{if(e.pointerType=="mouse")d={x:e.clientX,y:e.clientY,l:wr.scrollLeft,t:wr.scrollTop,m:0}});
-  wr.addEventListener("pointermove",e=>{if(!d)return;if(!e.buttons){d=null;return}const dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.abs(dx)+Math.abs(dy)>5)d.m=1;wr.scrollLeft=d.l-dx;wr.scrollTop=d.t-dy});
-  wr.addEventListener("click",e=>{if(d&&d.m){e.stopPropagation();e.preventDefault()}d=null},true)}
- document.querySelectorAll(".mz").forEach(b=>b.onclick=()=>{mapZ=Math.max(1,Math.min(4,mapZ*+b.dataset.z));mapScreen(back)});
+ <p style="font-size:.75rem;color:var(--mut);margin:0 0 8px">Pallini: insegnanti (verde, giallo, rosso = livello). 🔎 = reperti scoperti nella sala. 📍 = dove ti trovi.</p><button class="btn" id="mc">Chiudi</button>`);
+ const wr=$("#mapw"),sv=wr.querySelector("svg"),W0=P.Wd*4,H0=P.Hd*4;
+ const fit=()=>Math.min(wr.clientWidth/W0,wr.clientHeight/H0);
+ let v={s:mapV?mapV.s:fit()*1.8,x:0,y:0};
+ const clamp=()=>{const mn=fit()*.8,mx=fit()*6;v.s=Math.max(mn,Math.min(mx,v.s));const w=W0*v.s,h=H0*v.s,cw=wr.clientWidth,ch=wr.clientHeight;
+  v.x=w<cw?(cw-w)/2:Math.min(cw*.25,Math.max(cw*.75-w,v.x));v.y=h<ch?(ch-h)/2:Math.min(ch*.25,Math.max(ch*.75-h,v.y))};
+ const apply=()=>{clamp();sv.style.transform=`translate(${v.x}px,${v.y}px) scale(${v.s})`;mapV={...v}};
+ const zoomAt=(f,cx,cy)=>{const ns=v.s*f;v.x=cx-(cx-v.x)*ns/v.s;v.y=cy-(cy-v.y)*ns/v.s;v.s=ns;apply()};
+ {// centra la vista su dove ti trovi
+  const pin=sv.querySelector(".pin");let px0=P.Wd/2,py0=P.Hd/2;if(pin){px0=+pin.getAttribute("x")-P.X0;py0=+pin.getAttribute("y")-P.Y0}
+  v.x=wr.clientWidth/2-px0*4*v.s;v.y=wr.clientHeight/2-py0*4*v.s}
+ apply();
+ const pts=new Map();let st=null,moved=0;
+ const mid=()=>{const a=[...pts.values()];return a.length<2?a[0]:{x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2,d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}};
+ const rel=e=>{const b=wr.getBoundingClientRect();return {x:e.clientX-b.left,y:e.clientY-b.top}};
+ wr.addEventListener("pointerdown",e=>{pts.set(e.pointerId,rel(e));moved=0;st={m:mid(),x:v.x,y:v.y,s:v.s}});
+ wr.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,rel(e));const m=mid();if(!st)return;
+  if(pts.size>=2&&st.m.d){const f=m.d/st.m.d;v.s=st.s*f;v.x=m.x-(st.m.x-st.x)*f;v.y=m.y-(st.m.y-st.y)*f;moved=1;apply()}
+  else{const dx=m.x-st.m.x,dy=m.y-st.m.y;if(Math.abs(dx)+Math.abs(dy)>6)moved=1;if(moved){v.x=st.x+dx;v.y=st.y+dy;apply()}}});
+ const up=e=>{pts.delete(e.pointerId);if(pts.size)st={m:mid(),x:v.x,y:v.y,s:v.s};else st=null};
+ ["pointerup","pointercancel"].forEach(t=>wr.addEventListener(t,up));
+ wr.addEventListener("wheel",e=>{e.preventDefault();const p=rel(e);zoomAt(e.deltaY>0?.88:1.14,p.x,p.y)},{passive:false});
+ wr.addEventListener("click",e=>{if(moved){e.stopPropagation();e.preventDefault();moved=0}},true);
+ document.querySelectorAll(".mz").forEach(b=>b.onclick=()=>{const z=+b.dataset.z;if(!z){v={s:fit(),x:0,y:0};apply();return}zoomAt(z,wr.clientWidth/2,wr.clientHeight/2)});
  document.querySelectorAll(".mgo").forEach(g=>g.onclick=()=>{const f=g.dataset.f;
   if(f=="ext"){enterRoom("ext");closeOv();return}
   if(f=="hall"){if(!S.briefed){toast("📣 Prima ascolta la professoressa!");return}const pr=room;enterRoom("hall");if(!LAY[pr]){hero.gx=NX/2;hero.gy=NY-6}snapCam();closeOv();toast("🏛️ Atrio del museo");return}

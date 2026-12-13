@@ -1,4 +1,8 @@
 # Cambiamenti
+## v0.88.0
+- Cina antica, sala 5 «Gli Stati combattenti» completa: Sunzi (verde), Shang Yang (giallo) e Qu Yuan (rosso), 45 lezioni dalle spie di Sunzi e da Sun Bin alle riforme di Qin, da Han Fei e Shuihudi al Li Sao, alla festa delle barche drago e all'unificazione del 221 a.C.
+- 6 nuovi reperti con minigiochi: i sette Stati, guerra e legge, linea del tempo dell'unificazione, misurino di Shang Yang, barca drago, plastico degli Stati combattenti.
+
 ## v0.87.2
 - Espositori: contano come «angolo» anche quelli vicini a due pareti ma un po' staccati dallo spigolo, e si girano di 45° verso il centro.
 - Nuove vetrine doppie: ogni tanto due reperti vicini lungo la stessa parete, lontani dagli angoli, stanno in un'unica grande vetrina lunga, come nei musei veri (per esempio nell'Antico Egitto, nella Preistoria e a Roma).

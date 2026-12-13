@@ -4,9 +4,9 @@
 const HAN_NPCS=LK=>[
  {id:"ming",room:"han",gx:9,gy:20.2,name:"Guida Ming",chat:["Benvenuto nella Cina dei Qin e degli Han! Cinque sale: il Primo imperatore, la nascita degli Han, l'imperatore Wu e la Via della seta, Wang Mang e gli Han orientali, la scienza e la fine degli Han.","In ogni sala i tre livelli ripropongono lo stesso periodo con domande sempre più difficili: verde, giallo, rosso.","Questa storia va dal 221 a.C., quando la Cina viene unificata, al 220 d.C., quando l'ultimo imperatore Han lascia il trono."],look:LK("#dcb088","#111","short","tunic","#1e3a8a","#f1c40f","band")},
  // sala 1 · Il Primo imperatore
- {id:"qinshihuang",room:"han",gx:6,gy:10,name:"Il Primo imperatore",sub:"Unificare la Cina",lessons:[],look:LK("#dcb088","#111","long","tunic","#111827","#d4a017","crown")},
- {id:"lisi",room:"han",gx:10,gy:6,name:"Li Si, cancelliere",sub:"Leggi, scrittura e libri bruciati",lessons:[],look:LK("#e2b48a","#111","long","tunic","#374151","#b91c1c","band")},
- {id:"chensheng",room:"han",gx:10,gy:14,name:"Chen Sheng, contadino ribelle",sub:"La caduta dei Qin",lessons:[],look:LK("#c99a6a","#111","short","tunic","#78350f","#a3a3a3","none")},
+ {id:"qinshihuang",room:"han",gx:6,gy:10,name:"Il Primo imperatore",sub:"Unificare la Cina",lessons:QINSHIHUANG,look:LK("#dcb088","#111","long","tunic","#111827","#d4a017","crown")},
+ {id:"lisi",room:"han",gx:10,gy:6,name:"Li Si, cancelliere",sub:"Leggi, scrittura e libri bruciati",lessons:LISI,look:LK("#e2b48a","#111","long","tunic","#374151","#b91c1c","band")},
+ {id:"chensheng",room:"han",gx:10,gy:14,name:"Chen Sheng, contadino ribelle",sub:"La caduta dei Qin",lessons:CHENSHENG,look:LK("#c99a6a","#111","short","tunic","#78350f","#a3a3a3","none")},
  // sala 2 · La nascita degli Han
  {id:"liubang",room:"han2",gx:6,gy:10,name:"Liu Bang, imperatore Gaozu",sub:"Dal villaggio al trono",lessons:[],look:LK("#d9a877","#111","long","tunic","#b91c1c","#d4a017","crown")},
  {id:"lvhou",room:"han2",gx:10,gy:6,name:"Imperatrice Lü",f:true,sub:"Il potere a corte",lessons:[],look:LK("#e8c49a","#111","long","dress","#7f1d1d","#d4a017","crown")},
@@ -41,5 +41,12 @@ const HAN_NPCS=LK=>[
  {id:"vh_ettore",room:"han5",gx:2.8,gy:10.5,name:"Ettore, lettore di romanzi",chat:[`Nel 184 d.C. scoppiò la rivolta dei Turbanti gialli.`,`Nel 220 d.C. l'ultimo imperatore Han lasciò il trono: cominciò l'epoca dei Tre Regni.`,`Il romanzo «I Tre Regni» fu scritto più di mille anni dopo, nel XIV secolo.`],look:LK("#f1c27d","#3a2a1a","short","tunic","#b91c1c","#fde68a","none")}
 ];
 const HAN_SEQ=()=>["qinshihuang","lisi","chensheng","liubang","lvhou","xinzhui","hanwudi","zhangqian","simaqian","wangmang","banzhao","cailun","zhangheng","huatuo","caocao"].map(id=>[id,NPCS.find(n=>n.id==id).lessons]);
-const HAN_OBJS=(OBJ,OBJW)=>[];
-const HAN_KIND={};
+const HAN_OBJS=(OBJ,OBJW)=>[
+ OBJ("unificazioneqin","han","🏯","Un solo impero",`Quattro tavole: le trentasei commende, la scrittura unica, le monete banliang e le misure uguali. Accanto, i ritratti dei protagonisti, da Li Si a Meng Tian.`),
+ OBJ("riformerivolta","han","⚖️","Riforme e rivolta",`Due leggii: a sinistra i decreti di Li Si su bambù, a destra il racconto di Sima Qian sulla rivolta di Chen Sheng e Wu Guang, partita da Dazexiang nel 209 a.C.`),
+ OBJ("ascesacadutaqin","han","📜","Linea del tempo dei Qin",`Dal 221 a.C., quando il re Zheng diventa Primo imperatore, al rogo dei libri, alla morte a Shaqiu, alla rivolta di Chen Sheng, a Julu e alla resa di Ziying nel 206 a.C.`),
+ OBJ("arciereinginocchiato","han","🏹","Arciere inginocchiato",`Copia di una delle statue meglio conservate dell'esercito di terracotta, trovata nella fossa 2: un soldato in ginocchio con le mani pronte a reggere la balestra e i punti della suola ancora visibili sotto le scarpe.`),
+ OBJ("esercitoterracotta","han","💂","Plastico della fossa 1",`Un modellino della grande fossa 1 con le file di soldati, i carri e i cavalli, scoperta nel 1974 da contadini che scavavano un pozzo vicino al monte Li.`),
+ OBJ("mappaqin","han","🗺️","Plastico dell'impero dei Qin",`Le terre della sala: le mura del nord, il canale Lingqu e il monte Li; il monte Tai, Bolangsha e Shaqiu dei viaggi; Dazexiang, Julu e Zhidao della fine dei Qin.`)
+];
+const HAN_KIND={unificazioneqin:["case",2],riformerivolta:["plinth",3],esercitoterracotta:["case",6],ascesacadutaqin:["case",5],arciereinginocchiato:["case",9],mappaqin:["stand",11]};

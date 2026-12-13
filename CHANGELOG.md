@@ -1,4 +1,8 @@
 # Cambiamenti
+## v0.90.0
+- Ala Cina Qin e Han, sala 1 «Il Primo imperatore» completa: 45 lezioni con Qin Shi Huang (verde), Li Si (giallo) e Chen Sheng (rosso), dall'unificazione del 221 a.C. alla caduta del 206 a.C.
+- Sei reperti con minigiochi nella sala: Un solo impero, Riforme e rivolta, la linea del tempo dei Qin, l'arciere inginocchiato, il plastico della fossa 1 e il plastico dell'impero dei Qin.
+
 ## v0.89.0
 - Nuova ala ⑩ «Cina: Qin e Han» (221 a.C. – 220 d.C.), con la porta nel corridoio e il posto nella mappa: 5 sale (il Primo imperatore, la nascita degli Han, l'imperatore Wu e la Via della seta, Wang Mang e gli Han orientali, scienza e fine degli Han), la guida Ming, 15 insegnanti e 15 visitatori. Le lezioni arrivano sala per sala.
 - Il corridoio si allunga: il Medioevo diventa l'ala ⑪, sul lato di fondo.

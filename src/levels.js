@@ -2,6 +2,7 @@
 const LV_ORDER={
  roma:["gaio","thana","fabio","lucio","duilio","catone","spartaco","cesare","cicerone","augusto","livia","vitruvio","galeno","claudia","costantino"],
  egitto:["isi","nefer","imhotep","meret","hori","senusret","amosis","hatshepsut","akhenaton","ramses","paneb","paser","taharqa","eratostene","cleopatra"],
+ han:["qinshihuang","lisi","chensheng","liubang","lvhou","xinzhui","hanwudi","zhangqian","simaqian","wangmang","banzhao","cailun","zhangheng","huatuo","caocao"],
  cina:["mei","jin","yu","fuhao","bin","zhang","wuzhou","zhougong","baosi","confucio","guanzhong","laozi","sunzi","shangyang","quyuan"],
  assiri:["pushuken","lamassi","shamshiadad","assuruballit","tukultininurta","tiglatpileser1","assurnasirpal","salmanassar","sammuramat","tiglatpileser3","sargon2","sennacherib","assurbanipal","naqia","assuruballit2"],
  sumeri:["ennu","kushim","adapa","ludingir","dudu","urutu","puabi","eannatum","gilgamesh","sargon","enheduanna","naramsin","urnammu","gudea","ibbisin"],

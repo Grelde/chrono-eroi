@@ -1,4 +1,8 @@
 # Cambiamenti
+## v0.89.0
+- Nuova ala ⑩ «Cina: Qin e Han» (221 a.C. – 220 d.C.), con la porta nel corridoio e il posto nella mappa: 5 sale (il Primo imperatore, la nascita degli Han, l'imperatore Wu e la Via della seta, Wang Mang e gli Han orientali, scienza e fine degli Han), la guida Ming, 15 insegnanti e 15 visitatori. Le lezioni arrivano sala per sala.
+- Il corridoio si allunga: il Medioevo diventa l'ala ⑪, sul lato di fondo.
+
 ## v0.88.1
 - Controllo storico dell'ala Cina antica: verificate 1004 frasi con date e numeri. Due precisazioni: l'imperatore Wu degli Han viene più di tre secoli dopo Confucio; lo slogan «cento fiori sbocciano» è di Mao (1956), mentre «cento scuole fanno a gara» ricorda l'età delle cento scuole.
 

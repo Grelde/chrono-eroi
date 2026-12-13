@@ -139,11 +139,11 @@ null,
 [["Sono un libro.","Mi hanno scritto gli allievi.","Comincio spesso con «Il Maestro disse»."],"I Dialoghi","Il Daodejing|Il Libro dei Documenti|Lo Xinian",[["I Dialoghi furono raccolti dagli allievi.","S"],["Confucio scrisse da solo i Dialoghi.","L"],["I Dialoghi hanno venti capitoli.","S"]],"Furono gli allievi a raccogliere le sue parole.",[["Lunyu","Dialoghi"],["Venti","Capitoli"],["Cinquecento","Passaggi"],["Il Maestro disse","Inizio"],["Allievi","Autori"]]]),
 
 MK("Confucio oggi",3,6,[
-`Circa tre secoli dopo la mia morte, l'imperatore Wu degli Han fece delle mie idee la base dello Stato. Per duemila anni chi voleva diventare funzionario dovette studiare i libri legati a me negli esami imperiali, fino al 1905.`,
+`Più di tre secoli dopo la mia morte, l'imperatore Wu degli Han fece delle mie idee la base dello Stato. Per duemila anni chi voleva diventare funzionario dovette studiare i libri legati a me negli esami imperiali, fino al 1905.`,
 `A Qufu, la mia città, ci sono il mio tempio, la residenza dei miei discendenti e la foresta dove riposiamo. La famiglia Kong ha registrato più di ottanta generazioni: è uno degli alberi genealogici più lunghi del mondo.`,
 `Le mie idee si diffusero anche in Corea, in Giappone e in Vietnam. Oggi in molti Paesi esistono gli Istituti Confucio, dove si studiano la lingua e la cultura cinese.`],
 [["Quale imperatore fece delle idee di Confucio la base dello Stato?","L'imperatore Wu degli Han","Re Wu dei Zhou|Il Primo imperatore Qin|Augusto"],
-["Quanto tempo dopo la morte di Confucio?","Circa tre secoli","Un anno|Tremila anni|Mai"],
+["Quanto tempo dopo la morte di Confucio?","Più di tre secoli","Un anno|Tremila anni|Mai"],
 ["Che cosa dovevano studiare gli aspiranti funzionari?","I libri legati a Confucio","Il latino|La matematica moderna|Il Corano"],
 ["Come si chiamavano le prove per diventare funzionari?","Esami imperiali","Giochi olimpici|Tornei|Gare di carri"],
 ["Fino a quando durarono?","Fino al 1905","Fino al 479 a.C.|Fino a ieri|Fino al 221 a.C."],

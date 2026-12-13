@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.88.1
+- Controllo storico dell'ala Cina antica: verificate 1004 frasi con date e numeri. Due precisazioni: l'imperatore Wu degli Han viene più di tre secoli dopo Confucio; lo slogan «cento fiori sbocciano» è di Mao (1956), mentre «cento scuole fanno a gara» ricorda l'età delle cento scuole.
+
 ## v0.88.0
 - Cina antica, sala 5 «Gli Stati combattenti» completa: Sunzi (verde), Shang Yang (giallo) e Qu Yuan (rosso), 45 lezioni dalle spie di Sunzi e da Sun Bin alle riforme di Qin, da Han Fei e Shuihudi al Li Sao, alla festa delle barche drago e all'unificazione del 221 a.C.
 - 6 nuovi reperti con minigiochi: i sette Stati, guerra e legge, linea del tempo dell'unificazione, misurino di Shang Yang, barca drago, plastico degli Stati combattenti.

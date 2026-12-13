@@ -147,15 +147,15 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
   if(cc){const ax=r.cor?r.ax:'z',cw=r.cor?4.4:cc.w,cl=ax=='z'?l+(r.cor?2:0):w+2,cx=r.cor?(ax=='z'?r.x0+w/2:r.x0+w/2):cc.x,cz=r.z0+l/2;
    const C=(a,b,c2,mm,dx)=>add(mesh(ax=='z'?RB(a,b,c2,.03):RB(c2,b,a,.03),mm,ax=='z'?cx+dx:cx,.03,ax=='z'?cz:cz+dx,false,true));
    C(cw,.06,cl,new THREE.MeshToonMaterial({color:col(cc.col),gradientMap:gm}),0);C(.18,.07,cl,M('#e2b53c'),-cw/2+.2);C(.18,.07,cl,M('#e2b53c'),cw/2-.2)}
-  if(r.room&&!r.hall&&!ext){add(mesh(RB(2.4,.05,2.4,.05),M(fam=='roma'?'#7b2d8e':fam=='egitto'?'#2a9d8f':fam=='sumeri'?'#1e40af':fam=='assiri'?'#0f766e':'#c2410c'),(r.x0+r.x1)/2,.03,(r.z0+r.z1)/2,false,true))}
+  if(r.room&&!r.hall&&!ext){add(mesh(RB(2.4,.05,2.4,.05),M(fam=='roma'?'#7b2d8e':fam=='egitto'?'#2a9d8f':fam=='sumeri'?'#1e40af':fam=='assiri'?'#0f766e':fam=='cina'?'#b91c1c':'#c2410c'),(r.x0+r.x1)/2,.03,(r.z0+r.z1)/2,false,true))}
   if(!ext){const tz=mesh(RB(w+2.4,.3,l+2.4,.1),new THREE.MeshToonMaterial({map:stone,gradientMap:gm}),r.x0+w/2,-.17,r.z0+l/2,false,true);add(tz)}});
  // bordi bassi davanti (a spaccato)
  const trM=M('#cdbf9f');
  const spans=(a,b,open)=>{const o=[...open].sort((u,v)=>u[0]-v[0]),out=[];let c=a;o.forEach(([p,q])=>{if(p>c)out.push([c,p]);c=Math.max(c,q)});if(b>c)out.push([c,b]);return out};
- const usedW={};const pickEm=key=>{const fpool={assiri:['🦁','🐂','🏹','🐎','🏰','🌳','👑','🛡️','📜','🌙','⭐','🦅','🐪','🍇','🪙','🏺','💧','🔥','🌾','📚','🌊','🪨','⚔️','🐑'],sumeri:['🧱','🌾','🐂','🌙','⭐','🏺','🐑','🐟','🌴','🛶','🦁','🪙','🎵','🍺','🐐','🦅','🔥','🌊','🪨','🐄','🏹','💍','🛡️','📏'],preistoria:['🦴','🌋','🌿','🦕','🪨','🔥','🐚','🦣','🐾','🏔️','🦌','🐟','🌾','🏹','🎨','🪶','🐘','🦬','🐺','🌲','🍄','🐗','🪵','🌙'],roma:['🏛️','🏺','🗿','⚔️','🌿','🦅','🏟️','📜','⚖️','🔱','🛡️','🪙','🍇','🫒','🐺','⛵','🏹','🌋','🐎','🍷'],egitto:['👁️','🐍','🦅','🪲','🔺','🌊','🐊','🐈','☀️','📜','🏺','🌾','🐪','⚱️','🪶','🌙','🦁','🐄'],hall:['🖼️','🌄','🏰','🎨','📜','🌳','🗺️','⛵','🌍','🏺']}[fam]||['🖼️'];
+ const usedW={};const pickEm=key=>{const fpool={cina:['🐉','🏺','🌾','🐢','🦴','🔔','📜','🎋','🌸','🪷','🏯','☯️','🐎','🛞','🌙','☀️','⭐','🐟','🍵','🎶','⚔️','🏹','🧱','🪙'],assiri:['🦁','🐂','🏹','🐎','🏰','🌳','👑','🛡️','📜','🌙','⭐','🦅','🐪','🍇','🪙','🏺','💧','🔥','🌾','📚','🌊','🪨','⚔️','🐑'],sumeri:['🧱','🌾','🐂','🌙','⭐','🏺','🐑','🐟','🌴','🛶','🦁','🪙','🎵','🍺','🐐','🦅','🔥','🌊','🪨','🐄','🏹','💍','🛡️','📏'],preistoria:['🦴','🌋','🌿','🦕','🪨','🔥','🐚','🦣','🐾','🏔️','🦌','🐟','🌾','🏹','🎨','🪶','🐘','🦬','🐺','🌲','🍄','🐗','🪵','🌙'],roma:['🏛️','🏺','🗿','⚔️','🌿','🦅','🏟️','📜','⚖️','🔱','🛡️','🪙','🍇','🫒','🐺','⛵','🏹','🌋','🐎','🍷'],egitto:['👁️','🐍','🦅','🪲','🔺','🌊','🐊','🐈','☀️','📜','🏺','🌾','🐪','⚱️','🪶','🌙','🦁','🐄'],hall:['🖼️','🌄','🏰','🎨','📜','🌳','🗺️','⛵','🌍','🏺']}[fam]||['🖼️'];
   const u=usedW[key]||(usedW[key]=new Set(((spec.usedEm||{})[key]||[]).concat(objs.filter(o=>o.k=='wall').map(o=>o.emoji))));const e=fpool.find(x=>!u.has(x));if(e)u.add(e);return e||null};
  // pareti davanti: alte come le altre (finestre, quadri, stendardi), diventano trasparenti quando il personaggio ci passa dietro
- const FPAL=['#8aa7c7','#c79a6a','#7fae8a','#b46d6d','#a79ac7','#d9c27a'],FEM={roma:['🏛️','🏺','🗿','⚔️','🌿','🦅'],egitto:['👁️','🐍','🦅','🪲','🔺','🌊'],assiri:['🦁','🐂','🏹','🏰','🌳','📚'],sumeri:['🧱','🌾','🐂','🌙','⭐','🏺'],preistoria:['🦴','🌋','🌿','🦕','🪨','🔥'],hall:['🖼️','🌄','🏰','🎨','📜','🌳']};
+ const FPAL=['#8aa7c7','#c79a6a','#7fae8a','#b46d6d','#a79ac7','#d9c27a'],FEM={roma:['🏛️','🏺','🗿','⚔️','🌿','🦅'],egitto:['👁️','🐍','🦅','🪲','🔺','🌊'],assiri:['🦁','🐂','🏹','🏰','🌳','📚'],cina:['🐉','🏺','📜','🔔','🎋','🏯'],sumeri:['🧱','🌾','🐂','🌙','⭐','🏺'],preistoria:['🦴','🌋','🌿','🦕','🪨','🔥'],hall:['🖼️','🌄','🏰','🎨','📜','🌳']};
  curbs.forEach(cb=>{const th=themes[cb.key]||themes[Object.keys(themes)[0]],Z=cb.axis=='z',mats=[];
   const fm=(c,o={})=>{const m=new THREE.MeshToonMaterial({color:col(c),gradientMap:gm,transparent:true,...o});mats.push(m);return m};
   const mt=fm(Z?th.wr:th.wl),cap=fm('#9a7a4a'),jm=fm('#e2d6b8'),wd=fm('#8a5a2b'),sill=fm('#e8d3a8'),base=fm('#6b4a24'),gl=new THREE.MeshPhysicalMaterial({color:0xcfeaff,transparent:true,opacity:.22,roughness:.05,clearcoat:1});gl.userData.base=.22;mats.push(gl);
@@ -176,7 +176,7 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
    const em=k==1?null:pickEm(cb.key);if(k!=1&&!em)continue;if(k!=1){d.position.y=2.0;d.add(new THREE.Mesh(RB(1.7,1.8,.12,.04),fm('#b8801f')));const cv=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.6),fm(fam=='egitto'?'#e9d9a6':fam=='preistoria'?'#d8c7a3':fam=='sumeri'?'#dcc6a0':FPAL[i%6]));cv.position.z=.07;d.add(cv);
     const e=new THREE.Sprite(new THREE.SpriteMaterial({map:emojiTex(em),transparent:true}));e.scale.set(1.2,1.2,1);e.position.z=.2;mats.push(e.material);d.add(e)}
    else if(k==1){d.position.y=2.1;const b=new THREE.Mesh(new THREE.PlaneGeometry(1,2.4),fm(['#7b2d8e','#b3222f','#2a6fd6'][i%3],{side:THREE.DoubleSide}));d.add(b);const r=new THREE.Mesh(RB(1.1,.12,.1,.03),fm('#d4a017'));r.position.y=1.2;d.add(r)}
-   else{d.position.y=2.3;const sh=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.12,20),fm('#d4a017'));sh.rotation.x=Math.PI/2;d.add(sh);const e=new THREE.Sprite(new THREE.SpriteMaterial({map:emojiTex(fam=='assiri'?'🦁':fam=='sumeri'?'🌙':fam=='egitto'?'☀️':fam=='preistoria'?'🦴':'🛡️'),transparent:true}));e.scale.set(.7,.7,1);e.position.z=.2;mats.push(e.material);d.add(e)}
+   else{d.position.y=2.3;const sh=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.12,20),fm('#d4a017'));sh.rotation.x=Math.PI/2;d.add(sh);const e=new THREE.Sprite(new THREE.SpriteMaterial({map:emojiTex(fam=='assiri'?'🦁':fam=='cina'?'🐉':fam=='sumeri'?'🌙':fam=='egitto'?'☀️':fam=='preistoria'?'🦴':'🛡️'),transparent:true}));e.scale.set(.7,.7,1);e.position.z=.2;mats.push(e.material);d.add(e)}
    grp.add(d)}
   mats.forEach(m=>{if(m.userData.base==null)m.userData.base=m.opacity});
   add(grp);fades.push({grp,mats,axis:cb.axis,line:cb.line,a:cb.a,b:cb.b,op:1})});
@@ -221,7 +221,7 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
  // pareti basse (partizioni tra le sale)
  OLD=true;(part||[]).forEach(r=>{const [x0,x1,ya,yb]=r;const th=themes[(regs.find(q=>ya<q.y)||regs[0]).key];add(mesh(RB(x1-x0,1.7,yb-ya,.1),M(th.wr),(x0+x1)/2,.85,(ya+yb)/2));add(mesh(RB(x1-x0+.12,.16,yb-ya+.12,.06),M(th.a),(x0+x1)/2,1.75,(ya+yb)/2))});OLD=true;
  // decorazioni alle pareti
- const PAINT=['#8aa7c7','#c79a6a','#7fae8a','#b46d6d','#a79ac7','#d9c27a'],EMF={roma:['🏛️','🏺','🗿','⚔️','🌿','🦅'],egitto:['👁️','🐍','🦅','🪲','🔺','🌊'],assiri:['🦁','🐂','🏹','🏰','🌳','📚'],sumeri:['🧱','🌾','🐂','🌙','⭐','🏺'],preistoria:['🦴','🌋','🌿','🦕','🪨','🔥'],hall:['🖼️','🌄','🏰','🎨','📜','🌳']};
+ const PAINT=['#8aa7c7','#c79a6a','#7fae8a','#b46d6d','#a79ac7','#d9c27a'],EMF={roma:['🏛️','🏺','🗿','⚔️','🌿','🦅'],egitto:['👁️','🐍','🦅','🪲','🔺','🌊'],assiri:['🦁','🐂','🏹','🏰','🌳','📚'],cina:['🐉','🏺','📜','🔔','🎋','🏯'],sumeri:['🧱','🌾','🐂','🌙','⭐','🏺'],preistoria:['🦴','🌋','🌿','🦕','🪨','🔥'],hall:['🖼️','🌄','🏰','🎨','📜','🌳']};
  const place=(g3,axis,pos,h,ln=0)=>{g3.position.set(axis=='z'?pos:ln+.06,h,axis=='z'?ln+.06:pos);if(axis=='x')g3.rotation.y=Math.PI/2;if(axis=='p')g3.rotation.y=0;add(g3)};
  function picture(axis,pos,emoji,bg,wo,low,po){const g=new THREE.Group();const w=low?.9:1.5,h=low?.8:1.6;OLD=false;
   g.add(mesh(RB(w+.2,h+.2,.12,.04),M('#b8801f'),0,0,0,true,true,false));g.add(mesh(new THREE.PlaneGeometry(w,h),M(bg),0,0,.07,false,true,false));

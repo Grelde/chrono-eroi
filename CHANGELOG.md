@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.82.0
+- Nuova ala ⑥ «Cina antica» (Shang e Zhou, 1600-221 a.C.), scelta dall'utente: porta nell'atrio tra Babilonesi e Fenici, con le porte della parete sinistra ridistribuite e le ali rinumerate fino a ⑩. Cinque sale: il Fiume Giallo e le prime culture (Mei, vasaia di Banpo; Jin, intagliatore di giada; Yu il Grande), gli Shang e le ossa oracolari (regina Fu Hao, l'indovino Bin, il fonditore Zhang), i Zhou e il Mandato del Cielo (re Wu, duca di Zhou, regina Bao Si), Confucio e Laozi (Confucio, Guan Zhong, Laozi), gli Stati combattenti (Sunzi, Shang Yang, Qu Yuan). Guida Lan e 15 visitatori con curiosità. Le lezioni arriveranno una sala alla volta.
+- Mappa: l'atrio si allunga e l'ala cinese si incastra a sinistra tra Babilonesi e Fenici; sfondo delle lezioni, colori, giardini e medaglia (un calderone di bronzo) dedicati.
 ## v0.81.1
 - Controllo storico dell'ala degli Assiri: 882 frasi con date e numeri ricontrollate (lezioni, reperti, visitatori). Una correzione: la crisi dei regni del Mediterraneo orientale è datata verso il 1200 a.C. (non il 1100), come nelle lezioni.
 ## v0.81.0

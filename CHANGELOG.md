@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.87.2
+- Espositori: contano come «angolo» anche quelli vicini a due pareti ma un po' staccati dallo spigolo, e si girano di 45° verso il centro.
+- Nuove vetrine doppie: ogni tanto due reperti vicini lungo la stessa parete, lontani dagli angoli, stanno in un'unica grande vetrina lunga, come nei musei veri (per esempio nell'Antico Egitto, nella Preistoria e a Roma).
 ## v0.87.1
 - Espositori: solo quelli negli angoli sono girati di 45° verso il centro della sala; gli altri restano dritti e guardano verso il centro dal loro lato.
 ## v0.87.0

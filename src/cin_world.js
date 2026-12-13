@@ -5,9 +5,9 @@
 const CIN_NPCS=LK=>[
  {id:"lan",room:"cina",gx:9,gy:20.2,name:"Guida Lan",f:true,chat:["Benvenuto nella Cina antica, lungo il Fiume Giallo e il Fiume Azzurro! Cinque sale: le prime culture, gli Shang, i Zhou, Confucio e Laozi, gli Stati combattenti.","In ogni sala i tre livelli ripropongono lo stesso periodo con domande sempre più difficili: verde, giallo, rosso.","Questa storia va dai primi villaggi, più di 7.000 anni fa, fino al 221 a.C., quando la Cina viene unificata per la prima volta."],look:LK("#e8c49a","#111","long","dress","#b91c1c","#f1c40f","none")},
  // sala 1 · Il Fiume Giallo e le prime culture
- {id:"mei",room:"cina",gx:6,gy:10,name:"Mei, vasaia di Banpo",f:true,sub:"I primi villaggi",lessons:[],look:LK("#e8c49a","#111","long","dress","#a16207","#7c2d12","band")},
- {id:"jin",room:"cina",gx:10,gy:6,name:"Jin, intagliatore di giada",sub:"Liangzhu e le prime città",lessons:[],look:LK("#dcb088","#111","short","tunic","#15803d","#e5e7eb","none")},
- {id:"yu",room:"cina",gx:10,gy:14,name:"Yu il Grande",sub:"Diluvi, leggende e Xia",lessons:[],look:LK("#d9a877","#111","long","tunic","#78350f","#fbbf24","band")},
+ {id:"mei",room:"cina",gx:6,gy:10,name:"Mei, vasaia di Banpo",f:true,sub:"I primi villaggi",lessons:MEI,look:LK("#e8c49a","#111","long","dress","#a16207","#7c2d12","band")},
+ {id:"jin",room:"cina",gx:10,gy:6,name:"Jin, intagliatore di giada",sub:"Liangzhu e le prime città",lessons:JIN,look:LK("#dcb088","#111","short","tunic","#15803d","#e5e7eb","none")},
+ {id:"yu",room:"cina",gx:10,gy:14,name:"Yu il Grande",sub:"Diluvi, leggende e Xia",lessons:YU,look:LK("#d9a877","#111","long","tunic","#78350f","#fbbf24","band")},
  // sala 2 · Gli Shang e le ossa oracolari
  {id:"fuhao",room:"cina2",gx:6,gy:10,name:"Regina Fu Hao",f:true,sub:"Regina e generale",lessons:[],look:LK("#e8c49a","#111","long","dress","#7f1d1d","#d4a017","crown")},
  {id:"bin",room:"cina2",gx:10,gy:6,name:"Bin, indovino del re",sub:"Le ossa oracolari",lessons:[],look:LK("#dcb088","#111","long","tunic","#f5f5f4","#57534e","band")},
@@ -42,5 +42,12 @@ const CIN_NPCS=LK=>[
  {id:"vc_nadia",room:"cina5",gx:2.8,gy:10.5,name:"Nadia, studentessa",f:true,chat:[`Gli Stati combattenti più grandi erano sette.`,`Molti stati costruirono lunghe mura di terra per difendersi: le prime parti della Grande Muraglia.`,`Nel 221 a.C. lo stato di Qin unificò la Cina e il suo re si fece chiamare Primo Imperatore.`],look:LK("#e2b48a","#5a3a1a","long","dress","#e11d48","#fff8","none")}
 ];
 const CIN_SEQ=()=>["mei","jin","yu","fuhao","bin","zhang","wuzhou","zhougong","baosi","confucio","guanzhong","laozi","sunzi","shangyang","quyuan"].map(id=>[id,NPCS.find(n=>n.id==id).lessons]);
-const CIN_OBJS=(OBJ,OBJW)=>[];
-const CIN_KIND={};
+const CIN_OBJS=(OBJ,OBJW)=>[
+ OBJ("giadeliangzhu","cina","💎","Vetrina delle giade di Liangzhu",`Copie di giade della cultura di Liangzhu (3300-2300 a.C.): un cong, tubo quadrato fuori e rotondo dentro, un disco bi e la figura dell'uomo-dio con la bestia dagli occhi grandi. Originali al Museo di Liangzhu, vicino a Hangzhou.`),
+ OBJ("banpoliangzhu","cina","🛖","Plastico di Banpo e di Liangzhu",`Due plastici a confronto: il villaggio di Banpo, con le case rotonde dentro il fossato, e la città di Liangzhu, con le mura, i canali e la grande piattaforma dei capi.`),
+ OBJ("racconticina","cina","📜","Linea del tempo delle prime culture",`Una lunga striscia di seta dipinta: da Banpo e Liangzhu a Taosi ed Erlitou, fino alle mura degli Shang a Zhengzhou e agli storici moderni che discutono dei Xia.`),
+ OBJ("dragoerlitou","cina","🐉","Scavo del drago di turchese",`Ricostruzione della tomba di Erlitou scavata nel 2002: sul corpo di un uomo adulto c'era un drago di oltre 2.000 tessere di turchese, lungo circa 70 centimetri.`),
+ OBJ("vasibanpo","cina","🏺","Vasi dipinti di Banpo",`Copie di vasi rossi di Banpo dipinti di nero: pesci, rombi e il famoso volto umano con i pesci ai lati. Alcuni vasi servivano da bare per i bambini. Originali al Museo di Banpo, a Xi'an.`),
+ OBJ("mappafiumegiallo","cina","🗺️","Plastico del Fiume Giallo e del Fiume Azzurro",`Le terre della sala: Banpo, Hemudu e Jiahu dei villaggi; Liangzhu, Taosi e Shimao delle prime città; Erlitou, la gola di Jishi e Shaoxing di Yu e dei Xia.`)
+];
+const CIN_KIND={giadeliangzhu:["case",2],banpoliangzhu:["plinth",3],vasibanpo:["case",6],racconticina:["case",5],dragoerlitou:["case",9],mappafiumegiallo:["stand",11]};

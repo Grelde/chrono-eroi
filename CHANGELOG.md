@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.80.0
+- Assiri, sala 4 «Palazzi e re» completa: 45 lezioni, ognuna su un tema diverso (niente lezioni di ripasso). Tiglat-Pileser III (verde: province, esercito permanente, deportazioni, posta del re, Sarduri e Arpad, Tushpa, la regina araba Samsi, Damasco, re di Babilonia, i due scribi e l'aramaico, Pul nella Bibbia, lettere di Nimrud, il palazzo smontato, Samaria), Sargon II (giallo: il nome, Samaria, Marduk-apla-iddina, la lettera al dio Assur, Musasir, Mida, Ashdod e Isaia, Dur-Sharrukin, i lamassu, Botta, il naufragio del Tigri, le spie e i Cimmeri, la stele di Cipro, la morte in battaglia, «il peccato di Sargon») e Sennacherib (rosso: Ninive e il palazzo senza rivali, Jerwan, il bronzo, la campagna di Giuda, Lachish, il racconto biblico, il prisma di Taylor, il figlio re di Babilonia, la flotta nel Golfo, Halule, Babilonia distrutta, Layard, l'assassinio, Ninive nella memoria).
+- 6 reperti con minigiochi: lettere di Nimrud (scova l'intruso), lamassu di Khorsabad (dividi: Sargon II o Sennacherib?), rilievi di Lachish (metti in ordine), prisma di Taylor (scavo), rilievo dei due scribi (trova le differenze), plastico dei palazzi e dei re (metti al posto giusto).
 ## v0.79.1
 - Mappa a incastro: ogni ala ora ha la forma vera delle sue sale, come sono disposte nel museo 3D (con le stesse svolte), e le ali si incastrano intorno all'atrio come pezzi di Tetris. Le ali non ancora aperte hanno già la loro forma definitiva; gli spazi liberi sono cortili e giardini.
 ## v0.79.0

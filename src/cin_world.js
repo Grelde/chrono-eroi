@@ -13,9 +13,9 @@ const CIN_NPCS=LK=>[
  {id:"bin",room:"cina2",gx:10,gy:6,name:"Bin, indovino del re",sub:"Le ossa oracolari",lessons:BIN,look:LK("#dcb088","#111","long","tunic","#f5f5f4","#57534e","band")},
  {id:"zhang",room:"cina2",gx:10,gy:14,name:"Zhang, fonditore di bronzo",sub:"Bronzi, Sanxingdui e fine degli Shang",lessons:ZHANG,look:LK("#d9a877","#111","short","tunic","#92400e","#b45309","none")},
  // sala 3 · I Zhou e il Mandato del Cielo
- {id:"wuzhou",room:"cina3",gx:6,gy:10,name:"Re Wu di Zhou",sub:"La vittoria di Muye",lessons:[],look:LK("#e2b48a","#111","long","tunic","#1e3a8a","#d4a017","crown")},
- {id:"zhougong",room:"cina3",gx:10,gy:6,name:"Duca di Zhou",sub:"Il Mandato del Cielo",lessons:[],look:LK("#dcb088","#111","long","tunic","#14532d","#d4a017","band")},
- {id:"baosi",room:"cina3",gx:10,gy:14,name:"Regina Bao Si",f:true,sub:"La caduta dei Zhou occidentali",lessons:[],look:LK("#efc9a0","#111","long","dress","#be185d","#f9a8d4","crown")},
+ {id:"wuzhou",room:"cina3",gx:6,gy:10,name:"Re Wu di Zhou",sub:"La vittoria di Muye",lessons:WUZHOU,look:LK("#e2b48a","#111","long","tunic","#1e3a8a","#d4a017","crown")},
+ {id:"zhougong",room:"cina3",gx:10,gy:6,name:"Duca di Zhou",sub:"Il Mandato del Cielo",lessons:ZHOUGONG,look:LK("#dcb088","#111","long","tunic","#14532d","#d4a017","band")},
+ {id:"baosi",room:"cina3",gx:10,gy:14,name:"Regina Bao Si",f:true,sub:"La caduta dei Zhou occidentali",lessons:BAOSI,look:LK("#efc9a0","#111","long","dress","#be185d","#f9a8d4","crown")},
  // sala 4 · Primavere e Autunni
  {id:"confucio",room:"cina4",gx:6,gy:10,name:"Maestro Confucio",sub:"Il maestro dei riti",lessons:[],look:LK("#dcb088","#e5e7eb","long","tunic","#78716c","#1c1917","band")},
  {id:"guanzhong",room:"cina4",gx:10,gy:6,name:"Guan Zhong, ministro di Qi",sub:"Gli egemoni e i cento stati",lessons:[],look:LK("#e2b48a","#111","long","tunic","#7c3aed","#d4a017","band")},
@@ -54,6 +54,12 @@ const CIN_OBJS=(OBJ,OBJW)=>[
  OBJ("scoperteanyang","cina2","📜","Linea del tempo delle scoperte",`Fotografie e documenti: le «ossa di drago» riconosciute nel 1899, il libro di Liu E del 1903, la conferma di Wang Guowei del 1917, gli scavi di Anyang dal 1928, la fossa YH127 e la tomba di Fu Hao del 1976.`),
  OBJ("ascefuhao","cina2","🪓","Ascia yue di Fu Hao",`Copia di una delle due grandi asce di bronzo della tomba di Fu Hao, decorata con due tigri e una testa umana e incisa con il nome della regina. Pesa circa 9 chili. Originale al Museo Nazionale della Cina.`),
  OBJ("fonderiashang","cina2","🔥","Ricostruzione della fonderia di Yin",`Plastico di un laboratorio come quello di Miaopu: forni, crogioli, stampi di argilla in più pezzi e, al centro, una copia ridotta del calderone Houmuwu, 833 chili di bronzo.`),
- OBJ("mappashang","cina2","🗺️","Plastico dell'età degli Shang",`Le terre della sala: Yin con la tomba di Fu Hao, la fossa YH127 e Wuguan; Ningxiang, Sanxingdui e Tonglüshan dei bronzi del sud e dell'ovest; Yin, il fiume Huai e Song della fine degli Shang.`)
+ OBJ("mappashang","cina2","🗺️","Plastico dell'età degli Shang",`Le terre della sala: Yin con la tomba di Fu Hao, la fossa YH127 e Wuguan; Ningxiang, Sanxingdui e Tonglüshan dei bronzi del sud e dell'ovest; Yin, il fiume Huai e Song della fine degli Shang.`),
+ OBJ("mandatocielo","cina3","☁️","Il Mandato del Cielo",`Pannello con il carattere 天 (Cielo) com'era nelle iscrizioni antiche e le parole del duca di Zhou: il Cielo dà il potere ai re virtuosi e lo toglie ai crudeli, come accadde agli Xia e agli Shang.`),
+ OBJ("duezhou","cina3","🌄","Ovest ed est: le due età dei Zhou",`Due finestre dipinte: a sinistra le capitali della valle del Wei, fino alla caduta del 771 a.C.; a destra Luoyang, dove dal 770 a.C. visse un re sempre più debole tra i grandi Stati.`),
+ OBJ("dinastiazhou","cina3","👑","Galleria dei re Zhou",`Dodici tavolette con i nomi dei re dei Zhou occidentali, da Wu a You, nell'ordine che il piatto di Lai conferma fino a re Xuan. Sotto ognuna, un fatto: Muye, la reggenza, il fiume Han, la fuga di re Li, gli Xianyun, il monte Li.`),
+ OBJ("piattolai","cina3","🥘","Piatto di Lai",`Copia del grande piatto di bronzo trovato nel 2003 a Yangjiacun, nello Shaanxi, insieme ad altri 26 bronzi. L'iscrizione racconta otto generazioni della famiglia di Lai e i dodici re che servirono.`),
+ OBJ("cortezhou","cina3","🔔","Riti e musica alla corte dei Zhou",`Ricostruzione di una cerimonia: una fila di ding di misura decrescente, i gui per i cereali e una serie di campane di bronzo. Il numero dei vasi indicava il rango di chi li usava.`),
+ OBJ("mappazhou","cina3","🗺️","Plastico del regno dei Zhou",`Le terre della sala: Zhouyuan, Muye e Chengzhou della conquista; Qi, Lu e Yan dei parenti del re; il monte Li, il fiume Han e Zhi della fine dei Zhou dell'ovest.`)
 ];
-const CIN_KIND={giadeliangzhu:["case",2],banpoliangzhu:["plinth",3],vasibanpo:["case",6],racconticina:["case",5],dragoerlitou:["case",9],mappafiumegiallo:["stand",11],ossaoracolari:["case",2],shangsanxingdui:["plinth",3],fonderiashang:["case",6],scoperteanyang:["case",5],ascefuhao:["case",9],mappashang:["stand",11]};
+const CIN_KIND={giadeliangzhu:["case",2],banpoliangzhu:["plinth",3],vasibanpo:["case",6],racconticina:["case",5],dragoerlitou:["case",9],mappafiumegiallo:["stand",11],ossaoracolari:["case",2],shangsanxingdui:["plinth",3],fonderiashang:["case",6],scoperteanyang:["case",5],ascefuhao:["case",9],mappashang:["stand",11],mandatocielo:["case",2],duezhou:["plinth",3],cortezhou:["case",6],dinastiazhou:["case",5],piattolai:["case",9],mappazhou:["stand",11]};

@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.79.0
+- Assiri, sala 3 «La macchina da guerra» completa: 45 lezioni. Assurnasirpal II (verde), Salmanassar III (giallo: trentuno campagne, porte di Balawat, Qarqar e i cammelli di Gindibu, l'Obelisco nero e Ieu, Damasco e Hazael, Urartu, il Forte Salmanassar, gli avori di Nimrud, la stretta di mano con Babilonia, la rivolta del figlio) e Sammuramat (rosso: «donna del palazzo», la stele di Assur, la stele di Pazarcık, le statue di Nabu, il dubbio della reggenza, Adad-nirari III, il tempo dei grandi funzionari, e la leggenda di Semiramide da Erodoto e Ctesia fino all'Armenia, Dante e Rossini).
+- 6 reperti con minigiochi: Obelisco nero (scova l'intruso), stele di Sammuramat (dividi: storia o leggenda?), porte di Balawat (metti in ordine), stele del banchetto (scavo), avori di Nimrud (trova le differenze), plastico della macchina da guerra (metti al posto giusto).
 ## v0.78.1
 - Nuova mappa del museo: una pianta compatta, con l'atrio al centro e le ali incastrate sui due lati come in un vero museo. Le sale di ogni ala stanno una accanto all'altra a serpentina (1-2-3-4-5), con nome, insegnanti, percentuale e reperti scoperti; niente più miniature e linee. Nell'atrio si vedono i suoi reperti e l'accoglienza.
 - La mappa si sposta trascinando con un dito e si ingrandisce o rimpicciolisce con due dita (o con la rotella e i pulsanti ➕ ➖ ⤢). Si apre centrata su dove ti trovi e ricorda lo zoom.

@@ -118,7 +118,7 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
     else{segs.push({axis:'z',wall:'R',line:c.z0,a:c.x0,b:c.x1,key:c.key,open:[],cor:1});curbs.push({axis:'z',line:c.z1,a:c.x0,b:c.x1,open:[],key:c.key})}})}
   else{const r0=regs[0];rects.push({x0:0,z0:0,x1:NX,z1:NY,key:r0.key,carpet:r0.carpet,rug:r0.rug,room:1,hall:1});
    segs.push({axis:'z',wall:'R',line:0,a:0,b:NX,key:r0.key,open:[]},{axis:'x',wall:'L',line:0,a:0,b:NY,key:r0.key,open:[]});
-   curbs.push({axis:'z',line:NY,a:0,b:NX+T0,open:[],key:r0.key},{axis:'x',line:NX,a:0,b:NY,open:[],key:r0.key})}}
+   const fds=doors.filter(d=>d.wall=='F');curbs.push({axis:'z',line:NY,a:0,b:NX+T0,open:fds.map(d=>[d.p-1.15,d.p+1.15]),fd:fds,key:r0.key},{axis:'x',line:NX,a:0,b:NY,open:[],key:r0.key})}}
  const nearRect=(x,z,m)=>rects.some(r=>x>r.x0-m&&x<r.x1+m&&z>r.z0-m&&z<r.z1+m);
  let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
  OLD=true;
@@ -144,7 +144,7 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
  rects.forEach(r=>{const w=r.x1-r.x0,l=r.z1-r.z0,t=ftex(r.key);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(w/2,l/2);t.offset.set((r.x0%2)/2,(r.z0%2)/2);
   const f=mesh(new THREE.PlaneGeometry(w,l),new THREE.MeshToonMaterial({map:t,gradientMap:gm}),r.x0+w/2,0,r.z0+l/2,false,true);f.rotation.x=-Math.PI/2;add(f);
   const cc=r.carpet||(r.cor?{col:fam=='roma'?'#b3222f':fam=='preistoria'?'#9a4a2a':'#2a6fd6'}:null);
-  if(cc){const ax=r.cor?r.ax:'z',cw=r.cor?4.4:cc.w,cl=ax=='z'?l+(r.cor?2:0):w+2,cx=r.cor?(ax=='z'?r.x0+w/2:r.x0+w/2):cc.x,cz=r.z0+l/2;
+  if(cc){const ax=r.cor?r.ax:(cc.ax||'z'),cw=r.cor?4.4:cc.w,cl=ax=='z'?l+(r.cor?2:0):w+2,cx=r.cor||ax=='x'?r.x0+w/2:cc.x,cz=!r.cor&&ax=='x'&&cc.z!=null?cc.z:r.z0+l/2;
    const C=(a,b,c2,mm,dx)=>add(mesh(ax=='z'?RB(a,b,c2,.03):RB(c2,b,a,.03),mm,ax=='z'?cx+dx:cx,.03,ax=='z'?cz:cz+dx,false,true));
    C(cw,.06,cl,new THREE.MeshToonMaterial({color:col(cc.col),gradientMap:gm}),0);C(.18,.07,cl,M('#e2b53c'),-cw/2+.2);C(.18,.07,cl,M('#e2b53c'),cw/2-.2)}
   if(r.room&&!r.hall&&!ext){add(mesh(RB(2.4,.05,2.4,.05),M(fam=='roma'?'#7b2d8e':fam=='egitto'?'#2a9d8f':fam=='sumeri'?'#1e40af':fam=='assiri'?'#0f766e':fam=='cina'?'#b91c1c':'#c2410c'),(r.x0+r.x1)/2,.03,(r.z0+r.z1)/2,false,true))}
@@ -162,7 +162,7 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
   const grp=new THREE.Group();grp.userData.nomerge=1;
   const at=(u,off)=>Z?[u,cb.line+off]:[cb.line+off,u],box=(L,H,D)=>Z?RB(L,H,D,.04):RB(D,H,L,.04);
   const pc=(p,q,y0,y1,m,d=.5,off=.25,sh=true)=>{if(q-p<.01)return;const[x,z]=at((p+q)/2,off);const o=new THREE.Mesh(box(q-p,y1-y0,d),m);o.position.set(x,(y0+y1)/2,z);o.castShadow=sh;o.receiveShadow=true;grp.add(o)};
-  const busy=p=>cb.open.some(([a,b])=>p>a-1.4&&p<b+1.4),wins=[];
+  const busy=p=>cb.open.some(([a,b])=>p>a-1.4&&p<b+1.4)||(cb.fd||[]).some(d=>d.per&&Math.abs(p-d.p)<3.4),wins=[];
   if(cb.b-cb.a>5)for(let p=cb.a+3.6;p<cb.b-1;p+=3.2){if(!busy(p))wins.push([p-.85,p+.85])}
   const holes=[...cb.open,...wins];
   spans(cb.a,cb.b,holes).forEach(([p,q])=>pc(p,q,0,WALL,mt));
@@ -172,12 +172,22 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
   cb.open.forEach(([p,q])=>{pc(p,q,2.9,WALL,mt);pc(p,p+.45,0,3.05,jm,.85);pc(q-.45,q,0,3.05,jm,.85);pc(p-.15,q+.15,2.8,3.1,jm,.9)});
   // decorazioni sul lato interno (si vedono quando la parete diventa trasparente)
   let i=0;const ems=FEM[fam]||FEM.hall;
-  for(let g=cb.a+2;g<cb.b-1;g+=3.2,i++){if(cb.open.some(([a,b])=>g>a-1&&g<b+1))continue;const k=(i+1)%3,[x,z]=at(g,-.06),d=new THREE.Group();d.position.set(x,0,z);d.rotation.y=Z?Math.PI:-Math.PI/2;
+  for(let g=cb.a+2;g<cb.b-1;g+=3.2,i++){if(cb.open.some(([a,b])=>g>a-1&&g<b+1)||(cb.fd||[]).some(d=>Math.abs(g-d.p)<3.2))continue;const k=(i+1)%3,[x,z]=at(g,-.06),d=new THREE.Group();d.position.set(x,0,z);d.rotation.y=Z?Math.PI:-Math.PI/2;
    const em=k==1?null:pickEm(cb.key);if(k!=1&&!em)continue;if(k!=1){d.position.y=2.0;d.add(new THREE.Mesh(RB(1.7,1.8,.12,.04),fm('#b8801f')));const cv=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.6),fm(fam=='egitto'?'#e9d9a6':fam=='preistoria'?'#d8c7a3':fam=='sumeri'?'#dcc6a0':FPAL[i%6]));cv.position.z=.07;d.add(cv);
     const e=new THREE.Sprite(new THREE.SpriteMaterial({map:emojiTex(em),transparent:true}));e.scale.set(1.2,1.2,1);e.position.z=.2;mats.push(e.material);d.add(e)}
    else if(k==1){d.position.y=2.1;const b=new THREE.Mesh(new THREE.PlaneGeometry(1,2.4),fm(['#7b2d8e','#b3222f','#2a6fd6'][i%3],{side:THREE.DoubleSide}));d.add(b);const r=new THREE.Mesh(RB(1.1,.12,.1,.03),fm('#d4a017'));r.position.y=1.2;d.add(r)}
    else{d.position.y=2.3;const sh=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.12,20),fm('#d4a017'));sh.rotation.x=Math.PI/2;d.add(sh);const e=new THREE.Sprite(new THREE.SpriteMaterial({map:emojiTex(fam=='assiri'?'🦁':fam=='cina'?'🐉':fam=='sumeri'?'🌙':fam=='egitto'?'☀️':fam=='preistoria'?'🦴':'🛡️'),transparent:true}));e.scale.set(.7,.7,1);e.position.z=.2;mats.push(e.material);d.add(e)}
    grp.add(d)}
+  // porte sul lato davanti del corridoio del museo
+  (cb.fd||[]).forEach(d=>{const mid=d.p;pc(mid-1.0,mid+1.0,0,2.7,fm(d.locked?'#7a7a80':'#4a2c14'),.14,.32,false);
+   const spr=(em,s,u,y,off)=>{const e=new THREE.Sprite(new THREE.SpriteMaterial({map:emojiTex(em),transparent:true}));e.scale.set(s,s,1);const[x,z]=at(u,off);e.position.set(x,y,z);mats.push(e.material);grp.add(e)};
+   if(d.per){const P=d.per;pc(mid-1.35,mid+1.35,2.95,3.35,fm(P.c),.12,.58,false);
+    [-1,1].forEach((sg,k)=>{const u=mid+sg*1.72;pc(u-.46,u+.46,.78,2.73,fm(P.c),.1,.56,false);pc(u-.38,u+.38,.86,2.65,fm(d.locked?'#e7e2da':'#fbf3df'),.04,.63,false);spr(P.em[k],1.0,u,2.2,.95);spr(P.em[k+2]||P.em[k],.62,u,1.2,.95)});
+    {const lb=label(d.label,{size:30,sc:58,bg:P.bg}),[x,z]=at(mid,-.6);lb.position.set(x,4.25,z);add(lb)}
+    {const lb=label(P.era,{size:20,sc:66,bg:'rgba(30,25,20,.78)'}),[x,z]=at(mid,-.6);lb.position.set(x,3.72,z);add(lb)}}
+   else{const lb=label(d.label,{size:24,sc:62}),[x,z]=at(mid,-.6);lb.position.set(x,4.0,z);add(lb)}
+   {const[x,z]=at(mid,-.55);add(mesh(RB(2.6,.12,1.1,.05),M('#e6dcc6'),x,.06,z))}
+   const pk=new THREE.Mesh(RB(2.4,3,1.6,.01),new THREE.MeshBasicMaterial({visible:false}));const[x,z]=at(mid,-.8);pk.position.set(x,1.5,z);pk.userData.pick={kind:'door',id:d.id};add(pk);pickables.push(pk);d.gx3=x;d.gy3=z});
   mats.forEach(m=>{if(m.userData.base==null)m.userData.base=m.opacity});
   add(grp);fades.push({grp,mats,axis:cb.axis,line:cb.line,a:cb.a,b:cb.b,op:1})});
  // pareti

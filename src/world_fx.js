@@ -58,8 +58,11 @@ function mapGo(f,gx,gy,label){
 const WCOL={cina:"#b91c1c",preistoria:"#c8743a",sumeri:"#2563eb",assiri:"#0f766e",babilonesi:"#1d4ed8",fenici:"#7e22ce",egitto:"#d9a21b",grecia:"#3b8fd9",roma:"#d6334a",medioevo:"#9b4dca"};
 // [colonna e riga della sala 1, rotazione (quarti di giro), forma per le ali non ancora costruite]
 // le forme delle ali future (babilonesi zxzx, fenici xzxz, grecia zxxz, medioevo xxzz) vanno usate anche in LAYDEF quando si aprono
-const PLAN={preistoria:[5,-1,3],sumeri:[3,-1,3],egitto:[1,-1,3],assiri:[0,-1,2],babilonesi:[-1,0,2,"zxzx"],cina:[-1,1,2],fenici:[-1,3,2,"xzxz"],grecia:[-1,5,2,"zxxz"],roma:[-1,7,2],medioevo:[-1,8,2,"xxzz"]};
-const PLAN_A=[6,9];
+// corridoio del museo: le ali si affacciano sopra (parete di fondo) e sotto (lato davanti), alternate in ordine di tempo
+// forme delle ali future da usare in LAYDEF quando si aprono: babilonesi zxzx, fenici zxzx, grecia xzxz, medioevo xzxz (script /tmp/claude-0/sc/pack6.py)
+// la porta di ogni ala nel corridoio sta a (colonna+0,5)*8
+const PLAN={preistoria:[1,-1,3],sumeri:[2,2,1],egitto:[4,-1,3],assiri:[5,2,1],babilonesi:[6,-1,3,"zxzx"],cina:[7,2,1],fenici:[8,-1,3,"zxzx"],grecia:[9,2,1,"xzxz"],roma:[10,-1,3],medioevo:[11,2,1,"xzxz"]};
+const PLAN_A=[13,2];
 const planCells=id=>{const P=PLAN[id];if(!P)return null;const dirs=LAYDEF[id]||P[3];let x=0,y=0;const c=[[0,0]];[...dirs].forEach(d=>{d=="x"?x++:y++;c.push([x,y])});
  const rot=[([x,y])=>[x,y],([x,y])=>[-y,x],([x,y])=>[-x,-y],([x,y])=>[y,-x]][P[2]];return c.map(q=>{const [u,v]=rot(q);return [u+P[0],v+P[1]]})};
 let mapV=null;
@@ -76,16 +79,16 @@ function museumPlan(){
  const all=Object.keys(own).map(k=>k.split(",").map(Number));
  const X0c=Math.min(...all.map(q=>q[0])),Y0c=Math.min(...all.map(q=>q[1])),X1c=Math.max(PLAN_A[0]-1,...all.map(q=>q[0])),Y1c=Math.max(PLAN_A[1]-1,...all.map(q=>q[1]));
  // cortili e giardini: le caselle libere dentro il perimetro del museo
- for(let y=Y0c;y<=Y1c;y++)for(let x=X0c;x<=X1c;x++){if(own[[x,y]]||(x>=0&&y>=0))continue;
+ for(let y=Y0c;y<=Y1c;y++)for(let x=X0c;x<=X1c;x++){if(own[[x,y]]||(x>=0&&x<PLAN_A[0]&&y>=0&&y<PLAN_A[1]))continue;
   out.push(R(x*C,y*C,C,C,"#d9ead0","#b9cfae",.6)+T(x*C+C/2,y*C+C/2+3,(x+y)%2?"🌳":"🌿",9,'text-anchor="middle" opacity=".75"'))}
  // atrio con i suoi reperti
  const hx=x=>x/DIMS.hall[0]*AW,hy=y=>y/DIMS.hall[1]*AH;
- let at=`<g class="mgo" data-f="hall" data-x="${DIMS.hall[0]/2}" data-z="${DIMS.hall[1]-6}" data-l="Atrio del museo" style="cursor:pointer">${R(0,0,AW,AH,"#f3e9d2","#3d3d3d",2.2)}`;
- at+=T(AW/2,AH*.5,"ATRIO",16,'font-weight="800" text-anchor="middle" fill="#c9b27f" letter-spacing="3"')+T(AW/2,AH*.5+9,"🏛️ MUSEO DELLA STORIA",5,'font-weight="800" text-anchor="middle" fill="#b39a6a" letter-spacing=".8"');
+ let at=`<g class="mgo" data-f="hall" data-x="6" data-z="${DIMS.hall[1]/2}" data-l="Corridoio del museo" style="cursor:pointer">${R(0,0,AW,AH,"#f3e9d2","#3d3d3d",2.2)}`;
+ at+=T(AW/2,AH*.5+5,"CORRIDOIO DEL TEMPO",14,'font-weight="800" text-anchor="middle" fill="#e2d3b0" letter-spacing="3"')+T(AW-10,AH*.5+2,"➜",10,'text-anchor="middle" fill="#c9b27f"');
  OBJS.filter(o=>o.room=="hall"&&o.k!="wall").forEach(o=>{const x=hx(o.gx),y=hy(o.gy);at+=`<circle cx="${x}" cy="${y}" r="6" fill="${S.found&&S.found[o.id]?"#ffe27a":"#fff8e8"}" stroke="#b39a6a" stroke-width=".6"/>`+T(x,y+2.5,o.emoji,7,'text-anchor="middle"')});
- at+=T(AW/2,AH-12,"🛎️ Accoglienza",5,'text-anchor="middle" fill="#8a6a3a" font-weight="700"');
+ at+=T(hx(7),hy(15),"🛎️",6,'text-anchor="middle"');
  out.push(at+"</g>");
- out.push(`<g class="mgo" data-f="ext" style="cursor:pointer">${R(AW/2-20,AH,40,12,"#3d3d3d")}${T(AW/2,AH+8,"🚪 Ingresso",5.5,'font-weight="700" text-anchor="middle" fill="#fff"')}</g>`);
+ out.push(`<g class="mgo" data-f="ext" style="cursor:pointer">${R(-12,AH/2-16,12,32,"#3d3d3d")}${T(-6,AH/2-3,"🚪",7,'text-anchor="middle"')}${T(-6,AH/2+7,"Ingresso",3,'font-weight="700" text-anchor="middle" fill="#fff"')}</g>`);
  // passaggio fra due caselle vicine
  const gap=(a,b,col,w=8)=>{const [ax,ay]=a,[bx,by]=b;if(ax!=bx){const x=Math.max(ax,bx)*C,y=ay*C+C/2;return R(x-1.4,y-w/2,2.8,w,col)}const y=Math.max(ay,by)*C,x=ax*C+C/2;return R(x-w/2,y-1.4,w,2.8,col)};
  SECS.forEach(sc=>{const cs=planCells(sc.id);if(!cs)return;const d=hd.find(q=>q.portal==sc.id)||hd.find(q=>q.name.includes(sc.name)),L=LAY[sc.id],open=d&&!d.locked&&L;
@@ -117,7 +120,7 @@ function museumPlan(){
 });
  out.push(...cl);
  if(room=="hall")out.push(T(hx(hero.gx),hy(hero.gy),"📍",9,'text-anchor="middle" class="pin"'));
- const m=6,X0=X0c*C-m,Y0=Y0c*C-m,Wd=(X1c-X0c+1)*C+2*m,Hd=(Y1c-Y0c+1)*C+12+2*m;
+ const m=6,X0=Math.min(X0c*C,-12)-m,Y0=Y0c*C-m,Wd=(X1c+1)*C+m-X0,Hd=(Y1c-Y0c+1)*C+12+2*m;
  return {svg:`<svg viewBox="${X0} ${Y0} ${Wd} ${Hd}" width="${Wd*4}" height="${Hd*4}" style="display:block;background:#fbeef0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;transform-origin:0 0">${out.join("")}</svg>`,X0,Y0,Wd,Hd}}
 function mapScreen(back){
  const P=museumPlan();
@@ -151,7 +154,7 @@ function mapScreen(back){
  document.querySelectorAll(".mz").forEach(b=>b.onclick=()=>{const z=+b.dataset.z;if(!z){v={s:fit(),x:0,y:0};apply();return}zoomAt(z,wr.clientWidth/2,wr.clientHeight/2)});
  document.querySelectorAll(".mgo").forEach(g=>g.onclick=()=>{const f=g.dataset.f;
   if(f=="ext"){enterRoom("ext");closeOv();return}
-  if(f=="hall"){if(!S.briefed){toast("📣 Prima ascolta la professoressa!");return}const pr=room;enterRoom("hall");if(!LAY[pr]){hero.gx=NX/2;hero.gy=NY-6}snapCam();closeOv();toast("🏛️ Atrio del museo");return}
+  if(f=="hall"){if(!S.briefed){toast("📣 Prima ascolta la professoressa!");return}const pr=room;enterRoom("hall");if(!LAY[pr]){hero.gx=6;hero.gy=NY/2}snapCam();closeOv();toast("🏛️ Corridoio del museo");return}
   mapGo(f,+g.dataset.x,+g.dataset.z,g.dataset.l)});
  $("#mc").onclick=()=>closeOv()}
 

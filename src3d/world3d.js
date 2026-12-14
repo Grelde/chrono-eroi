@@ -122,9 +122,11 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
     curbs.push({axis:'z',line:r.z1,a:r.x0,b:r.x1+T0,open:opF,key:r.key},{axis:'x',line:r.x1,a:r.z0,b:r.z1,open:opX,key:r.key})});
    L.cors.forEach(c=>{rects.push({...c,cor:1});if(c.ax=='z'){segs.push({axis:'x',wall:'L',line:c.x0,a:c.z0,b:c.z1,key:c.key,open:[],cor:1});curbs.push({axis:'x',line:c.x1,a:c.z0,b:c.z1,open:[],key:c.key})}
     else{segs.push({axis:'z',wall:'R',line:c.z0,a:c.x0,b:c.x1,key:c.key,open:[],cor:1});curbs.push({axis:'z',line:c.z1,a:c.x0,b:c.x1,open:[],key:c.key})}})}
-  else{const r0=regs[0];rects.push({x0:0,z0:0,x1:NX,z1:NY,key:r0.key,carpet:r0.carpet,rug:r0.rug,room:1,hall:1});
+  else{const r0=regs[0],RW=spec.ring?spec.ring.w:0;
+   if(RW){[[0,0,NX,RW],[0,NY-RW,NX,NY],[0,RW,RW,NY-RW],[NX-RW,RW,NX,NY-RW]].forEach(([x0,z0,x1,z1])=>rects.push({x0,z0,x1,z1,key:r0.key,room:1,hall:1}))}
+   else rects.push({x0:0,z0:0,x1:NX,z1:NY,key:r0.key,carpet:r0.carpet,rug:r0.rug,room:1,hall:1});
    segs.push({axis:'z',wall:'R',line:0,a:0,b:NX,key:r0.key,open:[]},{axis:'x',wall:'L',line:0,a:0,b:NY,key:r0.key,open:[]});
-   const fds=doors.filter(d=>d.wall=='F');curbs.push({axis:'z',line:NY,a:0,b:NX+T0,open:fds.map(d=>[d.p-1.15,d.p+1.15]),fd:fds,key:r0.key},{axis:'x',line:NX,a:0,b:NY,open:[],key:r0.key})}}
+   const fds=doors.filter(d=>d.wall=='F'),eds=doors.filter(d=>d.wall=='E');curbs.push({axis:'z',line:NY,a:0,b:NX+T0,open:fds.map(d=>[d.p-1.15,d.p+1.15]),fd:fds,key:r0.key},{axis:'x',line:NX,a:0,b:NY,open:eds.map(d=>[d.p-1.15,d.p+1.15]),fd:eds,key:r0.key})}}
  const nearRect=(x,z,m)=>rects.some(r=>x>r.x0-m&&x<r.x1+m&&z>r.z0-m&&z<r.z1+m);
  let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
  OLD=true;
@@ -155,6 +157,14 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
    C(cw,.06,cl,new THREE.MeshToonMaterial({color:col(cc.col),gradientMap:gm}),0);C(.18,.07,cl,M('#e2b53c'),-cw/2+.2);C(.18,.07,cl,M('#e2b53c'),cw/2-.2)}
   if(r.room&&!r.hall&&!ext){add(mesh(RB(2.4,.05,2.4,.05),M(fam=='roma'?'#7b2d8e':fam=='egitto'?'#2a9d8f':fam=='sumeri'?'#1e40af':fam=='assiri'?'#0f766e':fam=='cina'?'#b91c1c':fam=='han'?'#1f3a5f':fam=='indo'?'#b45309':fam=='vedica'?'#c2410c':fam=='maurya'?'#1e3a8a':'#c2410c'),(r.x0+r.x1)/2,.03,(r.z0+r.z1)/2,false,true))}
   if(!ext){const tz=mesh(RB(w+2.4,.3,l+2.4,.1),new THREE.MeshToonMaterial({map:stone,gradientMap:gm}),r.x0+w/2,-.17,r.z0+l/2,false,true);add(tz)}});
+ // anello del corridoio: tappeto rosso lungo la linea di mezzo dei quattro lati e cortile con siepe, aiuole e fontana (tutto basso, per non coprire chi cammina dietro)
+ if(spec.ring&&!ext){const RW=spec.ring.w,c0=RW/2,c1=NX-RW/2,cm=new THREE.MeshToonMaterial({color:col(spec.ring.col),gradientMap:gm}),gold=M('#e2b53c');
+  [[c0,c1,c0,'x'],[c0,c1,c1,'x'],[c0,c1,c0,'z'],[c0,c1,c1,'z']].forEach(([a,b,pos,ax])=>{const L=b-a+4,m=(a+b)/2,g=(w,y,ll)=>ax=='x'?RB(ll,y,w,.03):RB(w,y,ll,.03),X=ax=='x'?m:pos,Z=ax=='x'?pos:m;
+   add(mesh(g(4,.06,L),cm,X,.03,Z,false,true));[-1,1].forEach(sg=>add(mesh(g(.18,.07,L),gold,ax=='x'?X:X+sg*1.8,.03,ax=='x'?Z+sg*1.8:Z,false,true)))});
+  const k0=RW,k1=NX-RW,hg=M(0x2f9a45);
+  for(let i=k0;i<k1;i++){[[i+.5,k0+.5],[i+.5,k1-.5],[k0+.5,i+.5],[k1-.5,i+.5]].forEach(([x,z])=>add(mesh(RB(1.05,1.0,1.05,.35),hg,x,.5,z)))}
+  const cx=(k0+k1)/2;{const pm=M(0xcdbf9f);add(mesh(new THREE.CylinderGeometry(4.2,4.4,.6,28),pm,cx,.3,cx,false,true));add(mesh(new THREE.CylinderGeometry(3.6,3.6,.62,28),M(0x58b8e8),cx,.31,cx,false,false));add(mesh(new THREE.CylinderGeometry(.4,.5,1.4,12),pm,cx,.9,cx,false,true))}
+  OLD=true;for(let i=0;i<260;i++){const x=k0+1.5+rnd()*(k1-k0-3),z=k0+1.5+rnd()*(k1-k0-3);if(Math.hypot(x-cx,z-cx)<5.6)continue;flower(x,z)}OLD=false}
  // bordi bassi davanti (a spaccato)
  const trM=M('#cdbf9f');
  const spans=(a,b,open)=>{const o=[...open].sort((u,v)=>u[0]-v[0]),out=[];let c=a;o.forEach(([p,q])=>{if(p>c)out.push([c,p]);c=Math.max(c,q)});if(b>c)out.push([c,b]);return out};
@@ -187,8 +197,8 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
   // porte sul lato davanti del corridoio del museo
   (cb.fd||[]).forEach(d=>{const mid=d.p;pc(mid-1.0,mid+1.0,0,2.7,fm(d.locked?'#7a7a80':'#4a2c14'),.14,.32,false);
    const spr=(em,s,u,y,off)=>{const e=new THREE.Sprite(new THREE.SpriteMaterial({map:emojiTex(em),transparent:true}));e.scale.set(s,s,1);const[x,z]=at(u,off);e.position.set(x,y,z);mats.push(e.material);grp.add(e)};
-   if(d.per){const P=d.per;pc(mid-1.35,mid+1.35,2.95,3.35,fm(P.c),.12,.58,false);
-    [-1,1].forEach((sg,k)=>{const u=mid+sg*1.72;pc(u-.46,u+.46,.78,2.73,fm(P.c),.1,.56,false);pc(u-.38,u+.38,.86,2.65,fm(d.locked?'#e7e2da':'#fbf3df'),.04,.63,false);spr(P.em[k],1.0,u,2.2,.95);spr(P.em[k+2]||P.em[k],.62,u,1.2,.95)});
+   if(d.per){const P=d.per;pc(mid-1.35,mid+1.35,2.95,3.35,fm(P.c),.12,-.1,false);
+    [-1,1].forEach((sg,k)=>{const u=mid+sg*1.72;pc(u-.46,u+.46,.78,2.73,fm(P.c),.1,-.06,false);pc(u-.38,u+.38,.86,2.65,fm(d.locked?'#e7e2da':'#fbf3df'),.04,-.13,false);spr(P.em[k],1.0,u,2.2,-.45);spr(P.em[k+2]||P.em[k],.62,u,1.2,-.45)});
     {const lb=label(d.label,{size:30,sc:58,bg:P.bg}),[x,z]=at(mid,-.6);lb.position.set(x,4.25,z);add(lb)}
     {const lb=label(P.era,{size:20,sc:66,bg:'rgba(30,25,20,.78)'}),[x,z]=at(mid,-.6);lb.position.set(x,3.72,z);add(lb)}}
    else{const lb=label(d.label,{size:24,sc:62}),[x,z]=at(mid,-.6);lb.position.set(x,4.0,z);add(lb)}

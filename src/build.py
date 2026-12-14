@@ -7,7 +7,7 @@ tail=e2[e2.index('// ================= DIALOGO CON LE PERSONE'):]
 tail=tail.replace(' keys.clear();hero.tx=null;\n const L=n.lessons',' keys.clear();hero.tx=null;\n if(n.chat){if(n.chat=="prof")return profTalk(n);return dialog([{who:n.id,txt:n.chat[Math.random()*n.chat.length|0]}],closeOv)}\n const L=n.lessons')
 a=open('part_a.js').read()
 bb=open('part_b.js').read().replace('les:{},games','les:{},found:{},unlock:{},intro:false,briefed:false,games').replace('save();screenWorld()};','save();S.intro?screenWorld():story()};')
-c=open('part_c.js').read().replace('S.nome?screenWorld():screenCreate();','if(S.nome){room=S.briefed?"hall":"ext";[NX,NY]=DIMS[room];hero.gx=room=="hall"?7:6;hero.gy=room=="hall"?12.5:10.5;snapCam();S.intro?screenWorld():story()}else screenCreate();')
+c=open('part_c.js').read().replace('S.nome?screenWorld():screenCreate();','if(S.nome){room=S.briefed?"hall":"ext";[NX,NY]=DIMS[room];hero.gx=room=="hall"?7:6;hero.gy=room=="hall"?HALL_N-7:10.5;unstick();snapCam();S.intro?screenWorld():story()}else screenCreate();')
 import re as _re
 VER=_re.search(r'## v([0-9.]+)',open('../CHANGELOG.md').read()).group(1)
 B3=open('../src3d/world3d.bundle.js').read().replace('</script','<\\/script') if os.path.exists('../src3d/world3d.bundle.js') else ''

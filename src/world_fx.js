@@ -82,10 +82,11 @@ function museumPlan(){
  for(let y=Y0c;y<=Y1c;y++)for(let x=X0c;x<=X1c;x++){if(own[[x,y]]||(x>=0&&x<PLAN_A[0]&&y>=0&&y<PLAN_A[1]))continue;
   out.push(R(x*C,y*C,C,C,"#d9ead0","#b9cfae",.6)+T(x*C+C/2,y*C+C/2+3,(x+y)%2?"🌳":"🌿",9,'text-anchor="middle" opacity=".75"'))}
  // atrio con i suoi reperti
- const hx=x=>x/DIMS.hall[0]*AW,hy=y=>y/DIMS.hall[1]*AH;
- let at=`<g class="mgo" data-f="hall" data-x="6" data-z="${DIMS.hall[1]/2}" data-l="Corridoio del museo" style="cursor:pointer">${R(0,0,AW,AH,"#f3e9d2","#3d3d3d",2.2)}`;
- at+=T(AW/2,AH*.5+5,"CORRIDOIO DEL TEMPO",14,'font-weight="800" text-anchor="middle" fill="#e2d3b0" letter-spacing="3"')+T(AW-10,AH*.5+2,"➜",10,'text-anchor="middle" fill="#c9b27f"');
- OBJS.filter(o=>o.room=="hall"&&o.k!="wall").forEach(o=>{const x=hx(o.gx),y=hy(o.gy);at+=`<circle cx="${x}" cy="${y}" r="6" fill="${S.found&&S.found[o.id]?"#ffe27a":"#fff8e8"}" stroke="#b39a6a" stroke-width=".6"/>`+T(x,y+2.5,o.emoji,7,'text-anchor="middle"')});
+ // la mappa mostra il corridoio «srotolato» in linea retta (l'anello percorso in senso orario dall'angolo della reception)
+ const HSX=136,HSY=16,hx=x=>x/HSX*AW,hy=y=>y/HSY*AH,hu=(gx,gy)=>hallUnroll(gx,gy);
+ let at=`<g class="mgo" data-f="hall" data-x="8" data-z="${HALL_N-14}" data-l="Corridoio del museo" style="cursor:pointer">${R(0,0,AW,AH,"#f3e9d2","#3d3d3d",2.2)}`;
+ at+=T(AW/2,AH*.5+5,"CORRIDOIO DEL TEMPO ⟳",14,'font-weight="800" text-anchor="middle" fill="#e2d3b0" letter-spacing="3"')+T(AW-10,AH*.5+2,"➜",10,'text-anchor="middle" fill="#c9b27f"');
+ OBJS.filter(o=>o.room=="hall"&&o.k!="wall").forEach(o=>{const q=hu(o.gx,o.gy),x=hx(q[0]),y=hy(q[1]);at+=`<circle cx="${x}" cy="${y}" r="6" fill="${S.found&&S.found[o.id]?"#ffe27a":"#fff8e8"}" stroke="#b39a6a" stroke-width=".6"/>`+T(x,y+2.5,o.emoji,7,'text-anchor="middle"')});
  at+=T(hx(7),hy(15),"🛎️",6,'text-anchor="middle"');
  out.push(at+"</g>");
  out.push(`<g class="mgo" data-f="ext" style="cursor:pointer">${R(-12,AH/2-16,12,32,"#3d3d3d")}${T(-6,AH/2-3,"🚪",7,'text-anchor="middle"')}${T(-6,AH/2+7,"Ingresso",3,'font-weight="700" text-anchor="middle" fill="#fff"')}</g>`);
@@ -119,7 +120,7 @@ function museumPlan(){
   if(room==sc.id&&!L.rooms.some(r=>inR(r,hero.gx,hero.gy,-.01)))out.push(T(fx*C+C/2,fy*C+C/2,"📍",7,'text-anchor="middle" class="pin"'));
 });
  out.push(...cl);
- if(room=="hall")out.push(T(hx(hero.gx),hy(hero.gy),"📍",9,'text-anchor="middle" class="pin"'));
+ if(room=="hall"){const q=hu(hero.gx,hero.gy);out.push(T(hx(q[0]),hy(q[1]),"📍",9,'text-anchor="middle" class="pin"'));}
  const m=6,X0=Math.min(X0c*C,-12)-m,Y0=Y0c*C-m,Wd=(X1c+1)*C+m-X0,Hd=(Y1c-Y0c+1)*C+12+2*m;
  return {svg:`<svg viewBox="${X0} ${Y0} ${Wd} ${Hd}" width="${Wd*4}" height="${Hd*4}" style="display:block;background:#fbeef0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;transform-origin:0 0">${out.join("")}</svg>`,X0,Y0,Wd,Hd}}
 function mapScreen(back){
@@ -154,7 +155,7 @@ function mapScreen(back){
  document.querySelectorAll(".mz").forEach(b=>b.onclick=()=>{const z=+b.dataset.z;if(!z){v={s:fit(),x:0,y:0};apply();return}zoomAt(z,wr.clientWidth/2,wr.clientHeight/2)});
  document.querySelectorAll(".mgo").forEach(g=>g.onclick=()=>{const f=g.dataset.f;
   if(f=="ext"){enterRoom("ext");closeOv();return}
-  if(f=="hall"){if(!S.briefed){toast("📣 Prima ascolta la professoressa!");return}const pr=room;enterRoom("hall");if(!LAY[pr]){hero.gx=6;hero.gy=NY/2}snapCam();closeOv();toast("🏛️ Corridoio del museo");return}
+  if(f=="hall"){if(!S.briefed){toast("📣 Prima ascolta la professoressa!");return}const pr=room;enterRoom("hall");if(!LAY[pr]){hero.gx=8;hero.gy=HALL_N-14}snapCam();closeOv();toast("🏛️ Corridoio del museo");return}
   mapGo(f,+g.dataset.x,+g.dataset.z,g.dataset.l)});
  $("#mc").onclick=()=>closeOv()}
 

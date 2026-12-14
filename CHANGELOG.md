@@ -1,4 +1,8 @@
 # Cambiamenti
+## v0.99.0
+- Civiltà dell'Indo, sala 3 «Sigilli e commerci» completa: lo scriba dei sigilli (verde), il mercante di Lothal (giallo) e il navigatore di Meluhha (rosso), 45 lezioni.
+- Sei nuovi reperti con minigiochi: sigilli e scrittura, il banco del mercante, la linea del tempo di Meluhha, il sigillo dell'unicorno, il porto di Lothal e il plastico delle rotte.
+
 ## v0.98.0
 - Civiltà dell'Indo, sala 2 «Harappa e Mohenjo-daro» completa: 45 lezioni con il «re sacerdote» (verde), la ragazza che danza (giallo) e il costruttore di Mohenjo-daro (rosso).
 - Sei reperti con minigiochi: le città dell'Indo, cittadella e città bassa, la linea del tempo di Mohenjo-daro, il «re sacerdote», una strada di Mohenjo-daro e il plastico delle città.

@@ -1,4 +1,8 @@
 # Cambiamenti
+## v0.99.2
+- App Android: dopo l'accesso con Google si torna sempre nell'app (prima, se Supabase rifiutava il ritorno diretto, il gioco restava aperto in una scheda del browser con la barra in alto).
+- App: mentre si gira nel museo la pagina non scorre più verso il basso.
+
 ## v0.99.1
 - Nel menù c'è la nuova scheda «App Chrono Eroi»: sul sito permette di scaricare l'app per Android, Windows, Mac e Linux e di vedere l'ultima versione; nell'app controlla gli aggiornamenti e scarica l'ultima versione.
 

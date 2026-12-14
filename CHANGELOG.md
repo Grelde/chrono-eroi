@@ -1,4 +1,11 @@
 # Cambiamenti
+## v0.93.0
+- Ala Cina Qin e Han, sala 4 (Wang Mang e gli Han orientali) completa: 45 nuove lezioni.
+- Wang Mang (verde): la dinastia Xin, le riforme delle terre e delle monete, il Fiume Giallo, Sopracciglia rosse e Foresta verde, Kunyang, la torre Jiantai, Liu Xiu imperatore Guangwu, il sigillo d'oro di Na.
+- Ban Zhao (giallo): la famiglia Ban e il Libro degli Han, la Torre orientale, la maestra dell'imperatrice Deng, Ban Chao e la tana della tigre, Gan Ying verso Roma, il Viaggio verso est, le Lezioni per le donne.
+- Cai Lun (rosso): gli eunuchi di palazzo, la congiura contro la consorte Song, lo Shangfang, la ricetta della carta, le carte più antiche di Baqiao e Fangmatan, la fine nel 121, il viaggio della carta fino a Fabriano, Du Shi e le invenzioni degli Han, lo Shuowen jiezi.
+- Sei nuovi reperti nella sala: tavole degli Han orientali, ceste del cartaio, linea del tempo, calibro di bronzo di Wang Mang, bottega della carta, plastico.
+
 ## v0.92.0
 - Ala Cina Qin e Han, sala 3 «L'imperatore Wu e la Via della seta» completa: 45 lezioni con l'imperatore Wu (verde), l'esploratore Zhang Qian (giallo) e lo storico Sima Qian (rosso), dalle guerre contro gli Xiongnu ai viaggi verso l'Asia centrale e alle Memorie storiche.
 - Sei reperti con minigiochi nella sala: L'età dell'imperatore Wu, Merci sulla Via della seta, la linea del tempo dell'imperatore Wu, il sigillo d'oro del re di Dian, il modellino di carovana e il plastico della Via della seta.

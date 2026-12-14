@@ -1,4 +1,8 @@
 # Cambiamenti
+## v0.91.0
+- Ala Cina Qin e Han, sala 2 «La nascita degli Han» completa: 45 lezioni con Liu Bang (verde), l'imperatrice Lü (giallo) e la dama Xin Zhui di Mawangdui (rosso), dalla guerra tra Chu e Han alla morte dell'imperatrice nel 180 a.C. e ai tesori della tomba di Mawangdui.
+- Sei reperti con minigiochi nella sala: Chu contro Han, Due rivali, la linea del tempo dei primi Han, il sigillo dell'imperatrice, la tavola di Mawangdui e il plastico della nascita degli Han.
+
 ## v0.90.0
 - Ala Cina Qin e Han, sala 1 «Il Primo imperatore» completa: 45 lezioni con Qin Shi Huang (verde), Li Si (giallo) e Chen Sheng (rosso), dall'unificazione del 221 a.C. alla caduta del 206 a.C.
 - Sei reperti con minigiochi nella sala: Un solo impero, Riforme e rivolta, la linea del tempo dei Qin, l'arciere inginocchiato, il plastico della fossa 1 e il plastico dell'impero dei Qin.

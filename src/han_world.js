@@ -8,9 +8,9 @@ const HAN_NPCS=LK=>[
  {id:"lisi",room:"han",gx:10,gy:6,name:"Li Si, cancelliere",sub:"Leggi, scrittura e libri bruciati",lessons:LISI,look:LK("#e2b48a","#111","long","tunic","#374151","#b91c1c","band")},
  {id:"chensheng",room:"han",gx:10,gy:14,name:"Chen Sheng, contadino ribelle",sub:"La caduta dei Qin",lessons:CHENSHENG,look:LK("#c99a6a","#111","short","tunic","#78350f","#a3a3a3","none")},
  // sala 2 · La nascita degli Han
- {id:"liubang",room:"han2",gx:6,gy:10,name:"Liu Bang, imperatore Gaozu",sub:"Dal villaggio al trono",lessons:[],look:LK("#d9a877","#111","long","tunic","#b91c1c","#d4a017","crown")},
- {id:"lvhou",room:"han2",gx:10,gy:6,name:"Imperatrice Lü",f:true,sub:"Il potere a corte",lessons:[],look:LK("#e8c49a","#111","long","dress","#7f1d1d","#d4a017","crown")},
- {id:"xinzhui",room:"han2",gx:10,gy:14,name:"Dama Xin Zhui di Dai",f:true,sub:"Vita quotidiana e la tomba di Mawangdui",lessons:[],look:LK("#e8c49a","#111","long","dress","#9d174d","#f5d0a9","band")},
+ {id:"liubang",room:"han2",gx:6,gy:10,name:"Liu Bang, imperatore Gaozu",sub:"Dal villaggio al trono",lessons:LIUBANG,look:LK("#d9a877","#111","long","tunic","#b91c1c","#d4a017","crown")},
+ {id:"lvhou",room:"han2",gx:10,gy:6,name:"Imperatrice Lü",f:true,sub:"Il potere a corte",lessons:LVHOU,look:LK("#e8c49a","#111","long","dress","#7f1d1d","#d4a017","crown")},
+ {id:"xinzhui",room:"han2",gx:10,gy:14,name:"Dama Xin Zhui di Dai",f:true,sub:"Vita quotidiana e la tomba di Mawangdui",lessons:XINZHUI,look:LK("#e8c49a","#111","long","dress","#9d174d","#f5d0a9","band")},
  // sala 3 · L'imperatore Wu e la Via della seta
  {id:"hanwudi",room:"han3",gx:6,gy:10,name:"Imperatore Wu degli Han",sub:"Il grande impero",lessons:[],look:LK("#dcb088","#111","long","tunic","#111827","#b91c1c","crown")},
  {id:"zhangqian",room:"han3",gx:10,gy:6,name:"Zhang Qian, esploratore",sub:"Verso l'Asia centrale",lessons:[],look:LK("#d9a877","#111","short","tunic","#a16207","#e5e7eb","helmet")},
@@ -48,5 +48,12 @@ const HAN_OBJS=(OBJ,OBJW)=>[
  OBJ("arciereinginocchiato","han","🏹","Arciere inginocchiato",`Copia di una delle statue meglio conservate dell'esercito di terracotta, trovata nella fossa 2: un soldato in ginocchio con le mani pronte a reggere la balestra e i punti della suola ancora visibili sotto le scarpe.`),
  OBJ("esercitoterracotta","han","💂","Plastico della fossa 1",`Un modellino della grande fossa 1 con le file di soldati, i carri e i cavalli, scoperta nel 1974 da contadini che scavavano un pozzo vicino al monte Li.`),
  OBJ("mappaqin","han","🗺️","Plastico dell'impero dei Qin",`Le terre della sala: le mura del nord, il canale Lingqu e il monte Li; il monte Tai, Bolangsha e Shaqiu dei viaggi; Dazexiang, Julu e Zhidao della fine dei Qin.`)
+,
+ OBJ("guerrachuhan","han2","🐉","Chu contro Han",`Due stendardi, rosso per Han e nero per Chu, con i protagonisti della guerra: i tre eroi di Liu Bang, Xiang Yu e il suo consigliere Fan Zeng, e i ministri che salvarono i Liu nel 180 a.C.`),
+ OBJ("liubangxiangyu","han2","⚖️","Due rivali",`Due leggii: a sinistra il contadino di Pei che diventò imperatore, a destra il gigante di Chu che vinceva ogni battaglia ma perse la guerra.`),
+ OBJ("nascitahan","han2","📜","Linea del tempo dei primi Han",`Dal banchetto di Hongmen del 206 a.C. alla pace del canale di Hong, a Gaixia, a Baideng, fino alla morte di Liu Bang nel 195 a.C. e dell'imperatrice Lü nel 180 a.C.`),
+ OBJ("sigilloimperatrice","han2","🔏","Sigillo dell'imperatrice",`Copia del piccolo sigillo di giada bianca con la tigre e la scritta «Sigillo dell'imperatrice», trovato nel 1968 vicino a Changling. Originale al Museo di storia dello Shaanxi.`),
+ OBJ("tavolamawangdui","han2","🥢","La tavola di Mawangdui",`Copie delle coppe e dei piatti di lacca nera e rossa della dama Xin Zhui, con le scritte «Bevi, mio signore» e «Mangia, mio signore», e accanto la cetra se e la veste di garza.`),
+ OBJ("mappahan2","han2","🗺️","Plastico della nascita degli Han",`Le terre della sala: Hongmen, Gaixia e il fiume Wu della guerra; le tre tombe di Mawangdui; Chang'an, Baideng e Nanyue dell'impero dei primi Han.`)
 ];
-const HAN_KIND={unificazioneqin:["case",2],riformerivolta:["plinth",3],esercitoterracotta:["case",6],ascesacadutaqin:["case",5],arciereinginocchiato:["case",9],mappaqin:["stand",11]};
+const HAN_KIND={guerrachuhan:["case",2],liubangxiangyu:["plinth",3],tavolamawangdui:["case",6],nascitahan:["case",5],sigilloimperatrice:["case",9],mappahan2:["stand",11],unificazioneqin:["case",2],riformerivolta:["plinth",3],esercitoterracotta:["case",6],ascesacadutaqin:["case",5],arciereinginocchiato:["case",9],mappaqin:["stand",11]};

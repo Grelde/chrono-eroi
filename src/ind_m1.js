@@ -1,13 +1,13 @@
 // ===== Civiltà dell'Indo · sala 5 · livello 3: Iravatham Mahadevan (avanzato) · lezioni 1-8 =====
 const MAHADEVAN=[
 MK("Io sono Iravatham Mahadevan",3,6,[
-`Sono nato nel 1930 nel Tamil Nadu, nel sud dell'India. Non ero un archeologo di mestiere: per tutta la vita ho lavorato come alto funzionario dello Stato indiano, occupandomi di uffici, tasse e giornali.`,
+`Sono nato nel 1930 nel Tamil Nadu, nel sud dell'India. Non ero un archeologo di mestiere: per molti anni ho lavorato come alto funzionario dello Stato indiano, occupandomi di amministrazione.`,
 `Ma nel tempo libero avevo una passione: le scritture antiche. Ho passato decenni a studiare i segni dei sigilli dell'Indo e le più antiche iscrizioni in lingua tamil.`,
 `Sono morto nel 2018, e i segni dell'Indo non sono ancora stati letti. Ma il mio lavoro ha dato a tutti gli studiosi uno strumento fondamentale: un elenco ordinato di tutti i testi conosciuti.`],
 [["Dove nacque Mahadevan?","Nel Tamil Nadu, nel sud dell'India","A Londra|A Mohenjo-daro|In Cina"],
 ["In che anno?","Nel 1930","Nel 1830|Nel 1990|Nel 1530"],
 ["Era un archeologo di mestiere?","No, un alto funzionario dello Stato","Sì, scavava ogni giorno|Era un re|Era un mercante"],
-["Di che cosa si occupava nel lavoro?","Uffici, tasse e giornali","Navi e porti|Guerre|Templi"],
+["Di che cosa si occupava nel lavoro?","Amministrazione dello Stato","Navi e porti|Guerre|Templi"],
 ["Qual era la sua passione?","Le scritture antiche","Il calcio|La pittura moderna|Le automobili"],
 ["Quali segni studiò per decenni?","Quelli dei sigilli dell'Indo","Quelli egizi soltanto|Quelli cinesi|Quelli romani"],
 ["Quali altre iscrizioni studiò?","Le più antiche in lingua tamil","Le rune vichinghe|I geroglifici maya|Le tavolette greche"],
@@ -23,7 +23,7 @@ MK("Io sono Iravatham Mahadevan",3,6,[
 ["Perché la pazienza è importante nello studio delle scritture antiche?","I testi sono pochi e brevi e servono anni di confronti","Perché basta un'ora|Non è importante|Perché le scritture si leggono da sole"],
 ["Perché lo Stato indiano e lo studio dell'Indo sono legati nella vita di Mahadevan?","Mostrano che conoscere il passato è considerato parte del patrimonio del paese","Perché lo Stato gli vietò di studiare|Non sono legati|Perché i sigilli erano tasse"]],
 ["Uno studioso speciale",`Mahadevan, nato nel 1930 nel Tamil Nadu, era un alto funzionario dello Stato, non un archeologo.`,`Studiò per decenni i segni dell'Indo e il tamil antico, e diede a tutti un elenco ordinato dei testi.`],
-[`Mahadevan lavorò anche come direttore di un grande giornale in lingua tamil.`,`Molti decifratori famosi erano dilettanti: Michael Ventris, che lesse la Lineare B, era un architetto.`],
+[`Mahadevan lasciò il lavoro nello Stato nel 1980, per dedicarsi di più ai suoi studi.`,`Molti decifratori famosi erano dilettanti: Michael Ventris, che lesse la Lineare B, era un architetto.`],
 ["Mahadevan nasce nel Tamil Nadu","Lavora per lo Stato indiano","Studia i segni dell'Indo","Pubblica l'elenco dei testi"],
 ["Quale passione ti piacerebbe coltivare per anni accanto al tuo lavoro futuro?","Una scienza, un'arte, uno sport, una lingua: ogni idea ragionata va bene","Nessuna|Dormire|Guardare il muro"],
 [["Non ero archeologo di mestiere.","Ho studiato i segni dell'Indo.","Venivo dal Tamil Nadu."],"Iravatham Mahadevan","John Marshall|R. D. Banerji|Mortimer Wheeler",[["Mahadevan era un funzionario dello Stato.","S"],["Mahadevan riuscì a leggere la scrittura dell'Indo.","L"],["Studiò anche il tamil antico.","S"]],"Con pazienza e metodo, Mahadevan ordinò tutti i testi dell'Indo.",[["1930","Nascita"],["2018","Morte"],["Tamil Nadu","Terra d'origine"],["Funzionario","Il suo lavoro"],["Elenco","Il suo strumento"]]]),
@@ -85,12 +85,12 @@ MK("Come si studia una scrittura sconosciuta",3,6,[
 [["Non so che suono hanno i segni.","Ma conto e confronto.","Scopro le regole."],"Lo studio della struttura","La stele di Rosetta|Il dizionario|La traduzione",[["Alcuni segni stanno quasi sempre alla fine.","S"],["Studiando la struttura si conosce il suono dei segni.","L"],["La scrittura dell'Indo andava da destra a sinistra.","S"]],"Senza bilingue si studiano frequenza, posizione e gruppi di segni.",[["Bilingue","Manca"],["Frequenza","Quante volte"],["Posizione","Inizio o fine"],["Trattini","Forse numeri"],["Destra-sinistra","Direzione"]]]),
 
 MK("Il segno della giara",3,6,[
-`Il segno più frequente della scrittura dell'Indo somiglia a una giara con due manici, o a un vaso con le anse. Compare migliaia di volte, molto spesso alla fine del testo, cioè all'estremità sinistra.`,
+`Il segno più frequente della scrittura dell'Indo somiglia a una giara con due manici, o a un vaso con le anse. Compare moltissime volte, molto spesso alla fine del testo, cioè all'estremità sinistra.`,
 `Mahadevan propose che fosse un finale di parola, come una desinenza, oppure un titolo, qualcosa come «ufficio» o «addetto». Altri studiosi pensarono a un simbolo di misura o di offerta.`,
 `Nessuna di queste idee è dimostrata. Ma il segno della giara è un buon esempio di come si lavora: si parte da un fatto certo, la sua frequenza e la sua posizione, e si prova a costruire un'ipotesi da verificare.`],
 [["Qual è il segno più frequente?","Il segno della giara","Il segno del pesce|Il segno dell'uomo|Il segno della stella"],
 ["A che cosa somiglia?","A una giara con due manici","A un leone|A una nave|A un albero"],
-["Quante volte compare?","Migliaia di volte","Una volta|Dieci volte|Mai"],
+["Quante volte compare?","Moltissime volte","Una volta|Dieci volte|Mai"],
 ["Dove compare molto spesso?","Alla fine del testo","All'inizio|Sul retro|Solo sui vasi"],
 ["Alla fine vuol dire quale lato?","L'estremità sinistra","L'estremità destra|Il centro|Il basso"],
 ["Che cosa propose Mahadevan?","Un finale di parola o un titolo","Il nome di un dio|Un numero|Un disegno decorativo"],
@@ -107,7 +107,7 @@ MK("Il segno della giara",3,6,[
 ["Perché la forma del segno non basta a capirne il significato?","Nelle scritture antiche un disegno può indicare un suono o un'idea diversa dall'oggetto","Perché la forma è casuale|Basta sempre|Perché il segno non ha forma"],
 ["Perché verificare un'ipotesi su molti testi è importante?","Un'ipotesi vera deve funzionare in tutti i contesti, non solo in alcuni","Perché un testo basta sempre|Non è importante|Perché i testi sono uguali"]],
 ["La giara",`Il segno della giara è il più frequente e sta spesso alla fine, a sinistra.`,`Mahadevan pensò a un finale di parola o a un titolo: ipotesi costruite su frequenza e posizione.`],
-[`Nei geroglifici egizi il disegno di una bocca può indicare il suono «r», non la bocca.`,`Il segno della giara rappresenta da solo circa un decimo di tutti i segni scritti nei testi dell'Indo.`],
+[`Nei geroglifici egizi il disegno di una bocca può indicare il suono «r», non la bocca.`,`Nei testi dell'Indo bastano 67 segni diversi per coprire circa l'80% di tutti i segni scritti.`],
 ["Si conta il segno della giara","Si nota che è il più frequente","Si vede che sta alla fine","Si propone un'ipotesi"],
 ["Nella lingua italiana, quale finale di parola è molto frequente? Che cosa indica?","Per esempio -o, -a, -i, -e indicano genere e numero: ogni esempio ragionato va bene","Nessuno|Sempre -z|Non esistono finali"],
 [["Somiglio a un vaso.","Sono il segno più frequente.","Sto spesso alla fine."],"Il segno della giara","Il segno del pesce|Il segno dell'unicorno|Il segno della stella",[["Il segno della giara è il più frequente.","S"],["Sappiamo con certezza che cosa vuol dire.","L"],["Compare spesso alla fine del testo.","S"]],"Dal segno della giara si impara a distinguere fatti e ipotesi.",[["Giara","Segno più frequente"],["Fine","Lato sinistro"],["Desinenza","Finale di parola"],["Titolo","Ufficio o addetto"],["Ipotesi","Da verificare"]]]),

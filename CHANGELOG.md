@@ -1,4 +1,9 @@
 # Cambiamenti
+## v1.2.0
+- India dei Veda e del Buddha, sala 1 «Gli inni del Rigveda» completa: Vishvamitra (verde), la poetessa Ghosha (giallo) e il re Sudas (rosso), 45 lezioni su Rigveda, memoria, sanscrito, dèi e riti del fuoco, vita quotidiana e poetesse, battaglia dei dieci re, Avesta, Mitanni, steppe, DNA e spostamento verso il Gange.
+- Sei nuovi reperti con minigiochi: il mondo del Rigveda, Indo o Veda?, dalle steppe al Gange, la ruota a raggi, il rito del fuoco e il plastico della terra dei sette fiumi.
+- Sala 5 dell'Indo ricontrollata: corrette alcune frasi su Mahadevan, sul segno della giara e sul cimitero H di Harappa.
+
 ## v1.1.0
 - Civiltà dell'Indo, sala 5 «Fine e riscoperta» completa, e con lei tutta l'ala dell'Indo: R. D. Banerji (verde), John Marshall (giallo) e Iravatham Mahadevan (rosso), 45 lezioni sulla riscoperta delle città, la fine lenta (fiumi, clima, commerci, spostamenti verso est, cimitero H) e il mistero della scrittura (catalogo dei segni, ipotesi sulla lingua, dibattito con il computer, brahmi e tamil antico).
 - Sei nuovi reperti con minigiochi: gli scopritori dell'Indo, fatti e ipotesi, cento anni di scoperte, l'urna del cimitero H, uno scavo di cento anni fa e il plastico della fine e della riscoperta.

@@ -7,12 +7,12 @@ const g3want=()=>typeof W3D!="undefined"&&!/[?&]2d\b/.test(location.search)&&gfx
 function g3quality(){const g=gfxPref();if(g=="auto"){W3D.auto=true}else{W3D.auto=false;W3D.setQ(+g)}}
 function g3init(wr){G3=false;if(!g3want())return;try{if(W3D.attach(wr)){G3=true;g3dirty=true;g3quality();fitQ();cv.style.position="relative";cv.style.zIndex=1;zoomUI(wr)}}catch(e){console.warn(e);G3=false}}
 function spec3(){
- const regs=[{y:NY,key:room,carpet:room=="hall"?{w:4,ax:"x",z:NY/2,col:"#b3222f"}:null}];
+ const regs=[{y:NY,key:room,carpet:null}];
  const doors=DOORS.filter(d=>d.room==room).map(d=>{const lk=!unlockedDoor(d),dn=d.portal&&LV_ORDER[d.portal]?d.name+" · "+secPct(d.portal)+"%":d.name,r={id:d.id,wall:d.wall,p:d.p,locked:lk,label:(lk?"🔒 ":d.emoji+" ")+dn};
   const sc=room=="hall"&&typeof SECS!="undefined"&&(SECS.find(x=>x.id==d.portal)||SECS.find(x=>d.name.includes(x.name))),pe=sc&&PER3[sc.id];
   if(pe){const c=(typeof WCOL!="undefined"&&WCOL[sc.id])||"#8a6a3a",nm=sc.name;r.label=(lk?"🔒 ":d.emoji+" ")+nm+(d.portal&&LV_ORDER[d.portal]?" · "+secPct(d.portal)+"%":"");r.per={c,bg:c+"ee",era:pe[0]+(lk?" · apre presto":""),em:pe[1]}}
   return r});
- return{room,NX,NY,fam:fam(),ext:room=="ext",regs,themes:THEMES,part:[],doors,lay:LAY[room]||null,
+ return{room,NX,NY,fam:fam(),ext:room=="ext",regs,ring:room=="hall"?{w:HALL_W,col:"#b3222f"}:null,themes:THEMES,part:[],doors,lay:LAY[room]||null,
   decor:(DECOR[room]||[]).map(d=>({...d})),
   objs:OBJS.filter(o=>o.room==room).map(o=>({id:o.id,k:o.k,gx:o.gx,gy:o.gy,emoji:o.emoji,name:o.name,wall:o.wall,wi:o.wi,p:o.p,po:o.po,wl:o.wl||0})),
   npcs:NPCS.filter(n=>n.room==room).map(n=>({id:n.id,name:n.name,look:staffLook(n),lv:n.lv,tier:n.tier})),

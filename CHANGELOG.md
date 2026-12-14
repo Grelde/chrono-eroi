@@ -1,4 +1,8 @@
 # Cambiamenti
+
+## v1.3.0
+- Ala «India dei Veda e del Buddha», sala 2 «Re e Upanishad»: 45 lezioni con Janaka (re di Videha, riti, ferro, riso, regni), Gargi (Upanishad, brahman, atman, «tu sei quello», Nachiketa, Om) e Yajnavalkya (neti neti, Maitreyi, sogno e sonno, karma, rinascita, liberazione, rinuncia, le Upanishad nel mondo). Fatti controllati sul web.
+- Sei nuovi reperti con giochi: corte di Videha, riti o domande, il viaggio delle Upanishad, il corno d'oro, la scuola nella foresta, il plastico dei regni dell'est.
 ## v1.2.0
 - India dei Veda e del Buddha, sala 1 «Gli inni del Rigveda» completa: Vishvamitra (verde), la poetessa Ghosha (giallo) e il re Sudas (rosso), 45 lezioni su Rigveda, memoria, sanscrito, dèi e riti del fuoco, vita quotidiana e poetesse, battaglia dei dieci re, Avesta, Mitanni, steppe, DNA e spostamento verso il Gange.
 - Sei nuovi reperti con minigiochi: il mondo del Rigveda, Indo o Veda?, dalle steppe al Gange, la ruota a raggi, il rito del fuoco e il plastico della terra dei sette fiumi.

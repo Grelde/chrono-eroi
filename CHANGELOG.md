@@ -1,4 +1,8 @@
 # Cambiamenti
+## v0.98.0
+- Civiltà dell'Indo, sala 2 «Harappa e Mohenjo-daro» completa: 45 lezioni con il «re sacerdote» (verde), la ragazza che danza (giallo) e il costruttore di Mohenjo-daro (rosso).
+- Sei reperti con minigiochi: le città dell'Indo, cittadella e città bassa, la linea del tempo di Mohenjo-daro, il «re sacerdote», una strada di Mohenjo-daro e il plastico delle città.
+
 ## v0.97.0
 - Civiltà dell'Indo, sala 1 «I primi villaggi» completa: 45 lezioni con la contadina di Mehrgarh (verde), il dentista di Mehrgarh (giallo) e il vasaio di Kot Diji (rosso).
 - Sei reperti con minigiochi: dai villaggi alle città, Mehrgarh e Kot Diji, la linea del tempo dei primi villaggi, il molare forato, la bottega del vasaio e il plastico dei primi villaggi.

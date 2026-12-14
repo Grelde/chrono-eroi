@@ -2,7 +2,7 @@
 // Ogni ala ha 5 sale da 3 livelli (verde, giallo, rosso). Le lezioni mancanti sono lessons:[].
 // indo: la civiltà dell'Indo (7000-1900 a.C.) · vedica: Veda, Upanishad e Buddha (1500-322 a.C.) · maurya: Maurya e regni del sud (326-1 a.C.)
 // Lezioni scritte, per id dell'insegnante (le altre restano lessons:[])
-const IND_LES=()=>({contadinamehrgarh:CONTADINA,dentistamehrgarh:DENTISTA,vasaiokotdiji:VASAIO});
+const IND_LES=()=>({contadinamehrgarh:CONTADINA,dentistamehrgarh:DENTISTA,vasaiokotdiji:VASAIO,reisacerdote:REISACERDOTE,danzatrice:DANZATRICE,costruttore:COSTRUTTORE});
 const IND_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:(IND_LES()[id]||[]),look},f?{f:true}:{});
 const V=(id,room,gx,gy,name,chat,look,f)=>Object.assign({id,room,gx,gy,name,chat,look},f?{f:true}:{});
 const sk1="#a8754a",sk2="#8a5a35",sk3="#c08a5a",sk4="#9a6a42";
@@ -113,6 +113,12 @@ const IND_OBJS=(OBJ,OBJW)=>[
  OBJ("dalvillaggioallacitta","indo","📜","Linea del tempo dei primi villaggi",`Dalla nascita di Mehrgarh verso il 7000 a.C. alla ceramica, alla cultura di Amri, a Rehman Dheri, al campo arato di Kalibangan e alla nascita delle città verso il 2600 a.C.`),
  OBJ("dentemehrgarh","indo","🦷","Il molare forato",`Copia ingrandita di uno degli undici molari di Mehrgarh forati con il trapano ad arco tra 7.500 e 9.000 anni fa, accanto a un trapano ricostruito con la punta di selce.`),
  OBJ("giarakotdiji","indo","🏺","La bottega del vasaio",`Una bottega ricostruita del primo harappano: il tornio, il forno e le giare di Kot Diji con il collo corto e la larga fascia scura sull'orlo.`),
- OBJ("mappaindo1","indo","🗺️","Plastico dei primi villaggi",`Le terre della sala: Mehrgarh, Nausharo e il passo del Bolan; Kot Diji, Rehman Dheri e le colline di Rohri; Amri, Kalibangan e Harappa lungo i fiumi.`)
+ OBJ("mappaindo1","indo","🗺️","Plastico dei primi villaggi",`Le terre della sala: Mehrgarh, Nausharo e il passo del Bolan; Kot Diji, Rehman Dheri e le colline di Rohri; Amri, Kalibangan e Harappa lungo i fiumi.`),
+ OBJ("cittaindo","indo2","🏙️","Le città dell'Indo",`Quattro vetrine: le grandi città da Mohenjo-daro a Ganweriwala, le opere per l'acqua, i giochi dei bambini e gli archeologi che le hanno studiate.`),
+ OBJ("cittadellabassa","indo2","⚖️","Cittadella e città bassa",`Due plastici a confronto: la cittadella con la Grande vasca e la grande sala, e la città bassa con case a cortile, botteghe e vicoli.`),
+ OBJ("mohenjodarotempo","indo2","📜","Linea del tempo di Mohenjo-daro",`Dalla costruzione delle piattaforme verso il 2500 a.C. al declino del 1900 a.C., fino alla scoperta della ragazza che danza, alla divisione del 1947 e all'UNESCO nel 1980.`),
+ OBJ("reisacerdotestatua","indo2","🗿","Il «re sacerdote»",`Copia della statuina di steatite di circa 17 centimetri, con la barba, la fascia sulla fronte e il mantello a trifogli; l'originale è al Museo nazionale del Pakistan, a Karachi.`),
+ OBJ("stradaindo","indo2","🛞","Una strada di Mohenjo-daro",`Ricostruzione di un incrocio della città bassa: mattoni 1:2:4, la fognatura coperta da lastre, un pozzo rotondo e un carro con ruote piene tirato da zebù.`),
+ OBJ("mappaindo2","indo2","🗺️","Plastico delle città dell'Indo",`La cittadella e la città bassa di Mohenjo-daro sull'Indo; Harappa, Ganweriwala e Dholavira; e i musei di Karachi e New Delhi dove sono oggi le statuine più famose.`),
 ];
-const IND_KIND={villaggiindo:["case",2],mehrgarhkotdiji:["plinth",3],giarakotdiji:["case",6],dalvillaggioallacitta:["case",5],dentemehrgarh:["case",9],mappaindo1:["stand",11]};
+const IND_KIND={villaggiindo:["case",2],mehrgarhkotdiji:["plinth",3],giarakotdiji:["case",6],dalvillaggioallacitta:["case",5],dentemehrgarh:["case",9],mappaindo1:["stand",11],cittaindo:["case",2],cittadellabassa:["plinth",3],stradaindo:["case",6],mohenjodarotempo:["case",5],reisacerdotestatua:["case",9],mappaindo2:["stand",11]};

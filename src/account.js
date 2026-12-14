@@ -40,9 +40,16 @@ async function authCall(mode,email,pw){
 const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
 const APPCB="io.github.grelde.chronoeroi://login";
 const capP=n=>NATIVE&&window.Capacitor.Plugins&&window.Capacitor.Plugins[n];
+// nell'app: niente scorrimento della pagina mentre si gira nel museo
+if(NATIVE){document.documentElement.classList.add("native");const st=document.createElement("style");st.textContent="html.native:has(#app .hint),html.native:has(#app .hint) body{overflow:hidden;height:100%;overscroll-behavior:none}";document.head.appendChild(st)}
+// pagina ponte: se Supabase rimanda al sito (redirect dell'app non autorizzato), il sito restituisce i dati di accesso all'app
+const APPWEB="https://grelde.github.io/chrono-eroi/?app=1";
+if(!NATIVE&&/[?&]app=1/.test(location.search)&&/access_token=/.test(location.hash)){const h=location.hash.slice(1);const go=APPCB+"#"+h;
+ const show=()=>{document.body.innerHTML=`<div style="font:18px system-ui,sans-serif;text-align:center;padding:60px 20px;color:#333"><div style="font-size:48px">✅</div><p><b>Accesso riuscito.</b></p><p>Torna nell'app Chrono Eroi per continuare.</p><a href="${go}" style="display:inline-block;margin-top:12px;padding:14px 22px;border-radius:14px;background:#7c3aed;color:#fff;font-weight:700;text-decoration:none">Torna all'app</a></div>`};if(document.readyState=="loading")document.addEventListener("DOMContentLoaded",show);else show();
+ setTimeout(()=>{location.href=go},300);throw new Error("ponte app")}
 function googleLogin(){
  const br=capP("Browser"); // nell'app Android: login in una scheda interna, poi si torna nell'app
- if(br){br.open({url:SB.url+"/auth/v1/authorize?provider=google&redirect_to="+encodeURIComponent(APPCB)});return}
+ if(br){br.open({url:SB.url+"/auth/v1/authorize?provider=google&redirect_to="+encodeURIComponent(APPWEB)});return}
  location.href=SB.url+"/auth/v1/authorize?provider=google&redirect_to="+encodeURIComponent(location.origin+location.pathname)}
 // ritorno dall'accesso con Google: i dati arrivano nell'indirizzo (#access_token=...)
 async function finishOAuth(h){if(!cloudOn()||!/access_token=/.test(h))return;

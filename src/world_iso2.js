@@ -50,10 +50,13 @@ function planPath(sx,sy,tx,ty){
  while(idx<pts.length){let far=idx;for(let k=pts.length-1;k>idx;k--){if(los(from0,pts[k])){far=k;break}}out.push(pts[far]);from0=pts[far];idx=far+1}
  return out}
 let lastReg="";
+// punto libero più vicino (spirale): evita che l'eroe resti dentro banchi, vetrine o altri solidi
+function freeSpot(gx,gy){if(!blocked(gx,gy))return [gx,gy];for(let r=.25;r<70;r+=r<14?.25:1)for(let a=0;a<24;a++){const x=Math.max(.5,Math.min(NX-.5,gx+Math.cos(a/24*6.283)*r)),y=Math.max(.5,Math.min(NY-.5,gy+Math.sin(a/24*6.283)*r));if(!blocked(x,y)&&!NPCS.some(n=>n.room==room&&Math.hypot(n.gx-x,n.gy-y)<.9))return [x,y]}return [gx,gy]}
+function unstick(){if(blocked(hero.gx,hero.gy)){const f=freeSpot(hero.gx,hero.gy);hero.gx=f[0];hero.gy=f[1];hero.path=[];hero.tx=null;return true}return false}
 function enterRoom(r){const prev=room;room=r;[NX,NY]=DIMS[r];pending=null;hero.tx=null;hero.path=[];keys.clear();hover=null;
  const dd=DOORS.find(x=>x.room==r&&x.portal==prev);
  if(dd){hero.gx=dd.wall=="L"?2.4:dd.p;hero.gy=dd.wall=="R"?2.4:dd.wall=="F"?NY-2.4:dd.p}else if(r=="hall"){hero.gx=3;hero.gy=NY/2}else{hero.gx=NX/2;hero.gy=r=="ext"?10:NY-1.5}
- lastReg=regKey(r,hero.gx,hero.gy);snapCam()}
+ unstick();lastReg=regKey(r,hero.gx,hero.gy);snapCam()}
 function snapCam(){const t=camTarget();cam.x=t[0];cam.y=t[1];if(typeof G3!="undefined"&&G3)W3D.snap()}
 function camTarget(){const x=px(hero.gx,hero.gy)-W/2,y=py(hero.gx,hero.gy)-H*.55;
  const minX=OX-NY*32-30,maxX=OX+NX*32+30-W,minY=OY-WH-40-(room=="ext"?240:0),maxY=OY+(NX+NY)*16+40-H;
@@ -85,6 +88,7 @@ function moveScreen(sx,sy,dist){const dg=(sx/32+sy/16)/2*dist,dh=(sy/16-sx/32)/2
  if(!bl(ng,nh)){hero.gx=ng;hero.gy=nh;return true}
  if(!bl(ng,hero.gy)){hero.gx=ng;return true}
  if(!bl(hero.gx,nh)){hero.gy=nh;return true}
+ unstick();
  return false}
 function npcStep(dt){
  NPCS.forEach(n=>{if(n.room!=room)return;

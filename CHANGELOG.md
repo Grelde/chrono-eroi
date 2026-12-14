@@ -1,4 +1,8 @@
 # Cambiamenti
+## v0.98.1
+- Corridoio: il personaggio non parte più dentro il banco della reception e, se si trova in un punto occupato (entrando in una sala o dopo un teletrasporto), viene spostato subito sul punto libero più vicino.
+- La pagina e l'app non si scrollano più e non c'è più il tira-per-aggiornare né il rimbalzo; lezioni, menu e pannelli continuano a scorrere al loro interno.
+
 ## v0.98.0
 - Civiltà dell'Indo, sala 2 «Harappa e Mohenjo-daro» completa: 45 lezioni con il «re sacerdote» (verde), la ragazza che danza (giallo) e il costruttore di Mohenjo-daro (rosso).
 - Sei reperti con minigiochi: le città dell'Indo, cittadella e città bassa, la linea del tempo di Mohenjo-daro, il «re sacerdote», una strada di Mohenjo-daro e il plastico delle città.

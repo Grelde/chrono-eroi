@@ -2,7 +2,7 @@
 // Ogni ala ha 5 sale da 3 livelli (verde, giallo, rosso). Le lezioni mancanti sono lessons:[].
 // indo: la civiltà dell'Indo (7000-1900 a.C.) · vedica: Veda, Upanishad e Buddha (1500-322 a.C.) · maurya: Maurya e regni del sud (326-1 a.C.)
 // Lezioni scritte, per id dell'insegnante (le altre restano lessons:[])
-const IND_LES=()=>({contadinamehrgarh:CONTADINA,dentistamehrgarh:DENTISTA,vasaiokotdiji:VASAIO,reisacerdote:REISACERDOTE,danzatrice:DANZATRICE,costruttore:COSTRUTTORE});
+const IND_LES=()=>({contadinamehrgarh:CONTADINA,dentistamehrgarh:DENTISTA,vasaiokotdiji:VASAIO,reisacerdote:REISACERDOTE,danzatrice:DANZATRICE,costruttore:COSTRUTTORE,scriba:SCRIBA,mercantelothal:MERCANTE,navigatore:NAVIGATORE});
 const IND_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:(IND_LES()[id]||[]),look},f?{f:true}:{});
 const V=(id,room,gx,gy,name,chat,look,f)=>Object.assign({id,room,gx,gy,name,chat,look},f?{f:true}:{});
 const sk1="#a8754a",sk2="#8a5a35",sk3="#c08a5a",sk4="#9a6a42";
@@ -120,5 +120,11 @@ const IND_OBJS=(OBJ,OBJW)=>[
  OBJ("reisacerdotestatua","indo2","🗿","Il «re sacerdote»",`Copia della statuina di steatite di circa 17 centimetri, con la barba, la fascia sulla fronte e il mantello a trifogli; l'originale è al Museo nazionale del Pakistan, a Karachi.`),
  OBJ("stradaindo","indo2","🛞","Una strada di Mohenjo-daro",`Ricostruzione di un incrocio della città bassa: mattoni 1:2:4, la fognatura coperta da lastre, un pozzo rotondo e un carro con ruote piene tirato da zebù.`),
  OBJ("mappaindo2","indo2","🗺️","Plastico delle città dell'Indo",`La cittadella e la città bassa di Mohenjo-daro sull'Indo; Harappa, Ganweriwala e Dholavira; e i musei di Karachi e New Delhi dove sono oggi le statuine più famose.`),
+ OBJ("sigilliindo","indo3","🔏","Sigilli e scrittura",`Quattro vetrine: gli animali dei sigilli, cretule e tavolette di rame, le città dove si sono trovate le scritte e i motivi per cui la scrittura dell'Indo non si legge.`),
+ OBJ("pesiomonete","indo3","⚖️","Il banco del mercante",`Un banco di Lothal ricostruito: pesi cubici di selce, una bilancia a due piatti e perline di corniola. Che cosa c'era davvero, e che cosa ancora no?`),
+ OBJ("commerciotempo","indo3","📜","Linea del tempo di Meluhha",`Dalle perline delle tombe reali di Ur alle navi di Sargon, da Gudea a Ea-nasir, fino a quando gli Assiri chiamarono Meluhha la Nubia.`),
+ OBJ("sigillounicorno","indo3","🦄","Il sigillo dell'unicorno",`Copia di un sigillo quadrato di steatite con l'unicorno, il supporto davanti e una fila di segni ancora indecifrati.`),
+ OBJ("portolothal","indo3","⚓","Il porto di Lothal",`Ricostruzione del bacino di Lothal con barche, carichi sigillati, conchiglie, pesi e corniola pronta a partire.`),
+ OBJ("mappaindo3","indo3","🗺️","Plastico delle rotte di Meluhha",`La rotta da Meluhha a Magan e Dilmun, le prove trovate a Ur, Akkad e Lagash, e i luoghi del commercio a Lothal.`),
 ];
-const IND_KIND={villaggiindo:["case",2],mehrgarhkotdiji:["plinth",3],giarakotdiji:["case",6],dalvillaggioallacitta:["case",5],dentemehrgarh:["case",9],mappaindo1:["stand",11],cittaindo:["case",2],cittadellabassa:["plinth",3],stradaindo:["case",6],mohenjodarotempo:["case",5],reisacerdotestatua:["case",9],mappaindo2:["stand",11]};
+const IND_KIND={villaggiindo:["case",2],mehrgarhkotdiji:["plinth",3],giarakotdiji:["case",6],dalvillaggioallacitta:["case",5],dentemehrgarh:["case",9],mappaindo1:["stand",11],cittaindo:["case",2],cittadellabassa:["plinth",3],stradaindo:["case",6],mohenjodarotempo:["case",5],reisacerdotestatua:["case",9],mappaindo2:["stand",11],sigilliindo:["case",2],pesiomonete:["plinth",3],portolothal:["case",6],commerciotempo:["case",5],sigillounicorno:["case",9],mappaindo3:["stand",11]};

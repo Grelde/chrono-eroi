@@ -1,9 +1,16 @@
 # Cambiamenti
-## v0.98.1
+## v0.99.2
 - Il corridoio del museo è ora un anello quadrato con un cortile al centro, percorribile in entrambe le direzioni. Le porte delle ali sono sulle pareti esterne, in ordine cronologico in senso orario a partire dalla reception (ovest: Preistoria-Babilonesi, nord: Cina antica-Qin e Han, est: Indo-Medioevo; il lato sud ha ancora posti liberi per le ali future). La mappa mostra il corridoio «srotolato» in linea retta.
 - Corridoio: il personaggio non parte più dentro il banco della reception e, se si trova in un punto occupato (entrando in una sala o dopo un teletrasporto), viene spostato subito sul punto libero più vicino.
 - Corridoio: gli stemmi e le immagini delle ali sul lato sud (Sumeri, Assiri, Cina antica e le altre) ora sono rivolti verso l'interno del corridoio, non verso il prato.
 - La pagina e l'app non si scrollano più e non c'è più il tira-per-aggiornare né il rimbalzo; lezioni, menu e pannelli continuano a scorrere al loro interno.
+
+## v0.99.1
+- Nel menù c'è la nuova scheda «App Chrono Eroi»: sul sito permette di scaricare l'app per Android, Windows, Mac e Linux e di vedere l'ultima versione; nell'app controlla gli aggiornamenti e scarica l'ultima versione.
+
+## v0.99.0
+- Civiltà dell'Indo, sala 3 «Sigilli e commerci» completa: lo scriba dei sigilli (verde), il mercante di Lothal (giallo) e il navigatore di Meluhha (rosso), 45 lezioni.
+- Sei nuovi reperti con minigiochi: sigilli e scrittura, il banco del mercante, la linea del tempo di Meluhha, il sigillo dell'unicorno, il porto di Lothal e il plastico delle rotte.
 
 ## v0.98.0
 - Civiltà dell'Indo, sala 2 «Harappa e Mohenjo-daro» completa: 45 lezioni con il «re sacerdote» (verde), la ragazza che danza (giallo) e il costruttore di Mohenjo-daro (rosso).

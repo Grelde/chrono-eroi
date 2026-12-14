@@ -1,4 +1,8 @@
 # Cambiamenti
+## v0.95.0
+- Nuova ala «India antica» (dalle città dell'Indo al I secolo a.C.): porta ⑪ nel corridoio, mappa, colori e stemma. Cinque sale: la civiltà dell'Indo, l'età dei Veda, Buddha e i regni del Gange, Alessandro e l'impero Maurya, Ashoka e dopo i Maurya. Guida Asha, 15 insegnanti (lezioni in arrivo) e 15 visitatori con curiosità. Il Medioevo diventa la porta ⑫.
+- Ricontrollo delle sale 4 e 5 dell'ala Qin e Han con fonti sul web: corretti la morte di Wang Mang (lo uccise il mercante Du Wu) e le date dello Shangfang di Cai Lun (direttore verso l'89 d.C., spade dal 97).
+
 ## v0.94.0
 - Ala Cina Qin e Han, sala 5 (scienza e fine degli Han) completa: 45 nuove lezioni. Con questa sala l'ala Qin e Han ha tutti i suoi 15 livelli.
 - Zhang Heng (verde): il fu delle due capitali, il Gran astronomo, il cielo come un uovo, la luce della luna, la sfera armillare ad acqua, il vaso dei terremoti e il terremoto del 138, pi greco, la lotta contro i libri di profezie.

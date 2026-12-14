@@ -2,7 +2,7 @@
 const CAILUN=[
 MK("Io sono Cai Lun",3,6,[
 `Mi chiamo Cai Lun e venivo da Guiyang, nel sud della Cina, nell'attuale Hunan. Intorno al 75 d.C., ancora ragazzo, entrai nel palazzo imperiale di Luoyang come eunuco, cioè come servitore della corte interna.`,
-`Ero istruito e preciso, e salii in fretta: diventai consigliere dell'imperatore He e nel 97 d.C. direttore del laboratorio imperiale, dove si fabbricavano armi e strumenti per il palazzo.`,
+`Ero istruito e preciso, e salii in fretta: diventai consigliere dell'imperatore He e, intorno all'89 d.C., direttore del laboratorio imperiale, dove si fabbricavano armi e strumenti per il palazzo.`,
 `Nel 105 d.C. presentai all'imperatore un nuovo modo di fare la carta, con materiali poveri ed economici. Per questo sono ricordato in tutto il mondo, anche se la carta esisteva già prima di me.`],
 [["Da dove veniva Cai Lun?","Da Guiyang, nell'attuale Hunan","Da Chang'an|Dal Giappone|Da Kashgar"],
 ["Intorno a che anno entrò a palazzo?","Intorno al 75 d.C.","Nel 9 d.C.|Nel 138 a.C.|Nel 220 d.C."],
@@ -10,7 +10,7 @@ MK("Io sono Cai Lun",3,6,[
 ["Che ruolo aveva a corte?","Eunuco della corte interna","Generale|Mercante|Ambasciatore"],
 ["Com'era Cai Lun?","Istruito e preciso","Pigro e distratto|Analfabeta|Straniero"],
 ["Di quale imperatore diventò consigliere?","L'imperatore He","L'imperatore Wu|Liu Bang|Wang Mang"],
-["Che cosa diresse dal 97 d.C.?","Il laboratorio imperiale","La biblioteca|L'esercito|La flotta"],
+["Che cosa diresse dall'89 d.C. circa?","Il laboratorio imperiale","La biblioteca|L'esercito|La flotta"],
 ["Che cosa si fabbricava nel laboratorio?","Armi e strumenti per il palazzo","Navi|Monete d'oro|Statue di terracotta"],
 ["In che anno presentò il nuovo modo di fare la carta?","Nel 105 d.C.","Nel 9 d.C.|Nel 220 d.C.|Nel 1450"],
 ["Con che tipo di materiali?","Materiali poveri ed economici","Oro e argento|Seta finissima|Pietre preziose"],
@@ -22,11 +22,11 @@ MK("Io sono Cai Lun",3,6,[
 ["Perché usare materiali poveri fu la vera novità?","Rendeva la carta economica e possibile da produrre in grandi quantità","Perché la carta diventava d'oro|Perché era più pesante|Non fu una novità"],
 ["Perché diciamo che Cai Lun migliorò, più che inventò, la carta?","Sono state trovate carte più antiche del 105 d.C.","Perché copiò dai Romani|Perché lo disse lui|Perché non fece niente"],
 ["Perché la carta è considerata una delle grandi invenzioni cinesi?","Ha cambiato il modo di scrivere, conservare e diffondere il sapere in tutto il mondo","Perché è bella|Perché costa poco e basta|Perché si piega"]],
-["Il funzionario della carta",`Cai Lun, eunuco di Guiyang, entrò a palazzo verso il 75 d.C. e nel 97 diresse il laboratorio imperiale.`,`Nel 105 d.C. presentò un modo economico di fare la carta.`],
+["Il funzionario della carta",`Cai Lun, eunuco di Guiyang, entrò a palazzo verso il 75 d.C. e verso l'89 diresse il laboratorio imperiale.`,`Nel 105 d.C. presentò un modo economico di fare la carta.`],
 [`La carta, la stampa, la bussola e la polvere da sparo sono chiamate le Quattro grandi invenzioni della Cina antica.`,`A Leiyang, nello Hunan, c'è ancora oggi un tempio dedicato a Cai Lun e uno stagno dove, secondo la tradizione, lavava le fibre.`],
-["Cai Lun lascia Guiyang","Entra a palazzo come eunuco","Dirige il laboratorio dal 97 d.C.","Presenta la carta nel 105 d.C."],
+["Cai Lun lascia Guiyang","Entra a palazzo come eunuco","Dirige il laboratorio dall'89 d.C. circa","Presenta la carta nel 105 d.C."],
 ["Che cosa conta di più in un'invenzione: essere il primo o renderla utile a tutti?","Spesso renderla utile a tutti la fa cambiare davvero il mondo","Solo essere il primo|Nessuna delle due|Solo il nome"],
-[["Ero un eunuco di palazzo.","Dirigevo il laboratorio imperiale.","Nel 105 d.C. presentai la carta."],"Cai Lun","Ban Gu|Zhang Qian|Sima Qian",[["Cai Lun veniva dal sud della Cina.","S"],["Cai Lun fu il primo uomo a fare la carta.","L"],["Cai Lun diresse il laboratorio imperiale.","S"]],"La carta esisteva già prima di lui; Cai Lun la migliorò.",[["Guiyang","Luogo d'origine"],["Eunuco","Ruolo"],["97 d.C.","Laboratorio"],["105 d.C.","Carta"],["Materiali poveri","Novità"]]]),
+[["Ero un eunuco di palazzo.","Dirigevo il laboratorio imperiale.","Nel 105 d.C. presentai la carta."],"Cai Lun","Ban Gu|Zhang Qian|Sima Qian",[["Cai Lun veniva dal sud della Cina.","S"],["Cai Lun fu il primo uomo a fare la carta.","L"],["Cai Lun diresse il laboratorio imperiale.","S"]],"La carta esisteva già prima di lui; Cai Lun la migliorò.",[["Guiyang","Luogo d'origine"],["Eunuco","Ruolo"],["89 d.C.","Laboratorio"],["105 d.C.","Carta"],["Materiali poveri","Novità"]]]),
 
 MK("Gli eunuchi di palazzo",3,6,[
 `Nella corte interna degli Han vivevano l'imperatore, le sue mogli e i figli. Gli uomini che vi servivano erano eunuchi: portavano messaggi, custodivano i sigilli, guidavano i servi e i laboratori.`,
@@ -85,10 +85,10 @@ MK("La congiura contro la dama Song",3,6,[
 [["Ero l'erede dell'imperatore Zhang.","Mia madre fu accusata di magia nera.","Persi il titolo di erede."],"Liu Qing","Liu Xiu|Deng Zhi|Liu Bang",[["L'imperatrice Dou non aveva figli.","S"],["La consorte Song vinse il processo.","L"],["Il principe adottato diventò l'imperatore He.","S"]],"La consorte Song si tolse la vita.",[["Liu Qing","Erede"],["Consorte Song","Accusata"],["82 d.C.","Congiura"],["Magia nera","Accusa"],["Imperatore He","Principe adottato"]]]),
 
 MK("Il laboratorio imperiale",3,6,[
-`Nel 97 d.C. diventai direttore dello Shangfang, il laboratorio imperiale. Lì gli artigiani fabbricavano spade, archi, specchi, strumenti di lacca e oggetti preziosi per l'imperatore.`,
-`Controllavo ogni pezzo con grande cura. Il Libro degli Han posteriori dice che le cose fatte sotto di me erano robuste e ben rifinite, e che furono imitate per molte generazioni.`,
+`Intorno all'89 d.C. diventai direttore dello Shangfang, il laboratorio imperiale. Lì gli artigiani fabbricavano spade, archi, specchi, strumenti di lacca e oggetti preziosi per l'imperatore.`,
+`Dal 97 d.C. sorvegliai anche la fabbricazione delle spade dell'imperatore, e controllavo ogni pezzo con grande cura. Il Libro degli Han posteriori dice che le cose fatte sotto di me erano robuste e ben rifinite, e che furono imitate per molte generazioni.`,
 `Nel laboratorio c'erano fabbri, falegnami, tessitori e conoscitori di fibre. Fu lavorando con loro che cominciai a sperimentare un modo migliore e più economico di fabbricare un supporto per scrivere.`],
-[["In che anno Cai Lun diventò direttore del laboratorio?","Nel 97 d.C.","Nel 75 d.C.|Nel 105 d.C.|Nel 121 d.C."],
+[["Intorno a che anno Cai Lun diventò direttore del laboratorio?","Intorno all'89 d.C.","Nel 75 d.C.|Nel 105 d.C.|Nel 121 d.C."],
 ["Come si chiamava il laboratorio imperiale?","Shangfang","Weiyang|Jiantai|Dongguan"],
 ["Che cosa fabbricavano gli artigiani?","Spade, archi, specchi e oggetti di lacca","Navi e vele|Statue giganti|Monete di Roma"],
 ["Per chi lavoravano?","Per l'imperatore","Per i mercanti|Per gli Xiongnu|Per i contadini"],
@@ -106,11 +106,11 @@ MK("Il laboratorio imperiale",3,6,[
 ["Perché lavorare in gruppo favorisce le invenzioni?","Persone con abilità diverse mettono insieme idee e tecniche","Perché si litiga di più|Non favorisce|Perché si lavora meno"],
 ["Perché il Libro degli Han posteriori loda la precisione di Cai Lun?","Voleva mostrare che era un amministratore capace, oltre che inventore","Perché era suo parente|Per sbaglio|Non lo loda"],
 ["Perché le imitazioni dei suoi prodotti erano un complimento?","Volevano dire che i suoi oggetti erano considerati un modello","Perché erano falsi|Perché costavano di più|Non erano un complimento"]],
-["Lo Shangfang",`Dal 97 d.C. Cai Lun diresse lo Shangfang, il laboratorio di spade, specchi e lacche dell'imperatore.`,`I suoi prodotti erano robusti e imitati; lì cominciò a sperimentare la carta.`],
+["Lo Shangfang",`Dall'89 d.C. circa Cai Lun diresse lo Shangfang, il laboratorio di spade, specchi e lacche dell'imperatore.`,`I suoi prodotti erano robusti e imitati; lì cominciò a sperimentare la carta.`],
 [`Sulle armi e sugli oggetti di lacca degli Han spesso è inciso il nome del laboratorio e degli artigiani che li controllarono, come un marchio di qualità.`,`Lo Shangfang esistette per molti secoli: anche le dinastie successive ebbero un laboratorio imperiale con lo stesso nome.`],
-["Cai Lun diventa direttore nel 97 d.C.","Controlla con cura ogni pezzo","I suoi prodotti diventano un modello","Comincia a sperimentare la carta"],
+["Cai Lun diventa direttore verso l'89 d.C.","Controlla con cura ogni pezzo","I suoi prodotti diventano un modello","Comincia a sperimentare la carta"],
 ["Che cosa rende un buon responsabile di un laboratorio?","La cura dei dettagli e la capacità di far lavorare insieme le persone","Urlare|Lavorare da solo|Non controllare niente"],
-[["Ero il laboratorio dell'imperatore.","Fabbricavo spade, specchi e lacche.","Cai Lun mi diresse dal 97 d.C."],"Lo Shangfang","La Torre orientale|Il palazzo Weiyang|La torre Jiantai",[["Lo Shangfang era il laboratorio imperiale.","S"],["I prodotti di Cai Lun erano fragili.","L"],["Nel laboratorio lavoravano anche tessitori.","S"]],"Erano robusti e ben rifiniti.",[["Shangfang","Laboratorio"],["97 d.C.","Direttore"],["Spade","Prodotti"],["Fibre","Tessitori"],["Imitazioni","Modello"]]]),
+[["Ero il laboratorio dell'imperatore.","Fabbricavo spade, specchi e lacche.","Cai Lun mi diresse dall'89 d.C. circa"],"Lo Shangfang","La Torre orientale|Il palazzo Weiyang|La torre Jiantai",[["Lo Shangfang era il laboratorio imperiale.","S"],["I prodotti di Cai Lun erano fragili.","L"],["Nel laboratorio lavoravano anche tessitori.","S"]],"Erano robusti e ben rifiniti.",[["Shangfang","Laboratorio"],["89 d.C.","Direttore"],["Spade","Prodotti"],["Fibre","Tessitori"],["Imitazioni","Modello"]]]),
 
 MK("Scrivere prima della carta",3,6,[
 `Prima della carta, in Cina si scriveva soprattutto su listelli di bambù o di legno, legati insieme con corde. Un libro era un fascio pesante e ingombrante.`,

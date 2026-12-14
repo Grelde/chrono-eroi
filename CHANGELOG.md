@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.99.1
+- Nel menù c'è la nuova scheda «App Chrono Eroi»: sul sito permette di scaricare l'app per Android, Windows, Mac e Linux e di vedere l'ultima versione; nell'app controlla gli aggiornamenti e scarica l'ultima versione.
+
 ## v0.99.0
 - Civiltà dell'Indo, sala 3 «Sigilli e commerci» completa: lo scriba dei sigilli (verde), il mercante di Lothal (giallo) e il navigatore di Meluhha (rosso), 45 lezioni.
 - Sei nuovi reperti con minigiochi: sigilli e scrittura, il banco del mercante, la linea del tempo di Meluhha, il sigillo dell'unicorno, il porto di Lothal e il plastico delle rotte.

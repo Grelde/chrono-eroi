@@ -1,4 +1,8 @@
 # Cambiamenti
+## v0.92.0
+- Ala Cina Qin e Han, sala 3 «L'imperatore Wu e la Via della seta» completa: 45 lezioni con l'imperatore Wu (verde), l'esploratore Zhang Qian (giallo) e lo storico Sima Qian (rosso), dalle guerre contro gli Xiongnu ai viaggi verso l'Asia centrale e alle Memorie storiche.
+- Sei reperti con minigiochi nella sala: L'età dell'imperatore Wu, Merci sulla Via della seta, la linea del tempo dell'imperatore Wu, il sigillo d'oro del re di Dian, il modellino di carovana e il plastico della Via della seta.
+
 ## v0.91.0
 - Ala Cina Qin e Han, sala 2 «La nascita degli Han» completa: 45 lezioni con Liu Bang (verde), l'imperatrice Lü (giallo) e la dama Xin Zhui di Mawangdui (rosso), dalla guerra tra Chu e Han alla morte dell'imperatrice nel 180 a.C. e ai tesori della tomba di Mawangdui.
 - Sei reperti con minigiochi nella sala: Chu contro Han, Due rivali, la linea del tempo dei primi Han, il sigillo dell'imperatrice, la tavola di Mawangdui e il plastico della nascita degli Han.

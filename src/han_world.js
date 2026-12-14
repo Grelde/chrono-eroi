@@ -12,9 +12,9 @@ const HAN_NPCS=LK=>[
  {id:"lvhou",room:"han2",gx:10,gy:6,name:"Imperatrice Lü",f:true,sub:"Il potere a corte",lessons:LVHOU,look:LK("#e8c49a","#111","long","dress","#7f1d1d","#d4a017","crown")},
  {id:"xinzhui",room:"han2",gx:10,gy:14,name:"Dama Xin Zhui di Dai",f:true,sub:"Vita quotidiana e la tomba di Mawangdui",lessons:XINZHUI,look:LK("#e8c49a","#111","long","dress","#9d174d","#f5d0a9","band")},
  // sala 3 · L'imperatore Wu e la Via della seta
- {id:"hanwudi",room:"han3",gx:6,gy:10,name:"Imperatore Wu degli Han",sub:"Il grande impero",lessons:[],look:LK("#dcb088","#111","long","tunic","#111827","#b91c1c","crown")},
- {id:"zhangqian",room:"han3",gx:10,gy:6,name:"Zhang Qian, esploratore",sub:"Verso l'Asia centrale",lessons:[],look:LK("#d9a877","#111","short","tunic","#a16207","#e5e7eb","helmet")},
- {id:"simaqian",room:"han3",gx:10,gy:14,name:"Sima Qian, storico",sub:"Le Memorie storiche",lessons:[],look:LK("#e2b48a","#111","long","tunic","#0f766e","#f5f5f4","band")},
+ {id:"hanwudi",room:"han3",gx:6,gy:10,name:"Imperatore Wu degli Han",sub:"Il grande impero",lessons:HANWUDI,look:LK("#dcb088","#111","long","tunic","#111827","#b91c1c","crown")},
+ {id:"zhangqian",room:"han3",gx:10,gy:6,name:"Zhang Qian, esploratore",sub:"Verso l'Asia centrale",lessons:ZHANGQIAN,look:LK("#d9a877","#111","short","tunic","#a16207","#e5e7eb","helmet")},
+ {id:"simaqian",room:"han3",gx:10,gy:14,name:"Sima Qian, storico",sub:"Le Memorie storiche",lessons:SIMAQIAN,look:LK("#e2b48a","#111","long","tunic","#0f766e","#f5f5f4","band")},
  // sala 4 · Wang Mang e gli Han orientali
  {id:"wangmang",room:"han4",gx:6,gy:10,name:"Wang Mang, l'usurpatore",sub:"La dinastia Xin",lessons:[],look:LK("#dcb088","#111","long","tunic","#4c1d95","#d4a017","crown")},
  {id:"banzhao",room:"han4",gx:10,gy:6,name:"Ban Zhao, storica",f:true,sub:"Il Libro degli Han",lessons:[],look:LK("#e8c49a","#111","long","dress","#1e3a8a","#e5e7eb","band")},
@@ -55,5 +55,12 @@ const HAN_OBJS=(OBJ,OBJW)=>[
  OBJ("sigilloimperatrice","han2","🔏","Sigillo dell'imperatrice",`Copia del piccolo sigillo di giada bianca con la tigre e la scritta «Sigillo dell'imperatrice», trovato nel 1968 vicino a Changling. Originale al Museo di storia dello Shaanxi.`),
  OBJ("tavolamawangdui","han2","🥢","La tavola di Mawangdui",`Copie delle coppe e dei piatti di lacca nera e rossa della dama Xin Zhui, con le scritte «Bevi, mio signore» e «Mangia, mio signore», e accanto la cetra se e la veste di garza.`),
  OBJ("mappahan2","han2","🗺️","Plastico della nascita degli Han",`Le terre della sala: Hongmen, Gaixia e il fiume Wu della guerra; le tre tombe di Mawangdui; Chang'an, Baideng e Nanyue dell'impero dei primi Han.`)
+,
+ OBJ("viadellaseta","han3","🐫","L'età dell'imperatore Wu",`Quattro tavole: i generali contro gli Xiongnu, i paesi visitati da Zhang Qian, le parti delle Memorie storiche e le nuove commende, dal corridoio di Hexi alla Corea.`),
+ OBJ("merciviaseta","han3","⚖️","Merci sulla Via della seta",`Due bilance: da un lato seta, lacca e specchi di bronzo che partivano verso ovest, dall'altro cavalli, vite, erba medica e vetro che arrivavano in Cina.`),
+ OBJ("imperowu","han3","📜","Linea del tempo dell'imperatore Wu",`Dal 141 a.C., quando Liu Che sale al trono, al ritorno di Zhang Qian, alle vittorie di Huo Qubing, alla conquista di Nanyue, al calendario Taichu e all'editto di Luntai dell'89 a.C.`),
+ OBJ("sigillodian","han3","🐍","Sigillo d'oro del re di Dian",`Copia del sigillo d'oro con il serpente arrotolato regalato dall'imperatore Wu al re di Dian nel 109 a.C. e ritrovato nel 1956 a Shizhaishan, nello Yunnan.`),
+ OBJ("carovana","han3","🐪","Modellino di carovana",`Una fila di cammelli e cavalli carichi di seta che attraversa le dune verso la porta di giada di Yumen, con le tende dell'accampamento sotto la luna.`),
+ OBJ("mappaviaseta","han3","🗺️","Plastico della Via della seta",`Le terre della sala: gli Xiongnu, Dayuan e Daxia del viaggio di Zhang Qian; Dunhuang, Nanyue e Lelang dell'impero che si allarga; Longmen, Luoyang e Chang'an della vita di Sima Qian.`)
 ];
-const HAN_KIND={guerrachuhan:["case",2],liubangxiangyu:["plinth",3],tavolamawangdui:["case",6],nascitahan:["case",5],sigilloimperatrice:["case",9],mappahan2:["stand",11],unificazioneqin:["case",2],riformerivolta:["plinth",3],esercitoterracotta:["case",6],ascesacadutaqin:["case",5],arciereinginocchiato:["case",9],mappaqin:["stand",11]};
+const HAN_KIND={viadellaseta:["case",2],merciviaseta:["plinth",3],carovana:["case",6],imperowu:["case",5],sigillodian:["case",9],mappaviaseta:["stand",11],guerrachuhan:["case",2],liubangxiangyu:["plinth",3],tavolamawangdui:["case",6],nascitahan:["case",5],sigilloimperatrice:["case",9],mappahan2:["stand",11],unificazioneqin:["case",2],riformerivolta:["plinth",3],esercitoterracotta:["case",6],ascesacadutaqin:["case",5],arciereinginocchiato:["case",9],mappaqin:["stand",11]};

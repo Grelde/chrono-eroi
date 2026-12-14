@@ -2,7 +2,9 @@
 const LV_ORDER={
  roma:["gaio","thana","fabio","lucio","duilio","catone","spartaco","cesare","cicerone","augusto","livia","vitruvio","galeno","claudia","costantino"],
  egitto:["isi","nefer","imhotep","meret","hori","senusret","amosis","hatshepsut","akhenaton","ramses","paneb","paser","taharqa","eratostene","cleopatra"],
- india:["reisacerdote","danzatrice","mercantelothal","vishvamitra","gargi","yajnavalkya","buddha","mahavira","bimbisara","chandragupta","chanakya","megastene","ashoka","sanghamitta","kharavela"],
+ indo:["contadinamehrgarh","dentistamehrgarh","vasaiokotdiji","reisacerdote","danzatrice","costruttore","scriba","mercantelothal","navigatore","perlaio","tessitrice","donnarakhigarhi","banerji","marshall","mahadevan"],
+ vedica:["vishvamitra","ghosha","sudas","janaka","gargi","yajnavalkya","buddha","mahapajapati","ananda","mahavira","amrapali","panini","bimbisara","ajatashatru","mahapadma"],
+ maurya:["poro","ambhi","nearco","chandragupta","chanakya","megastene","ashoka","mahinda","sanghamitta","pushyamitra","kharavela","simuka","tolkappiyar","avvaiyar","dutugemunu"],
  han:["qinshihuang","lisi","chensheng","liubang","lvhou","xinzhui","hanwudi","zhangqian","simaqian","wangmang","banzhao","cailun","zhangheng","huatuo","caocao"],
  cina:["mei","jin","yu","fuhao","bin","zhang","wuzhou","zhougong","baosi","confucio","guanzhong","laozi","sunzi","shangyang","quyuan"],
  assiri:["pushuken","lamassi","shamshiadad","assuruballit","tukultininurta","tiglatpileser1","assurnasirpal","salmanassar","sammuramat","tiglatpileser3","sargon2","sennacherib","assurbanipal","naqia","assuruballit2"],

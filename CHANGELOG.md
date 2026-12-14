@@ -1,4 +1,8 @@
 # Cambiamenti
+## v0.96.0
+- L'India prima di Cristo ora ha tre ali nel corridoio: ⑪ Civiltà dell'Indo, ⑫ India: Veda e Buddha, ⑬ India: Maurya e regni del sud. Il Medioevo diventa ⑭.
+- Ogni ala ha 5 sale e 15 insegnanti (verde, giallo, rosso), una guida (Asha, Rohan, Kavya) e 15 visitatori con curiosità. Le lezioni arriveranno sala per sala.
+
 ## v0.95.0
 - Nuova ala «India antica» (dalle città dell'Indo al I secolo a.C.): porta ⑪ nel corridoio, mappa, colori e stemma. Cinque sale: la civiltà dell'Indo, l'età dei Veda, Buddha e i regni del Gange, Alessandro e l'impero Maurya, Ashoka e dopo i Maurya. Guida Asha, 15 insegnanti (lezioni in arrivo) e 15 visitatori con curiosità. Il Medioevo diventa la porta ⑫.
 - Ricontrollo delle sale 4 e 5 dell'ala Qin e Han con fonti sul web: corretti la morte di Wang Mang (lo uccise il mercante Du Wu) e le date dello Shangfang di Cai Lun (direttore verso l'89 d.C., spade dal 97).

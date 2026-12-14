@@ -1,10 +1,11 @@
 # Cambiamenti
-## v0.99.2
+## v0.99.3
 - Il corridoio del museo è ora un anello quadrato con un cortile al centro, percorribile in entrambe le direzioni. Le porte delle ali sono sulle pareti esterne, in ordine cronologico in senso orario a partire dalla reception (ovest: Preistoria-Babilonesi, nord: Cina antica-Qin e Han, est: Indo-Medioevo; il lato sud ha ancora posti liberi per le ali future). La mappa mostra il corridoio «srotolato» in linea retta.
 - Corridoio: il personaggio non parte più dentro il banco della reception e, se si trova in un punto occupato (entrando in una sala o dopo un teletrasporto), viene spostato subito sul punto libero più vicino.
 - Corridoio: gli stemmi e le immagini delle ali sul lato sud (Sumeri, Assiri, Cina antica e le altre) ora sono rivolti verso l'interno del corridoio, non verso il prato.
 - La pagina e l'app non si scrollano più e non c'è più il tira-per-aggiornare né il rimbalzo; lezioni, menu e pannelli continuano a scorrere al loro interno.
 
+## v0.99.2
 - App Android: dopo l'accesso con Google si torna sempre nell'app (prima, se Supabase rifiutava il ritorno diretto, il gioco restava aperto in una scheda del browser con la barra in alto).
 - App: mentre si gira nel museo la pagina non scorre più verso il basso.
 

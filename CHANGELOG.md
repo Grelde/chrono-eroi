@@ -1,4 +1,7 @@
 # Cambiamenti
+## v0.96.1
+- Nell'app Android e desktop il gioco controlla da solo se c'è una versione più nuova e propone di scaricarla. Nel menu c'è anche «⬆️ Controlla aggiornamenti».
+
 ## v0.96.0
 - L'India prima di Cristo ora ha tre ali nel corridoio: ⑪ Civiltà dell'Indo, ⑫ India: Veda e Buddha, ⑬ India: Maurya e regni del sud. Il Medioevo diventa ⑭.
 - Ogni ala ha 5 sale e 15 insegnanti (verde, giallo, rosso), una guida (Asha, Rohan, Kavya) e 15 visitatori con curiosità. Le lezioni arriveranno sala per sala.

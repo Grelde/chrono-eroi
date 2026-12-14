@@ -4349,7 +4349,7 @@ three/build/three.module.js:
    *)
 */
 
-const VERSION="0.96.0";
+const VERSION="0.96.1";
 // (contenuti: vedi content.js)
 const CLOZE=[
  [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`],"r"],
@@ -46625,6 +46625,24 @@ function accountScreen(after){
    catch(e){$("#ago").disabled=false;$("#afb").innerHTML=`<div class="fb bad">${e.message=="lettura"?"Accesso riuscito, ma non riesco a leggere i progressi. Riprova.":e.message}</div>`}}};
  draw()}
 if(cloudOn()&&sess)cloudPull().then(ch=>{if(ch&&getComputedStyle($("#ov")).display=="none")location.reload()}).catch(()=>{});
+// ===== Controllo aggiornamenti nell'app (Android e desktop) =====
+// Legge la versione dalle note della release «app-latest» (scritte da apps.yml solo quando le app sono pronte)
+// e, se è più nuova di VERSION, propone di scaricare l'app aggiornata.
+const UPD={api:"https://api.github.com/repos/Grelde/chrono-eroi/releases/tags/app-latest",
+ apk:"https://github.com/Grelde/chrono-eroi/releases/download/app-latest/ChronoEroi-android.apk",
+ page:"https://github.com/Grelde/chrono-eroi/releases/tag/app-latest"};
+const IS_DESK=/Electron/i.test(navigator.userAgent);
+const verNum=v=>String(v||"0").split(".").map(x=>parseInt(x)||0);
+const verNewer=(a,b)=>{const x=verNum(a),y=verNum(b);for(let i=0;i<3;i++){if((x[i]||0)!=(y[i]||0))return (x[i]||0)>(y[i]||0)}return false};
+function updOpen(){const url=NATIVE?UPD.apk:UPD.page;const br=capP("Browser");if(br)br.open({url}).catch(()=>window.open(url,"_blank"));else window.open(url,"_blank")}
+function updBanner(v,force){const old=document.getElementById("updbar");if(old)old.remove();const d=document.createElement("div");d.id="updbar";
+ d.style.cssText="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99999;background:#fff;border:2px solid #7c3aed;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.25);padding:12px 14px;max-width:92vw;width:380px;font:15px system-ui,sans-serif;color:#222";
+ d.innerHTML=`<div style="font-weight:700;margin-bottom:4px">⬆️ È disponibile la versione ${v}</div><div style="font-size:13px;color:#555;margin-bottom:10px">Stai usando la ${VERSION}. ${NATIVE?"Scarica la nuova app e installala sopra questa (se Android la rifiuta, disinstalla prima la vecchia: con l'account i progressi restano salvati).":"Scarica la nuova versione dalla pagina delle app."}</div><div style="display:flex;gap:8px;justify-content:flex-end"><button id="updno" style="padding:8px 12px;border-radius:10px;border:1px solid #ccc;background:#f4f4f5;font-weight:600">Più tardi</button><button id="updyes" style="padding:8px 14px;border-radius:10px;border:0;background:#7c3aed;color:#fff;font-weight:700">Scarica</button></div>`;
+ document.body.appendChild(d);d.querySelector("#updyes").onclick=()=>{updOpen();d.remove()};d.querySelector("#updno").onclick=()=>{if(!force)localStorage.setItem("updSkip",v);d.remove()}}
+async function checkUpdate(manual){if(!NATIVE&&!IS_DESK)return null;try{const r=await fetch(UPD.api,{headers:{Accept:"application/vnd.github+json"},cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();
+ const m=/Versione:?\s*v?([0-9]+\.[0-9]+\.[0-9]+)/i.exec(j.body||"");if(!m)return null;const v=m[1];
+ if(verNewer(v,VERSION)){if(manual||localStorage.getItem("updSkip")!=v)updBanner(v,manual);return v}return ""}catch(e){return null}}
+setTimeout(()=>checkUpdate(false),5000);
 // Impostazioni pubbliche di Supabase (la chiave "publishable" è pensata per stare nel browser).
 SB.url="https://llswrigpjwzjktdphgaf.supabase.co";SB.key="sb_publishable_Hvt4LYTYVTt29KfLuTvlew_5xBdncBD";
 // ================= MONDO =================
@@ -46635,7 +46653,8 @@ function hud(){const e=$("#hud");if(!e)return;if(typeof achTick=="function"&&S.n
 function menu(){
  const iv=TTS.ok?speechSynthesis.getVoices().filter(v=>/^it/i.test((v.lang||"").replace("_","-"))):[];
  const sel=(id,cur)=>`<select id="${id}" style="width:100%;padding:10px;border-radius:10px;font-size:1rem"><option value="">Automatica</option>${iv.map(v=>`<option ${v.name==cur?"selected":""}>${v.name}</option>`).join("")}</select>`;
- openOv(`<h2>Menu</h2>${iv.length?`<div class="card"><b>🎙️ Voci</b><p style="font-size:.85rem;margin:4px 0">Scegli la voce più naturale tra quelle del tuo dispositivo (cerca nomi con "Natural", "Premium" o "Enhanced").</p>Voce maschile${sel("vm",S.vm)}<div style="height:8px"></div>Voce femminile${sel("vf",S.vf)}<button class="btn ghost" id="tv">▶️ Prova le voci</button></div>`:`<div class="card">Nessuna voce italiana trovata su questo dispositivo.</div>`}<div class="card"><b>🖥️ Grafica</b><select id="gfx" style="width:100%;padding:10px;border-radius:10px;font-size:1rem;margin-top:6px">${[["auto","Automatica (si adatta al dispositivo)"],["2","Alta"],["1","Media"],["0","Bassa (più veloce)"],["2d","Classica 2D"]].map(([v,t])=>`<option value="${v}" ${gfxPref()==v?"selected":""}>${t}</option>`).join("")}</select></div><button class="btn ghost" id="gl">🎯 Obiettivi e calendario</button><button class="btn ghost" id="ml">🏅 Medagliere</button><button class="btn ghost" id="fr">👥 Amici</button><button class="btn ghost" id="ac">👤 Account e salvataggio</button><button class="btn ghost" id="a">✏️ Modifica l'aspetto</button><button class="btn ghost" id="pg">👥 I miei personaggi</button><button class="btn" id="c">Chiudi</button><p class="center" style="color:var(--mut);font-size:.8rem">Chrono Eroi · versione ${VERSION}</p>`);
+ openOv(`<h2>Menu</h2>${iv.length?`<div class="card"><b>🎙️ Voci</b><p style="font-size:.85rem;margin:4px 0">Scegli la voce più naturale tra quelle del tuo dispositivo (cerca nomi con "Natural", "Premium" o "Enhanced").</p>Voce maschile${sel("vm",S.vm)}<div style="height:8px"></div>Voce femminile${sel("vf",S.vf)}<button class="btn ghost" id="tv">▶️ Prova le voci</button></div>`:`<div class="card">Nessuna voce italiana trovata su questo dispositivo.</div>`}<div class="card"><b>🖥️ Grafica</b><select id="gfx" style="width:100%;padding:10px;border-radius:10px;font-size:1rem;margin-top:6px">${[["auto","Automatica (si adatta al dispositivo)"],["2","Alta"],["1","Media"],["0","Bassa (più veloce)"],["2d","Classica 2D"]].map(([v,t])=>`<option value="${v}" ${gfxPref()==v?"selected":""}>${t}</option>`).join("")}</select></div><button class="btn ghost" id="gl">🎯 Obiettivi e calendario</button><button class="btn ghost" id="ml">🏅 Medagliere</button><button class="btn ghost" id="fr">👥 Amici</button><button class="btn ghost" id="ac">👤 Account e salvataggio</button><button class="btn ghost" id="a">✏️ Modifica l'aspetto</button><button class="btn ghost" id="pg">👥 I miei personaggi</button><button class="btn" id="c">Chiudi</button><p class="center" style="color:var(--mut);font-size:.8rem">Chrono Eroi · versione ${VERSION}</p>${(NATIVE||IS_DESK)?`<button class="btn ghost" id="upd">⬆️ Controlla aggiornamenti</button><p class="center" id="updmsg" style="color:var(--mut);font-size:.8rem"></p>`:""}`);
+ if($("#upd"))$("#upd").onclick=async()=>{$("#updmsg").textContent="Controllo…";const v=await checkUpdate(true);$("#updmsg").textContent=v?"Nuova versione "+v+" disponibile.":v===""?"Hai già l'ultima versione.":"Non riesco a controllare ora: riprova più tardi."};
  if(iv.length){$("#vm").onchange=e=>{S.vm=e.target.value;save()};$("#vf").onchange=e=>{S.vf=e.target.value;save()};$("#tv").onclick=()=>{TTS.say("Salve, sono un legionario di Roma.",()=>TTS.say("E io sono una sacerdotessa d'Egitto.",null,true),false)}}
  $("#gfx").onchange=e=>{const was=gfxPref();try{localStorage.setItem("gfx",e.target.value)}catch(_){}if((was=="2d")!=(e.target.value=="2d")){closeOv();screenWorld()}else if(G3)g3quality()};
  $("#gl").onclick=()=>goalsScreen(menu);$("#ml").onclick=()=>medalScreen(menu);$("#fr").onclick=()=>friendsScreen(menu);

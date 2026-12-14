@@ -1,4 +1,11 @@
 # Cambiamenti
+## v0.94.0
+- Ala Cina Qin e Han, sala 5 (scienza e fine degli Han) completa: 45 nuove lezioni. Con questa sala l'ala Qin e Han ha tutti i suoi 15 livelli.
+- Zhang Heng (verde): il fu delle due capitali, il Gran astronomo, il cielo come un uovo, la luce della luna, la sfera armillare ad acqua, il vaso dei terremoti e il terremoto del 138, pi greco, la lotta contro i libri di profezie.
+- Hua Tuo (giallo): il medico che viaggiava, il mafeisan, i cinque animali, gli allievi, aghi e moxa, il medico di Cao Cao, il libro bruciato, storia e romanzo, Zhang Zhongjing, il Classico interno dell'Imperatore Giallo, Hanaoka Seishu.
+- Cao Cao (rosso): i bastoni colorati, i Turbanti gialli, il crollo della corte nel 189, Dong Zhuo, l'imperatore a Xu, le colonie agricole, Guandu, Guardando il mare, Chibi, il re di Wei, la letteratura Jian'an, il decreto sul talento, la fine degli Han nel 220, eroe o cattivo.
+- Sei nuovi reperti nella sala: tavole della fine degli Han, storia o romanzo, linea del tempo, vaso dei terremoti, i cinque animali, plastico.
+
 ## v0.93.0
 - Ala Cina Qin e Han, sala 4 (Wang Mang e gli Han orientali) completa: 45 nuove lezioni.
 - Wang Mang (verde): la dinastia Xin, le riforme delle terre e delle monete, il Fiume Giallo, Sopracciglia rosse e Foresta verde, Kunyang, la torre Jiantai, Liu Xiu imperatore Guangwu, il sigillo d'oro di Na.

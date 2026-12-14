@@ -1,6 +1,7 @@
 # Cambiamenti
 ## v0.98.1
 - Corridoio: il personaggio non parte più dentro il banco della reception e, se si trova in un punto occupato (entrando in una sala o dopo un teletrasporto), viene spostato subito sul punto libero più vicino.
+- Corridoio: gli stemmi e le immagini delle ali sul lato sud (Sumeri, Assiri, Cina antica e le altre) ora sono rivolti verso l'interno del corridoio, non verso il prato.
 - La pagina e l'app non si scrollano più e non c'è più il tira-per-aggiornare né il rimbalzo; lezioni, menu e pannelli continuano a scorrere al loro interno.
 
 ## v0.98.0

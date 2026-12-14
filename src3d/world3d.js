@@ -187,8 +187,8 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
   // porte sul lato davanti del corridoio del museo
   (cb.fd||[]).forEach(d=>{const mid=d.p;pc(mid-1.0,mid+1.0,0,2.7,fm(d.locked?'#7a7a80':'#4a2c14'),.14,.32,false);
    const spr=(em,s,u,y,off)=>{const e=new THREE.Sprite(new THREE.SpriteMaterial({map:emojiTex(em),transparent:true}));e.scale.set(s,s,1);const[x,z]=at(u,off);e.position.set(x,y,z);mats.push(e.material);grp.add(e)};
-   if(d.per){const P=d.per;pc(mid-1.35,mid+1.35,2.95,3.35,fm(P.c),.12,.58,false);
-    [-1,1].forEach((sg,k)=>{const u=mid+sg*1.72;pc(u-.46,u+.46,.78,2.73,fm(P.c),.1,.56,false);pc(u-.38,u+.38,.86,2.65,fm(d.locked?'#e7e2da':'#fbf3df'),.04,.63,false);spr(P.em[k],1.0,u,2.2,.95);spr(P.em[k+2]||P.em[k],.62,u,1.2,.95)});
+   if(d.per){const P=d.per;pc(mid-1.35,mid+1.35,2.95,3.35,fm(P.c),.12,-.1,false);
+    [-1,1].forEach((sg,k)=>{const u=mid+sg*1.72;pc(u-.46,u+.46,.78,2.73,fm(P.c),.1,-.06,false);pc(u-.38,u+.38,.86,2.65,fm(d.locked?'#e7e2da':'#fbf3df'),.04,-.13,false);spr(P.em[k],1.0,u,2.2,-.45);spr(P.em[k+2]||P.em[k],.62,u,1.2,-.45)});
     {const lb=label(d.label,{size:30,sc:58,bg:P.bg}),[x,z]=at(mid,-.6);lb.position.set(x,4.25,z);add(lb)}
     {const lb=label(P.era,{size:20,sc:66,bg:'rgba(30,25,20,.78)'}),[x,z]=at(mid,-.6);lb.position.set(x,3.72,z);add(lb)}}
    else{const lb=label(d.label,{size:24,sc:62}),[x,z]=at(mid,-.6);lb.position.set(x,4.0,z);add(lb)}

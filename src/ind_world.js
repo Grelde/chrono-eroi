@@ -1,7 +1,9 @@
 // ===== India prima di Cristo, in tre ali (scelta utente 14/12): indo, vedica, maurya =====
 // Ogni ala ha 5 sale da 3 livelli (verde, giallo, rosso). Le lezioni mancanti sono lessons:[].
 // indo: la civiltà dell'Indo (7000-1900 a.C.) · vedica: Veda, Upanishad e Buddha (1500-322 a.C.) · maurya: Maurya e regni del sud (326-1 a.C.)
-const IND_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:[],look},f?{f:true}:{});
+// Lezioni scritte, per id dell'insegnante (le altre restano lessons:[])
+const IND_LES=()=>({contadinamehrgarh:CONTADINA,dentistamehrgarh:DENTISTA,vasaiokotdiji:VASAIO});
+const IND_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:(IND_LES()[id]||[]),look},f?{f:true}:{});
 const V=(id,room,gx,gy,name,chat,look,f)=>Object.assign({id,room,gx,gy,name,chat,look},f?{f:true}:{});
 const sk1="#a8754a",sk2="#8a5a35",sk3="#c08a5a",sk4="#9a6a42";
 return [
@@ -106,5 +108,11 @@ const IND_SEQ=()=>["contadinamehrgarh","dentistamehrgarh","vasaiokotdiji","reisa
 "vishvamitra","ghosha","sudas","janaka","gargi","yajnavalkya","buddha","mahapajapati","ananda","mahavira","amrapali","panini","bimbisara","ajatashatru","mahapadma",
 "poro","ambhi","nearco","chandragupta","chanakya","megastene","ashoka","mahinda","sanghamitta","pushyamitra","kharavela","simuka","tolkappiyar","avvaiyar","dutugemunu"].map(id=>[id,NPCS.find(n=>n.id==id).lessons]);
 const IND_OBJS=(OBJ,OBJW)=>[
+ OBJ("villaggiindo","indo","🌾","Dai villaggi alle città",`Quattro vetrine: i campi e gli animali di Mehrgarh, le perline di pietre lontane, le giare del primo harappano e le scoperte di Kalibangan e Rehman Dheri.`),
+ OBJ("mehrgarhkotdiji","indo","⚖️","Mehrgarh e Kot Diji",`Due tavoli a confronto: a sinistra i cesti col bitume, i fili di cotone e i denti forati di Mehrgarh; a destra le giare dalla fascia scura e le mura di calcare di Kot Diji.`),
+ OBJ("dalvillaggioallacitta","indo","📜","Linea del tempo dei primi villaggi",`Dalla nascita di Mehrgarh verso il 7000 a.C. alla ceramica, alla cultura di Amri, a Rehman Dheri, al campo arato di Kalibangan e alla nascita delle città verso il 2600 a.C.`),
+ OBJ("dentemehrgarh","indo","🦷","Il molare forato",`Copia ingrandita di uno degli undici molari di Mehrgarh forati con il trapano ad arco tra 7.500 e 9.000 anni fa, accanto a un trapano ricostruito con la punta di selce.`),
+ OBJ("giarakotdiji","indo","🏺","La bottega del vasaio",`Una bottega ricostruita del primo harappano: il tornio, il forno e le giare di Kot Diji con il collo corto e la larga fascia scura sull'orlo.`),
+ OBJ("mappaindo1","indo","🗺️","Plastico dei primi villaggi",`Le terre della sala: Mehrgarh, Nausharo e il passo del Bolan; Kot Diji, Rehman Dheri e le colline di Rohri; Amri, Kalibangan e Harappa lungo i fiumi.`)
 ];
-const IND_KIND={};
+const IND_KIND={villaggiindo:["case",2],mehrgarhkotdiji:["plinth",3],giarakotdiji:["case",6],dalvillaggioallacitta:["case",5],dentemehrgarh:["case",9],mappaindo1:["stand",11]};

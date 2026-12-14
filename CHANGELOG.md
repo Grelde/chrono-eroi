@@ -1,4 +1,8 @@
 # Cambiamenti
+## v0.97.0
+- Civiltà dell'Indo, sala 1 «I primi villaggi» completa: 45 lezioni con la contadina di Mehrgarh (verde), il dentista di Mehrgarh (giallo) e il vasaio di Kot Diji (rosso).
+- Sei reperti con minigiochi: dai villaggi alle città, Mehrgarh e Kot Diji, la linea del tempo dei primi villaggi, il molare forato, la bottega del vasaio e il plastico dei primi villaggi.
+
 ## v0.96.1
 - Nell'app Android e desktop il gioco controlla da solo se c'è una versione più nuova e propone di scaricarla. Nel menu c'è anche «⬆️ Controlla aggiornamenti».
 

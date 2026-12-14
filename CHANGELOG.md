@@ -1,4 +1,8 @@
 # Cambiamenti
+## v1.1.0
+- Civiltà dell'Indo, sala 5 «Fine e riscoperta» completa, e con lei tutta l'ala dell'Indo: R. D. Banerji (verde), John Marshall (giallo) e Iravatham Mahadevan (rosso), 45 lezioni sulla riscoperta delle città, la fine lenta (fiumi, clima, commerci, spostamenti verso est, cimitero H) e il mistero della scrittura (catalogo dei segni, ipotesi sulla lingua, dibattito con il computer, brahmi e tamil antico).
+- Sei nuovi reperti con minigiochi: gli scopritori dell'Indo, fatti e ipotesi, cento anni di scoperte, l'urna del cimitero H, uno scavo di cento anni fa e il plastico della fine e della riscoperta.
+
 ## v1.0.0
 - Civiltà dell'Indo, sala 4 «La vita di ogni giorno» completa: il perlaio di Chanhu-daro (verde), la tessitrice di cotone (giallo) e la donna di Rakhigarhi (rosso), 45 lezioni su perline, tessuti, campi, cucina, giochi, DNA antico e Dholavira.
 - Sei nuovi reperti con minigiochi: perline e gioielli, Rakhigarhi e Dholavira, dal cotone alla stoffa, il mattone con le orme, una cucina dell'Indo e il plastico della vita di ogni giorno.

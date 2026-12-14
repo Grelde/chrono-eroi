@@ -1,4 +1,8 @@
 # Cambiamenti
+## v1.0.0
+- Civiltà dell'Indo, sala 4 «La vita di ogni giorno» completa: il perlaio di Chanhu-daro (verde), la tessitrice di cotone (giallo) e la donna di Rakhigarhi (rosso), 45 lezioni su perline, tessuti, campi, cucina, giochi, DNA antico e Dholavira.
+- Sei nuovi reperti con minigiochi: perline e gioielli, Rakhigarhi e Dholavira, dal cotone alla stoffa, il mattone con le orme, una cucina dell'Indo e il plastico della vita di ogni giorno.
+
 ## v0.99.3
 - Il corridoio del museo è ora un anello quadrato con un cortile al centro, percorribile in entrambe le direzioni. Le porte delle ali sono sulle pareti esterne, in ordine cronologico in senso orario a partire dalla reception (ovest: Preistoria-Babilonesi, nord: Cina antica-Qin e Han, est: Indo-Medioevo; il lato sud ha ancora posti liberi per le ali future). La mappa mostra il corridoio «srotolato» in linea retta.
 - Corridoio: il personaggio non parte più dentro il banco della reception e, se si trova in un punto occupato (entrando in una sala o dopo un teletrasporto), viene spostato subito sul punto libero più vicino.

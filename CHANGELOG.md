@@ -1,5 +1,10 @@
 # Cambiamenti
 
+## v1.15.0 - Ala «Hindu Kush», sala 3 «I re indo-greci»
+- Tre insegnanti con 15 lezioni ciascuno: Menandro (verde), Nagasena (giallo), Eucratide (rosso).
+- Sei reperti con minigiochi: vetrina dei re indo-greci, Menandro o Eucratide, il carro di Nagasena, scavo della moneta da 20 stateri, monete in due lingue, mappa della sala.
+- Fatti verificati sul web; i punti discussi (nascita e capitale di Menandro, spedizione al Gange, ruota buddhista sulle monete, ceneri divise, esistenza di Nagasena, conversione del re, Buddha di smeraldo, madre di Eucratide, assedio dei trecento, guerra con Menandro, Eucratidea, figlio assassino) sono segnalati come tali.
+
 ## v1.14.0 - Ala «Hindu Kush», sala 2 «I re greci della Battriana»
 - Tre insegnanti con 15 lezioni ciascuno: Diodoto (verde), Eutidemo (giallo), Clearco (rosso).
 - Sei reperti con minigiochi: vetrina dei re greci, Diodoto o Eutidemo, un secolo di re greci, scavo di una tetradracma, una giornata ad Ai Khanum, mappa della sala.

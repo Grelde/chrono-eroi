@@ -2,7 +2,7 @@
 // 5 sale da 3 livelli (verde, giallo, rosso): hindukush (Alessandro in Battriana), hindukush2 (i re greci della Battriana),
 // hindukush3 (i re indo-greci), hindukush4 (Saka, Parti e l'arte del Gandhara), hindukush5 (l'impero Kushan).
 // Lezioni scritte, per id dell'insegnante (le altre restano lessons:[])
-const HK_LES=()=>({rossane:ROSSANE,spitamene:SPITAMENE,apama:APAMA,diodoto:DIODOTO,eutidemo:EUTIDEMO,clearco:CLEARCO});
+const HK_LES=()=>({rossane:ROSSANE,spitamene:SPITAMENE,apama:APAMA,diodoto:DIODOTO,eutidemo:EUTIDEMO,clearco:CLEARCO,menandro:MENANDRO,nagasena:NAGASENA,eucratide:EUCRATIDE});
 const HK_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:(HK_LES()[id]||[]),look},f?{f:true}:{});
 const V=(id,room,gx,gy,name,chat,look,f)=>Object.assign({id,room,gx,gy,name,chat,look},f?{f:true}:{});
 const sk1="#c99a6a",sk2="#e2b48a",sk3="#b07a4e",sk4="#e8c49a";
@@ -58,6 +58,12 @@ const HK_OBJS=(OBJ,OBJW)=>[
  OBJ("reibattriana","hindukush2","⏳","Un secolo di re greci",`Da Diodoto ai nomadi.`),
  OBJ("tetradrammaeutidemo","hindukush2","🪙","Scavo di una tetradracma",`Chi c'è sulla moneta di Eutidemo?`),
  OBJ("teatroaikhanum","hindukush2","🎭","Una giornata ad Ai Khanum",`Teatro, colonne e papiri.`),
- OBJ("mappahindukush2","hindukush2","🗺️","Plastico della Battriana greca",`Battra, l'Ario e Ai Khanum.`)
+ OBJ("mappahindukush2","hindukush2","🗺️","Plastico della Battriana greca",`Battra, l'Ario e Ai Khanum.`),
+ OBJ("reiindogreci","hindukush3","🔍","Vetrina dei re indo-greci",`Chi c'entra con i Greci dell'India?`),
+ OBJ("menandrooeucratide","hindukush3","🗂️","Due re rivali",`Menandro o Eucratide?`),
+ OBJ("carrodinagasena","hindukush3","🛞","Il carro di Nagasena",`Quale parte è il carro?`),
+ OBJ("ventistateri","hindukush3","🪙","Scavo di una moneta gigante",`Venti stateri d'oro.`),
+ OBJ("monetabilingue","hindukush3","🦉","Monete in due lingue",`Greco e kharoshthi.`),
+ OBJ("mappahindukush3","hindukush3","🗺️","Plastico dell'India greca",`Sagala, Kapisa e il Jhelum.`)
 ];
-const HK_KIND={popolibattriana:["case",2],macedoneoasiatico:["plinth",3],zatteraoxus:["case",6],alessandroinbattriana:["case",5],monetaseleuco:["case",9],mappahindukush1:["stand",11],grecibattriana:["case",2],diodotooeutidemo:["plinth",3],teatroaikhanum:["case",6],reibattriana:["case",5],tetradrammaeutidemo:["case",9],mappahindukush2:["stand",11]};
+const HK_KIND={popolibattriana:["case",2],macedoneoasiatico:["plinth",3],zatteraoxus:["case",6],alessandroinbattriana:["case",5],monetaseleuco:["case",9],mappahindukush1:["stand",11],grecibattriana:["case",2],diodotooeutidemo:["plinth",3],teatroaikhanum:["case",6],reibattriana:["case",5],tetradrammaeutidemo:["case",9],mappahindukush2:["stand",11],reiindogreci:["case",2],menandrooeucratide:["plinth",3],monetabilingue:["case",6],carrodinagasena:["case",5],ventistateri:["case",9],mappahindukush3:["stand",11]};

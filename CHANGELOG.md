@@ -1,5 +1,10 @@
 # Cambiamenti
 
+## v1.6.0
+- Ala «India dei Veda e del Buddha», sala 5 «Magadha, il regno del Gange»: 45 lezioni con Bimbisara (verde), Ajatashatru (giallo) e Mahapadma Nanda (rosso). Veluvana, Jivaka, guerra a Kosala e ai Vajji, Vassakara, Pataliputra, primo e secondo concilio, Shishunaga, i nove Nanda, Alessandro al fiume Beas e perché vinse Magadha. L'ala vedica è completa.
+- Sei nuovi reperti con minigiochi (re di Magadha, repubbliche e regni, ordine dei re, palo di Pataliputra, esercito dei Nanda, plastico di Magadha).
+- Fatti controllati sul web.
+
 ## v1.5.0
 - Ala «India dei Veda e del Buddha», sala 4 «Mahavira e i nuovi pensatori»: 45 lezioni con Mahavira (Vaishali, i ventiquattro tirthankara, la rinuncia, l'ascesi, la conoscenza perfetta, ahimsa, cinque voti, anekantavada, karma come polvere, digambara e shvetambara, Pawapuri e Diwali, i giainisti oggi), Amrapali (Vaishali e le assemblee dei Licchavi, la sposa della città, Bimbisara, nuove città e monete punzonate, l'invito al Buddha, il boschetto, i suoi versi, i sei maestri, gli Ajivika, i materialisti) e Panini (Gandhara e Taxila, sanscrito e pracriti, vedanga, Ashtadhyayi, Shiva Sutra, radici, sandhi, commentatori, yavanani, scrittura, linguistica e computer). Fatti controllati sul web.
 - Sei nuovi reperti con giochi: bacheca dei nuovi pensatori, due ciotole di idee, la vita di Mahavira, la moneta punzonata, il monaco giainista, il plastico di Vaishali e del Gandhara.

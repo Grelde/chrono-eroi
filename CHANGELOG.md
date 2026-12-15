@@ -1,5 +1,10 @@
 # Cambiamenti
 
+## v1.14.0 - Ala «Hindu Kush», sala 2 «I re greci della Battriana»
+- Tre insegnanti con 15 lezioni ciascuno: Diodoto (verde), Eutidemo (giallo), Clearco (rosso).
+- Sei reperti con minigiochi: vetrina dei re greci, Diodoto o Eutidemo, un secolo di re greci, scavo di una tetradracma, una giornata ad Ai Khanum, mappa della sala.
+- Fatti verificati sul web; i punti discussi (data dell'indipendenza di Diodoto, quale Magnesia, durata dell'assedio di Battra, ritratti di Eutidemo, identità di Clearco, fondatore di Ai Khanum) sono segnalati come tali.
+
 ## v1.13.0 - Ala «Hindu Kush», sala 1 «Alessandro in Battriana»
 - Tre insegnanti con 15 lezioni ciascuno: Rossane (verde), Spitamene (giallo), Apama (rosso).
 - Sei reperti con minigiochi: popoli della Battriana, Macedoni o Asia centrale, Alessandro in Battriana, moneta di Seleuco con gli elefanti, zattere sull'Oxus, mappa della sala.

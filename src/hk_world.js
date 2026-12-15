@@ -2,7 +2,7 @@
 // 5 sale da 3 livelli (verde, giallo, rosso): hindukush (Alessandro in Battriana), hindukush2 (i re greci della Battriana),
 // hindukush3 (i re indo-greci), hindukush4 (Saka, Parti e l'arte del Gandhara), hindukush5 (l'impero Kushan).
 // Lezioni scritte, per id dell'insegnante (le altre restano lessons:[])
-const HK_LES=()=>({rossane:ROSSANE,spitamene:SPITAMENE,apama:APAMA});
+const HK_LES=()=>({rossane:ROSSANE,spitamene:SPITAMENE,apama:APAMA,diodoto:DIODOTO,eutidemo:EUTIDEMO,clearco:CLEARCO});
 const HK_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:(HK_LES()[id]||[]),look},f?{f:true}:{});
 const V=(id,room,gx,gy,name,chat,look,f)=>Object.assign({id,room,gx,gy,name,chat,look},f?{f:true}:{});
 const sk1="#c99a6a",sk2="#e2b48a",sk3="#b07a4e",sk4="#e8c49a";
@@ -32,7 +32,7 @@ return [
  V("vk_omar","hindukush",14,6.5,"Omar, archeologo",[`Alessandro arrivò in Battriana nel 329 a.C.`,`La capitale della Battriana era Battra, vicino all'attuale Balkh, in Afghanistan.`,`Uno storico antico chiamò la Battriana «l'impero delle mille città».`],LK(sk2,"#111","short","tunic","#57534e","#e7e5e4","none")),
  V("vk_nadia","hindukush",6,14,"Nadia, guida di montagna",[`L'Hindu Kush è una catena di montagne tra Afghanistan e Pakistan, alta più di settemila metri.`,`Alessandro attraversò l'Hindu Kush in primavera, con la neve ancora alta.`,`La Roccia sogdiana fu presa da soldati che salirono di notte la parete con corde e paletti di ferro.`],LK(sk4,"#111","bob","dress","#0e7490","#f5f5f4","none"),1),
  V("vk_luca","hindukush",2.8,10.5,"Luca, storico",[`Rossane era figlia di Ossiarte, un nobile battriano.`,`Alessandro sposò Rossane nel 327 a.C.`,`Spitamene guidò la resistenza della Sogdiana contro Alessandro per quasi due anni.`],LK("#f1c27d","#5a3a1a","short","tunic","#1e3a8a","#f5f5f4","none")),
- V("vk_farid","hindukush2",14,6.5,"Farid, numismatico",[`I re greci della Battriana coniavano monete d'argento con ritratti molto realistici.`,`Diodoto si rese indipendente dai re Seleucidi intorno al 250 a.C.`,`Eutidemo resistette circa due anni all'assedio di Battra da parte di Antioco III.`],LK(sk2,"#111","short","tunic","#a16207","#f5f5f4","none")),
+ V("vk_farid","hindukush2",14,6.5,"Farid, numismatico",[`I re greci della Battriana coniavano monete d'argento con ritratti molto realistici.`,`Diodoto si rese indipendente dai re Seleucidi intorno al 250 a.C.`,`Eutidemo resistette due o tre anni all'assedio di Battra da parte di Antioco III.`],LK(sk2,"#111","short","tunic","#a16207","#f5f5f4","none")),
  V("vk_irene","hindukush2",6,14,"Irene, archeologa",[`Ai Khanum, nel nord dell'Afghanistan, era una città greca con teatro, palestra e grande palazzo.`,`Ai Khanum fu individuata dopo che il re dell'Afghanistan vide un capitello corinzio nel 1961.`,`Gli archeologi francesi scavarono Ai Khanum dal 1964 al 1978.`],LK("#f1c27d","#5a3a1a","long","dress","#65a30d","#f5f5f4","none"),1),
  V("vk_tommaso","hindukush2",2.8,10.5,"Tommaso, insegnante di filosofia",[`Ad Ai Khanum c'era un'iscrizione con le massime del santuario di Delfi, in Grecia.`,`Secondo l'iscrizione, un certo Clearco le aveva copiate a Delfi e portate fin lì.`,`Una massima dice: «Da bambino sii educato, da giovane padrone di te, da adulto giusto, da vecchio saggio».`],LK("#f1c27d","#3a2a1a","short","tunic","#334155","#f5f5f4","none")),
  V("vk_pema","hindukush3",14,6.5,"Pema, monaca",[`Il re Menandro è chiamato Milinda nei testi buddhisti.`,`Le «Domande di Milinda» raccontano un dialogo tra il re e il monaco Nagasena.`,`Plutarco racconta che alla morte di Menandro le città si divisero le sue ceneri.`],LK(sk3,"#111","bald","dress","#b91c1c","#f59e0b","none"),1),
@@ -52,6 +52,12 @@ const HK_OBJS=(OBJ,OBJW)=>[
  OBJ("alessandroinbattriana","hindukush","⏳","Due anni di guerra",`Da Besso alle nozze con Rossane.`),
  OBJ("monetaseleuco","hindukush","🪙","Scavo di una moneta",`Che cosa c'è sulla moneta di Seleuco?`),
  OBJ("zatteraoxus","hindukush","🛶","La traversata dell'Oxus",`Pelli, fieno e cavalli.`),
- OBJ("mappahindukush1","hindukush","🗺️","Plastico della Battriana",`Battra, Maracanda e Susa.`)
+ OBJ("mappahindukush1","hindukush","🗺️","Plastico della Battriana",`Battra, Maracanda e Susa.`),
+ OBJ("grecibattriana","hindukush2","🔍","Vetrina dei re greci",`Chi c'entra con la Battriana greca?`),
+ OBJ("diodotooeutidemo","hindukush2","🗂️","Due re a confronto",`Diodoto o Eutidemo?`),
+ OBJ("reibattriana","hindukush2","⏳","Un secolo di re greci",`Da Diodoto ai nomadi.`),
+ OBJ("tetradrammaeutidemo","hindukush2","🪙","Scavo di una tetradracma",`Chi c'è sulla moneta di Eutidemo?`),
+ OBJ("teatroaikhanum","hindukush2","🎭","Una giornata ad Ai Khanum",`Teatro, colonne e papiri.`),
+ OBJ("mappahindukush2","hindukush2","🗺️","Plastico della Battriana greca",`Battra, l'Ario e Ai Khanum.`)
 ];
-const HK_KIND={popolibattriana:["case",2],macedoneoasiatico:["plinth",3],zatteraoxus:["case",6],alessandroinbattriana:["case",5],monetaseleuco:["case",9],mappahindukush1:["stand",11]};
+const HK_KIND={popolibattriana:["case",2],macedoneoasiatico:["plinth",3],zatteraoxus:["case",6],alessandroinbattriana:["case",5],monetaseleuco:["case",9],mappahindukush1:["stand",11],grecibattriana:["case",2],diodotooeutidemo:["plinth",3],teatroaikhanum:["case",6],reibattriana:["case",5],tetradrammaeutidemo:["case",9],mappahindukush2:["stand",11]};

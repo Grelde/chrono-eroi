@@ -1,4 +1,9 @@
 # Cambiamenti
+## v1.10.0 - Ala «India dei Maurya e dei regni del sud», sala 4 «I regni dopo i Maurya»
+- Tre insegnanti da 15 lezioni: Pushyamitra Shunga (verde: fine dei Maurya, rassegna dell'esercito, regno Shunga e Vidisha, greci al Gange, sacrifici del cavallo, Kalidasa, accusa di persecuzione discussa, Bharhut e Sanchi, colonna di Eliodoro, Patanjali, fine degli Shunga e Kanva), Kharavela (giallo: l'iscrizione di Hathigumpha anno per anno, elefanti del Kalinga, Satakarni, canale dei Nanda, re yavana, Jina di Kalinga, Pandya, grotte di Udayagiri e Khandagiri, riscoperta) e Simuka (rosso: il Deccan, date discusse, Kanva, iscrizioni e monete, passo di Naneghat e statue perdute, Kanha, Satakarni, regina Naganika, sacrifici, monete con navi, Gautamiputra, Hala).
+- Sei reperti con minigiochi: intruso, Kalinga o Satavahana, anni di Kharavela, scavo di Besnagar, porto del Deccan, plastico dei nuovi regni.
+- Fatti controllati sul web; letture e date discusse indicate come tali.
+
 ## v1.9.0 - Ala «India dei Maurya e dei regni del sud», sala 3 «Ashoka e i messaggeri del dharma»
 - Tre insegnanti da 15 lezioni: Ashoka (verde: famiglia, lotta per il trono e leggende, guerra di Kalinga e rimorso, dharma, editti su rocce e colonne, lingue e scritture, cura di persone e animali, pellegrinaggi, eredità), Mahinda (giallo: monaco a vent'anni, concilio e missioni, messaggeri negli editti, Mihintale e l'indovinello del mango, Poson, Mahavihara, Thuparama, iscrizione di Rajagala, cronache) e Sanghamitta (rosso: monaca, il ramo dell'albero della bodhi, il viaggio per mare, le prime monache di Lanka, Jaya Sri Maha Bodhi, monache in Cina, rinascita del 1996-1998, Unduvap).
 - Sei reperti con minigiochi: intruso, editti o cronache, viaggio del ramo, scavo di Sarnath, albero sacro, plastico dal Kalinga a Lanka.

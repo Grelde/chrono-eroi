@@ -1,6 +1,6 @@
 // ===== Esterno con giardini, finestre, % per argomento, mappa =====
 const hsh=(i,j)=>{let h=(i*73856093)^(j*19349663);h=(h^(h>>>13))*1274126177;return(h^(h>>>16))>>>0};
-const GARD={indo:{a:"#9fbf6a",b:"#95b560",t:["🌳","🌴","🌳"],f:["🪷","🌼","🪨"]},vedica:{a:"#9fbf6a",b:"#95b560",t:["🌳","🌴","🌳"],f:["🪷","🌼","🪨"]},maurya:{a:"#9fbf6a",b:"#95b560",t:["🌳","🌴","🌳"],f:["🪷","🌼","🪨"]},han:{a:"#8fbf6a",b:"#85b560",t:["🌳","🎋","🌲"],f:["🌸","🪷","🪨"]},cina:{a:"#8fbf6a",b:"#85b560",t:["🌳","🎋","🌲"],f:["🌸","🪷","🪨"]},assiri:{a:"#9fbf6a",b:"#95b560",t:["🌳","🌴","🌳"],f:["🌾","🌼","🪨"]},roma:{a:"#7fb85c",b:"#74ad54",t:["🌳","🌲","🌳"],f:["🌷","🌼","🌹"]},egitto:{a:"#e8d49b",b:"#e0c98c",t:["🌴","🌴","🌵"],f:["🪨","🌵","🌾"]},preistoria:{a:"#6fa152",b:"#659749",t:["🌲","🌿","🌴"],f:["🍄","🌾","🪨"]},sumeri:{a:"#cdbb7e",b:"#c3b072",t:["🌴","🌴","🌾"],f:["🌾","🪨","🌾"]},def:{a:"#86c064",b:"#7bb65a",t:["🌳","🌲","🌳"],f:["🌷","🌼","🌸"]}};
+const GARD={indo:{a:"#9fbf6a",b:"#95b560",t:["🌳","🌴","🌳"],f:["🪷","🌼","🪨"]},vedica:{a:"#9fbf6a",b:"#95b560",t:["🌳","🌴","🌳"],f:["🪷","🌼","🪨"]},maurya:{a:"#9fbf6a",b:"#95b560",t:["🌳","🌴","🌳"],f:["🪷","🌼","🪨"]},hindukush:{a:"#a7bf7a",b:"#9db570",t:["🌲","🌳","🌲"],f:["🌼","🪨","🌸"]},han:{a:"#8fbf6a",b:"#85b560",t:["🌳","🎋","🌲"],f:["🌸","🪷","🪨"]},cina:{a:"#8fbf6a",b:"#85b560",t:["🌳","🎋","🌲"],f:["🌸","🪷","🪨"]},assiri:{a:"#9fbf6a",b:"#95b560",t:["🌳","🌴","🌳"],f:["🌾","🌼","🪨"]},roma:{a:"#7fb85c",b:"#74ad54",t:["🌳","🌲","🌳"],f:["🌷","🌼","🌹"]},egitto:{a:"#e8d49b",b:"#e0c98c",t:["🌴","🌴","🌵"],f:["🪨","🌵","🌾"]},preistoria:{a:"#6fa152",b:"#659749",t:["🌲","🌿","🌴"],f:["🍄","🌾","🪨"]},sumeri:{a:"#cdbb7e",b:"#c3b072",t:["🌴","🌴","🌾"],f:["🌾","🪨","🌾"]},def:{a:"#86c064",b:"#7bb65a",t:["🌳","🌲","🌳"],f:["🌷","🌼","🌸"]}};
 function gardenPal(){const f=fam();return GARD[f]||GARD.def}
 // disegna prato e piante attorno all'edificio; restituisce gli elementi davanti all'edificio da ordinare con gli altri
 function drawGarden(c,L){
@@ -42,7 +42,7 @@ function drawWindows(c){
 function drawBeams(c){winSpots().forEach(([wall,g])=>{const q=wall=="R"?[[g-.5,0],[g+.5,0],[g+2.8,3.4],[g+1.8,3.4]]:[[0,g-.5],[0,g+.5],[3.4,g+2.8],[3.4,g+1.8]];poly(c,q.map(p=>P3(p[0],p[1],0)),"rgba(255,246,205,.2)")})}
 function wainscot(c){[["R",NX],["L",NY]].filter(w=>!(room=="ext"&&w[0]=="L")).forEach(([wall,len])=>{wallQuad(c,wall,len/2,len/2,0,32,"rgba(70,45,20,.16)");wallQuad(c,wall,len/2,len/2,32,36,"rgba(255,255,255,.4)");wallQuad(c,wall,len/2,len/2,0,5,"rgba(60,40,20,.25)")})}
 // ----- completamento per argomento -----
-const SECS=[{id:"preistoria",name:"Preistoria",emoji:"🦴",n:1},{id:"sumeri",name:"Sumeri",emoji:"🧱",n:2},{id:"egitto",name:"Antico Egitto",emoji:"🔺",n:3},{id:"assiri",name:"Assiri",emoji:"🦁",n:4},{id:"babilonesi",name:"Babilonesi",emoji:"🌟",n:5},{id:"cina",name:"Cina antica",emoji:"🐉",n:6},{id:"fenici",name:"Fenici",emoji:"⛵",n:7},{id:"grecia",name:"Grecia e Persia",emoji:"🏺",n:8},{id:"roma",name:"Roma",emoji:"🏛️",n:9},{id:"han",name:"Cina: Qin e Han",emoji:"🏯",n:10},{id:"indo",name:"Civiltà dell'Indo",emoji:"🧱",n:11},{id:"vedica",name:"India: Veda e Buddha",emoji:"☸️",n:12},{id:"maurya",name:"India: Maurya e regni del sud",emoji:"🦁",n:13},{id:"medioevo",name:"Medioevo e Rinascimento",emoji:"🏰",n:14}];
+const SECS=[{id:"preistoria",name:"Preistoria",emoji:"🦴",n:1},{id:"sumeri",name:"Sumeri",emoji:"🧱",n:2},{id:"egitto",name:"Antico Egitto",emoji:"🔺",n:3},{id:"assiri",name:"Assiri",emoji:"🦁",n:4},{id:"babilonesi",name:"Babilonesi",emoji:"🌟",n:5},{id:"cina",name:"Cina antica",emoji:"🐉",n:6},{id:"fenici",name:"Fenici",emoji:"⛵",n:7},{id:"grecia",name:"Grecia e Persia",emoji:"🏺",n:8},{id:"roma",name:"Roma",emoji:"🏛️",n:9},{id:"han",name:"Cina: Qin e Han",emoji:"🏯",n:10},{id:"indo",name:"Civiltà dell'Indo",emoji:"🧱",n:11},{id:"vedica",name:"India: Veda e Buddha",emoji:"☸️",n:12},{id:"maurya",name:"India: Maurya e regni del sud",emoji:"🦁",n:13},{id:"hindukush",name:"Hindu Kush: Battriana, Gandhara e Kushan",emoji:"🏔️",n:14},{id:"medioevo",name:"Medioevo e Rinascimento",emoji:"🏰",n:15}];
 function lvPct(ids){let d=0,t=0;ids.forEach(id=>{const n=NPCS.find(x=>x.id==id);if(n){d+=lesDone(n);t+=Math.max(n.lessons.length,15)}else t+=15});return t?Math.round(d/t*100):0}
 const secPct=s=>LV_ORDER[s]?lvPct(LV_ORDER[s]):0;
 // ----- mappa vista dall'alto: pianta vera delle sale, clic per andarci -----
@@ -55,14 +55,14 @@ function mapGo(f,gx,gy,label){
  let best=null;for(let r=0;r<9&&!best;r+=.5)for(let a=0;a<16&&!best;a++){const x=gx+Math.cos(a/16*6.283)*r,y=gy+Math.sin(a/16*6.283)*r;if(!blocked(x,y)&&!(typeof npcAt=="function"&&npcAt(x,y)))best=[x,y]}
  if(best){hero.gx=best[0];hero.gy=best[1]}hero.path=[];hero.tx=null;pending=null;lastReg=regKey(room,hero.gx,hero.gy);snapCam();closeOv();if(label)toast("📍 "+label)}
 // pianta unica del museo: le ali hanno la forma vera delle loro sale (LAYDEF) e si incastrano come pezzi di Tetris intorno all'atrio
-const WCOL={cina:"#b91c1c",han:"#1f3a5f",indo:"#b45309",vedica:"#c2410c",maurya:"#1e3a8a",preistoria:"#c8743a",sumeri:"#2563eb",assiri:"#0f766e",babilonesi:"#1d4ed8",fenici:"#7e22ce",egitto:"#d9a21b",grecia:"#3b8fd9",roma:"#d6334a",medioevo:"#9b4dca"};
+const WCOL={cina:"#b91c1c",han:"#1f3a5f",indo:"#b45309",vedica:"#c2410c",maurya:"#1e3a8a",hindukush:"#1d4e89",preistoria:"#c8743a",sumeri:"#2563eb",assiri:"#0f766e",babilonesi:"#1d4ed8",fenici:"#7e22ce",egitto:"#d9a21b",grecia:"#3b8fd9",roma:"#d6334a",medioevo:"#9b4dca"};
 // [colonna e riga della sala 1, rotazione (quarti di giro), forma per le ali non ancora costruite]
 // le forme delle ali future (babilonesi zxzx, fenici xzxz, grecia zxxz, medioevo xxzz) vanno usate anche in LAYDEF quando si aprono
 // corridoio del museo: le ali si affacciano sopra (parete di fondo) e sotto (lato davanti), alternate in ordine di tempo
 // forme delle ali future da usare in LAYDEF quando si aprono: babilonesi zxzx, fenici zxzx, grecia xzxz, medioevo xzxz (script /tmp/claude-0/sc/pack6.py)
 // la porta di ogni ala nel corridoio sta a (colonna+0,5)*8
-const PLAN={preistoria:[1,-1,3],sumeri:[2,2,1],egitto:[4,-1,3],assiri:[5,2,1],babilonesi:[6,-1,3,"zxzx"],cina:[7,2,1],fenici:[8,-1,3,"zxzx"],grecia:[9,2,1,"xzxz"],roma:[10,-1,3],han:[11,2,1],indo:[12,-1,3],vedica:[13,2,1],maurya:[14,-1,3],medioevo:[15,2,1,"xzxz"]};
-const PLAN_A=[17,2];
+const PLAN={preistoria:[1,-1,3],sumeri:[2,2,1],egitto:[4,-1,3],assiri:[5,2,1],babilonesi:[6,-1,3,"zxzx"],cina:[7,2,1],fenici:[8,-1,3,"zxzx"],grecia:[9,2,1,"xzxz"],roma:[10,-1,3],han:[11,2,1],indo:[12,-1,3],vedica:[13,2,1],maurya:[14,-1,3],hindukush:[15,2,1],medioevo:[16,-1,3,"zxzx"]};
+const PLAN_A=[18,2];
 const planCells=id=>{const P=PLAN[id];if(!P)return null;const dirs=LAYDEF[id]||P[3];let x=0,y=0;const c=[[0,0]];[...dirs].forEach(d=>{d=="x"?x++:y++;c.push([x,y])});
  const rot=[([x,y])=>[x,y],([x,y])=>[-y,x],([x,y])=>[-x,-y],([x,y])=>[y,-x]][P[2]];return c.map(q=>{const [u,v]=rot(q);return [u+P[0],v+P[1]]})};
 let mapV=null;

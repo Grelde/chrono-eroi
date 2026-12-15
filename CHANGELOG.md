@@ -1,4 +1,8 @@
 # Cambiamenti
+## v1.12.0 - Nuova ala «Hindu Kush: Battriana, Gandhara e Kushan» (struttura)
+- Porta ⑭ nel corridoio (lato est); il Medioevo passa alla ⑮. Cinque sale: Alessandro in Battriana, I re greci della Battriana, I re indo-greci, Saka, Parti e l'arte del Gandhara, L'impero Kushan.
+- Quindici insegnanti (lezioni in arrivo sala per sala): Rossane, Spitamene, Apama; Diodoto, Eutidemo, Clearco; Menandro, Nagasena, Eucratide; Maues, Gondofare, lo Scultore del Gandhara; Kujula Kadfise, Kanishka, Ashvaghosha. Guida Laila e quindici visitatori con curiosità.
+- Mappa, colori, stemma e arredi 3D della nuova ala.
 ## v1.11.0 - Ala «India dei Maurya e dei regni del sud», sala 5 «Il sud tamil e Sri Lanka» (ala completa)
 - Tre insegnanti da 15 lezioni: Tolkappiyar (verde: lingua tamil, Tamilakam e tre regni, leggenda dei tre Sangam, tre libri e 27 capitoli, akam e puram, cinque paesaggi e sentimenti, data discussa, tamil e sanscrito, commentatori, iscrizioni tamil-brahmi), Avvaiyar (giallo: 59 poesie, Otto Antologie e Dieci Idilli, poeti del Sangam, bardi e re, Pari, Adhiyaman e iscrizione di Jambai, uva spina, ambasciata da Tondaiman, akam, lamento e pietre dell'eroe, «ogni paese è il mio paese», yavana e pepe a Muziris, più Avvaiyar e Aathichoodi, leggende, riscoperta di Swaminatha Aiyar), Dutugemunu (rosso: Lanka divisa, principe disobbediente, Kandula, dieci guerrieri, fratello Tissa, Elara re giusto, Vijithapura, duello, onore al nemico, rimorso e lettura critica, Mirisawetiya e Lovamahapaya, Ruwanwelisaya, Mahavamsa fonte di parte e usi moderni).
 - Sei reperti con minigiochi: intruso del sud, akam o puram, storia di Dutugemunu, scavo di Jambai, porto di Muziris, plastico del sud e di Lanka.

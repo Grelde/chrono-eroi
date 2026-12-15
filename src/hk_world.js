@@ -2,7 +2,7 @@
 // 5 sale da 3 livelli (verde, giallo, rosso): hindukush (Alessandro in Battriana), hindukush2 (i re greci della Battriana),
 // hindukush3 (i re indo-greci), hindukush4 (Saka, Parti e l'arte del Gandhara), hindukush5 (l'impero Kushan).
 // Lezioni scritte, per id dell'insegnante (le altre restano lessons:[])
-const HK_LES=()=>({});
+const HK_LES=()=>({rossane:ROSSANE,spitamene:SPITAMENE,apama:APAMA});
 const HK_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:(HK_LES()[id]||[]),look},f?{f:true}:{});
 const V=(id,room,gx,gy,name,chat,look,f)=>Object.assign({id,room,gx,gy,name,chat,look},f?{f:true}:{});
 const sk1="#c99a6a",sk2="#e2b48a",sk3="#b07a4e",sk4="#e8c49a";
@@ -46,5 +46,12 @@ return [
  V("vk_giada","hindukush5",2.8,10.5,"Giada, guida del museo",[`Al museo di Mathura c'è una statua di Kanishka a cui manca la testa.`,`Lo stupa di Kanishka, vicino a Peshawar, fu descritto dai pellegrini cinesi come altissimo.`,`Nel III secolo i Kushan furono sconfitti dai re persiani Sasanidi.`],LK("#f1c27d","#5a3a1a","long","dress","#0e7490","#f5f5f4","none"),1)
 ];};
 const HK_SEQ=()=>["rossane","spitamene","apama","diodoto","eutidemo","clearco","menandro","nagasena","eucratide","maues","gondofare","scultoregandhara","kujula","kanishka","ashvaghosha"].map(id=>[id,NPCS.find(n=>n.id==id).lessons]);
-const HK_OBJS=(OBJ,OBJW)=>[];
-const HK_KIND={};
+const HK_OBJS=(OBJ,OBJW)=>[
+ OBJ("popolibattriana","hindukush","🔍","Vetrina della Battriana",`Chi c'entra con Alessandro in Battriana?`),
+ OBJ("macedoneoasiatico","hindukush","🗂️","Due mondi a confronto",`Macedoni o gente dell'Asia centrale?`),
+ OBJ("alessandroinbattriana","hindukush","⏳","Due anni di guerra",`Da Besso alle nozze con Rossane.`),
+ OBJ("monetaseleuco","hindukush","🪙","Scavo di una moneta",`Che cosa c'è sulla moneta di Seleuco?`),
+ OBJ("zatteraoxus","hindukush","🛶","La traversata dell'Oxus",`Pelli, fieno e cavalli.`),
+ OBJ("mappahindukush1","hindukush","🗺️","Plastico della Battriana",`Battra, Maracanda e Susa.`)
+];
+const HK_KIND={popolibattriana:["case",2],macedoneoasiatico:["plinth",3],zatteraoxus:["case",6],alessandroinbattriana:["case",5],monetaseleuco:["case",9],mappahindukush1:["stand",11]};

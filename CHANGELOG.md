@@ -1,4 +1,10 @@
 # Cambiamenti
+
+## v1.13.0 - Ala «Hindu Kush», sala 1 «Alessandro in Battriana»
+- Tre insegnanti con 15 lezioni ciascuno: Rossane (verde), Spitamene (giallo), Apama (rosso).
+- Sei reperti con minigiochi: popoli della Battriana, Macedoni o Asia centrale, Alessandro in Battriana, moneta di Seleuco con gli elefanti, zattere sull'Oxus, mappa della sala.
+- Fatti verificati sul web; i punti discussi (origine di Ossiarte, la rocca della cattura, la morte di Spitamene, il padre di Apama, i divorzi dopo Susa) sono segnalati come tali.
+
 ## v1.12.0 - Nuova ala «Hindu Kush: Battriana, Gandhara e Kushan» (struttura)
 - Porta ⑭ nel corridoio (lato est); il Medioevo passa alla ⑮. Cinque sale: Alessandro in Battriana, I re greci della Battriana, I re indo-greci, Saka, Parti e l'arte del Gandhara, L'impero Kushan.
 - Quindici insegnanti (lezioni in arrivo sala per sala): Rossane, Spitamene, Apama; Diodoto, Eutidemo, Clearco; Menandro, Nagasena, Eucratide; Maues, Gondofare, lo Scultore del Gandhara; Kujula Kadfise, Kanishka, Ashvaghosha. Guida Laila e quindici visitatori con curiosità.
@@ -21,7 +27,6 @@
 - Tre insegnanti da 15 lezioni: Chandragupta Maurya (verde: origini, Chanakya, conquista di Pataliputra, Seleuco e i 500 elefanti, lago Sudarshana, fine giainista), Chanakya (giallo: Taxila, Arthashastra, sette elementi, cerchio dei vicini, spie, giustizia, ritrovamento del 1905, autore discusso) e Megastene (rosso: Indica, Palibothra, sette gruppi, funzionari, affermazioni discusse, formiche d'oro, Eracle-Krishna, Gange, frammenti).
 - Sei reperti con minigiochi: intruso, Megastene o Arthashastra, vita di Chandragupta, scavo di Bulandi Bagh, mura di Palibothra, plastico dell'impero.
 - Fatti controllati sul web.
-
 
 ## v1.7.0
 - Ala «India dei Maurya e dei regni del sud», sala 1 «Alessandro sull'Indo»: 45 lezioni con Poro (verde), Ambhi di Taxila (giallo) e l'ammiraglio Nearco (rosso). Battaglia dell'Idaspe, «trattami da re», Nicea e Bucefala, il fiume Beas, Taxila e i sapienti nudi, Kalanos, il vuoto dopo Alessandro, la flotta, i monsoni, gli Ittiofagi, le balene, la Gedrosia, Susa e il libro perduto di Nearco.

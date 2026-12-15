@@ -1,5 +1,11 @@
 # Cambiamenti
 
+## v1.16.0 - Ala «Hindu Kush», sala 4 «Saka, Parti e l'arte del Gandhara»
+
+- Tre insegnanti con 15 lezioni ciascuno: Maues, re saka (verde), Gondofare, re indo-partico (giallo), uno scultore del Gandhara senza nome (rosso).
+- Sei nuovi oggetti con giochi: vetrina di Saka e Parti, Maues o Gondofare, gli Atti di Tommaso, scavo del reliquiario di Bimaran, la bottega dello scultore, plastico del Gandhara.
+- Fatti verificati sul web. Indicati come discussi: date e percorso di Maues, la figura seduta sulle sue monete, Muki sul capitello di Mathura, le date di Gondofare e l'era dell'iscrizione di Takht-i-Bahi, il legame con gli Atti di Tommaso, Gaspare dei Magi e il re Fraote di Apollonio, chi fece il primo Buddha (Gandhara o Mathura), le date dei reliquiari di Bimaran e di Kanishka. Indicati come leggenda: il palazzo in cielo e il battesimo di Gundaforo e Gad.
+
 ## v1.15.0 - Ala «Hindu Kush», sala 3 «I re indo-greci»
 - Tre insegnanti con 15 lezioni ciascuno: Menandro (verde), Nagasena (giallo), Eucratide (rosso).
 - Sei reperti con minigiochi: vetrina dei re indo-greci, Menandro o Eucratide, il carro di Nagasena, scavo della moneta da 20 stateri, monete in due lingue, mappa della sala.

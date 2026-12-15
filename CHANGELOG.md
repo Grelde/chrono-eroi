@@ -1,4 +1,9 @@
 # Cambiamenti
+## v1.8.0 - Ala «India dei Maurya e dei regni del sud», sala 2 «Chandragupta e Chanakya»
+- Tre insegnanti da 15 lezioni: Chandragupta Maurya (verde: origini, Chanakya, conquista di Pataliputra, Seleuco e i 500 elefanti, lago Sudarshana, fine giainista), Chanakya (giallo: Taxila, Arthashastra, sette elementi, cerchio dei vicini, spie, giustizia, ritrovamento del 1905, autore discusso) e Megastene (rosso: Indica, Palibothra, sette gruppi, funzionari, affermazioni discusse, formiche d'oro, Eracle-Krishna, Gange, frammenti).
+- Sei reperti con minigiochi: intruso, Megastene o Arthashastra, vita di Chandragupta, scavo di Bulandi Bagh, mura di Palibothra, plastico dell'impero.
+- Fatti controllati sul web.
+
 
 ## v1.7.0
 - Ala «India dei Maurya e dei regni del sud», sala 1 «Alessandro sull'Indo»: 45 lezioni con Poro (verde), Ambhi di Taxila (giallo) e l'ammiraglio Nearco (rosso). Battaglia dell'Idaspe, «trattami da re», Nicea e Bucefala, il fiume Beas, Taxila e i sapienti nudi, Kalanos, il vuoto dopo Alessandro, la flotta, i monsoni, gli Ittiofagi, le balene, la Gedrosia, Susa e il libro perduto di Nearco.

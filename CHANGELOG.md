@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.5.0
+- Ala «India dei Veda e del Buddha», sala 4 «Mahavira e i nuovi pensatori»: 45 lezioni con Mahavira (Vaishali, i ventiquattro tirthankara, la rinuncia, l'ascesi, la conoscenza perfetta, ahimsa, cinque voti, anekantavada, karma come polvere, digambara e shvetambara, Pawapuri e Diwali, i giainisti oggi), Amrapali (Vaishali e le assemblee dei Licchavi, la sposa della città, Bimbisara, nuove città e monete punzonate, l'invito al Buddha, il boschetto, i suoi versi, i sei maestri, gli Ajivika, i materialisti) e Panini (Gandhara e Taxila, sanscrito e pracriti, vedanga, Ashtadhyayi, Shiva Sutra, radici, sandhi, commentatori, yavanani, scrittura, linguistica e computer). Fatti controllati sul web.
+- Sei nuovi reperti con giochi: bacheca dei nuovi pensatori, due ciotole di idee, la vita di Mahavira, la moneta punzonata, il monaco giainista, il plastico di Vaishali e del Gandhara.
+
 ## v1.4.0
 - Ala «India dei Veda e del Buddha», sala 3 «Il Buddha»: 45 lezioni con Siddhartha (Shakya, Lumbini, i quattro incontri, la via di mezzo, Bodh Gaya, Sarnath, quattro verità, ottuplice sentiero, sangha), Mahapajapati (la seconda madre, il cammino delle cinquecento donne verso Vesali, le otto regole, la Therigatha, Kisa Gotami, Patacara, le monache fino a oggi) e Ananda (assistente e memoria del Buddha, Devadatta, la fine degli Shakya, anatta, origine dipendente, ultimo viaggio, reliquie, concili e Tipitaka). Fatti controllati sul web.
 - Sei nuovi reperti con giochi: bacheca del monaco, Upanishad o Buddha, la vita del Buddha, la ciotola, lo stupa, il plastico delle terre del Buddha.

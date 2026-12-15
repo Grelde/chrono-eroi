@@ -1,5 +1,11 @@
 # Cambiamenti
 
+## v1.17.0 - Ala «Hindu Kush», sala 5 «L'impero Kushan»
+
+- Tre insegnanti con 15 lezioni ciascuno: Kujula Kadfise, fondatore (verde), Kanishka, imperatore (giallo), Ashvaghosha, poeta (rosso). Con questa sala l'ala Hindu Kush è completa.
+- Sei nuovi oggetti con giochi: vetrina dell'impero Kushan, Kujula o Kanishka, i re kushan in ordine, scavo della pietra di Rabatak, monete d'oro kushan, plastico dell'impero Kushan.
+- Fatti verificati sul web. Indicati come discussi: date di Kujula, Eraio e Kujula, identità di Yangaozhen, data di Kanishka (78 o 127), letture di Rabatak, Oesho e Shiva, la statua di Mat, il concilio del Kashmir, il legame tra Ashvaghosha e Kanishka, le opere attribuite. Indicati come leggenda: il dibattito con Parshva, i cavalli che piangono, la lepre bianca dello stupa.
+
 ## v1.16.0 - Ala «Hindu Kush», sala 4 «Saka, Parti e l'arte del Gandhara»
 
 - Tre insegnanti con 15 lezioni ciascuno: Maues, re saka (verde), Gondofare, re indo-partico (giallo), uno scultore del Gandhara senza nome (rosso).

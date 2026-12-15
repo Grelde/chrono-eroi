@@ -2,7 +2,7 @@
 // 5 sale da 3 livelli (verde, giallo, rosso): hindukush (Alessandro in Battriana), hindukush2 (i re greci della Battriana),
 // hindukush3 (i re indo-greci), hindukush4 (Saka, Parti e l'arte del Gandhara), hindukush5 (l'impero Kushan).
 // Lezioni scritte, per id dell'insegnante (le altre restano lessons:[])
-const HK_LES=()=>({rossane:ROSSANE,spitamene:SPITAMENE,apama:APAMA,diodoto:DIODOTO,eutidemo:EUTIDEMO,clearco:CLEARCO,menandro:MENANDRO,nagasena:NAGASENA,eucratide:EUCRATIDE,maues:MAUES,gondofare:GONDOFARE,scultoregandhara:SCULTOREGANDHARA});
+const HK_LES=()=>({rossane:ROSSANE,spitamene:SPITAMENE,apama:APAMA,diodoto:DIODOTO,eutidemo:EUTIDEMO,clearco:CLEARCO,menandro:MENANDRO,nagasena:NAGASENA,eucratide:EUCRATIDE,maues:MAUES,gondofare:GONDOFARE,scultoregandhara:SCULTOREGANDHARA,kujula:KUJULA,kanishka:KANISHKA,ashvaghosha:ASHVAGHOSHA});
 const HK_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:(HK_LES()[id]||[]),look},f?{f:true}:{});
 const V=(id,room,gx,gy,name,chat,look,f)=>Object.assign({id,room,gx,gy,name,chat,look},f?{f:true}:{});
 const sk1="#c99a6a",sk2="#e2b48a",sk3="#b07a4e",sk4="#e8c49a";
@@ -70,6 +70,12 @@ const HK_OBJS=(OBJ,OBJW)=>[
  OBJ("attiditommaso","hindukush4","📖","Gli Atti di Tommaso",`Un palazzo in cielo.`),
  OBJ("reliquiariobimaran","hindukush4","🏺","Scavo di un reliquiario d'oro",`Che cosa c'era nello stupa di Bimaran?`),
  OBJ("buddhagandhara","hindukush4","🧘","La bottega dello scultore",`Scisto, loto e ruota.`),
- OBJ("mappahindukush4","hindukush4","🗺️","Plastico del Gandhara",`Taxila, Hadda e Bamiyan.`)
+ OBJ("mappahindukush4","hindukush4","🗺️","Plastico del Gandhara",`Taxila, Hadda e Bamiyan.`),
+ OBJ("tribuyuezhi","hindukush5","🔍","Vetrina dell'impero Kushan",`Chi c'entra con i Kushan?`),
+ OBJ("kujulaokanishka","hindukush5","🗂️","Il fondatore e l'imperatore",`Kujula o Kanishka?`),
+ OBJ("reikushan","hindukush5","⏳","Due secoli di re kushan",`Da Kujula a Vasudeva.`),
+ OBJ("pietrarabatak","hindukush5","🪨","Scavo di una pietra scritta",`Che cosa dice Kanishka?`),
+ OBJ("monetekushan","hindukush5","🪙","Monete d'oro kushan",`Re, fuoco, sole e luna.`),
+ OBJ("mappahindukush5","hindukush5","🗺️","Plastico dell'impero Kushan",`Dalla Battriana a Mathura.`)
 ];
-const HK_KIND={popolibattriana:["case",2],macedoneoasiatico:["plinth",3],zatteraoxus:["case",6],alessandroinbattriana:["case",5],monetaseleuco:["case",9],mappahindukush1:["stand",11],grecibattriana:["case",2],diodotooeutidemo:["plinth",3],teatroaikhanum:["case",6],reibattriana:["case",5],tetradrammaeutidemo:["case",9],mappahindukush2:["stand",11],reiindogreci:["case",2],menandrooeucratide:["plinth",3],monetabilingue:["case",6],carrodinagasena:["case",5],ventistateri:["case",9],mappahindukush3:["stand",11],popoligandhara:["case",2],sakaoparti:["plinth",3],buddhagandhara:["case",6],attiditommaso:["case",5],reliquiariobimaran:["case",9],mappahindukush4:["stand",11]};
+const HK_KIND={popolibattriana:["case",2],macedoneoasiatico:["plinth",3],zatteraoxus:["case",6],alessandroinbattriana:["case",5],monetaseleuco:["case",9],mappahindukush1:["stand",11],grecibattriana:["case",2],diodotooeutidemo:["plinth",3],teatroaikhanum:["case",6],reibattriana:["case",5],tetradrammaeutidemo:["case",9],mappahindukush2:["stand",11],reiindogreci:["case",2],menandrooeucratide:["plinth",3],monetabilingue:["case",6],carrodinagasena:["case",5],ventistateri:["case",9],mappahindukush3:["stand",11],popoligandhara:["case",2],sakaoparti:["plinth",3],buddhagandhara:["case",6],attiditommaso:["case",5],reliquiariobimaran:["case",9],mappahindukush4:["stand",11],tribuyuezhi:["case",2],kujulaokanishka:["plinth",3],monetekushan:["case",6],reikushan:["case",5],pietrarabatak:["case",9],mappahindukush5:["stand",11]};

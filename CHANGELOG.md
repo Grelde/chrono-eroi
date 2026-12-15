@@ -1,5 +1,10 @@
 # Cambiamenti
 
+## v1.7.0
+- Ala «India dei Maurya e dei regni del sud», sala 1 «Alessandro sull'Indo»: 45 lezioni con Poro (verde), Ambhi di Taxila (giallo) e l'ammiraglio Nearco (rosso). Battaglia dell'Idaspe, «trattami da re», Nicea e Bucefala, il fiume Beas, Taxila e i sapienti nudi, Kalanos, il vuoto dopo Alessandro, la flotta, i monsoni, gli Ittiofagi, le balene, la Gedrosia, Susa e il libro perduto di Nearco.
+- Sei nuovi reperti con minigiochi (Alessandro in India, greci e indiani, ordine della spedizione, moneta con l'elefante, mare di Nearco, plastico dell'Indo).
+- Fatti controllati sul web.
+
 ## v1.6.0
 - Ala «India dei Veda e del Buddha», sala 5 «Magadha, il regno del Gange»: 45 lezioni con Bimbisara (verde), Ajatashatru (giallo) e Mahapadma Nanda (rosso). Veluvana, Jivaka, guerra a Kosala e ai Vajji, Vassakara, Pataliputra, primo e secondo concilio, Shishunaga, i nove Nanda, Alessandro al fiume Beas e perché vinse Magadha. L'ala vedica è completa.
 - Sei nuovi reperti con minigiochi (re di Magadha, repubbliche e regni, ordine dei re, palo di Pataliputra, esercito dei Nanda, plastico di Magadha).

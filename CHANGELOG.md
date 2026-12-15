@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.4.0
+- Ala «India dei Veda e del Buddha», sala 3 «Il Buddha»: 45 lezioni con Siddhartha (Shakya, Lumbini, i quattro incontri, la via di mezzo, Bodh Gaya, Sarnath, quattro verità, ottuplice sentiero, sangha), Mahapajapati (la seconda madre, il cammino delle cinquecento donne verso Vesali, le otto regole, la Therigatha, Kisa Gotami, Patacara, le monache fino a oggi) e Ananda (assistente e memoria del Buddha, Devadatta, la fine degli Shakya, anatta, origine dipendente, ultimo viaggio, reliquie, concili e Tipitaka). Fatti controllati sul web.
+- Sei nuovi reperti con giochi: bacheca del monaco, Upanishad o Buddha, la vita del Buddha, la ciotola, lo stupa, il plastico delle terre del Buddha.
+
 ## v1.3.0
 - Ala «India dei Veda e del Buddha», sala 2 «Re e Upanishad»: 45 lezioni con Janaka (re di Videha, riti, ferro, riso, regni), Gargi (Upanishad, brahman, atman, «tu sei quello», Nachiketa, Om) e Yajnavalkya (neti neti, Maitreyi, sogno e sonno, karma, rinascita, liberazione, rinuncia, le Upanishad nel mondo). Fatti controllati sul web.
 - Sei nuovi reperti con giochi: corte di Videha, riti o domande, il viaggio delle Upanishad, il corno d'oro, la scuola nella foresta, il plastico dei regni dell'est.

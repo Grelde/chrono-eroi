@@ -1,4 +1,9 @@
 # Cambiamenti
+## v1.9.0 - Ala «India dei Maurya e dei regni del sud», sala 3 «Ashoka e i messaggeri del dharma»
+- Tre insegnanti da 15 lezioni: Ashoka (verde: famiglia, lotta per il trono e leggende, guerra di Kalinga e rimorso, dharma, editti su rocce e colonne, lingue e scritture, cura di persone e animali, pellegrinaggi, eredità), Mahinda (giallo: monaco a vent'anni, concilio e missioni, messaggeri negli editti, Mihintale e l'indovinello del mango, Poson, Mahavihara, Thuparama, iscrizione di Rajagala, cronache) e Sanghamitta (rosso: monaca, il ramo dell'albero della bodhi, il viaggio per mare, le prime monache di Lanka, Jaya Sri Maha Bodhi, monache in Cina, rinascita del 1996-1998, Unduvap).
+- Sei reperti con minigiochi: intruso, editti o cronache, viaggio del ramo, scavo di Sarnath, albero sacro, plastico dal Kalinga a Lanka.
+- Fatti controllati sul web; leggende e date discusse indicate come tali.
+
 ## v1.8.0 - Ala «India dei Maurya e dei regni del sud», sala 2 «Chandragupta e Chanakya»
 - Tre insegnanti da 15 lezioni: Chandragupta Maurya (verde: origini, Chanakya, conquista di Pataliputra, Seleuco e i 500 elefanti, lago Sudarshana, fine giainista), Chanakya (giallo: Taxila, Arthashastra, sette elementi, cerchio dei vicini, spie, giustizia, ritrovamento del 1905, autore discusso) e Megastene (rosso: Indica, Palibothra, sette gruppi, funzionari, affermazioni discusse, formiche d'oro, Eracle-Krishna, Gange, frammenti).
 - Sei reperti con minigiochi: intruso, Megastene o Arthashastra, vita di Chandragupta, scavo di Bulandi Bagh, mura di Palibothra, plastico dell'impero.

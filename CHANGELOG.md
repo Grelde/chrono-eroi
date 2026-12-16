@@ -1,5 +1,10 @@
 # Cambiamenti
 
+## v1.18.0 - Nuova ala «Babilonesi»
+
+- Si apre la porta ⑤ del corridoio: l'ala dei Babilonesi, con 5 sale (Hammurabi e l'antica Babilonia, i Cassiti, Marduk, re e sapienti, l'impero di Nabucodonosor, Nabonido e la fine), la guida Nanaya, 15 insegnanti e 15 visitatori con curiosità.
+- Le lezioni arrivano sala per sala.
+
 ## v1.17.0 - Ala «Hindu Kush», sala 5 «L'impero Kushan»
 
 - Tre insegnanti con 15 lezioni ciascuno: Kujula Kadfise, fondatore (verde), Kanishka, imperatore (giallo), Ashvaghosha, poeta (rosso). Con questa sala l'ala Hindu Kush è completa.

@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.22.0
+- Ala «Babilonesi», sala 4 «L'impero di Nabucodonosor»: 45 lezioni con Nabucodonosor II (facile), Ioiachin re di Giuda in esilio (medio) e la regina Amytis (avanzato), fatti controllati sul web.
+- 6 giochi nuovi nella sala: vetrina della Porta di Ishtar, storia o leggenda, il lungo regno, scavo della tavoletta delle razioni, mattoni azzurri, plastico dell'impero.
+
 ## v1.21.0
 - Ala «Babilonesi», sala 3 «Marduk, re e sapienti»: 45 lezioni con Nabucodonosor I (facile), il sapiente Esagil-kin-apli (medio) e lo scriba Sin-leqi-unninni (avanzato), fatti controllati sul web.
 - 6 giochi nuovi nella sala: vetrina di Marduk, il re e il sapiente, il viaggio di Marduk, scavo della pietra di Shitti-Marduk, lo scaffale dell'esorcista, plastico di re e sapienti.

@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.28.0
+- Ala Minoici e Micenei, sala 4 «Pilo e la Lineare B»: 45 lezioni con Nestore (verde), il guerriero del grifone (giallo) e Michael Ventris (rosso), più 6 giochi (vetrina di Pilo, parole in Lineare B, la decifrazione in ordine, agata della battaglia, archivio di Pilo, plastico della Messenia).
+
 ## v1.27.0
 - Ala Minoici e Micenei, sala 3 «Micene e le tombe d'oro»: 45 lezioni con Agamennone (verde), la dama di Micene (giallo) e Heinrich Schliemann (rosso), più 6 giochi (vetrina di Micene, mito o storia, la vita di Schliemann, maschera d'oro, Porta dei Leoni, plastico dell'Argolide).
 

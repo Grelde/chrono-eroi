@@ -2,7 +2,7 @@
 // 5 sale da 3 livelli (verde, giallo, rosso): micenei (Creta e i palazzi minoici), micenei2 (Thera e il mare),
 // micenei3 (Micene e le tombe d'oro), micenei4 (Pilo e la Lineare B), micenei5 (Troia, il crollo e la memoria).
 // Lezioni scritte, per id dell'insegnante (le altre restano lessons:[])
-const MIC_LES=()=>({minosse:MINOSSE,saltatrice:SALTATRICE,scribalineara:SCRIBALINEARA,pescatore:PESCATORE,keftiu:KEFTIU,marinatos:MARINATOS,agamennone:AGAMENNONE,damamicene:DAMAMICENE,schliemann:SCHLIEMANN});
+const MIC_LES=()=>({minosse:MINOSSE,saltatrice:SALTATRICE,scribalineara:SCRIBALINEARA,pescatore:PESCATORE,keftiu:KEFTIU,marinatos:MARINATOS,agamennone:AGAMENNONE,damamicene:DAMAMICENE,schliemann:SCHLIEMANN,nestore:NESTORE,guerrierogrifone:GUERRIEROGRIFONE,ventris:VENTRIS});
 const MIC_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:(MIC_LES()[id]||[]),look},f?{f:true}:{});
 const V=(id,room,gx,gy,name,chat,look,f)=>Object.assign({id,room,gx,gy,name,chat,look},f?{f:true}:{});
 const sk1="#d8a878",sk2="#c99a6a",sk3="#e2b48a",sk4="#f1c27d";
@@ -64,6 +64,12 @@ const MIC_OBJS=(OBJ,OBJW)=>[
  OBJ("vitaschliemann","micenei3","⏳","La vita di Schliemann",`Dal naufragio alle tombe d'oro.`),
  OBJ("mascheraoro","micenei3","🎭","Scavo nel Circolo A",`Di chi è quel volto d'oro?`),
  OBJ("portaleoni","micenei3","🦁","La Porta dei Leoni",`Leoni, colonne e massi.`),
- OBJ("mappamicene1","micenei3","🗺️","Plastico dell'Argolide",`Micene, Tirinto e Argo.`)
+ OBJ("mappamicene1","micenei3","🗺️","Plastico dell'Argolide",`Micene, Tirinto e Argo.`),
+ OBJ("vetrinapilo","micenei4","🔍","Vetrina di Pilo",`Chi c'entra con il palazzo di Nestore?`),
+ OBJ("parolelineareb","micenei4","🗂️","Parole in Lineare B",`Persone o cose?`),
+ OBJ("decifrazione","micenei4","⏳","Cinquant'anni per leggere",`Da Evans alla tavoletta dei tripodi.`),
+ OBJ("agatapilo","micenei4","💎","Scavo nella tomba del grifone",`Una perla qualunque?`),
+ OBJ("archiviopilo","micenei4","📜","L'archivio del palazzo",`Pecore, vasi e cavalli.`),
+ OBJ("mappapilo1","micenei4","🗺️","Plastico della Messenia",`Pilo, Cnosso e la strada di Ventris.`)
 ];
-const MIC_KIND={vetrinacnosso:["case",2],mitoostoriacreta:["plinth",3],saltotoro:["case",6],storiacnosso:["case",5],discofesto:["case",9],mappacreta1:["stand",11],vetrinathera:["case",2],theraoegitto:["plinth",3],affreschiakrotiri:["case",6],eruzionethera:["case",5],stambeccooro:["case",9],mappathera1:["stand",11],vetrinamicene:["case",2],mitoostoriamicene:["plinth",3],portaleoni:["case",6],vitaschliemann:["case",5],mascheraoro:["case",9],mappamicene1:["stand",11]};
+const MIC_KIND={vetrinacnosso:["case",2],mitoostoriacreta:["plinth",3],saltotoro:["case",6],storiacnosso:["case",5],discofesto:["case",9],mappacreta1:["stand",11],vetrinathera:["case",2],theraoegitto:["plinth",3],affreschiakrotiri:["case",6],eruzionethera:["case",5],stambeccooro:["case",9],mappathera1:["stand",11],vetrinamicene:["case",2],mitoostoriamicene:["plinth",3],portaleoni:["case",6],vitaschliemann:["case",5],mascheraoro:["case",9],mappamicene1:["stand",11],vetrinapilo:["case",2],parolelineareb:["plinth",3],archiviopilo:["case",6],decifrazione:["case",5],agatapilo:["case",9],mappapilo1:["stand",11]};

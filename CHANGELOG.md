@@ -1,5 +1,10 @@
 # Cambiamenti
 
+## v1.23.0
+- Ala «Babilonesi», sala 5 «Nabonido e la fine»: 45 lezioni con Nabonido (facile), la sacerdotessa Ennigaldi-Nanna (medio) e lo storico Beroso (avanzato), fatti controllati sul web. L'ala dei Babilonesi è completa.
+- 6 giochi nuovi nella sala: vetrina dell'ultimo re, mito o storia, gli ultimi anni, scavo del museo di Ur, il cielo dei Caldei, plastico della fine.
+- Il nome dell'insegnante è scritto «Beroso», come nelle lezioni.
+
 ## v1.22.0
 - Ala «Babilonesi», sala 4 «L'impero di Nabucodonosor»: 45 lezioni con Nabucodonosor II (facile), Ioiachin re di Giuda in esilio (medio) e la regina Amytis (avanzato), fatti controllati sul web.
 - 6 giochi nuovi nella sala: vetrina della Porta di Ishtar, storia o leggenda, il lungo regno, scavo della tavoletta delle razioni, mattoni azzurri, plastico dell'impero.

@@ -2,7 +2,7 @@
 // 5 sale da 3 livelli (verde, giallo, rosso): babilonesi (Hammurabi e l'antica Babilonia), babilonesi2 (i Cassiti),
 // babilonesi3 (Marduk, re e sapienti), babilonesi4 (l'impero di Nabucodonosor), babilonesi5 (Nabonido e la fine).
 // Lezioni scritte, per id dell'insegnante (le altre restano lessons:[])
-const BAB_LES=()=>({hammurabi:HAMMURABI,amatmamu:AMATMAMU,samsuiluna:SAMSUILUNA,kurigalzu:KURIGALZU,burnaburiash:BURNABURIASH,melishipak:MELISHIPAK,nabucodonosor1:NABUCODONOSOR1,esagilkinapli:ESAGILKINAPLI,sinleqiunninni:SINLEQIUNNINNI,nabucodonosor2:NABUCODONOSOR2,ioiachin:IOIACHIN,amytis:AMYTIS});
+const BAB_LES=()=>({hammurabi:HAMMURABI,amatmamu:AMATMAMU,samsuiluna:SAMSUILUNA,kurigalzu:KURIGALZU,burnaburiash:BURNABURIASH,melishipak:MELISHIPAK,nabucodonosor1:NABUCODONOSOR1,esagilkinapli:ESAGILKINAPLI,sinleqiunninni:SINLEQIUNNINNI,nabucodonosor2:NABUCODONOSOR2,ioiachin:IOIACHIN,amytis:AMYTIS,nabonido:NABONIDO,ennigaldi:ENNIGALDI,berosso:BEROSSO});
 const BAB_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:(BAB_LES()[id]||[]),look},f?{f:true}:{});
 const V=(id,room,gx,gy,name,chat,look,f)=>Object.assign({id,room,gx,gy,name,chat,look},f?{f:true}:{});
 const sk1="#c99a6a",sk2="#d8a878",sk3="#b07a4e",sk4="#e2b48a";
@@ -27,7 +27,7 @@ return [
  // sala 5 · Nabonido e la fine
  T("nabonido","babilonesi5",6,10,"Nabonido, ultimo re di Babilonia","Il re del dio della luna",LK(sk2,"#f5f5f4","long","tunic","#334155","#facc15","crown")),
  T("ennigaldi","babilonesi5",10,6,"Ennigaldi-Nanna, sacerdotessa","Il primo museo",LK(sk4,"#111","long","dress","#f5f5f4","#1d4ed8","band"),1),
- T("berosso","babilonesi5",10,14,"Berosso, sacerdote e storico","Le stelle e la storia",LK(sk2,"#f5f5f4","long","toga","#f5f5f4","#a16207","none")),
+ T("berosso","babilonesi5",10,14,"Beroso, sacerdote e storico","Le stelle e la storia",LK(sk2,"#f5f5f4","long","toga","#f5f5f4","#a16207","none")),
  // visitatori: 3 per sala, solo curiosità
  V("vb_anna","babilonesi",14,6.5,"Anna, giurista",[`Il Codice di Hammurabi è inciso su una stele di pietra scura alta più di due metri.`,`La stele fu trovata a Susa, in Iran, tra il 1901 e il 1902.`,`Oggi la stele del Codice è al Louvre, a Parigi.`],LK("#f1c27d","#5a3a1a","bob","dress","#1e3a8a","#f5f5f4","none"),1),
  V("vb_karim","babilonesi",6,14,"Karim, archeologo",[`Hammurabi regnò più o meno dal 1792 al 1750 a.C.`,`Prima di Hammurabi Babilonia era una città di media importanza.`,`Hammurabi conquistò Mari, la città del re Zimri-Lim.`],LK(sk2,"#111","short","tunic","#57534e","#e7e5e4","none")),
@@ -43,7 +43,7 @@ return [
  V("vb_lea","babilonesi4",2.8,10.5,"Lea, archeologa",[`I giardini pensili di Babilonia sono tra le sette meraviglie del mondo antico, ma a Babilonia non se n'è trovata traccia sicura.`,`Erodoto descrive Babilonia, ma non nomina i giardini pensili.`,`La studiosa Stephanie Dalley pensa che i giardini fossero in realtà a Ninive.`],LK("#f1c27d","#5a3a1a","long","dress","#15803d","#f5f5f4","none"),1),
  V("vb_samir","babilonesi5",14,6.5,"Samir, epigrafista",[`Nabonido fu l'ultimo re di Babilonia, dal 556 al 539 a.C.`,`Nabonido visse per circa dieci anni nell'oasi di Tayma, in Arabia.`,`Mentre era lontano governava il figlio Bel-shar-usur, il Baldassarre della Bibbia.`],LK(sk2,"#111","short","tunic","#57534e","#e7e5e4","none")),
  V("vb_chiara","babilonesi5",6,14,"Chiara, archeologa",[`Ennigaldi-Nanna, figlia di Nabonido, fu sacerdotessa del dio della luna a Ur.`,`A Ur l'archeologo Leonard Woolley trovò oggetti antichi raccolti con etichette: forse il primo museo.`,`Nel 539 a.C. Ciro di Persia entrò a Babilonia.`],LK("#f1c27d","#3a2a1a","bob","dress","#0e7490","#f5f5f4","none"),1),
- V("vb_ugo","babilonesi5",2.8,10.5,"Ugo, astronomo",[`Gli astronomi babilonesi annotarono il cielo nei «diari astronomici» per circa sei secoli.`,`Berosso, sacerdote di Babilonia, scrisse in greco una storia del suo paese verso il 280 a.C.`,`Le ultime tavolette cuneiformi conosciute sono del I secolo d.C.`],LK("#f1c27d","#5a3a1a","short","tunic","#1e3a8a","#f5f5f4","none"))
+ V("vb_ugo","babilonesi5",2.8,10.5,"Ugo, astronomo",[`Gli astronomi babilonesi annotarono il cielo nei «diari astronomici» per circa sei secoli.`,`Beroso, sacerdote di Babilonia, scrisse in greco una storia del suo paese verso il 280 a.C.`,`Le ultime tavolette cuneiformi conosciute sono del I secolo d.C.`],LK("#f1c27d","#5a3a1a","short","tunic","#1e3a8a","#f5f5f4","none"))
 ];};
 const BAB_SEQ=()=>["hammurabi","amatmamu","samsuiluna","kurigalzu","burnaburiash","melishipak","nabucodonosor1","esagilkinapli","sinleqiunninni","nabucodonosor2","ioiachin","amytis","nabonido","ennigaldi","berosso"].map(id=>[id,NPCS.find(n=>n.id==id).lessons]);
 const BAB_OBJS=(OBJ,OBJW)=>[
@@ -70,6 +70,12 @@ const BAB_OBJS=(OBJ,OBJW)=>[
  OBJ("reggiodinabucodonosor","babilonesi4","⏳","Il lungo regno",`Da Carchemish alla liberazione di Ioiachin.`),
  OBJ("tavolettarazioni","babilonesi4","📜","Scavo della tavoletta delle razioni",`Che cosa riceveva il re di Giuda?`),
  OBJ("portaishtar","babilonesi4","🦁","Mattoni azzurri",`Tori, draghi e leoni.`),
- OBJ("mappababilonia4","babilonesi4","🗺️","Plastico dell'impero",`Carchemish, Gerusalemme, Ecbatana.`)
+ OBJ("mappababilonia4","babilonesi4","🗺️","Plastico dell'impero",`Carchemish, Gerusalemme, Ecbatana.`),
+ OBJ("vetrinanabonido","babilonesi5","🔍","Vetrina dell'ultimo re",`Chi c'entra con la fine di Babilonia?`),
+ OBJ("mitoostoria","babilonesi5","🗂️","Mito o storia?",`I racconti di Beroso.`),
+ OBJ("finebabilonia","babilonesi5","⏳","Gli ultimi anni",`Da Nabonido a Beroso.`),
+ OBJ("museoennigaldi","babilonesi5","🏺","Scavo del museo di Ur",`Che cosa raccolse Ennigaldi?`),
+ OBJ("cielocaldeo","babilonesi5","🌙","Il cielo dei Caldei",`Luna, stelle e pianeti.`),
+ OBJ("mappababilonia5","babilonesi5","🗺️","Plastico della fine",`Harran, Tayma e Kos.`)
 ];
-const BAB_KIND={vetrinahammurabi:["case",2],hammurabiosamsuiluna:["plinth",3],gagumsippar:["case",6],regnohammurabi:["case",5],stelecodice:["case",9],mappababilonia1:["stand",11],vetrinacassiti:["case",2],kurigalzuoburnaburiash:["plinth",3],donitrare:["case",6],reicassiti:["case",5],kudurrulouvre:["case",9],mappababilonia2:["stand",11],vetrinamarduk:["case",2],nabucodonosoroesagil:["plinth",3],tavolettesakikku:["case",6],ritornomarduk:["case",5],kudurrushittimarduk:["case",9],mappababilonia3:["stand",11],vetrinaishtar:["case",2],storiaoleggenda:["plinth",3],portaishtar:["case",6],reggiodinabucodonosor:["case",5],tavolettarazioni:["case",9],mappababilonia4:["stand",11]};
+const BAB_KIND={vetrinahammurabi:["case",2],hammurabiosamsuiluna:["plinth",3],gagumsippar:["case",6],regnohammurabi:["case",5],stelecodice:["case",9],mappababilonia1:["stand",11],vetrinacassiti:["case",2],kurigalzuoburnaburiash:["plinth",3],donitrare:["case",6],reicassiti:["case",5],kudurrulouvre:["case",9],mappababilonia2:["stand",11],vetrinamarduk:["case",2],nabucodonosoroesagil:["plinth",3],tavolettesakikku:["case",6],ritornomarduk:["case",5],kudurrushittimarduk:["case",9],mappababilonia3:["stand",11],vetrinaishtar:["case",2],storiaoleggenda:["plinth",3],portaishtar:["case",6],reggiodinabucodonosor:["case",5],tavolettarazioni:["case",9],mappababilonia4:["stand",11],vetrinanabonido:["case",2],mitoostoria:["plinth",3],cielocaldeo:["case",6],finebabilonia:["case",5],museoennigaldi:["case",9],mappababilonia5:["stand",11]};

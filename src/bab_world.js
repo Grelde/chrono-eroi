@@ -2,7 +2,7 @@
 // 5 sale da 3 livelli (verde, giallo, rosso): babilonesi (Hammurabi e l'antica Babilonia), babilonesi2 (i Cassiti),
 // babilonesi3 (Marduk, re e sapienti), babilonesi4 (l'impero di Nabucodonosor), babilonesi5 (Nabonido e la fine).
 // Lezioni scritte, per id dell'insegnante (le altre restano lessons:[])
-const BAB_LES=()=>({hammurabi:HAMMURABI,amatmamu:AMATMAMU,samsuiluna:SAMSUILUNA,kurigalzu:KURIGALZU,burnaburiash:BURNABURIASH,melishipak:MELISHIPAK});
+const BAB_LES=()=>({hammurabi:HAMMURABI,amatmamu:AMATMAMU,samsuiluna:SAMSUILUNA,kurigalzu:KURIGALZU,burnaburiash:BURNABURIASH,melishipak:MELISHIPAK,nabucodonosor1:NABUCODONOSOR1,esagilkinapli:ESAGILKINAPLI,sinleqiunninni:SINLEQIUNNINNI});
 const BAB_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:(BAB_LES()[id]||[]),look},f?{f:true}:{});
 const V=(id,room,gx,gy,name,chat,look,f)=>Object.assign({id,room,gx,gy,name,chat,look},f?{f:true}:{});
 const sk1="#c99a6a",sk2="#d8a878",sk3="#b07a4e",sk4="#e2b48a";
@@ -58,6 +58,12 @@ const BAB_OBJS=(OBJ,OBJW)=>[
  OBJ("reicassiti","babilonesi2","⏳","Quattro secoli di re",`Da Kurigalzu all'ultimo re cassita.`),
  OBJ("kudurrulouvre","babilonesi2","🪨","Scavo di una pietra di confine",`Che cosa c'è sul kudurru?`),
  OBJ("donitrare","babilonesi2","🎁","I doni dei grandi re",`Cavalli, lapislazzuli e oro.`),
- OBJ("mappababilonia2","babilonesi2","🗺️","Plastico del mondo dei Cassiti",`Dur-Kurigalzu, Amarna e Susa.`)
+ OBJ("mappababilonia2","babilonesi2","🗺️","Plastico del mondo dei Cassiti",`Dur-Kurigalzu, Amarna e Susa.`),
+ OBJ("vetrinamarduk","babilonesi3","🔍","Vetrina di Marduk",`Chi c'entra con re e sapienti?`),
+ OBJ("nabucodonosoroesagil","babilonesi3","🗂️","Il re e il sapiente",`Nabucodonosor I o Esagil-kin-apli?`),
+ OBJ("ritornomarduk","babilonesi3","⏳","Il viaggio di Marduk",`Da Susa all'Esagil.`),
+ OBJ("kudurrushittimarduk","babilonesi3","🪨","Scavo della pietra di Shitti-Marduk",`Che cosa racconta il kudurru?`),
+ OBJ("tavolettesakikku","babilonesi3","🐖","Lo scaffale dell'esorcista",`Tavolette, unguenti e presagi.`),
+ OBJ("mappababilonia3","babilonesi3","🗺️","Plastico di re e sapienti",`Der, Borsippa e Uruk.`)
 ];
-const BAB_KIND={vetrinahammurabi:["case",2],hammurabiosamsuiluna:["plinth",3],gagumsippar:["case",6],regnohammurabi:["case",5],stelecodice:["case",9],mappababilonia1:["stand",11],vetrinacassiti:["case",2],kurigalzuoburnaburiash:["plinth",3],donitrare:["case",6],reicassiti:["case",5],kudurrulouvre:["case",9],mappababilonia2:["stand",11]};
+const BAB_KIND={vetrinahammurabi:["case",2],hammurabiosamsuiluna:["plinth",3],gagumsippar:["case",6],regnohammurabi:["case",5],stelecodice:["case",9],mappababilonia1:["stand",11],vetrinacassiti:["case",2],kurigalzuoburnaburiash:["plinth",3],donitrare:["case",6],reicassiti:["case",5],kudurrulouvre:["case",9],mappababilonia2:["stand",11],vetrinamarduk:["case",2],nabucodonosoroesagil:["plinth",3],tavolettesakikku:["case",6],ritornomarduk:["case",5],kudurrushittimarduk:["case",9],mappababilonia3:["stand",11]};

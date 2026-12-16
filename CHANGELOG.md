@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.21.0
+- Ala «Babilonesi», sala 3 «Marduk, re e sapienti»: 45 lezioni con Nabucodonosor I (facile), il sapiente Esagil-kin-apli (medio) e lo scriba Sin-leqi-unninni (avanzato), fatti controllati sul web.
+- 6 giochi nuovi nella sala: vetrina di Marduk, il re e il sapiente, il viaggio di Marduk, scavo della pietra di Shitti-Marduk, lo scaffale dell'esorcista, plastico di re e sapienti.
+
 ## v1.20.0
 - Ala «Babilonesi», sala 2 «I Cassiti»: 45 lezioni con Kurigalzu (facile), Burna-Buriash (medio) e Meli-Shipak (avanzato), fatti controllati sul web.
 - 6 giochi nuovi nella sala: vetrina dei Cassiti, il costruttore e il diplomatico, quattro secoli di re, scavo di un kudurru, i doni dei grandi re, plastico del mondo dei Cassiti.

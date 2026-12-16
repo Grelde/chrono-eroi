@@ -2,7 +2,7 @@
 // 5 sale da 3 livelli (verde, giallo, rosso): micenei (Creta e i palazzi minoici), micenei2 (Thera e il mare),
 // micenei3 (Micene e le tombe d'oro), micenei4 (Pilo e la Lineare B), micenei5 (Troia, il crollo e la memoria).
 // Lezioni scritte, per id dell'insegnante (le altre restano lessons:[])
-const MIC_LES=()=>({});
+const MIC_LES=()=>({minosse:MINOSSE,saltatrice:SALTATRICE,scribalineara:SCRIBALINEARA});
 const MIC_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:(MIC_LES()[id]||[]),look},f?{f:true}:{});
 const V=(id,room,gx,gy,name,chat,look,f)=>Object.assign({id,room,gx,gy,name,chat,look},f?{f:true}:{});
 const sk1="#d8a878",sk2="#c99a6a",sk3="#e2b48a",sk4="#f1c27d";
@@ -46,5 +46,12 @@ return [
  V("vm_franco","micenei5",2.8,10.5,"Franco, insegnante",[`A Lefkandi, sull'isola di Eubea, fu trovato un grande edificio del X secolo a.C.`,`L'Iliade e l'Odissea furono messe per iscritto secoli dopo i fatti che raccontano.`,`L'alfabeto greco nacque dall'alfabeto dei Fenici.`],LK(sk1,"#111","short","tunic","#0e7490","#f5f5f4","none"))
 ];};
 const MIC_SEQ=()=>["minosse","saltatrice","scribalineara","pescatore","keftiu","marinatos","agamennone","damamicene","schliemann","nestore","guerrierogrifone","ventris","omero","attarissiya","eroelefkandi"].map(id=>[id,NPCS.find(n=>n.id==id).lessons]);
-const MIC_OBJS=(OBJ,OBJW)=>[];
-const MIC_KIND={};
+const MIC_OBJS=(OBJ,OBJW)=>[
+ OBJ("vetrinacnosso","micenei","🔍","Vetrina di Cnosso",`Chi c'entra con la Creta minoica?`),
+ OBJ("mitoostoriacreta","micenei","🗂️","Mito o storia?",`Minosse e il palazzo vero.`),
+ OBJ("storiacnosso","micenei","⏳","Novemila anni di Cnosso",`Dalle prime case agli scavi di Evans.`),
+ OBJ("discofesto","micenei","💿","Scavo di un disco d'argilla",`Che cosa c'è sulla spirale?`),
+ OBJ("saltotoro","micenei","🐂","L'affresco del toro",`Tori, saltatori e fiori.`),
+ OBJ("mappacreta1","micenei","🗺️","Plastico di Creta",`Cnosso, Festo e Zakros.`)
+];
+const MIC_KIND={vetrinacnosso:["case",2],mitoostoriacreta:["plinth",3],saltotoro:["case",6],storiacnosso:["case",5],discofesto:["case",9],mappacreta1:["stand",11]};

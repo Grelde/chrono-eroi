@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.25.0
+- Minoici e Micenei, sala 1 «Creta e i palazzi minoici»: 45 lezioni con Minosse (verde, il mito e il palazzo di Cnosso), la saltatrice del toro (giallo, arte e religione) e lo scriba della Lineare A (rosso, la scrittura non decifrata), più 6 giochi (vetrina, mito o storia, storia di Cnosso, disco di Festo, affresco del toro, plastico di Creta). Punti discussi segnalati come tali.
+
 ## v1.24.0
 - Nuova ala ⑦ Minoici e Micenei (porta sul lato nord del corridoio): cinque sale (Creta e i palazzi minoici, Thera e il mare, Micene e le tombe d'oro, Pilo e la Lineare B, Troia, il crollo e la memoria), guida Eleni, 15 insegnanti e 15 visitatori. Le lezioni arriveranno sala per sala.
 - La porta dei Fenici si sposta all'ottavo posto; il segnaposto «Grecia e Persia» lascia il posto alle future ali separate.

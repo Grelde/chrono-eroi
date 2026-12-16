@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.27.0
+- Ala Minoici e Micenei, sala 3 «Micene e le tombe d'oro»: 45 lezioni con Agamennone (verde), la dama di Micene (giallo) e Heinrich Schliemann (rosso), più 6 giochi (vetrina di Micene, mito o storia, la vita di Schliemann, maschera d'oro, Porta dei Leoni, plastico dell'Argolide).
+
 ## v1.26.0
 - Ala Minoici e Micenei, sala 2 «Thera e il mare»: 45 lezioni con il Pescatore di Akrotiri (verde), un inviato Keftiu in Egitto (giallo) e Spyridon Marinatos (rosso), più 6 giochi (vetrina di Thera, Akrotiri o Egitto, eruzione in ordine, stambecco d'oro, affreschi, plastico di Thera).
 

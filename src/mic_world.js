@@ -2,7 +2,7 @@
 // 5 sale da 3 livelli (verde, giallo, rosso): micenei (Creta e i palazzi minoici), micenei2 (Thera e il mare),
 // micenei3 (Micene e le tombe d'oro), micenei4 (Pilo e la Lineare B), micenei5 (Troia, il crollo e la memoria).
 // Lezioni scritte, per id dell'insegnante (le altre restano lessons:[])
-const MIC_LES=()=>({minosse:MINOSSE,saltatrice:SALTATRICE,scribalineara:SCRIBALINEARA});
+const MIC_LES=()=>({minosse:MINOSSE,saltatrice:SALTATRICE,scribalineara:SCRIBALINEARA,pescatore:PESCATORE,keftiu:KEFTIU,marinatos:MARINATOS});
 const MIC_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:(MIC_LES()[id]||[]),look},f?{f:true}:{});
 const V=(id,room,gx,gy,name,chat,look,f)=>Object.assign({id,room,gx,gy,name,chat,look},f?{f:true}:{});
 const sk1="#d8a878",sk2="#c99a6a",sk3="#e2b48a",sk4="#f1c27d";
@@ -52,6 +52,12 @@ const MIC_OBJS=(OBJ,OBJW)=>[
  OBJ("storiacnosso","micenei","⏳","Novemila anni di Cnosso",`Dalle prime case agli scavi di Evans.`),
  OBJ("discofesto","micenei","💿","Scavo di un disco d'argilla",`Che cosa c'è sulla spirale?`),
  OBJ("saltotoro","micenei","🐂","L'affresco del toro",`Tori, saltatori e fiori.`),
- OBJ("mappacreta1","micenei","🗺️","Plastico di Creta",`Cnosso, Festo e Zakros.`)
+ OBJ("mappacreta1","micenei","🗺️","Plastico di Creta",`Cnosso, Festo e Zakros.`),
+ OBJ("vetrinathera","micenei2","🔍","Vetrina di Thera",`Chi c'entra con l'isola del vulcano?`),
+ OBJ("theraoegitto","micenei2","🗂️","Akrotiri o Egitto?",`Affreschi e tombe dipinte.`),
+ OBJ("eruzionethera","micenei2","⏳","Il giorno del vulcano",`Dai terremoti alla caldera.`),
+ OBJ("stambeccooro","micenei2","🐐","Scavo nella pomice",`Un tesoro dimenticato?`),
+ OBJ("affreschiakrotiri","micenei2","🐒","Le pareti dipinte",`Scimmie, fiori e navi.`),
+ OBJ("mappathera1","micenei2","🗺️","Plastico di Thera",`Akrotiri, Creta e l'Egitto.`)
 ];
-const MIC_KIND={vetrinacnosso:["case",2],mitoostoriacreta:["plinth",3],saltotoro:["case",6],storiacnosso:["case",5],discofesto:["case",9],mappacreta1:["stand",11]};
+const MIC_KIND={vetrinacnosso:["case",2],mitoostoriacreta:["plinth",3],saltotoro:["case",6],storiacnosso:["case",5],discofesto:["case",9],mappacreta1:["stand",11],vetrinathera:["case",2],theraoegitto:["plinth",3],affreschiakrotiri:["case",6],eruzionethera:["case",5],stambeccooro:["case",9],mappathera1:["stand",11]};

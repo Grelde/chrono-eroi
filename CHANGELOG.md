@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.26.0
+- Ala Minoici e Micenei, sala 2 «Thera e il mare»: 45 lezioni con il Pescatore di Akrotiri (verde), un inviato Keftiu in Egitto (giallo) e Spyridon Marinatos (rosso), più 6 giochi (vetrina di Thera, Akrotiri o Egitto, eruzione in ordine, stambecco d'oro, affreschi, plastico di Thera).
+
 ## v1.25.0
 - Minoici e Micenei, sala 1 «Creta e i palazzi minoici»: 45 lezioni con Minosse (verde, il mito e il palazzo di Cnosso), la saltatrice del toro (giallo, arte e religione) e lo scriba della Lineare A (rosso, la scrittura non decifrata), più 6 giochi (vetrina, mito o storia, storia di Cnosso, disco di Festo, affresco del toro, plastico di Creta). Punti discussi segnalati come tali.
 

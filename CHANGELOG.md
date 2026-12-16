@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.20.0
+- Ala «Babilonesi», sala 2 «I Cassiti»: 45 lezioni con Kurigalzu (facile), Burna-Buriash (medio) e Meli-Shipak (avanzato), fatti controllati sul web.
+- 6 giochi nuovi nella sala: vetrina dei Cassiti, il costruttore e il diplomatico, quattro secoli di re, scavo di un kudurru, i doni dei grandi re, plastico del mondo dei Cassiti.
+
 ## v1.19.0
 - Ala «Babilonesi», sala 1 «Hammurabi e l'antica Babilonia»: 45 lezioni con Hammurabi (facile), la scriba naditu Amat-Mamu (medio) e Samsu-iluna (avanzato), fatti controllati sul web.
 - 6 giochi nuovi nella sala: vetrina di Hammurabi, padre e figlio, dalla gloria alla crisi, scavo della stele, una casa del gagum, plastico della Babilonia di Hammurabi.

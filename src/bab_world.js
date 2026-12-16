@@ -2,7 +2,7 @@
 // 5 sale da 3 livelli (verde, giallo, rosso): babilonesi (Hammurabi e l'antica Babilonia), babilonesi2 (i Cassiti),
 // babilonesi3 (Marduk, re e sapienti), babilonesi4 (l'impero di Nabucodonosor), babilonesi5 (Nabonido e la fine).
 // Lezioni scritte, per id dell'insegnante (le altre restano lessons:[])
-const BAB_LES=()=>({hammurabi:HAMMURABI,amatmamu:AMATMAMU,samsuiluna:SAMSUILUNA});
+const BAB_LES=()=>({hammurabi:HAMMURABI,amatmamu:AMATMAMU,samsuiluna:SAMSUILUNA,kurigalzu:KURIGALZU,burnaburiash:BURNABURIASH,melishipak:MELISHIPAK});
 const BAB_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:(BAB_LES()[id]||[]),look},f?{f:true}:{});
 const V=(id,room,gx,gy,name,chat,look,f)=>Object.assign({id,room,gx,gy,name,chat,look},f?{f:true}:{});
 const sk1="#c99a6a",sk2="#d8a878",sk3="#b07a4e",sk4="#e2b48a";
@@ -52,6 +52,12 @@ const BAB_OBJS=(OBJ,OBJW)=>[
  OBJ("regnohammurabi","babilonesi","⏳","Dalla gloria alla crisi",`Dai debiti cancellati alla grande rivolta.`),
  OBJ("stelecodice","babilonesi","🪨","Scavo di una stele nera",`Che cosa c'è scritto sulla pietra?`),
  OBJ("gagumsippar","babilonesi","🏠","Una casa del gagum",`Tavolette, orzo e sole.`),
- OBJ("mappababilonia1","babilonesi","🗺️","Plastico della Babilonia di Hammurabi",`Babilonia, Sippar e Larsa.`)
+ OBJ("mappababilonia1","babilonesi","🗺️","Plastico della Babilonia di Hammurabi",`Babilonia, Sippar e Larsa.`),
+ OBJ("vetrinacassiti","babilonesi2","🔍","Vetrina dei Cassiti",`Chi c'entra con i re cassiti?`),
+ OBJ("kurigalzuoburnaburiash","babilonesi2","🗂️","Il costruttore e il diplomatico",`Kurigalzu o Burna-Buriash?`),
+ OBJ("reicassiti","babilonesi2","⏳","Quattro secoli di re",`Da Kurigalzu all'ultimo re cassita.`),
+ OBJ("kudurrulouvre","babilonesi2","🪨","Scavo di una pietra di confine",`Che cosa c'è sul kudurru?`),
+ OBJ("donitrare","babilonesi2","🎁","I doni dei grandi re",`Cavalli, lapislazzuli e oro.`),
+ OBJ("mappababilonia2","babilonesi2","🗺️","Plastico del mondo dei Cassiti",`Dur-Kurigalzu, Amarna e Susa.`)
 ];
-const BAB_KIND={vetrinahammurabi:["case",2],hammurabiosamsuiluna:["plinth",3],gagumsippar:["case",6],regnohammurabi:["case",5],stelecodice:["case",9],mappababilonia1:["stand",11]};
+const BAB_KIND={vetrinahammurabi:["case",2],hammurabiosamsuiluna:["plinth",3],gagumsippar:["case",6],regnohammurabi:["case",5],stelecodice:["case",9],mappababilonia1:["stand",11],vetrinacassiti:["case",2],kurigalzuoburnaburiash:["plinth",3],donitrare:["case",6],reicassiti:["case",5],kudurrulouvre:["case",9],mappababilonia2:["stand",11]};

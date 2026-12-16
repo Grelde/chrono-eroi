@@ -5,6 +5,7 @@ const LV_ORDER={
  indo:["contadinamehrgarh","dentistamehrgarh","vasaiokotdiji","reisacerdote","danzatrice","costruttore","scriba","mercantelothal","navigatore","perlaio","tessitrice","donnarakhigarhi","banerji","marshall","mahadevan"],
  vedica:["vishvamitra","ghosha","sudas","janaka","gargi","yajnavalkya","buddha","mahapajapati","ananda","mahavira","amrapali","panini","bimbisara","ajatashatru","mahapadma"],
  maurya:["poro","ambhi","nearco","chandragupta","chanakya","megastene","ashoka","mahinda","sanghamitta","pushyamitra","kharavela","simuka","tolkappiyar","avvaiyar","dutugemunu"],
+ micenei:["minosse","saltatrice","scribalineara","pescatore","keftiu","marinatos","agamennone","damamicene","schliemann","nestore","guerrierogrifone","ventris","omero","attarissiya","eroelefkandi"],
  babilonesi:["hammurabi","amatmamu","samsuiluna","kurigalzu","burnaburiash","melishipak","nabucodonosor1","esagilkinapli","sinleqiunninni","nabucodonosor2","ioiachin","amytis","nabonido","ennigaldi","berosso"],
  hindukush:["rossane","spitamene","apama","diodoto","eutidemo","clearco","menandro","nagasena","eucratide","maues","gondofare","scultoregandhara","kujula","kanishka","ashvaghosha"],
  han:["qinshihuang","lisi","chensheng","liubang","lvhou","xinzhui","hanwudi","zhangqian","simaqian","wangmang","banzhao","cailun","zhangheng","huatuo","caocao"],

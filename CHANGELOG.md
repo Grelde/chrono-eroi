@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.24.0
+- Nuova ala ⑦ Minoici e Micenei (porta sul lato nord del corridoio): cinque sale (Creta e i palazzi minoici, Thera e il mare, Micene e le tombe d'oro, Pilo e la Lineare B, Troia, il crollo e la memoria), guida Eleni, 15 insegnanti e 15 visitatori. Le lezioni arriveranno sala per sala.
+- La porta dei Fenici si sposta all'ottavo posto; il segnaposto «Grecia e Persia» lascia il posto alle future ali separate.
+
 ## v1.23.0
 - Ala «Babilonesi», sala 5 «Nabonido e la fine»: 45 lezioni con Nabonido (facile), la sacerdotessa Ennigaldi-Nanna (medio) e lo storico Beroso (avanzato), fatti controllati sul web. L'ala dei Babilonesi è completa.
 - 6 giochi nuovi nella sala: vetrina dell'ultimo re, mito o storia, gli ultimi anni, scavo del museo di Ur, il cielo dei Caldei, plastico della fine.

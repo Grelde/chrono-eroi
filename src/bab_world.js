@@ -2,7 +2,7 @@
 // 5 sale da 3 livelli (verde, giallo, rosso): babilonesi (Hammurabi e l'antica Babilonia), babilonesi2 (i Cassiti),
 // babilonesi3 (Marduk, re e sapienti), babilonesi4 (l'impero di Nabucodonosor), babilonesi5 (Nabonido e la fine).
 // Lezioni scritte, per id dell'insegnante (le altre restano lessons:[])
-const BAB_LES=()=>({});
+const BAB_LES=()=>({hammurabi:HAMMURABI,amatmamu:AMATMAMU,samsuiluna:SAMSUILUNA});
 const BAB_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:(BAB_LES()[id]||[]),look},f?{f:true}:{});
 const V=(id,room,gx,gy,name,chat,look,f)=>Object.assign({id,room,gx,gy,name,chat,look},f?{f:true}:{});
 const sk1="#c99a6a",sk2="#d8a878",sk3="#b07a4e",sk4="#e2b48a";
@@ -46,5 +46,12 @@ return [
  V("vb_ugo","babilonesi5",2.8,10.5,"Ugo, astronomo",[`Gli astronomi babilonesi annotarono il cielo nei «diari astronomici» per circa sei secoli.`,`Berosso, sacerdote di Babilonia, scrisse in greco una storia del suo paese verso il 280 a.C.`,`Le ultime tavolette cuneiformi conosciute sono del I secolo d.C.`],LK("#f1c27d","#5a3a1a","short","tunic","#1e3a8a","#f5f5f4","none"))
 ];};
 const BAB_SEQ=()=>["hammurabi","amatmamu","samsuiluna","kurigalzu","burnaburiash","melishipak","nabucodonosor1","esagilkinapli","sinleqiunninni","nabucodonosor2","ioiachin","amytis","nabonido","ennigaldi","berosso"].map(id=>[id,NPCS.find(n=>n.id==id).lessons]);
-const BAB_OBJS=(OBJ,OBJW)=>[];
-const BAB_KIND={};
+const BAB_OBJS=(OBJ,OBJW)=>[
+ OBJ("vetrinahammurabi","babilonesi","🔍","Vetrina di Hammurabi",`Chi c'entra con la prima Babilonia?`),
+ OBJ("hammurabiosamsuiluna","babilonesi","🗂️","Padre e figlio",`Hammurabi o Samsu-iluna?`),
+ OBJ("regnohammurabi","babilonesi","⏳","Dalla gloria alla crisi",`Dai debiti cancellati alla grande rivolta.`),
+ OBJ("stelecodice","babilonesi","🪨","Scavo di una stele nera",`Che cosa c'è scritto sulla pietra?`),
+ OBJ("gagumsippar","babilonesi","🏠","Una casa del gagum",`Tavolette, orzo e sole.`),
+ OBJ("mappababilonia1","babilonesi","🗺️","Plastico della Babilonia di Hammurabi",`Babilonia, Sippar e Larsa.`)
+];
+const BAB_KIND={vetrinahammurabi:["case",2],hammurabiosamsuiluna:["plinth",3],gagumsippar:["case",6],regnohammurabi:["case",5],stelecodice:["case",9],mappababilonia1:["stand",11]};

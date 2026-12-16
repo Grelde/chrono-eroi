@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.19.0
+- Ala «Babilonesi», sala 1 «Hammurabi e l'antica Babilonia»: 45 lezioni con Hammurabi (facile), la scriba naditu Amat-Mamu (medio) e Samsu-iluna (avanzato), fatti controllati sul web.
+- 6 giochi nuovi nella sala: vetrina di Hammurabi, padre e figlio, dalla gloria alla crisi, scavo della stele, una casa del gagum, plastico della Babilonia di Hammurabi.
+
 ## v1.18.0 - Nuova ala «Babilonesi»
 
 - Si apre la porta ⑤ del corridoio: l'ala dei Babilonesi, con 5 sale (Hammurabi e l'antica Babilonia, i Cassiti, Marduk, re e sapienti, l'impero di Nabucodonosor, Nabonido e la fine), la guida Nanaya, 15 insegnanti e 15 visitatori con curiosità.

@@ -2,7 +2,7 @@
 // 5 sale da 3 livelli (verde, giallo, rosso): micenei (Creta e i palazzi minoici), micenei2 (Thera e il mare),
 // micenei3 (Micene e le tombe d'oro), micenei4 (Pilo e la Lineare B), micenei5 (Troia, il crollo e la memoria).
 // Lezioni scritte, per id dell'insegnante (le altre restano lessons:[])
-const MIC_LES=()=>({minosse:MINOSSE,saltatrice:SALTATRICE,scribalineara:SCRIBALINEARA,pescatore:PESCATORE,keftiu:KEFTIU,marinatos:MARINATOS,agamennone:AGAMENNONE,damamicene:DAMAMICENE,schliemann:SCHLIEMANN,nestore:NESTORE,guerrierogrifone:GUERRIEROGRIFONE,ventris:VENTRIS});
+const MIC_LES=()=>({minosse:MINOSSE,saltatrice:SALTATRICE,scribalineara:SCRIBALINEARA,pescatore:PESCATORE,keftiu:KEFTIU,marinatos:MARINATOS,agamennone:AGAMENNONE,damamicene:DAMAMICENE,schliemann:SCHLIEMANN,nestore:NESTORE,guerrierogrifone:GUERRIEROGRIFONE,ventris:VENTRIS,omero:OMERO,attarissiya:ATTARISSIYA,eroelefkandi:EROELEFKANDI});
 const MIC_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:(MIC_LES()[id]||[]),look},f?{f:true}:{});
 const V=(id,room,gx,gy,name,chat,look,f)=>Object.assign({id,room,gx,gy,name,chat,look},f?{f:true}:{});
 const sk1="#d8a878",sk2="#c99a6a",sk3="#e2b48a",sk4="#f1c27d";
@@ -70,6 +70,12 @@ const MIC_OBJS=(OBJ,OBJW)=>[
  OBJ("decifrazione","micenei4","⏳","Cinquant'anni per leggere",`Da Evans alla tavoletta dei tripodi.`),
  OBJ("agatapilo","micenei4","💎","Scavo nella tomba del grifone",`Una perla qualunque?`),
  OBJ("archiviopilo","micenei4","📜","L'archivio del palazzo",`Pecore, vasi e cavalli.`),
- OBJ("mappapilo1","micenei4","🗺️","Plastico della Messenia",`Pilo, Cnosso e la strada di Ventris.`)
+ OBJ("mappapilo1","micenei4","🗺️","Plastico della Messenia",`Pilo, Cnosso e la strada di Ventris.`),
+ OBJ("vetrinatroia","micenei5","🔍","Vetrina di Troia",`Chi c'entra con la collina di Hisarlik?`),
+ OBJ("omeroottiti","micenei5","📜","Omero o gli Ittiti?",`Poemi o tavolette?`),
+ OBJ("crolloetabronzo","micenei5","⏳","Dai carri al centauro",`Cinque secoli in ordine.`),
+ OBJ("centaurolefkandi","micenei5","🐎","Scavo nel cimitero di Toumba",`Una testa qui, un corpo là.`),
+ OBJ("popolidelmare","micenei5","⛵","I rilievi di Medinet Habu",`Navi a testa d'uccello.`),
+ OBJ("mappatroia1","micenei5","🗺️","Plastico dell'Egeo",`Troia, il crollo e Lefkandi.`)
 ];
-const MIC_KIND={vetrinacnosso:["case",2],mitoostoriacreta:["plinth",3],saltotoro:["case",6],storiacnosso:["case",5],discofesto:["case",9],mappacreta1:["stand",11],vetrinathera:["case",2],theraoegitto:["plinth",3],affreschiakrotiri:["case",6],eruzionethera:["case",5],stambeccooro:["case",9],mappathera1:["stand",11],vetrinamicene:["case",2],mitoostoriamicene:["plinth",3],portaleoni:["case",6],vitaschliemann:["case",5],mascheraoro:["case",9],mappamicene1:["stand",11],vetrinapilo:["case",2],parolelineareb:["plinth",3],archiviopilo:["case",6],decifrazione:["case",5],agatapilo:["case",9],mappapilo1:["stand",11]};
+const MIC_KIND={vetrinacnosso:["case",2],mitoostoriacreta:["plinth",3],saltotoro:["case",6],storiacnosso:["case",5],discofesto:["case",9],mappacreta1:["stand",11],vetrinathera:["case",2],theraoegitto:["plinth",3],affreschiakrotiri:["case",6],eruzionethera:["case",5],stambeccooro:["case",9],mappathera1:["stand",11],vetrinamicene:["case",2],mitoostoriamicene:["plinth",3],portaleoni:["case",6],vitaschliemann:["case",5],mascheraoro:["case",9],mappamicene1:["stand",11],vetrinapilo:["case",2],parolelineareb:["plinth",3],archiviopilo:["case",6],decifrazione:["case",5],agatapilo:["case",9],mappapilo1:["stand",11],vetrinatroia:["case",2],omeroottiti:["plinth",3],popolidelmare:["case",6],crolloetabronzo:["case",5],centaurolefkandi:["case",9],mappatroia1:["stand",11]};

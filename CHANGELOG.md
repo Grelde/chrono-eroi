@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.29.0
+- Minoici e Micenei, sala 5 «Troia, il crollo e la memoria»: 45 lezioni con Omero (Troia vera, strati, Korfmann), Attarissiya (testi ittiti: Madduwatta, Ahhiyawa, Wilusa, Alaksandu) e l'eroe di Lefkandi (crollo dell'età del bronzo, Popoli del mare, Toumba), più 6 giochi. Ala completa.
+
 ## v1.28.0
 - Ala Minoici e Micenei, sala 4 «Pilo e la Lineare B»: 45 lezioni con Nestore (verde), il guerriero del grifone (giallo) e Michael Ventris (rosso), più 6 giochi (vetrina di Pilo, parole in Lineare B, la decifrazione in ordine, agata della battaglia, archivio di Pilo, plastico della Messenia).
 

@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.30.0
+- Nuova ala Fenici (porta ⑧ del corridoio, prima chiusa): 5 sale (Le città della costa, Porpora e alfabeto, Navi e colonie, Cartagine, Tiro, Annibale e la fine), 15 insegnanti, guida Batnoam e 15 visitatori con curiosità verificate. Lezioni e giochi arriveranno sala per sala.
+
 ## v1.29.0
 - Minoici e Micenei, sala 5 «Troia, il crollo e la memoria»: 45 lezioni con Omero (Troia vera, strati, Korfmann), Attarissiya (testi ittiti: Madduwatta, Ahhiyawa, Wilusa, Alaksandu) e l'eroe di Lefkandi (crollo dell'età del bronzo, Popoli del mare, Toumba), più 6 giochi. Ala completa.
 

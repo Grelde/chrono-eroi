@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.35.1
+- App Android più «app»: il tasto indietro chiude finestre e lezioni ed esce solo premendolo due volte, niente zoom con due dita né selezione del testo, barra di stato nei colori del gioco. Il numero di versione dell'APK ora è quello del gioco, e il workflow è pronto a firmare l'APK sempre con la stessa chiave.
+
 ## v1.35.0
 - Fenici, sala 5 «Tiro, Annibale e la fine»: 45 lezioni con Annibale (verde), Azemilco re di Tiro (giallo) e lo storico Polibio (rosso), più 6 giochi (vetrina delle guerre puniche, romano o cartaginese, il viaggio di Annibale, scavo dello statere di Azemilco, l'assedio di Tiro, plastico delle ultime guerre). L'ala Fenici è completa.
 

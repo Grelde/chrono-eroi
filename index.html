@@ -4350,7 +4350,7 @@ three/build/three.module.js:
    *)
 */
 
-const VERSION="1.35.0";
+const VERSION="1.35.1";
 // (contenuti: vedi content.js)
 const CLOZE=[
  [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`],"r"],
@@ -86819,6 +86819,14 @@ const APPCB="io.github.grelde.chronoeroi://login";
 const capP=n=>NATIVE&&window.Capacitor.Plugins&&window.Capacitor.Plugins[n];
 // nell'app: niente scorrimento della pagina mentre si gira nel museo
 if(NATIVE){document.documentElement.classList.add("native");const st=document.createElement("style");st.textContent="html.native:has(#app .hint),html.native:has(#app .hint) body{overflow:hidden;height:100%;overscroll-behavior:none}";document.head.appendChild(st)}
+// nell'app: comportamento da app vera (niente zoom né selezione, tasto indietro, barra di stato)
+if(NATIVE){try{const vp=document.querySelector('meta[name="viewport"]');if(vp)vp.setAttribute("content","width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover");
+const st2=document.createElement("style");st2.textContent="html.native,html.native body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}html.native input,html.native textarea{-webkit-user-select:text;user-select:text}html.native img{-webkit-user-drag:none}";document.head.appendChild(st2);
+document.addEventListener("contextmenu",e=>{if(!/^(INPUT|TEXTAREA)$/.test(e.target.tagName))e.preventDefault()});
+const sb=capP("StatusBar");if(sb){sb.setStyle({style:"LIGHT"}).catch(()=>{});sb.setBackgroundColor({color:"#fff8ec"}).catch(()=>{});sb.setOverlaysWebView({overlay:false}).catch(()=>{})}
+let lastBack=0;const app=capP("App");if(app)app.addListener("backButton",()=>{const o=document.getElementById("ov");
+if(o&&o.style.display&&o.style.display!="none"){const x=o.querySelector("#x");if(x)x.click();else if(typeof closeOv=="function")closeOv();return}
+const now=Date.now();if(now-lastBack<2000){app.exitApp()}else{lastBack=now;if(typeof toast=="function")toast("Premi di nuovo «indietro» per uscire")}})}catch(e){}}
 // pagina ponte: se Supabase rimanda al sito (redirect dell'app non autorizzato), il sito restituisce i dati di accesso all'app
 const APPWEB="https://grelde.github.io/chrono-eroi/?app=1";
 if(!NATIVE&&/[?&]app=1/.test(location.search)&&/access_token=/.test(location.hash)){const h=location.hash.slice(1);const go=APPCB+"#"+h;

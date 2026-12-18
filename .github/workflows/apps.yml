@@ -60,10 +60,33 @@ jobs:
           grep -n "chronoeroi" android/app/src/main/AndroidManifest.xml
           npx capacitor-assets generate --android --iconBackgroundColor '#fff8ec' --splashBackgroundColor '#fff8ec' || true
           npx cap sync android
+          # versione dell'app presa dal CHANGELOG (es. 1.35.0 -> versionCode 13500)
+          VER=$(grep -m1 -oP '^## v\K[0-9.]+' ../../CHANGELOG.md)
+          IFS=. read MA MI PA <<< "$VER"
+          CODE=$((MA*10000+MI*100+PA))
+          sed -i "s/versionCode [0-9]*/versionCode $CODE/; s/versionName \"[^\"]*\"/versionName \"$VER\"/" android/app/build.gradle
+          grep -n "versionCode\|versionName" android/app/build.gradle
       - name: Costruisci l'APK
         working-directory: app/mobile/android
-        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
-      - run: cp app/mobile/android/app/build/outputs/apk/debug/app-debug.apk ChronoEroi-android.apk
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.ANDROID_KS_PASS }}
+        run: |
+          chmod +x gradlew
+          if [ -n "$KS_B64" ] && [ -n "$KS_PASS" ]; then
+            # APK di rilascio firmata sempre con la stessa chiave: gli aggiornamenti si installano sopra
+            ./gradlew assembleRelease --no-daemon
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/ce.jks"
+            BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+            "$BT/zipalign" -p -f 4 app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/aligned.apk"
+            "$BT/apksigner" sign --ks "$RUNNER_TEMP/ce.jks" --ks-pass env:KS_PASS --key-pass env:KS_PASS --out ../../../ChronoEroi-android.apk "$RUNNER_TEMP/aligned.apk"
+            "$BT/apksigner" verify --print-certs ../../../ChronoEroi-android.apk | head -3
+            rm -f "$RUNNER_TEMP/ce.jks"
+          else
+            echo "Nessuna chiave di firma nei secret: costruisco l'APK di debug"
+            ./gradlew assembleDebug --no-daemon
+            cp app/build/outputs/apk/debug/app-debug.apk ../../../ChronoEroi-android.apk
+          fi
       - uses: actions/upload-artifact@v4
         with: { name: android, path: ChronoEroi-android.apk, if-no-files-found: error }
   release:

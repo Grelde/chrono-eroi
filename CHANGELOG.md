@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.34.0
+- Fenici, sala 4 «Cartagine»: 45 lezioni con Elissa (verde), Magone (giallo) e la sacerdotessa di Tanit (rosso), più 6 giochi (vetrina di Cartagine, leggenda o storia, la leggenda di Elissa, scavo del segno di Tanit, i porti di Cartagine, plastico di Cartagine).
+
 ## v1.33.0
 - Fenici, sala 3 «Navi e colonie»: 45 lezioni con il marinaio di Tiro (verde), Annone il navigatore (giallo) e Joseph Whitaker (rosso), più 6 giochi (vetrina di Mozia, città madre o colonia, viaggio di Annone, scavo del Giovane di Mozia, nave fenicia, plastico delle colonie).
 

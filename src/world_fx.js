@@ -108,7 +108,7 @@ function wingPlan(id){
  L.rooms.forEach((r,i)=>{const [cx,cy]=cs[i]||cs[cs.length-1],X=cx*C,Y=cy*C,num=sc.n*100+i+1;
   const inside=o=>o.room==id&&inR(r,o.gx,o.gy,-.3),tea=NPCS.filter(n=>inside(n)&&n.lessons&&n.lv),here=room==id&&inR(r,hero.gx,hero.gy,-.01);
   const q=tea.length?lvPct(tea.map(n=>n.id)):0,ob=OBJS.filter(o=>inside(o)&&o.k!="wall"),fd=ob.filter(o=>S.found&&S.found[o.id]).length;
-  let g=`<g class="mgo" data-f="${id}" data-x="${(r.x0+r.x1)/2}" data-z="${r.z0+RS*.8}" data-l="${num} · ${mapEsc(tit(r.key))}" style="cursor:pointer">`+mR(X,Y,C,C,col+(i%2?"c8":"f0"),"#3d3d3d",.8);
+  let g=`<g class="mgo" data-f="${id}" data-x="${(r.x0+r.x1)/2}" data-z="${r.z0+(r.z1-r.z0)*.8}" data-l="${num} · ${mapEsc(tit(r.key))}" style="cursor:pointer">`+mR(X,Y,C,C,col+(i%2?"c8":"f0"),"#3d3d3d",.8);
   if(here)g+=mR(X+1.6,Y+1.6,C-3.2,C-3.2,"none","#fff",1,'stroke-dasharray="2.5 1.6"');
   g+=mT(X+2,Y+5,num,4,`font-weight="800" fill="#fff" ${mOL}`);
   const lines=mapWrap(tit(r.key),14);

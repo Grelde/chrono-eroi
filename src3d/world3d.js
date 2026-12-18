@@ -118,8 +118,8 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
    L.rooms.forEach(r=>{rects.push({...r,room:1});
     const opR=[],opL=[],opF=[],opX=[];L.cors.forEach(c=>{if(c.ax=='z'&&Math.abs(c.z1-r.z0)<.01&&c.x0>=r.x0&&c.x1<=r.x1)opR.push([c.x0,c.x1]);if(c.ax=='x'&&Math.abs(c.x1-r.x0)<.01&&c.z0>=r.z0&&c.z1<=r.z1)opL.push([c.z0,c.z1]);
      if(c.ax=='z'&&Math.abs(c.z0-r.z1)<.01&&c.x0>=r.x0&&c.x1<=r.x1)opF.push([c.x0,c.x1]);if(c.ax=='x'&&Math.abs(c.x0-r.x1)<.01&&c.z0>=r.z0&&c.z1<=r.z1)opX.push([c.z0,c.z1])});
-    segs.push({axis:'z',wall:'R',line:r.z0,a:r.x0,b:r.x1,key:r.key,open:opR},{axis:'x',wall:'L',line:r.x0,a:r.z0,b:r.z1,key:r.key,open:opL});
-    curbs.push({axis:'z',line:r.z1,a:r.x0,b:r.x1+T0,open:opF,key:r.key},{axis:'x',line:r.x1,a:r.z0,b:r.z1,open:opX,key:r.key})});
+    const cc=r.c||0;segs.push({axis:'z',wall:'R',line:r.z0,a:r.x0+cc,b:r.x1-cc,key:r.key,open:opR},{axis:'x',wall:'L',line:r.x0,a:r.z0+cc,b:r.z1-cc,key:r.key,open:opL});
+    curbs.push({axis:'z',line:r.z1,a:r.x0+cc,b:r.x1-cc+(cc?0:T0),open:opF,key:r.key},{axis:'x',line:r.x1,a:r.z0+cc,b:r.z1-cc,open:opX,key:r.key})});
    L.cors.forEach(c=>{rects.push({...c,cor:1});if(c.ax=='z'){segs.push({axis:'x',wall:'L',line:c.x0,a:c.z0,b:c.z1,key:c.key,open:[],cor:1});curbs.push({axis:'x',line:c.x1,a:c.z0,b:c.z1,open:[],key:c.key})}
     else{segs.push({axis:'z',wall:'R',line:c.z0,a:c.x0,b:c.x1,key:c.key,open:[],cor:1});curbs.push({axis:'z',line:c.z1,a:c.x0,b:c.x1,open:[],key:c.key})}})}
   else if(spec.cross){const X=spec.cross,N=X.N,c0=X.c0,c1=X.c1,a0=X.a0,a1=X.a1;
@@ -175,6 +175,16 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
   for(let i=k0;i<k1;i++){[[i+.5,k0+.5],[i+.5,k1-.5],[k0+.5,i+.5],[k1-.5,i+.5]].forEach(([x,z])=>add(mesh(RB(1.05,1.0,1.05,.35),hg,x,.5,z)))}
   const cx=(k0+k1)/2;{const pm=M(0xcdbf9f);add(mesh(new THREE.CylinderGeometry(4.2,4.4,.6,28),pm,cx,.3,cx,false,true));add(mesh(new THREE.CylinderGeometry(3.6,3.6,.62,28),M(0x58b8e8),cx,.31,cx,false,false));add(mesh(new THREE.CylinderGeometry(.4,.5,1.4,12),pm,cx,.9,cx,false,true))}
   OLD=true;for(let i=0;i<260;i++){const x=k0+1.5+rnd()*(k1-k0-3),z=k0+1.5+rnd()*(k1-k0-3);if(Math.hypot(x-cx,z-cx)<5.6)continue;flower(x,z)}OLD=false}
+ // sale di forma diversa: angoli tagliati (ottagonale), colonne (sala d'onore), tappeto tondo (salottino), passatoia (galleria)
+ if(spec.lay&&!ext){spec.lay.rooms.forEach(r=>{const th=themes[r.key]||themes[Object.keys(themes)[0]],cx=(r.x0+r.x1)/2,cz=(r.z0+r.z1)/2;
+  if(r.c){const c=r.c,tri=(pts,h,colr)=>{const sh=new THREE.Shape();pts.forEach(([x,z],i)=>i?sh.lineTo(x,-z):sh.moveTo(x,-z));const g=new THREE.ExtrudeGeometry(sh,{depth:h,bevelEnabled:false});g.rotateX(-Math.PI/2);const o=new THREE.Mesh(g,M(colr));o.castShadow=true;o.receiveShadow=true;add(o);
+    const cap=new THREE.Mesh(g.clone().scale(1,.06/h,1),M('#9a7a4a'));cap.position.y=h;add(cap)};
+   const e=.5;tri([[r.x0-e,r.z0-e],[r.x0+c,r.z0-e],[r.x0-e,r.z0+c]],WALL,th.wl);tri([[r.x1-c,r.z0-e],[r.x1+e,r.z0-e],[r.x1+e,r.z0+c]],WALL,th.wr);tri([[r.x0-e,r.z1-c],[r.x0+c,r.z1+e],[r.x0-e,r.z1+e]],WALL,th.wl);tri([[r.x1+e,r.z1-c],[r.x1+e,r.z1+e],[r.x1-c,r.z1+e]],.9,th.wr);
+   add(mesh(new THREE.CylinderGeometry(6.2,6.2,.05,8),M('#e2b53c'),cx,.03,cz,false,true)).rotation.y=Math.PI/8;add(mesh(new THREE.CylinderGeometry(5.8,5.8,.06,8),M(th.b),cx,.035,cz,false,true)).rotation.y=Math.PI/8}
+  if(r.t=='grand'){[[.33,.33],[.78,.33],[.33,.78],[.78,.78]].forEach(([u,v])=>{const x=r.x0+u*(r.x1-r.x0),z=r.z0+v*(r.z1-r.z0),pm=M('#efe6d2');
+    add(mesh(RB(1.3,.35,1.3,.06),M('#cdbf9f'),x,.18,z));add(mesh(new THREE.CylinderGeometry(.42,.5,WALL-.5,16),pm,x,.35+(WALL-.5)/2,z));add(mesh(RB(1.2,.3,1.2,.06),M('#cdbf9f'),x,WALL-.0,z))})}
+  if(r.t=='small'){add(mesh(new THREE.CylinderGeometry(4.6,4.6,.05,32),M('#8b2c2c'),cx,.03,cz,false,true));add(mesh(new THREE.CylinderGeometry(4.2,4.2,.06,32),M('#c9a25a'),cx,.035,cz,false,true))}
+  if(r.t=='gallery'){const lx=r.x1-r.x0>r.z1-r.z0,L=(lx?r.x1-r.x0:r.z1-r.z0)-6;add(mesh(lx?RB(L,.05,2.2,.02):RB(2.2,.05,L,.02),M('#2f5d8a'),cx,.03,cz,false,true))}})}
  // croce: tappeto rosso lungo i bracci, tappeto tondo e fontana nella rotonda, giardini negli angoli, insegne dei bracci
  if(spec.cross&&!ext){const X=spec.cross,N=X.N,m=(X.a0+X.a1)/2,cm=new THREE.MeshToonMaterial({color:col(X.col),gradientMap:gm}),gold=M('#e2b53c');
   [[1,X.c0+8,'z'],[X.c1-8,N-1,'z'],[1,X.c0+8,'x'],[X.c1-8,N-1,'x']].forEach(([a,b,ax])=>{const L=b-a,mm=(a+b)/2,g=(w,y,ll)=>ax=='x'?RB(ll,y,w,.03):RB(w,y,ll,.03),Xp=ax=='x'?mm:m,Zp=ax=='x'?m:mm;

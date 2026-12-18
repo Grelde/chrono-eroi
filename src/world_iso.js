@@ -300,15 +300,30 @@ const lesOpen=(n,i)=>i==0||!!S.les[n.id+(i-1)];
 let W=900,H=520;const OX=450,OY=150,WH=84;const WZ=.72;const cam={x:0,y:0};let NX=12,NY=12;const DIMS={ext:[14,16],hall:[HALL_N,HALL_N],roma:[18,107.6],egitto:[18,40.4],preistoria:[18,107.6]};const OFF=22.4;const REGS={roma:[[18,"roma"],[22.4,"roma_c"],[40.4,"roma2"],[44.8,"roma_c"],[62.8,"roma3"],[67.2,"roma_c"],[85.2,"roma4"],[89.6,"roma_c"],[999,"roma5"]],egitto:[[18,"egitto"],[22.4,"egitto_c"],[40.4,"egitto2"],[44.8,"egitto_c"],[62.8,"egitto3"],[67.2,"egitto_c"],[85.2,"egitto4"],[89.6,"egitto_c"],[999,"egitto5"]],preistoria:[[18,"preistoria"],[22.4,"preistoria_c"],[40.4,"preistoria2"],[44.8,"preistoria_c"],[62.8,"preistoria3"],[67.2,"preistoria_c"],[85.2,"preistoria4"],[89.6,"preistoria_c"],[999,"preistoria5"]]};
 // sale di un periodo: non più in fila, ma collegate con svolte (x = verso destra, z = verso il basso dello schermo)
 const SC=1.5,RS=18*SC,GAP=4.4,LAYDEF={roma:"zxzx",preistoria:"xzzx",egitto:"xzxz",sumeri:"zxxz",assiri:"zzxx",cina:"xzxz",han:"xzxz",indo:"zxzx",vedica:"xzxz",maurya:"zxzx",hindukush:"xzxz",babilonesi:"zxzx",micenei:"zxzx",fenici:"xzxz"},LAY={};
-Object.entries(LAYDEF).forEach(([f,dirs])=>{const rooms=[{key:f,ox:0,oz:0,k:1}],cors=[];let ox=0,oz=0;
- [...dirs].forEach((d,i)=>{if(d=="z"){cors.push({x0:ox+RS/2-3,x1:ox+RS/2+3,z0:oz+RS,z1:oz+RS+GAP,ax:"z",key:f+"_c"});oz+=RS+GAP}else{cors.push({x0:ox+RS,x1:ox+RS+GAP,z0:oz+RS/2-3,z1:oz+RS/2+3,ax:"x",key:f+"_c"});ox+=RS+GAP}rooms.push({key:f+(i+2),ox,oz,k:i+2})});
- rooms.forEach(r=>{r.x0=r.ox;r.z0=r.oz;r.x1=r.ox+RS;r.z1=r.oz+RS});
+// catalogo delle sale: non più cinque quadrati uguali. G = sala d'onore con colonne, Q = sala quadrata, L = galleria lunga, O = sala ottagonale, S = salottino
+const RTYPE={G:{w:33,h:33,t:"grand"},Q:{w:27,h:27,t:"quad"},L:{w:39,h:21,t:"gallery"},O:{w:30,h:30,t:"octa",c:7},S:{w:24,h:24,t:"small"}};
+const ROOMSEQ={preistoria:"GQLOS",sumeri:"OLQGS",egitto:"GLOQS",assiri:"LGQSO",babilonesi:"GOLQS",cina:"OQLSG",micenei:"SLGOQ",fenici:"LQOGS",roma:"GLQOS",han:"QOGLS",indo:"LSGQO",vedica:"OGSLQ",maurya:"GQSOL",hindukush:"QLOSG"};
+Object.entries(LAYDEF).forEach(([f,dirs])=>{const seq=(ROOMSEQ[f]||"QQQQQ").padEnd(dirs.length+1,"Q");
+ // la galleria è lunga nella direzione in cui si entra (la prima sala: in cui si esce)
+ const size=i=>{const T=RTYPE[seq[i]]||RTYPE.Q,ax=i?dirs[i-1]:dirs[0]||"x";return T.t=="gallery"&&ax=="z"?{w:T.h,h:T.w,t:T.t}:{w:T.w,h:T.h,t:T.t,c:T.c}};
+ const rooms=[{key:f,ox:0,oz:0,k:1,...size(0)}],cors=[];
+ [...dirs].forEach((d,i)=>{const p=rooms[i],n=size(i+1);let ox,oz;
+  if(d=="z"){const cx=p.ox+p.w/2;cors.push({x0:cx-3,x1:cx+3,z0:p.oz+p.h,z1:p.oz+p.h+GAP,ax:"z",key:f+"_c"});ox=cx-n.w/2;oz=p.oz+p.h+GAP}
+  else{const cz=p.oz+p.h/2;cors.push({x0:p.ox+p.w,x1:p.ox+p.w+GAP,z0:cz-3,z1:cz+3,ax:"x",key:f+"_c"});ox=p.ox+p.w+GAP;oz=cz-n.h/2}
+  rooms.push({key:f+(i+2),ox,oz,k:i+2,...n})});
+ // tutto spostato in modo che niente stia a coordinate negative
+ const mx=Math.min(...rooms.map(r=>r.ox)),mz=Math.min(...rooms.map(r=>r.oz));rooms.forEach(r=>{r.ox-=mx;r.oz-=mz});cors.forEach(c=>{c.x0-=mx;c.x1-=mx;c.z0-=mz;c.z1-=mz});
+ rooms.forEach(r=>{r.x0=r.ox;r.z0=r.oz;r.x1=r.ox+r.w;r.z1=r.oz+r.h;r.c=r.c||0});
  LAY[f]={rooms,cors,NX:Math.max(...rooms.map(r=>r.x1)),NY:Math.max(...rooms.map(r=>r.z1))};DIMS[f]=[LAY[f].NX,LAY[f].NY]});
+// una sala ottagonale ha gli angoli tagliati: m = margine
+const inCut=(r,gx,gy,m)=>{if(!r.c)return false;const c=r.c+m*1.414,a=gx-r.x0,b=gy-r.z0,A=r.x1-gx,B=r.z1-gy;return a+b<c||A+b<c||a+B<c||A+B<c};
+// colonne della sala d'onore (tra le file di vetrine)
+const colsOf=r=>r.t=="grand"?[[.33,.33],[.78,.33],[.33,.78],[.78,.78]].map(([u,v])=>[r.x0+u*r.w,r.z0+v*r.h]):[];
 const inR=(r,gx,gy,m)=>gx>r.x0+m&&gx<r.x1-m&&gy>r.z0+m&&gy<r.z1-m;
 const regKey=(r,gx,gy)=>{const L=LAY[r];if(!L)return r;if(gy===undefined){gy=gx;gx=L.rooms[0].x0+9}
  const a=L.rooms.find(q=>inR(q,gx,gy,-.01))||L.cors.find(q=>inR(q,gx,gy,-.01));if(a)return a.key;
  let b=L.rooms[0],bd=1e9;L.rooms.forEach(q=>{const d=Math.hypot(Math.max(q.x0-gx,0,gx-q.x1),Math.max(q.z0-gy,0,gy-q.z1));if(d<bd){bd=d;b=q}});return b.key};
-const walkLay=(gx,gy)=>{const L=LAY[room];if(!L)return true;return L.rooms.some(r=>inR(r,gx,gy,.35))||L.cors.some(c=>c.ax=="z"?gx>c.x0+.35&&gx<c.x1-.35&&gy>c.z0-1&&gy<c.z1+1:gx>c.x0-1&&gx<c.x1+1&&gy>c.z0+.35&&gy<c.z1-.35)};
+const walkLay=(gx,gy)=>{const L=LAY[room];if(!L)return true;return L.rooms.some(r=>inR(r,gx,gy,.35)&&!inCut(r,gx,gy,.35))||L.cors.some(c=>c.ax=="z"?gx>c.x0+.35&&gx<c.x1-.35&&gy>c.z0-1&&gy<c.z1+1:gx>c.x0-1&&gx<c.x1+1&&gy>c.z0+.35&&gy<c.z1-.35)};
 const bannerOf=o=>BANNER[regKey(o.room,o.gx,o.gy)];
 // i quattro angoli fuori dalla croce (servono al 2D e ai blocchi)
 const PART={};PART.hall=[[0,HA0,0,HC0],[0,HC0,HC0,HA0],[HA1,HALL_N,0,HC0],[HC1,HALL_N,HC0,HA0],[0,HC0,HA1,HC1],[0,HA0,HC1,HALL_N],[HC1,HALL_N,HA1,HC1],[HA1,HALL_N,HC1,HALL_N]];
@@ -354,6 +369,9 @@ Object.keys(LAY).forEach(f=>{const keys=LAY[f].rooms.map(r=>r.key);
  OBJS.filter(o=>keys.includes(o.room)).forEach(o=>{o.gx*=SC;o.gy*=SC;if(o.k=="wall")o.p*=SC});
  keys.forEach(k=>{(DECOR[k]||[]).forEach(d=>{d.gx*=SC;d.gy*=SC})});
  DOORS.filter(d=>d.room==f).forEach(d=>{d.p*=SC;d.gx=d.wall=="R"?d.p:.8;d.gy=d.wall=="R"?.8:d.p})});
+// dalla sala quadrata 27x27 alla sala vera (misura e posto): le coordinate della singola sala si allargano o si stringono
+const toRoom=(r,lx,lz)=>[r.x0+lx*r.w/27,r.z0+lz*r.h/27];
+const toWall=(r,o)=>{const L=o.wall=="R"?r.w:r.h,c=r.c?r.c+1.2:0;let p=o.p*L/27;if(c)p=c+(o.p/27)*(L-2*c);o.p=(o.wall=="R"?r.x0:r.z0)+p;o.wl=o.wall=="R"?r.z0:r.x0;if(o.wall=="R"){o.gx=o.p}else{o.gy=o.p}};
 // Preistoria: grandi allestimenti al centro di ogni sala (mai dinosauri insieme agli esseri umani)
 {const SET={preistoria:[["trex",15,15],["eggs",21.5,21.5]],preistoria2:[["camp",15,15]],preistoria3:[["mammoth",15,15]],preistoria4:[["hut",15,15]],preistoria5:[["trilithon",15,15]],roma:[["colli",15,15]],roma2:[["ship",15,15]],roma3:[["statue",15,15]],roma4:[["colosseo",15,15]],roma5:[["colossus",15,15]],egitto:[["giza",15,15]],egitto2:[["anubis",15,15]],egitto3:[["chariot",15,15]],egitto4:[["abusimbel",15,15]],egitto5:[["faro",15,15]],sumeri:[["ziggurat",15,15]],assiri:[["lamassu",15,15]]};
  const INFO={trex:["🦖","Tirannosauro","Il Tyrannosaurus rex viveva in Nord America tra circa 68 e 66 milioni di anni fa. Era lungo fino a 12 metri e il suo morso era tra i più potenti di tutti gli animali di terra mai esistiti. Nessun essere umano lo ha mai visto: noi siamo arrivati più di 65 milioni di anni dopo!"],
@@ -378,11 +396,18 @@ Object.keys(LAY).forEach(f=>{const keys=LAY[f].rooms.map(r=>r.key);
  Object.entries(SET).forEach(([k,list])=>{list.forEach(([kind,x,z])=>{const I=INFO[kind];SIGNS.push({id:"sg_"+kind,kind:"sign",room:k,gx:x+(kind=="eggs"?-1.2:1.4),gy:z+RAD[kind]+1.0,emoji:I[0],name:I[1],txt:I[2],ax:-40})})});
  Object.entries(SET).forEach(([k,list])=>{DECOR[k]=(DECOR[k]||[]).filter(d=>d.k!="bench");list.forEach(([kind,x,z])=>DECOR[k].push({gx:x,gy:z,k:kind,emoji:{trex:"🦖",eggs:"🥚",camp:"🔥",mammoth:"🦣",hut:"🛖",trilithon:"🗿",colli:"🏛️",ship:"⛵",statue:"🗣️",colosseo:"🏟️",colossus:"🗿",giza:"🔺",anubis:"🐕",chariot:"🏹",abusimbel:"👑",faro:"🔥",lamassu:"🐂",ziggurat:"🧱"}[kind]}))})}
 Object.keys(LAY).forEach(f=>{
- LAY[f].rooms.slice(1).forEach(({k,ox,oz})=>{const sfx=""+k;
-  NPCS.filter(n=>n.room==f+sfx).forEach(n=>{n.room=f;n.gx+=ox;n.gy+=oz;n.hx+=ox;n.hy+=oz});
-  SIGNS.filter(o=>o.room==f+sfx).forEach(o=>{o.room=f;o.gx+=ox;o.gy+=oz});
-  OBJS.filter(o=>o.room==f+sfx).forEach(o=>{o.room=f;o.gx+=ox;o.gy+=oz;if(o.k=="wall"){o.p+=o.wall=="R"?ox:oz;o.wl=o.wall=="R"?oz:ox}});
-  DECOR[f]=DECOR[f].concat(DECOR[f+sfx].map(d=>({...d,gx:d.gx+ox,gy:d.gy+oz})))})
+ LAY[f].rooms.forEach((r,i)=>{const src=i?f+r.k:f,mv=o=>{const[a,b]=toRoom(r,o.gx,o.gy);o.gx=a;o.gy=b};
+  NPCS.filter(n=>n.room==src&&!n.moved).forEach(n=>{const g=n.guide;mv(n);const[a,b]=toRoom(r,n.hx,n.hy);n.hx=a;n.hy=b;n.room=f;n.moved=1});
+  SIGNS.filter(o=>o.room==src&&!o.moved).forEach(o=>{mv(o);o.room=f;o.moved=1});
+  OBJS.filter(o=>o.room==src&&!o.moved).forEach(o=>{if(o.k=="wall")toWall(r,o);else mv(o);o.room=f;o.moved=1});
+  const dd=(DECOR[src]||[]).map(d=>{const[a,b]=toRoom(r,d.gx,d.gy);return{...d,gx:a,gy:b}});if(i)DECOR[f]=DECOR[f].concat(dd);else DECOR[f]=dd;
+  if(!i)DOORS.filter(d=>d.room==f).forEach(d=>{const L=d.wall=="R"?r.w:r.h;d.p=(d.wall=="R"?r.x0:r.z0)+d.p*L/27;d.line=d.wall=="R"?r.z0:r.x0;d.gx=d.wall=="R"?d.p:d.line+.8;d.gy=d.wall=="R"?d.line+.8:d.p});
+  // sala ottagonale: niente negli angoli tagliati; sala d'onore: niente addosso alle colonne
+  const out=o=>{let t=0;while(t<40&&inCut(r,o.gx,o.gy,1.6)){const cx=(r.x0+r.x1)/2,cz=(r.z0+r.z1)/2,d=Math.hypot(cx-o.gx,cz-o.gy)||1;o.gx+=(cx-o.gx)/d*.5;o.gy+=(cz-o.gy)/d*.5;t++}
+   colsOf(r).forEach(([x,z])=>{const d=Math.hypot(o.gx-x,o.gy-z);if(d<2.2){const k=(2.2-d)/(d||1);o.gx+=(o.gx-x)*k+(d?0:2.2);o.gy+=(o.gy-z)*k}})};
+  const inside=o=>o.room==f&&inR(r,o.gx,o.gy,-.01);
+  NPCS.filter(inside).forEach(n=>{out(n);n.hx=n.gx;n.hy=n.gy});SIGNS.filter(inside).forEach(out);OBJS.filter(o=>inside(o)&&o.k!="wall").forEach(out);
+  DECOR[f]=DECOR[f].filter(d=>!(d.k=="plant"&&inR(r,d.gx,d.gy,-.01)&&inCut(r,d.gx,d.gy,1)));DECOR[f].filter(d=>inR(r,d.gx,d.gy,-.01)).forEach(out)})
  // niente oggetti appesi dentro i passaggi: se dietro la parete c'e' un corridoio, sposta l'oggetto lungo la parete
  {const L=LAY[f],cor=(x,z)=>L.cors.some(c=>x>c.x0-.2&&x<c.x1+.2&&z>c.z0-.2&&z<c.z1+.2)&&!L.rooms.some(r=>inR(r,x,z,0)),
   hole=(o,p)=>[-1.6,0,1.6].some(d=>o.wall=="L"?cor((o.wl||0)-.6,p+d):cor(p+d,(o.wl||0)-.6));

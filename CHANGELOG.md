@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.37.0
+- Le sale delle ali non sono più cinque quadrati tutti uguali. C'è un catalogo di forme: sala d'onore grande con quattro colonne, sala quadrata, galleria lunga e stretta con la passatoia, sala ottagonale con gli angoli tagliati e il disegno a otto lati sul pavimento, salottino piccolo con il tappeto tondo. Ogni ala ha la sua combinazione, quindi due ali non si somigliano più. Vetrine, persone e quadri si adattano alla forma della sala.
+
 ## v1.36.0
 - Il museo diventa una croce: al centro una rotonda con la reception, la fontana e la porta della Preistoria; da lì partono quattro bracci, uno per ogni parte del mondo (Vicino Oriente ed Egitto, Europa e Mediterraneo, Asia, Africa e Americhe). In ogni braccio le ali sono in ordine di tempo dalla rotonda verso il fondo, e ci sono già le porte (chiuse) delle prossime ali: Persiani, Arabia, Grecia classica, Etruschi, Popoli del Nord, Steppe russe e Perm, Marco Polo, Kush e Aksum, Mali, Kilwa, Olmechi, Maya, Aztechi e Inca.
 - Nuova mappa: la pianta a croce con una scheda per ogni ala; tocca un'ala per vedere le sue sale, un braccio per andarci.

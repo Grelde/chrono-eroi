@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.37.1
+- Mappa del museo: ogni ala ora ha la sua forma vera (sale grandi e piccole, gallerie, sale ottagonali, corridoi), in scala, e le ali si incastrano intorno alla croce senza sovrapporsi, ognuna collegata alla sua porta. Toccando un'ala si apre la sua pianta in scala vera con i nomi delle sale, le colonne e il punto preciso dove ti trovi.
+
 ## v1.37.0
 - Le sale delle ali non sono più cinque quadrati tutti uguali. C'è un catalogo di forme: sala d'onore grande con quattro colonne, sala quadrata, galleria lunga e stretta con la passatoia, sala ottagonale con gli angoli tagliati e il disegno a otto lati sul pavimento, salottino piccolo con il tappeto tondo. Ogni ala ha la sua combinazione, quindi due ali non si somigliano più. Vetrine, persone e quadri si adattano alla forma della sala.
 

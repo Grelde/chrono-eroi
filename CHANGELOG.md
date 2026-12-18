@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.36.0
+- Il museo diventa una croce: al centro una rotonda con la reception, la fontana e la porta della Preistoria; da lì partono quattro bracci, uno per ogni parte del mondo (Vicino Oriente ed Egitto, Europa e Mediterraneo, Asia, Africa e Americhe). In ogni braccio le ali sono in ordine di tempo dalla rotonda verso il fondo, e ci sono già le porte (chiuse) delle prossime ali: Persiani, Arabia, Grecia classica, Etruschi, Popoli del Nord, Steppe russe e Perm, Marco Polo, Kush e Aksum, Mali, Kilwa, Olmechi, Maya, Aztechi e Inca.
+- Nuova mappa: la pianta a croce con una scheda per ogni ala; tocca un'ala per vedere le sue sale, un braccio per andarci.
+
 ## v1.35.1
 - App Android più «app»: il tasto indietro chiude finestre e lezioni ed esce solo premendolo due volte, niente zoom con due dita né selezione del testo, barra di stato nei colori del gioco. Il numero di versione dell'APK ora è quello del gioco, e il workflow è pronto a firmare l'APK sempre con la stessa chiave.
 

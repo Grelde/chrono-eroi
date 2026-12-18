@@ -1,20 +1,29 @@
 // ================= MUSEO ISOMETRICO: DATI =================
 const LK=(skin,hair,style,outfit,c1,c2,head)=>({skin,hair,style,outfit,c1,c2,head});
 const L_PROF=LK("#e8b88a","#6b3a1e","long","dress","#3b82f6","#1d4ed8","none"),L_LUCA=LK("#f2c7a0","#3a2a1a","short","tunic","#22c55e","#fff8","none"),L_SOFIA=LK("#d9a273","#1a1a1a","long","tunic","#f59e0b","#fff8","none");
-const HALL_N=104,HALL_W=16;
-// Il corridoio è un anello quadrato (cortile in mezzo). I contenuti sono stati disegnati su un corridoio dritto (x lungo, y largo 16):
-// hallRing li porta sull'anello, in senso orario a partire dall'angolo sud-ovest dove c'è la reception. hallUnroll fa il contrario (per la mappa).
-const hallRing=(x,y)=>{if(x<14)return[x,y+HALL_N-HALL_W];const u=(x-12)/8,leg=Math.floor(u/5),t=12+16*(u-leg*5),o=8-y,c=HALL_N-8;
- return leg==0?[8-o,c-t]:leg==1?[8+t,8-o]:leg==2?[c+o,8+t]:[c-t,c+o]};
-const hallUnroll=(gx,gy)=>{if(gx<HALL_W&&gy>HALL_N-HALL_W)return[gx,gy-(HALL_N-HALL_W)];const c=HALL_N-8;let leg,t,o;
- if(gx<HALL_W&&gy>=HALL_W){leg=0;t=c-gy;o=8-gx}else if(gy<HALL_W&&gx<HALL_N-HALL_W){leg=1;t=gx-8;o=8-gy}else if(gx>=HALL_N-HALL_W&&gy<HALL_N-HALL_W){leg=2;t=gy-8;o=gx-c}else{leg=3;t=c-gx;o=gy-c}
- return[12+8*(5*leg+(t-12)/16),8-o]};
+// MUSEO A CROCE: una rotonda al centro (40-72) e quattro bracci larghi 16 (48-64), uno per ogni parte del mondo.
+const HALL_N=112,HC0=40,HC1=72,HA0=48,HA1=64,HALL_SPAWN=[50,64];
+const hallIn=(x,z,m=0)=>(x>HC0+m&&x<HC1-m&&z>HC0+m&&z<HC1-m)||(x>HA0+m&&x<HA1-m&&z>m&&z<HALL_N-m)||(z>HA0+m&&z<HA1-m&&x>m&&x<HALL_N-m);
+// posti delle porte in ogni braccio: [parete, linea, posizione]; prima la parete alta, poi quella bassa di fronte, dalla rotonda verso il fondo; l'ultimo è in fondo al braccio
+const ARMS=[
+ {id:"n",name:"Vicino Oriente ed Egitto",emoji:"🌙",col:"#b7791f",mid:[56,20],slots:[["L",48,27],["E",64,27],["L",48,16],["E",64,16],["L",48,5],["E",64,5],["R",0,56]]},
+ {id:"w",name:"Europa e Mediterraneo",emoji:"🏛️",col:"#2f6fb3",mid:[20,56],slots:[["R",48,27],["F",64,27],["R",48,16],["F",64,16],["R",48,5],["F",64,5],["L",0,56]]},
+ {id:"e",name:"Asia",emoji:"🐉",col:"#b91c1c",mid:[92,56],slots:[["R",48,85],["F",64,85],["R",48,96],["F",64,96],["R",48,107],["F",64,107],["E",112,56]]},
+ {id:"s",name:"Africa e Americhe",emoji:"🌍",col:"#15803d",mid:[56,92],slots:[["L",48,85],["E",64,85],["L",48,96],["E",64,96],["L",48,107],["E",64,107],["F",112,56]]}];
+// ali: [id, nome, emoji, braccio ("c" = rotonda), posto, id della porta, numero sulla mappa]
+const MWINGS=[["preistoria","Preistoria","🦴","c",0,"d0",1],
+ ["sumeri","Sumeri","🧱","n",0,"d9",2],["egitto","Antico Egitto","🔺","n",1,"d2",3],["assiri","Assiri","🦁","n",2,"h2",4],["babilonesi","Babilonesi","🌟","n",3,"h3",5],["fenici","Fenici","⛵","n",4,"h4",8],["persia","Persiani","👑","n",5,"h13",16],["arabia","Arabia: Saba e l'incenso","🐪","n",6,"h14",17],
+ ["micenei","Minoici e Micenei","🐂","w",0,"h5",7],["grecia","Grecia classica","🦉","w",1,"h15",18],["etruschi","Etruschi","🏺","w",2,"h16",19],["roma","Roma","🏛️","w",3,"d1",9],["norreni","Popoli del Nord","🪓","w",4,"h17",20],["steppe","Steppe russe e regno di Perm","🐎","w",5,"h18",21],["medioevo","Medioevo e Rinascimento","🏰","w",6,"h6",15],
+ ["indo","Civiltà dell'Indo","🧱","e",0,"h9",11],["cina","Cina antica","🐉","e",1,"h7",6],["vedica","India: Veda e Buddha","☸️","e",2,"h10",12],["maurya","India: Maurya e regni del sud","🦁","e",3,"h11",13],["han","Cina: Qin e Han","🏯","e",4,"h8",10],["hindukush","Hindu Kush: Battriana, Gandhara e Kushan","🏔️","e",5,"h12",14],["marcopolo","I viaggi di Marco Polo","🧭","e",6,"h19",22],
+ ["kush","Nubia: Kush e Aksum","🏹","s",0,"h20",23],["mali","Impero del Mali","🕌","s",1,"h21",24],["kilwa","Kilwa e l'Oceano Indiano","🐚","s",2,"h22",25],["olmechi","Olmechi","🗿","s",3,"h23",26],["maya","Maya","🌽","s",4,"h24",27],["aztechi","Aztechi","🦅","s",5,"h25",28],["inca","Inca","🦙","s",6,"h26",29]];
+const OPEN_W=["preistoria","sumeri","egitto","assiri","babilonesi","fenici","micenei","roma","indo","cina","vedica","maurya","han","hindukush"];
+const armOf=id=>{const w=MWINGS.find(x=>x[0]==id);return w?ARMS.find(a=>a.id==w[3])||null:null};
 const NPCS=[
  {id:"prof",room:"ext",gx:6,gy:6,name:"Prof.ssa Rossi",f:true,chat:"prof",look:L_PROF},
  {id:"luca",room:"ext",gx:3,gy:9,name:"Luca",chat:["Hai visto che edificio enorme?! Dicono che dentro ci siano intere epoche.","Io spero ci sia l'armatura di un gladiatore!"],look:L_LUCA},
  {id:"sofia",room:"ext",gx:9,gy:8,name:"Sofia",f:true,chat:["Non vedo l'ora di vedere le mummie!","Ho già ripassato tutto sull'antico Egitto. Chiedimi pure!"],look:L_SOFIA},
- {id:"luca2",room:"hall",gx:28,gy:10.5,name:"Luca",chat:["Dicono che nella Sala di Roma ci sia un vero senatore che fa le domande!","Cerca gli oggetti che si illuminano: nascondono curiosità."],look:L_LUCA},
- {id:"sofia2",room:"hall",gx:60,gy:6.5,name:"Sofia",f:true,chat:["Hai visto? Hanno aperto l'ala dei Sumeri, quelli che hanno inventato la scrittura!","Medioevo e Rinascimento sono ancora chiusi: aprono presto!"],look:L_SOFIA},
+ {id:"luca2",room:"hall",gx:56,gy:30,name:"Luca",chat:["Dicono che nella Sala di Roma ci sia un vero senatore che fa le domande!","Cerca gli oggetti che si illuminano: nascondono curiosità."],look:L_LUCA},
+ {id:"sofia2",room:"hall",gx:90,gy:58,name:"Sofia",f:true,chat:["Hai visto? Hanno aperto l'ala dei Sumeri, quelli che hanno inventato la scrittura!","Medioevo e Rinascimento sono ancora chiusi: aprono presto!"],look:L_SOFIA},
  {id:"gaio",room:"roma",gx:6,gy:10,name:"Senatore Gaio",sub:"Dalle origini alla Repubblica",lessons:GAIO,look:LK("#e2b48a","#aaa","short","toga","#f5f3ee","#7b2d8e","laurel")},
  {id:"lucio",room:"roma2",gx:6,gy:10,name:"Centurione Lucio",sub:"Le legioni e le conquiste",lessons:LUCIO,look:LK("#d9a273","#3a2a1a","short","lorica","#b3282d","#b8c0cc","helmet")},
  {id:"cesare",room:"roma3",gx:10,gy:6,name:"Giulio Cesare",sub:"Cesare e la fine della Repubblica",lessons:CESARE,look:LK("#e2b48a","#777","short","toga","#6a1b9a","#f1c40f","laurel")},
@@ -81,14 +90,14 @@ const NPCS=[
 ];
 NPCS.push(...PRE_NPCS(LK));NPCS.push(...SUM_NPCS(LK));NPCS.push(...ASS_NPCS(LK));NPCS.push(...CIN_NPCS(LK));NPCS.push(...HAN_NPCS(LK));NPCS.push(...IND_NPCS(LK));NPCS.push(...HK_NPCS(LK));NPCS.push(...BAB_NPCS(LK));NPCS.push(...MIC_NPCS(LK));NPCS.push(...FEN_NPCS(LK));
 NPCS.push(
- {id:"recep",room:"hall",gx:7,gy:10.8,name:"Marta, reception",chat:["Benvenuto al Museo della Storia! Ecco il tuo biglietto 🎟️: vale per tutte le sale.","Il corridoio è un viaggio nel tempo: le ali si aprono a destra e a sinistra, dalla più antica alla più recente. Parti dalla Preistoria!","Le porte con il lucchetto aprono presto: altre ali sono in preparazione."],look:LK("#e2b48a","#3a2a1a","bob","dress","#2a6fd6","#f1c40f")},
- {id:"vh_anna",room:"hall",gx:4,gy:10.5,name:"Anna, in fila",f:true,chat:["Ho appena fatto il biglietto: sono venuta per vedere i dinosauri!","Dicono che la Preistoria duri quasi tutta la storia dell'umanità: la scrittura è arrivata molto dopo."],look:LK("#c98f65","#5a2a14","long","dress","#c2410c","#fff")},
- {id:"vh_marco",room:"hall",gx:10,gy:7,name:"Marco, 8 anni",chat:["Voglio vedere le mummie! Sai che gli antichi Egizi le facevano per conservare i morti?","Io ho preso la mappa del museo: ha sei ali aperte."],look:LK("#e2b48a","#2a1a0a","short","tunic","#22c55e","#fff")},
- {id:"vh_elisa",room:"hall",gx:40,gy:9,name:"Elisa, guida",f:true,chat:["Il nostro museo è in ordine cronologico: più vai avanti nel corridoio, più ti avvicini ai giorni nostri.","Se ti perdi, la mappa 🗺️ in alto ti mostra dove sei."],look:LK("#d9a273","#1a1a1a","bob","dress","#7b2d8e","#f1c40f")},
- {id:"vh_piero",room:"hall",gx:72,gy:9.5,name:"Nonno Piero",chat:["Alla mia età ho visto tante cose, ma un fossile vero ancora no!","Una volta la storia si studiava solo sui libri: qui si passeggia dentro!"],look:LK("#e2b48a","#cccccc","bald","tunic","#8a6a3a","#fff")},
- {id:"vh_giulia",room:"hall",gx:88,gy:8,name:"Giulia, turista",f:true,chat:["Vengo da lontano per vedere Roma antica: il Colosseo poteva ospitare circa cinquantamila spettatori.","Questo corridoio è lunghissimo, con tutte queste porte!"],look:LK("#8d5a3a","#1a1a1a","long","tunic","#ec4899","#fff")}
+ {id:"recep",room:"hall",gx:46,gy:66.8,name:"Marta, reception",chat:["Benvenuto al Museo della Storia! Ecco il tuo biglietto 🎟️: vale per tutte le sale.","Il museo è a croce: dalla rotonda partono quattro bracci, uno per ogni parte del mondo, con le ali in ordine di tempo. Parti dalla Preistoria, qui nella rotonda!","Le porte con il lucchetto aprono presto: altre ali sono in preparazione."],look:LK("#e2b48a","#3a2a1a","bob","dress","#2a6fd6","#f1c40f")},
+ {id:"vh_anna",room:"hall",gx:43,gy:64.5,name:"Anna, in fila",f:true,chat:["Ho appena fatto il biglietto: sono venuta per vedere i dinosauri!","Dicono che la Preistoria duri quasi tutta la storia dell'umanità: la scrittura è arrivata molto dopo."],look:LK("#c98f65","#5a2a14","long","dress","#c2410c","#fff")},
+ {id:"vh_marco",room:"hall",gx:51,gy:61,name:"Marco, 8 anni",chat:["Voglio vedere le mummie! Sai che gli antichi Egizi le facevano per conservare i morti?","Io ho preso la mappa del museo: ha la forma di una croce!"],look:LK("#e2b48a","#2a1a0a","short","tunic","#22c55e","#fff")},
+ {id:"vh_elisa",room:"hall",gx:62,gy:48,name:"Elisa, guida",f:true,chat:["Ogni braccio del museo è una parte del mondo: più vai verso il fondo, più ti avvicini ai giorni nostri.","Se ti perdi, la mappa 🗺️ in alto ti mostra dove sei."],look:LK("#d9a273","#1a1a1a","bob","dress","#7b2d8e","#f1c40f")},
+ {id:"vh_piero",room:"hall",gx:22,gy:55,name:"Nonno Piero",chat:["Alla mia età ho visto tante cose, ma un fossile vero ancora no!","Una volta la storia si studiava solo sui libri: qui si passeggia dentro!"],look:LK("#e2b48a","#cccccc","bald","tunic","#8a6a3a","#fff")},
+ {id:"vh_giulia",room:"hall",gx:56,gy:88,name:"Giulia, turista",f:true,chat:["Vengo da lontano per vedere Roma antica: il Colosseo poteva ospitare circa cinquantamila spettatori.","Questo braccio è per Africa e Americhe: le ali apriranno presto!"],look:LK("#8d5a3a","#1a1a1a","long","tunic","#ec4899","#fff")}
 );
-NPCS.forEach(n=>{if(n.room=="hall"){[n.gx,n.gy]=hallRing(n.gx,n.gy)}n.kind="npc";n.ax=-34;n.hx=n.gx;n.hy=n.gy;n.wr=n.id=="recep"?.4:n.id=="prof"||n.id=="marta"||n.id=="omar"?1.1:2;n.wait=Math.random()*3;n.tx=null;n.mv=false;n.flip=false});
+NPCS.forEach(n=>{n.kind="npc";n.ax=-34;n.hx=n.gx;n.hy=n.gy;n.wr=n.id=="recep"?.4:n.id=="prof"||n.id=="marta"||n.id=="omar"?1.1:2;n.wait=Math.random()*3;n.tx=null;n.mv=false;n.flip=false});
 const OBJ=(id,room,emoji,name,txt)=>({id,room,gx:0,gy:0,emoji,name,txt,kind:"obj",ax:-30,k:"case"});
 const OBJS=[
  OBJ("armatura","roma2","🛡️","Armatura del legionario",`Questa è una lorica segmentata, l'armatura dei legionari romani: strisce di ferro sovrapposte e legate con cuoio, che proteggevano il torace lasciando libertà di movimento. Il legionario portava anche elmo, scudo rettangolare e una spada corta, il gladio. Sapeva anche costruire strade e accampamenti!`),
@@ -154,7 +163,7 @@ OBJ("h_alfabeto","hall","🔤","Le lettere dei Fenici",`I Fenici scrivevano con 
 OBJ("h_anfora","hall","🏺","Anfora a figure nere",`Ad Atene, nel VI secolo a.C., i vasai dipingevano figure nere sull'argilla arancione; verso il 530 a.C. inventarono anche le figure rosse. Sui vasi vedi dei, eroi e atleti. L'ala di Grecia e Persia aprirà presto.`),
 OBJ("h_elmo","hall","🪖","Elmo da legionario",`I legionari romani portavano un elmo di metallo con le paraguance e una tesa sulla nuca per proteggersi dai colpi. Nell'ala di Roma scoprirai come una piccola città diventò un impero.`),
 OBJ("h_miniatura","hall","📖","Pagina miniata",`Nel Medioevo i libri si copiavano a mano, su pergamena, spesso nei monasteri, e si decoravano con lettere dorate e piccole pitture chiamate miniature. L'ala del Medioevo e del Rinascimento aprirà presto.`),
-OBJ("mappa","hall","🗺️","Mappa del museo",`Il museo ha un'ala per ogni civiltà, in ordine di tempo. Per ora sono aperte Preistoria, Sumeri, Antico Egitto, Assiri, Cina antica e Roma: le altre apriranno presto. In ogni sala parla con le persone per fare le lezioni e cerca gli oggetti che si illuminano!`)
+OBJ("mappa","hall","🗺️","Mappa del museo",`Il museo ha la forma di una croce: dalla rotonda centrale partono quattro bracci, uno per ogni parte del mondo (Vicino Oriente ed Egitto, Europa, Asia, Africa e Americhe), e in ogni braccio le ali sono in ordine di tempo. La Preistoria, che riguarda tutti, è qui nella rotonda. In ogni sala parla con le persone per fare le lezioni e cerca gli oggetti che si illuminano!`)
 ];
 
 const OBJW=(id,room,wall,wi,emoji,name,txt)=>{const p=2+3.2*wi;return{id,room,wall,wi,p,emoji,name,txt,kind:"obj",k:"wall",gx:wall=="R"?p:1.3,gy:wall=="R"?1.3:p,ax:0}};
@@ -170,43 +179,33 @@ OBJS.push(
  OBJW("djoser","egitto","R",3,"🔺","La piramide a gradoni",`La più antica piramide, a gradoni, fu costruita per il faraone Djoser dall'architetto Imhotep, a Saqqara, circa quattromilaseicento anni fa.`)
 );
 const DOORS=[
-// il corridoio del museo è un anello quadrato: le ali si affacciano sul lato esterno, in ordine di tempo in senso orario
-// (L = lato ovest, R = nord, E = est, F = sud; p = posizione lungo il lato; 5 posti per lato, a passo 16: 20,36,52,68,84)
- {id:"d0",room:"hall",wall:"L",p:84,name:"① Preistoria",portal:"preistoria",emoji:"🦴"},
- {id:"d9",room:"hall",wall:"L",p:68,name:"② Sumeri",portal:"sumeri",emoji:"🧱"},
- {id:"d2",room:"hall",wall:"L",p:52,name:"③ Antico Egitto",portal:"egitto",emoji:"🔺"},
- {id:"h2",room:"hall",wall:"L",p:36,name:"④ Assiri",portal:"assiri",emoji:"🦁"},
- {id:"h3",room:"hall",wall:"L",p:20,name:"⑤ Babilonesi",portal:"babilonesi",emoji:"🌟"},
- {id:"h7",room:"hall",wall:"R",p:20,name:"⑥ Cina antica",portal:"cina",emoji:"🐉"},
- {id:"h5",room:"hall",wall:"R",p:36,name:"⑦ Minoici e Micenei",portal:"micenei",emoji:"🐂"},
- {id:"h4",room:"hall",wall:"R",p:52,name:"⑧ Fenici",portal:"fenici",emoji:"⛵"},
- {id:"d1",room:"hall",wall:"R",p:68,name:"⑨ Roma",portal:"roma",emoji:"🏛️"},
- {id:"h8",room:"hall",wall:"R",p:84,name:"⑩ Cina: Qin e Han",portal:"han",emoji:"🏯"},
- {id:"h9",room:"hall",wall:"E",p:20,name:"⑪ Civiltà dell'Indo",portal:"indo",emoji:"🧱"},
- {id:"h10",room:"hall",wall:"E",p:36,name:"⑫ India: Veda e Buddha",portal:"vedica",emoji:"☸️"},
- {id:"h11",room:"hall",wall:"E",p:52,name:"⑬ India: Maurya e regni del sud",portal:"maurya",emoji:"🦁"},
- {id:"h12",room:"hall",wall:"E",p:68,name:"⑭ Hindu Kush: Battriana, Gandhara e Kushan",portal:"hindukush",emoji:"🏔️"},
- {id:"h6",room:"hall",wall:"E",p:84,name:"⑮ Medioevo e Rinascimento (presto)",locked:true,emoji:"🏰"},
+// porte delle ali: generate dalla tabella MWINGS (rotonda e quattro bracci)
+ ...MWINGS.map(([id,name,emoji,arm,si,did])=>{const [wall,line,p]=arm=="c"?["R",HC0,44]:ARMS.find(a=>a.id==arm).slots[si],op=OPEN_W.includes(id);
+  return {id:did,room:"hall",wall,line,p,name:op?name:name+" (presto)",portal:op?id:undefined,locked:!op,emoji,sec:id,arm}}),
  {id:"d5",room:"ext",wall:"R",p:6,name:"Ingresso del museo",portal:"hall",emoji:"🏛️",needs:"briefed"},
- {id:"d6",room:"roma",wall:"L",p:10,name:"Torna al corridoio",portal:"hall",emoji:"🚪"},
- {id:"d7",room:"egitto",wall:"L",p:10,name:"Torna al corridoio",portal:"hall",emoji:"🚪"},
- {id:"d8",room:"preistoria",wall:"L",p:10,name:"Torna al corridoio",portal:"hall",emoji:"🚪"},
- {id:"d10",room:"sumeri",wall:"L",p:10,name:"Torna al corridoio",portal:"hall",emoji:"🚪"},
- {id:"d11",room:"assiri",wall:"L",p:10,name:"Torna al corridoio",portal:"hall",emoji:"🚪"},
- {id:"d12",room:"cina",wall:"L",p:10,name:"Torna al corridoio",portal:"hall",emoji:"🚪"},
- {id:"d13",room:"han",wall:"L",p:10,name:"Torna al corridoio",portal:"hall",emoji:"🚪"},
- {id:"d14",room:"indo",wall:"L",p:10,name:"Torna al corridoio",portal:"hall",emoji:"🚪"},
- {id:"d15",room:"vedica",wall:"L",p:10,name:"Torna al corridoio",portal:"hall",emoji:"🚪"},
- {id:"d16",room:"maurya",wall:"L",p:10,name:"Torna al corridoio",portal:"hall",emoji:"🚪"},
- {id:"d17",room:"hindukush",wall:"L",p:10,name:"Torna al corridoio",portal:"hall",emoji:"🚪"},
- {id:"d18",room:"babilonesi",wall:"L",p:10,name:"Torna al corridoio",portal:"hall",emoji:"🚪"},
- {id:"d19",room:"micenei",wall:"L",p:10,name:"Torna al corridoio",portal:"hall",emoji:"🚪"},
- {id:"d20",room:"fenici",wall:"L",p:10,name:"Torna al corridoio",portal:"hall",emoji:"🚪"}
+ {id:"d6",room:"roma",wall:"L",p:10,name:"Torna al museo",portal:"hall",emoji:"🚪"},
+ {id:"d7",room:"egitto",wall:"L",p:10,name:"Torna al museo",portal:"hall",emoji:"🚪"},
+ {id:"d8",room:"preistoria",wall:"L",p:10,name:"Torna al museo",portal:"hall",emoji:"🚪"},
+ {id:"d10",room:"sumeri",wall:"L",p:10,name:"Torna al museo",portal:"hall",emoji:"🚪"},
+ {id:"d11",room:"assiri",wall:"L",p:10,name:"Torna al museo",portal:"hall",emoji:"🚪"},
+ {id:"d12",room:"cina",wall:"L",p:10,name:"Torna al museo",portal:"hall",emoji:"🚪"},
+ {id:"d13",room:"han",wall:"L",p:10,name:"Torna al museo",portal:"hall",emoji:"🚪"},
+ {id:"d14",room:"indo",wall:"L",p:10,name:"Torna al museo",portal:"hall",emoji:"🚪"},
+ {id:"d15",room:"vedica",wall:"L",p:10,name:"Torna al museo",portal:"hall",emoji:"🚪"},
+ {id:"d16",room:"maurya",wall:"L",p:10,name:"Torna al museo",portal:"hall",emoji:"🚪"},
+ {id:"d17",room:"hindukush",wall:"L",p:10,name:"Torna al museo",portal:"hall",emoji:"🚪"},
+ {id:"d18",room:"babilonesi",wall:"L",p:10,name:"Torna al museo",portal:"hall",emoji:"🚪"},
+ {id:"d19",room:"micenei",wall:"L",p:10,name:"Torna al museo",portal:"hall",emoji:"🚪"},
+ {id:"d20",room:"fenici",wall:"L",p:10,name:"Torna al museo",portal:"hall",emoji:"🚪"}
 ];
-DOORS.forEach(d=>{d.kind="door";d.gx=d.wall=="L"?.8:d.wall=="E"?HALL_N-.8:d.p;d.gy=d.wall=="R"?.8:d.wall=="F"?HALL_N-.8:d.p;d.ax=-45});
+DOORS.forEach(d=>{d.kind="door";const ln=d.line!=null?d.line:d.wall=="E"||d.wall=="F"?HALL_N:0;d.ln=ln;d.gx=d.wall=="L"?ln+.8:d.wall=="E"?ln-.8:d.p;d.gy=d.wall=="R"?ln+.8:d.wall=="F"?ln-.8:d.p;d.ax=-45});
 const THEMES={
  ext:{a:"#c9cfc0",b:"#bcc3b2",wr:"#d8cdb8",wl:"#cfc3ac",title:"PIAZZALE DEL MUSEO"},
- hall:{a:"#d6c9ae",b:"#c9bb9d",wr:"#e3d9c6",wl:"#d9ceb8",title:"CORRIDOIO DEL MUSEO"},
+ hall:{a:"#d6c9ae",b:"#c9bb9d",wr:"#e3d9c6",wl:"#d9ceb8",title:"ATRIO DEL MUSEO"},
+ hall_n:{a:"#d6c9ae",b:"#c9bb9d",wr:"#e3d9c6",wl:"#d9ceb8",title:"VICINO ORIENTE ED EGITTO"},
+ hall_w:{a:"#d6c9ae",b:"#c9bb9d",wr:"#e3d9c6",wl:"#d9ceb8",title:"EUROPA E MEDITERRANEO"},
+ hall_e:{a:"#d6c9ae",b:"#c9bb9d",wr:"#e3d9c6",wl:"#d9ceb8",title:"ASIA"},
+ hall_s:{a:"#d6c9ae",b:"#c9bb9d",wr:"#e3d9c6",wl:"#d9ceb8",title:"AFRICA E AMERICHE"},
  roma:{a:"#ece6d8",b:"#ddd5c2",wr:"#f1e3c9",wl:"#e8d6b6",title:"ROMA · LE ORIGINI E LA REPUBBLICA"},
  egitto:{a:"#ecd195",b:"#e0c07b",wr:"#e8c887",wl:"#d9b66e",title:"EGITTO · IL NILO E LE PIRAMIDI"},
  roma_c:{a:"#e2d9c8",b:"#d3c8b2",wr:"#ece0cc",wl:"#e0d2ba",title:"ROMA · CORRIDOIO"},
@@ -311,13 +310,14 @@ const regKey=(r,gx,gy)=>{const L=LAY[r];if(!L)return r;if(gy===undefined){gy=gx;
  let b=L.rooms[0],bd=1e9;L.rooms.forEach(q=>{const d=Math.hypot(Math.max(q.x0-gx,0,gx-q.x1),Math.max(q.z0-gy,0,gy-q.z1));if(d<bd){bd=d;b=q}});return b.key};
 const walkLay=(gx,gy)=>{const L=LAY[room];if(!L)return true;return L.rooms.some(r=>inR(r,gx,gy,.35))||L.cors.some(c=>c.ax=="z"?gx>c.x0+.35&&gx<c.x1-.35&&gy>c.z0-1&&gy<c.z1+1:gx>c.x0-1&&gx<c.x1+1&&gy>c.z0+.35&&gy<c.z1-.35)};
 const bannerOf=o=>BANNER[regKey(o.room,o.gx,o.gy)];
-const PART={};PART.hall=[[HALL_W,HALL_N-HALL_W,HALL_W,HALL_N-HALL_W]];
+// i quattro angoli fuori dalla croce (servono al 2D e ai blocchi)
+const PART={};PART.hall=[[0,HA0,0,HC0],[0,HC0,HC0,HA0],[HA1,HALL_N,0,HC0],[HC1,HALL_N,HC0,HA0],[0,HC0,HA1,HC1],[0,HA0,HC1,HALL_N],[HC1,HALL_N,HA1,HC1],[HA1,HALL_N,HC1,HALL_N]];
 const fam=()=>room;
 const px=(gx,gy)=>OX+(gx-gy)*32,py=(gx,gy)=>OY+(gx+gy)*16;
 const toGround=(x,y)=>{const a=(x-OX)/32,b=(y-OY)/16;return[(a+b)/2,(b-a)/2]};
 const hero={gx:6,gy:10.5,tx:null,ty:null,flip:false,mv:false,stk:0};
 const keys=new Set();let pending=null,near=null,hover=null,raf=0,last=0,cv,cx;
-const doorPts=d=>{const g=d.wall=="E"?[[DIMS[d.room][0],d.p-.75],[DIMS[d.room][0],d.p+.75]]:d.wall=="R"?[[d.p-.75,0],[d.p+.75,0]]:d.wall=="F"?[[d.p-.75,DIMS[d.room][1]],[d.p+.75,DIMS[d.room][1]]]:[[0,d.p-.75],[0,d.p+.75]];return g.map(([a,b])=>[px(a,b),py(a,b)])};
+const doorPts=d=>{const ln=d.line!=null?d.line:d.wall=="E"?DIMS[d.room][0]:d.wall=="F"?DIMS[d.room][1]:0,g=d.wall=="E"||d.wall=="L"?[[ln,d.p-.75],[ln,d.p+.75]]:[[d.p-.75,ln],[d.p+.75,ln]];return g.map(([a,b])=>[px(a,b),py(a,b)])};
 const anchor=e=>{if(e.k=="wall"){const gx=e.wall=="L"?(e.wl||0):e.p,gy=e.wall=="R"?(e.wl||0):e.wall=="P"?(e.po||OFF):e.p;return[px(gx,gy),py(gx,gy)-(e.wall=="P"?26:50)]}if(e.kind=="door"){const[A,B]=doorPts(e);return[(A[0]+B[0])/2,(A[1]+B[1])/2-45]}return[px(e.gx,e.gy),py(e.gx,e.gy)+e.ax]};
 const radius=e=>e.k=="wall"?44:e.kind=="door"?52:e.kind=="obj"?34:38;
 const unlockedDoor=d=>!d.locked&&(!d.needs||S[d.needs]);
@@ -330,8 +330,8 @@ const POOL={han:["🏯","⚔️","🐎","🪙","🧱","📜","🏹","🛡️","�
 const SOLIDS={},DECOR={};
 const slotsFor=()=>{const s=[];[4,8,12,16].forEach(a=>[4,8,12,16].forEach(b=>{if(!(Math.abs(a-10)<3&&Math.abs(b-10)<3))s.push([a,b])}));return s};
 // reperti dell'atrio: un assaggio di ogni ala, davanti alla sua porta
-const HALLPOS={mappa:[7,4,"stand"],h_bifacciale:[15.5,3.6,"case"],h_mattone:[23.5,12.4,"plinth"],h_gatto:[39.5,3.6,"plinth"],h_leoni:[47.5,12.4,"stand"],h_ishtar:[55.5,3.6,"stand"],h_ding:[63.5,12.4,"plinth"],h_alfabeto:[71.5,3.6,"case"],h_anfora:[79.5,12.4,"plinth"],h_elmo:[87.5,3.6,"case"],h_miniatura:[95.5,12.4,"case"]};
-OBJS.forEach(o=>{if(o.k=="wall")return;if(o.room=="hall"){const h=HALLPOS[o.id]||[20,5,"stand"];[o.gx,o.gy]=hallRing(h[0],h[1]);o.k=h[2];return}const[k,i]=KIND[o.id];o.k=k;{const s=slotsFor()[i];o.gx=s[0];o.gy=s[1]}});
+const HALLPOS={mappa:[55,67.5,"stand"],h_bifacciale:[41.8,45.5,"case"],h_mattone:[50.5,33,"plinth"],h_gatto:[61.5,33,"plinth"],h_leoni:[50.5,21.5,"stand"],h_ishtar:[61.5,21.5,"stand"],h_alfabeto:[50.5,10.5,"case"],h_ding:[79,61.5,"plinth"],h_anfora:[33,61.5,"plinth"],h_elmo:[21.5,61.5,"case"],h_miniatura:[4,51,"case"]};
+OBJS.forEach(o=>{if(o.k=="wall")return;if(o.room=="hall"){const h=HALLPOS[o.id]||[20,5,"stand"];[o.gx,o.gy]=[h[0],h[1]];o.k=h[2];return}const[k,i]=KIND[o.id];o.k=k;{const s=slotsFor()[i];o.gx=s[0];o.gy=s[1]}});
 Object.values(LAY).flatMap(L=>L.rooms.map(q=>q.key)).forEach(r=>{const sl=slotsFor(),used=OBJS.filter(o=>o.room==r).map(o=>o.gx+","+o.gy);DECOR[r]=[];
  const ue=new Set(OBJS.filter(o=>o.room==r).map(o=>o.emoji)),pool=POOL[r].filter((e,j,A)=>!ue.has(e)&&A.indexOf(e)==j);let pi=0;
  sl.forEach(([a,b],i)=>{if(used.includes(a+","+b))return;if(pi>=pool.length)return;DECOR[r].push({gx:a,gy:b,k:["case","plinth","case","stand"][i%4],emoji:pool[pi++]})});
@@ -339,12 +339,11 @@ Object.values(LAY).flatMap(L=>L.rooms.map(q=>q.key)).forEach(r=>{const sl=slotsF
  [[6,10],[14,10],[10,6],[10,14]].forEach(([a,b],i)=>{});
  DECOR[r].push({gx:10,gy:10,k:"bench",emoji:""});
 });
-DECOR.hall=[...[[2.2,2.2],[HALL_N-2.2,2.2],[HALL_N-2.2,HALL_N-2.2],[2.2,HALL_N-2.2]].map(([gx,gy])=>({gx,gy,k:"plant",emoji:"🪴"})),
- // piante a metà fra due porte, lungo le quattro pareti esterne; panche sul lato del cortile nei corridoi nord e sud
- ...[28,44,60,76].flatMap(p=>[{gx:2.2,gy:p},{gx:p,gy:2.2},{gx:HALL_N-2.2,gy:p},{gx:p,gy:HALL_N-2.2}]).map(({gx,gy})=>({gx,gy,k:"plant",emoji:"🪴"})),
- ...[36,68].flatMap(p=>[{gx:p,gy:HALL_W-2},{gx:p,gy:HALL_N-HALL_W+2}]).map(({gx,gy})=>({gx,gy,k:"bench",emoji:""})),
- {gx:5.7,gy:100.6,k:"desk",emoji:""},{gx:7,gy:100.6,k:"desk",emoji:"🎟️"},{gx:8.3,gy:100.6,k:"desk",emoji:""},
- {gx:HALL_N-3.5,gy:4,k:"plinth",emoji:"⛲"},{gx:HALL_N-3.5,gy:HALL_W-3,k:"plinth",emoji:"🗿"}];
+DECOR.hall=[
+ // piante agli angoli della rotonda e in fondo ai bracci, panche al centro dei bracci, reception e fontana nella rotonda
+ ...[[41.8,41.8],[70.2,41.8],[70.2,70.2],[41.8,70.2],[49.8,1.8],[62.2,1.8],[1.8,49.8],[1.8,62.2],[110.2,49.8],[110.2,62.2],[49.8,110.2],[62.2,110.2]].map(([gx,gy])=>({gx,gy,k:"plant",emoji:"🪴"})),
+ ...[[56,21.5],[21.5,56],[90.5,56],[56,90.5]].map(([gx,gy])=>({gx,gy,k:"bench",emoji:""})),
+ {gx:44.7,gy:68.6,k:"desk",emoji:""},{gx:46,gy:68.6,k:"desk",emoji:"🎟️"},{gx:47.3,gy:68.6,k:"desk",emoji:""}];
 DECOR.ext=[{gx:1.5,gy:4,k:"plant",emoji:"🌳"},{gx:12.5,gy:4,k:"plant",emoji:"🌳"},{gx:1.5,gy:9.5,k:"plant",emoji:"🌳"},{gx:12.5,gy:9.5,k:"plant",emoji:"🌳"},{gx:4,gy:7.5,k:"bench",emoji:""},{gx:10,gy:7.5,k:"bench",emoji:""},{gx:2.5,gy:4,k:"plinth",emoji:"🗿"},{gx:11.5,gy:4,k:"plinth",emoji:"🏺"}];
 DECOR.roma_c=[];DECOR.egitto_c=[];DECOR.preistoria_c=[];DECOR.sumeri_c=[];DECOR.assiri_c=[];DECOR.cina_c=[];DECOR.han_c=[];DECOR.indo_c=[];DECOR.vedica_c=[];DECOR.maurya_c=[];DECOR.hindukush_c=[];DECOR.babilonesi_c=[];DECOR.micenei_c=[];DECOR.fenici_c=[];
 // fusione: le seconde stanze diventano la seconda parte della stessa mappa
@@ -394,6 +393,7 @@ Object.keys(LAY).forEach(f=>{
 // ingombri alla misura vera dei mobili 3D (+0,4 per il corpo della persona)
 const solidOf=(k,gx,gy)=>k=="case"||k=="plinth"?{gx,gy,hw:1.15,hh:1.15}:k=="bench"?{gx,gy,hw:1.5,hh:.8}:k=="desk"?{gx,gy,hw:1.15,hh:1.25}:k=="trex"||k=="mammoth"?{gx,gy,hw:2.1,hh:4.4}:k=="eggs"?{gx,gy,r:1.9}:k=="camp"?{gx,gy,r:2.6}:k=="hut"?{gx,gy,r:3.2}:k=="trilithon"?{gx,gy,hw:3.2,hh:1.3}:k=="colli"?{gx,gy,r:3.6}:k=="ship"?{gx,gy,hw:1.4,hh:3.5}:k=="statue"?{gx,gy,hw:1.0,hh:1.0}:k=="colosseo"?{gx,gy,r:3.3}:k=="colossus"?{gx,gy,hw:2.9,hh:1.4}:k=="giza"||k=="ziggurat"?{gx,gy,hw:3.1,hh:3.1}:k=="anubis"?{gx,gy,hw:1.0,hh:1.5}:k=="chariot"?{gx,gy,hw:2.2,hh:1.5}:k=="abusimbel"?{gx,gy,hw:1.5,hh:1.3}:k=="faro"?{gx,gy,hw:1.6,hh:1.6}:k=="plant"?{gx,gy,r:.75}:{gx,gy,r:.8};
 ["ext","hall",...Object.keys(LAY)].forEach(r=>{SOLIDS[r]=[...(DECOR[r]||[]).map(d=>r=="ext"&&d.k=="plant"?{gx:d.gx,gy:d.gy,r:.6}:solidOf(d.k,d.gx,d.gy)),...OBJS.filter(o=>o.room==r&&o.k!="wall").map(o=>solidOf(o.k,o.gx,o.gy)),...SIGNS.filter(o=>o.room==r).map(o=>({gx:o.gx,gy:o.gy,r:.55}))]});
+SOLIDS.hall.push({gx:56,gy:56,r:5});
 {const F=SOLIDS.ext;[5.3,6,6.7].forEach(g=>F.push({gx:g,gy:.9,r:.5}));for(let j=.3;j<11.3;j+=.7){F.push({gx:.1,gy:j,r:.55});F.push({gx:13.9,gy:j,r:.55})}for(let i=.3;i<14;i+=.7){if(i<5.4||i>8.6)F.push({gx:i,gy:11.1,r:.55})}}
 const blocked=(gx,gy)=>!walkLay(gx,gy)||(SOLIDS[room]||[]).some(s=>s.hw?Math.abs(s.gx-gx)<s.hw&&Math.abs(s.gy-gy)<s.hh:Math.hypot(s.gx-gx,s.gy-gy)<s.r)||(PART[room]||[]).some(r=>gx>r[0]-.35&&gx<r[1]+.35&&gy>r[2]-.35&&gy<r[3]+.35);
 // oggetti collegati alle lezioni (domanda che si risolve solo con l'informazione dell'oggetto)

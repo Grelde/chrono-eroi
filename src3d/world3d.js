@@ -122,6 +122,16 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
     curbs.push({axis:'z',line:r.z1,a:r.x0,b:r.x1+T0,open:opF,key:r.key},{axis:'x',line:r.x1,a:r.z0,b:r.z1,open:opX,key:r.key})});
    L.cors.forEach(c=>{rects.push({...c,cor:1});if(c.ax=='z'){segs.push({axis:'x',wall:'L',line:c.x0,a:c.z0,b:c.z1,key:c.key,open:[],cor:1});curbs.push({axis:'x',line:c.x1,a:c.z0,b:c.z1,open:[],key:c.key})}
     else{segs.push({axis:'z',wall:'R',line:c.z0,a:c.x0,b:c.x1,key:c.key,open:[],cor:1});curbs.push({axis:'z',line:c.z1,a:c.x0,b:c.x1,open:[],key:c.key})}})}
+  else if(spec.cross){const X=spec.cross,N=X.N,c0=X.c0,c1=X.c1,a0=X.a0,a1=X.a1;
+   // museo a croce: rotonda al centro e quattro bracci; pareti alte dietro (R, L), basse davanti (F, E) con le porte delle ali
+   rects.push({x0:c0,z0:c0,x1:c1,z1:c1,key:'hall',room:1,hall:1},{x0:a0,z0:0,x1:a1,z1:c0,key:'hall_n',room:1,hall:1},{x0:0,z0:a0,x1:c0,z1:a1,key:'hall_w',room:1,hall:1},{x0:c1,z0:a0,x1:N,z1:a1,key:'hall_e',room:1,hall:1},{x0:a0,z0:c1,x1:a1,z1:N,key:'hall_s',room:1,hall:1});
+   const S=(axis,wall,line,a,b,key,open=[])=>segs.push({axis,wall,line,a,b,key,open});
+   const C=(axis,line,a,b,key,open=[])=>{const w=axis=='z'?'F':'E',f=doors.filter(d=>d.wall==w&&Math.abs((d.line||0)-line)<.01&&d.p>a&&d.p<b);curbs.push({axis,line,a,b:b+(axis=='z'?T0:0),key,open:[...open,...f.map(d=>[d.p-1.15,d.p+1.15])],fd:f})};
+   S('z','R',c0,c0,c1,'hall_n',[[a0,a1]]);S('x','L',c0,c0,c1,'hall_w',[[a0,a1]]);C('z',c1,c0,c1,'hall',[[a0,a1]]);C('x',c1,c0,c1,'hall',[[a0,a1]]);
+   S('x','L',a0,0,c0,'hall_n');S('z','R',0,a0,a1,'hall_n');C('x',a1,0,c0,'hall_n');
+   S('z','R',a0,0,c0,'hall_w');S('x','L',0,a0,a1,'hall_w');C('z',a1,0,c0,'hall_w');
+   S('z','R',a0,c1,N,'hall_e');C('z',a1,c1,N,'hall_e');C('x',N,a0,a1,'hall_e');
+   S('x','L',a0,c1,N,'hall_s');C('x',a1,c1,N,'hall_s');C('z',N,a0,a1,'hall_s')}
   else{const r0=regs[0],RW=spec.ring?spec.ring.w:0;
    if(RW){[[0,0,NX,RW],[0,NY-RW,NX,NY],[0,RW,RW,NY-RW],[NX-RW,RW,NX,NY-RW]].forEach(([x0,z0,x1,z1])=>rects.push({x0,z0,x1,z1,key:r0.key,room:1,hall:1}))}
    else rects.push({x0:0,z0:0,x1:NX,z1:NY,key:r0.key,carpet:r0.carpet,rug:r0.rug,room:1,hall:1});
@@ -165,6 +175,17 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
   for(let i=k0;i<k1;i++){[[i+.5,k0+.5],[i+.5,k1-.5],[k0+.5,i+.5],[k1-.5,i+.5]].forEach(([x,z])=>add(mesh(RB(1.05,1.0,1.05,.35),hg,x,.5,z)))}
   const cx=(k0+k1)/2;{const pm=M(0xcdbf9f);add(mesh(new THREE.CylinderGeometry(4.2,4.4,.6,28),pm,cx,.3,cx,false,true));add(mesh(new THREE.CylinderGeometry(3.6,3.6,.62,28),M(0x58b8e8),cx,.31,cx,false,false));add(mesh(new THREE.CylinderGeometry(.4,.5,1.4,12),pm,cx,.9,cx,false,true))}
   OLD=true;for(let i=0;i<260;i++){const x=k0+1.5+rnd()*(k1-k0-3),z=k0+1.5+rnd()*(k1-k0-3);if(Math.hypot(x-cx,z-cx)<5.6)continue;flower(x,z)}OLD=false}
+ // croce: tappeto rosso lungo i bracci, tappeto tondo e fontana nella rotonda, giardini negli angoli, insegne dei bracci
+ if(spec.cross&&!ext){const X=spec.cross,N=X.N,m=(X.a0+X.a1)/2,cm=new THREE.MeshToonMaterial({color:col(X.col),gradientMap:gm}),gold=M('#e2b53c');
+  [[1,X.c0+8,'z'],[X.c1-8,N-1,'z'],[1,X.c0+8,'x'],[X.c1-8,N-1,'x']].forEach(([a,b,ax])=>{const L=b-a,mm=(a+b)/2,g=(w,y,ll)=>ax=='x'?RB(ll,y,w,.03):RB(w,y,ll,.03),Xp=ax=='x'?mm:m,Zp=ax=='x'?m:mm;
+   add(mesh(g(4,.06,L),cm,Xp,.03,Zp,false,true));[-1,1].forEach(sg=>add(mesh(g(.18,.07,L),gold,ax=='x'?Xp:Xp+sg*1.8,.03,ax=='x'?Zp+sg*1.8:Zp,false,true)))});
+  add(mesh(new THREE.CylinderGeometry(11,11,.05,48),M('#b3222f'),m,.03,m,false,true));add(mesh(new THREE.CylinderGeometry(10.4,10.4,.06,48),M('#e2b53c'),m,.035,m,false,true));add(mesh(new THREE.CylinderGeometry(10.1,10.1,.07,48),M('#c43a3f'),m,.04,m,false,true));
+  {const pm=M(0xcdbf9f);add(mesh(new THREE.CylinderGeometry(4.2,4.4,.6,28),pm,m,.3,m,false,true));add(mesh(new THREE.CylinderGeometry(3.6,3.6,.62,28),M(0x58b8e8),m,.31,m,false,false));add(mesh(new THREE.CylinderGeometry(.4,.5,1.4,12),pm,m,.9,m,false,true));add(mesh(new THREE.CylinderGeometry(1.3,1.1,.25,20),pm,m,1.6,m,false,true))}
+  OLD=true;const inC=(x,z,g)=>(x>X.c0-g&&x<X.c1+g&&z>X.c0-g&&z<X.c1+g)||(x>X.a0-g&&x<X.a1+g)||(z>X.a0-g&&z<X.a1+g);
+  for(let i=0;i<70;i++){const x=-3+rnd()*(N+6),z=-3+rnd()*(N+6);if(inC(x,z,5))continue;tree(x,z,.9+rnd()*.6,rnd()<.35?1:0)}
+  for(let i=0;i<260;i++){const x=rnd()*N,z=rnd()*N;if(inC(x,z,2.2))continue;flower(x,z)}OLD=false;
+  const lab=(t,x,z)=>{const lb=label(t,{size:26,sc:60,bg:'rgba(90,55,25,.9)'});lb.position.set(x,3.9,z);add(lb)};
+  const ar=id=>(X.arms.find(a=>a.id==id)||{name:''});lab(ar('e').emoji+' '+ar('e').name.toUpperCase(),X.c1+.6,m);lab(ar('s').emoji+' '+ar('s').name.toUpperCase(),m,X.c1+.6)}
  // bordi bassi davanti (a spaccato)
  const trM=M('#cdbf9f');
  const spans=(a,b,open)=>{const o=[...open].sort((u,v)=>u[0]-v[0]),out=[];let c=a;o.forEach(([p,q])=>{if(p>c)out.push([c,p]);c=Math.max(c,q)});if(b>c)out.push([c,b]);return out};

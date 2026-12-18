@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.33.0
+- Fenici, sala 3 «Navi e colonie»: 45 lezioni con il marinaio di Tiro (verde), Annone il navigatore (giallo) e Joseph Whitaker (rosso), più 6 giochi (vetrina di Mozia, città madre o colonia, viaggio di Annone, scavo del Giovane di Mozia, nave fenicia, plastico delle colonie).
+
 ## v1.32.0
 - Fenici, sala 2 «Porpora e alfabeto»: 45 lezioni con la tintora di porpora (verde), Cadmo (giallo) e l'abate Barthélemy (rosso), più 6 giochi (vetrina della porpora, mito o storia, viaggio dell'alfabeto, scavo dei cippi di Melqart, bottega della porpora, plastico).
 

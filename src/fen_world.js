@@ -2,7 +2,7 @@
 // 5 sale da 3 livelli (verde, giallo, rosso): fenici (Le città della costa), fenici2 (Porpora e alfabeto),
 // fenici3 (Navi e colonie), fenici4 (Cartagine), fenici5 (Tiro, Annibale e la fine).
 // Lezioni scritte, per id dell'insegnante (le altre restano lessons:[])
-const FEN_LES=()=>({hiram:HIRAM,wenamun:WENAMUN,ahiram:AHIRAM});
+const FEN_LES=()=>({hiram:HIRAM,wenamun:WENAMUN,ahiram:AHIRAM,tintora:TINTORA,cadmo:CADMO,barthelemy:BARTHELEMY});
 const FEN_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:(FEN_LES()[id]||[]),look},f?{f:true}:{});
 const V=(id,room,gx,gy,name,chat,look,f)=>Object.assign({id,room,gx,gy,name,chat,look},f?{f:true}:{});
 const sk1="#d8a878",sk2="#c99a6a",sk3="#e2b48a",sk4="#f1c27d";
@@ -52,6 +52,12 @@ const FEN_OBJS=(OBJ,OBJW)=>[
  OBJ("viaggiowenamun","fenici","⏳","Il viaggio di Wenamun",`Da Tebe a Biblo, e ritorno.`),
  OBJ("sarcofagoahiram","fenici","⚱️","Scavo nella necropoli di Biblo",`Che cosa c'è nella tomba del re?`),
  OBJ("portobiblo","fenici","⛵","Il porto di Biblo",`Navi, cedri e mercanti.`),
- OBJ("mappafenicia1","fenici","🗺️","Plastico della costa fenicia",`Biblo, Sidone e Tiro.`)
+ OBJ("mappafenicia1","fenici","🗺️","Plastico della costa fenicia",`Biblo, Sidone e Tiro.`),
+ OBJ("vetrinaporpora","fenici2","🔍","Vetrina della porpora",`Chi c'entra con la porpora e l'alfabeto?`),
+ OBJ("mitoostoriacadmo","fenici2","🗂️","Mito o storia?",`Cadmo, il drago e le lettere vere.`),
+ OBJ("viaggioalfabeto","fenici2","⏳","Il viaggio dell'alfabeto",`Dal deserto egizio fino a noi.`),
+ OBJ("cippimelqart","fenici2","🏛️","Scavo a Malta",`Che cosa c'è scritto sulla colonnina?`),
+ OBJ("bottegaporpora","fenici2","🐚","La bottega della porpora",`Murici, sale e fuoco.`),
+ OBJ("mappaporpora1","fenici2","🗺️","Plastico di porpora e alfabeto",`Sidone, Tiro, Delfi e Malta.`)
 ];
-const FEN_KIND={vetrinatiro:["case",2],cedroopapiro:["plinth",3],portobiblo:["case",6],viaggiowenamun:["case",5],sarcofagoahiram:["case",9],mappafenicia1:["stand",11]};
+const FEN_KIND={vetrinatiro:["case",2],cedroopapiro:["plinth",3],portobiblo:["case",6],viaggiowenamun:["case",5],sarcofagoahiram:["case",9],mappafenicia1:["stand",11],vetrinaporpora:["case",2],mitoostoriacadmo:["plinth",3],bottegaporpora:["case",6],viaggioalfabeto:["case",5],cippimelqart:["case",9],mappaporpora1:["stand",11]};

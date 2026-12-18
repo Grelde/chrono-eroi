@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.32.0
+- Fenici, sala 2 «Porpora e alfabeto»: 45 lezioni con la tintora di porpora (verde), Cadmo (giallo) e l'abate Barthélemy (rosso), più 6 giochi (vetrina della porpora, mito o storia, viaggio dell'alfabeto, scavo dei cippi di Melqart, bottega della porpora, plastico).
+
 ## v1.31.0
 - Fenici, sala 1 «Le città della costa»: 45 lezioni con Hiram di Tiro (verde), Wenamun (giallo) e Ahiram di Biblo (rosso), più 6 giochi (vetrina di Tiro, cedro o papiro, viaggio di Wenamun, scavo del sarcofago, porto di Biblo, plastico della costa).
 

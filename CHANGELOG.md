@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.35.0
+- Fenici, sala 5 «Tiro, Annibale e la fine»: 45 lezioni con Annibale (verde), Azemilco re di Tiro (giallo) e lo storico Polibio (rosso), più 6 giochi (vetrina delle guerre puniche, romano o cartaginese, il viaggio di Annibale, scavo dello statere di Azemilco, l'assedio di Tiro, plastico delle ultime guerre). L'ala Fenici è completa.
+
 ## v1.34.0
 - Fenici, sala 4 «Cartagine»: 45 lezioni con Elissa (verde), Magone (giallo) e la sacerdotessa di Tanit (rosso), più 6 giochi (vetrina di Cartagine, leggenda o storia, la leggenda di Elissa, scavo del segno di Tanit, i porti di Cartagine, plastico di Cartagine).
 

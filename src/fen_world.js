@@ -2,7 +2,7 @@
 // 5 sale da 3 livelli (verde, giallo, rosso): fenici (Le città della costa), fenici2 (Porpora e alfabeto),
 // fenici3 (Navi e colonie), fenici4 (Cartagine), fenici5 (Tiro, Annibale e la fine).
 // Lezioni scritte, per id dell'insegnante (le altre restano lessons:[])
-const FEN_LES=()=>({hiram:HIRAM,wenamun:WENAMUN,ahiram:AHIRAM,tintora:TINTORA,cadmo:CADMO,barthelemy:BARTHELEMY,marinaio:MARINAIO,annone:ANNONE,whitaker:WHITAKER,elissa:ELISSA,magone:MAGONE,sacerdotessa:SACERDOTESSA});
+const FEN_LES=()=>({hiram:HIRAM,wenamun:WENAMUN,ahiram:AHIRAM,tintora:TINTORA,cadmo:CADMO,barthelemy:BARTHELEMY,marinaio:MARINAIO,annone:ANNONE,whitaker:WHITAKER,elissa:ELISSA,magone:MAGONE,sacerdotessa:SACERDOTESSA,annibale:ANNIBALE,azemilco:AZEMILCO,polibio:POLIBIO});
 const FEN_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:(FEN_LES()[id]||[]),look},f?{f:true}:{});
 const V=(id,room,gx,gy,name,chat,look,f)=>Object.assign({id,room,gx,gy,name,chat,look},f?{f:true}:{});
 const sk1="#d8a878",sk2="#c99a6a",sk3="#e2b48a",sk4="#f1c27d";
@@ -70,6 +70,12 @@ const FEN_OBJS=(OBJ,OBJW)=>[
  OBJ("viaggioelissa","fenici4","⏳","La leggenda di Elissa",`Da Tiro al rogo.`),
  OBJ("segnotanit","fenici4","🪨","Scavo di una stele",`Che segno c'è sulla pietra?`),
  OBJ("portocartagine","fenici4","⚓","I porti di Cartagine",`Navi, rimesse e magazzini.`),
- OBJ("mappacartagine1","fenici4","🗺️","Plastico di Cartagine",`Tiro, Byrsa, Kerkouane e Siracusa.`)
+ OBJ("mappacartagine1","fenici4","🗺️","Plastico di Cartagine",`Tiro, Byrsa, Kerkouane e Siracusa.`),
+ OBJ("vetrinapuniche","fenici5","🔍","Vetrina delle guerre puniche",`Chi c'entra con Tiro, Annibale e la fine?`),
+ OBJ("romaocartagine","fenici5","🗂️","Romano o cartaginese?",`Da Scipione a Maarbale.`),
+ OBJ("viaggioannibale","fenici5","⏳","Il viaggio di Annibale",`Dal giuramento all'esilio.`),
+ OBJ("statereazemilco","fenici5","🪙","Scavo a Tiro",`Che cosa brilla tra le pietre?`),
+ OBJ("assediotiro","fenici5","🏰","L'assedio di Tiro",`Mura, navi e una nave di fuoco.`),
+ OBJ("mappaannibale1","fenici5","🗺️","Plastico delle ultime guerre",`Sagunto, Canne, Tiro e Cartagine.`)
 ];
-const FEN_KIND={vetrinatiro:["case",2],cedroopapiro:["plinth",3],portobiblo:["case",6],viaggiowenamun:["case",5],sarcofagoahiram:["case",9],mappafenicia1:["stand",11],vetrinaporpora:["case",2],mitoostoriacadmo:["plinth",3],bottegaporpora:["case",6],viaggioalfabeto:["case",5],cippimelqart:["case",9],mappaporpora1:["stand",11],vetrinamozia:["case",2],madrioecolonie:["plinth",3],navefenicia:["case",6],viaggioannone:["case",5],giovanemozia:["case",9],mappacolonie1:["stand",11],vetrinacartagine:["case",2],leggendaostoria:["plinth",3],portocartagine:["case",6],viaggioelissa:["case",5],segnotanit:["case",9],mappacartagine1:["stand",11]};
+const FEN_KIND={vetrinatiro:["case",2],cedroopapiro:["plinth",3],portobiblo:["case",6],viaggiowenamun:["case",5],sarcofagoahiram:["case",9],mappafenicia1:["stand",11],vetrinaporpora:["case",2],mitoostoriacadmo:["plinth",3],bottegaporpora:["case",6],viaggioalfabeto:["case",5],cippimelqart:["case",9],mappaporpora1:["stand",11],vetrinamozia:["case",2],madrioecolonie:["plinth",3],navefenicia:["case",6],viaggioannone:["case",5],giovanemozia:["case",9],mappacolonie1:["stand",11],vetrinacartagine:["case",2],leggendaostoria:["plinth",3],portocartagine:["case",6],viaggioelissa:["case",5],segnotanit:["case",9],mappacartagine1:["stand",11],vetrinapuniche:["case",2],romaocartagine:["plinth",3],assediotiro:["case",6],viaggioannibale:["case",5],statereazemilco:["case",9],mappaannibale1:["stand",11]};

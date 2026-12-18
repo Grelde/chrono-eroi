@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.31.0
+- Fenici, sala 1 «Le città della costa»: 45 lezioni con Hiram di Tiro (verde), Wenamun (giallo) e Ahiram di Biblo (rosso), più 6 giochi (vetrina di Tiro, cedro o papiro, viaggio di Wenamun, scavo del sarcofago, porto di Biblo, plastico della costa).
+
 ## v1.30.0
 - Nuova ala Fenici (porta ⑧ del corridoio, prima chiusa): 5 sale (Le città della costa, Porpora e alfabeto, Navi e colonie, Cartagine, Tiro, Annibale e la fine), 15 insegnanti, guida Batnoam e 15 visitatori con curiosità verificate. Lezioni e giochi arriveranno sala per sala.
 

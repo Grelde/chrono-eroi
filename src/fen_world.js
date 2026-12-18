@@ -2,7 +2,7 @@
 // 5 sale da 3 livelli (verde, giallo, rosso): fenici (Le città della costa), fenici2 (Porpora e alfabeto),
 // fenici3 (Navi e colonie), fenici4 (Cartagine), fenici5 (Tiro, Annibale e la fine).
 // Lezioni scritte, per id dell'insegnante (le altre restano lessons:[])
-const FEN_LES=()=>({});
+const FEN_LES=()=>({hiram:HIRAM,wenamun:WENAMUN,ahiram:AHIRAM});
 const FEN_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:(FEN_LES()[id]||[]),look},f?{f:true}:{});
 const V=(id,room,gx,gy,name,chat,look,f)=>Object.assign({id,room,gx,gy,name,chat,look},f?{f:true}:{});
 const sk1="#d8a878",sk2="#c99a6a",sk3="#e2b48a",sk4="#f1c27d";
@@ -46,5 +46,12 @@ return [
  V("vf_irene","fenici5",2.8,10.5,"Irene, scrittrice",[`Nel 146 a.C. i Romani distrussero Cartagine.`,`Lo storico greco Polibio assistette alla caduta di Cartagine accanto al generale romano Scipione Emiliano.`,`Il sale sparso dai Romani sulle rovine di Cartagine è una leggenda nata in epoca moderna.`],LK(sk3,"#111","long","dress","#1d4ed8","#f5f5f4","none"),1)
 ];};
 const FEN_SEQ=()=>["hiram","wenamun","ahiram","tintora","cadmo","barthelemy","marinaio","annone","whitaker","elissa","magone","sacerdotessa","annibale","azemilco","polibio"].map(id=>[id,NPCS.find(n=>n.id==id).lessons]);
-const FEN_OBJS=(OBJ,OBJW)=>[];
-const FEN_KIND={};
+const FEN_OBJS=(OBJ,OBJW)=>[
+ OBJ("vetrinatiro","fenici","🔍","Vetrina di Tiro",`Chi c'entra con le città fenicie?`),
+ OBJ("cedroopapiro","fenici","🗂️","Cedro o papiro?",`Che cosa veniva dalla Fenicia e che cosa dall'Egitto?`),
+ OBJ("viaggiowenamun","fenici","⏳","Il viaggio di Wenamun",`Da Tebe a Biblo, e ritorno.`),
+ OBJ("sarcofagoahiram","fenici","⚱️","Scavo nella necropoli di Biblo",`Che cosa c'è nella tomba del re?`),
+ OBJ("portobiblo","fenici","⛵","Il porto di Biblo",`Navi, cedri e mercanti.`),
+ OBJ("mappafenicia1","fenici","🗺️","Plastico della costa fenicia",`Biblo, Sidone e Tiro.`)
+];
+const FEN_KIND={vetrinatiro:["case",2],cedroopapiro:["plinth",3],portobiblo:["case",6],viaggiowenamun:["case",5],sarcofagoahiram:["case",9],mappafenicia1:["stand",11]};

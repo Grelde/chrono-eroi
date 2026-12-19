@@ -1,5 +1,10 @@
 # Cambiamenti
 
+## v1.42.0
+- Etruschi, sala 4: Dèi e aruspici.
+- 45 lezioni nuove: l'aruspice (verde: dèi etruschi, sacrificio, fegato, fulmini, uccelli e prodigi, tempio, libri sacri, Liber linteus, Fanum Voltumnae), Tagete (giallo: la leggenda nelle versioni di Cicerone, Ovidio e Lido, Tarconte, specchio di Tuscania, Vegoia, libri tagetici e rituali, Fegato di Piacenza) e Spurinna (rosso: elogi tarquiniesi, Velthur e Aulo Spurinna, Cesare, idi di marzo, presagi, fonti a confronto, fine degli aruspici).
+- 6 giochi nella sala: vetrina degli dèi, etrusco o romano?, storia degli aruspici, scavo del Fegato di Piacenza, il sacrificio, plastico degli dèi.
+
 ## v1.41.0
 - Etruschi, sala 3: Tombe e pitture.
 - 45 lezioni nuove: il pittore di Tarquinia (verde), Velia della Tomba dell'Orco (giallo), George Dennis viaggiatore (rosso).

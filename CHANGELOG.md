@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.38.0
+- Si apre l'ala degli Etruschi, nel braccio Europa: cinque sale (Villanoviani e origini, Città e commerci, Tombe e pitture, Dèi e aruspici, Roma e la fine), ognuna con la sua forma, 15 insegnanti in attesa delle lezioni, la guida Ramtha e 15 visitatori con curiosità controllate.
+
 ## v1.37.1
 - Mappa del museo: ogni ala ora ha la sua forma vera (sale grandi e piccole, gallerie, sale ottagonali, corridoi), in scala, e le ali si incastrano intorno alla croce senza sovrapporsi, ognuna collegata alla sua porta. Toccando un'ala si apre la sua pianta in scala vera con i nomi delle sale, le colonne e il punto preciso dove ti trovi.
 

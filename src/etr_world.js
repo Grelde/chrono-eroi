@@ -3,7 +3,7 @@
 // etruschi3 (Tombe e pitture), etruschi4 (Dèi e aruspici), etruschi5 (Roma e la fine).
 // Nell'ala di Roma c'è già Thana, l'etrusca (introduzione e re etruschi di Roma): qui si va più a fondo, senza ripetere a lungo.
 // Lezioni scritte, per id dell'insegnante (le altre restano lessons:[])
-const ETR_LES=()=>({fabbro:FABBRO,dionigi:DIONIGI,pallottino:PALLOTTINO,larth:LARTH,thefarie:THEFARIE,claudio:CLAUDIO});
+const ETR_LES=()=>({fabbro:FABBRO,dionigi:DIONIGI,pallottino:PALLOTTINO,larth:LARTH,thefarie:THEFARIE,claudio:CLAUDIO,pittore:PITTORE,velia:VELIA,dennis:DENNIS});
 const ETR_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:(ETR_LES()[id]||[]),look},f?{f:true}:{});
 const V=(id,room,gx,gy,name,chat,look,f)=>Object.assign({id,room,gx,gy,name,chat,look},f?{f:true}:{});
 const sk1="#e2b48a",sk2="#d8a878",sk3="#f1c27d",sk4="#c99a6a";
@@ -59,6 +59,12 @@ const ETR_OBJS=(OBJ,OBJW)=>[
  OBJ("storiadicaere","etruschi2","⏳","La storia di Caere",`Dalla tomba d'oro alla colonia romana.`),
  OBJ("tombafrancois","etruschi2","🎨","Scavo nella necropoli di Vulci",`Chi è dipinto sulla parete?`),
  OBJ("portopyrgi","etruschi2","⛵","Il porto di Pyrgi",`Navi, anfore e templi.`),
- OBJ("mappacommerci1","etruschi2","🗺️","Plastico dei commerci",`Populonia, Alalia, Lione.`)
+ OBJ("mappacommerci1","etruschi2","🗺️","Plastico dei commerci",`Populonia, Alalia, Lione.`),
+ OBJ("vetrinatombe","etruschi3","🔍","Vetrina delle tombe",`Chi c'entra con le tombe dipinte?`),
+ OBJ("festaoaldila","etruschi3","🗂️","Festa o aldilà?",`Danzatori o demoni?`),
+ OBJ("storiatarquinia","etruschi3","⏳","La storia delle tombe di Tarquinia",`Dai Tori all'UNESCO.`),
+ OBJ("tombadellorco","etruschi3","👩","Scavo nella Tomba dell'Orco",`Chi è la dama dipinta?`),
+ OBJ("tombaleopardi","etruschi3","🐆","La Tomba dei Leopardi",`Banchetto e musica.`),
+ OBJ("mappatombe1","etruschi3","🗺️","Plastico delle tombe",`Tarquinia, l'Orco, i viaggi di Dennis.`)
 ];
-const ETR_KIND={vetrinavillanova:["case",2],lidiaoitalia:["plinth",3],villaggiovillanoviano:["case",6],origininellastoria:["case",5],urnabiconica:["case",9],mappavillanoviana1:["stand",11],vetrinacommerci:["case",2],esportoimporto:["plinth",3],portopyrgi:["case",6],storiadicaere:["case",5],tombafrancois:["case",9],mappacommerci1:["stand",11]};
+const ETR_KIND={vetrinavillanova:["case",2],lidiaoitalia:["plinth",3],villaggiovillanoviano:["case",6],origininellastoria:["case",5],urnabiconica:["case",9],mappavillanoviana1:["stand",11],vetrinacommerci:["case",2],esportoimporto:["plinth",3],portopyrgi:["case",6],storiadicaere:["case",5],tombafrancois:["case",9],mappacommerci1:["stand",11],vetrinatombe:["case",2],festaoaldila:["plinth",3],tombaleopardi:["case",6],storiatarquinia:["case",5],tombadellorco:["case",9],mappatombe1:["stand",11]};

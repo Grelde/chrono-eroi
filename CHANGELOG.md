@@ -1,5 +1,10 @@
 # Cambiamenti
 
+## v1.41.0
+- Etruschi, sala 3: Tombe e pitture.
+- 45 lezioni nuove: il pittore di Tarquinia (verde), Velia della Tomba dell'Orco (giallo), George Dennis viaggiatore (rosso).
+- 6 giochi nuovi: vetrina delle tombe, festa o aldilà, storia delle tombe di Tarquinia, scavo nella Tomba dell'Orco, Tomba dei Leopardi, plastico delle tombe.
+
 ## v1.40.0
 - Etruschi, sala 2: Città e commerci.
 - 45 lezioni nuove: Larth, mercante di Vulci (verde: città-stato, lega dei dodici popoli, ferro dell'Elba, bucchero, vino, brocche per i Celti, vasi attici, empori, monete, espansione al Po e in Campania), Thefarie Velianas (giallo: Caere e le sue necropoli, tomba Regolini-Galassi, tre porti, templi di Pyrgi, re o magistrato, Alalia, Delfi, Cuma e Siracusa, Caere e Roma) e l'imperatore Claudio (rosso: Tyrrhenika, lettere claudiane, aruspici, tavola di Lione, Mastarna e Celio Vibenna, tomba François, re etruschi di Roma).

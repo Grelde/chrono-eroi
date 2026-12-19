@@ -3,7 +3,7 @@
 // etruschi3 (Tombe e pitture), etruschi4 (Dèi e aruspici), etruschi5 (Roma e la fine).
 // Nell'ala di Roma c'è già Thana, l'etrusca (introduzione e re etruschi di Roma): qui si va più a fondo, senza ripetere a lungo.
 // Lezioni scritte, per id dell'insegnante (le altre restano lessons:[])
-const ETR_LES=()=>({fabbro:FABBRO,dionigi:DIONIGI,pallottino:PALLOTTINO,larth:LARTH,thefarie:THEFARIE,claudio:CLAUDIO,pittore:PITTORE,velia:VELIA,dennis:DENNIS,aruspice:ARUSPICE,tagete:TAGETE,spurinna:SPURINNA});
+const ETR_LES=()=>({fabbro:FABBRO,dionigi:DIONIGI,pallottino:PALLOTTINO,larth:LARTH,thefarie:THEFARIE,claudio:CLAUDIO,pittore:PITTORE,velia:VELIA,dennis:DENNIS,aruspice:ARUSPICE,tagete:TAGETE,spurinna:SPURINNA,porsenna:PORSENNA,camillo:CAMILLO,metello:METELLO});
 const ETR_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:(ETR_LES()[id]||[]),look},f?{f:true}:{});
 const V=(id,room,gx,gy,name,chat,look,f)=>Object.assign({id,room,gx,gy,name,chat,look},f?{f:true}:{});
 const sk1="#e2b48a",sk2="#d8a878",sk3="#f1c27d",sk4="#c99a6a";
@@ -71,6 +71,12 @@ const ETR_OBJS=(OBJ,OBJW)=>[
  OBJ("storiaaruspici","etruschi4","⏳","La storia degli aruspici",`Da Velthur al fegato di bronzo.`),
  OBJ("fegatopiacenza","etruschi4","🐑","Scavo in un campo di Gossolengo",`Che cosa ha trovato l'aratro?`),
  OBJ("sacrificio","etruschi4","🔥","Il sacrificio",`Altare, fuoco e pecora.`),
- OBJ("mappadei1","etruschi4","🗺️","Plastico degli dèi",`Piacenza, il tempio, le idi di marzo.`)
+ OBJ("mappadei1","etruschi4","🗺️","Plastico degli dèi",`Piacenza, il tempio, le idi di marzo.`),
+OBJ("vetrinaroma","etruschi5","🛡️","Vetrina degli eroi di Roma",`Orazio, Muzio, Clelia e le oche.`),
+OBJ("leggendaostoria","etruschi5","✨","Tavolo della leggenda",`Che cosa è leggenda e che cosa è storia?`),
+OBJ("pontesublicio","etruschi5","🪵","Quadro del ponte Sublicio",`Orazio contro l'esercito di Porsenna.`),
+OBJ("storiaconquista","etruschi5","📜","Cronaca della conquista",`Da Porsenna alle ultime iscrizioni.`),
+OBJ("arringatore","etruschi5","🗣️","Calco dell'Arringatore",`La statua di bronzo di Aule Metele.`),
+OBJ("mappaconquista1","etruschi5","🗺️","Plastico della conquista",`Chiusi, Veio, Roma e i laghi d'Etruria.`)
 ];
-const ETR_KIND={vetrinavillanova:["case",2],lidiaoitalia:["plinth",3],villaggiovillanoviano:["case",6],origininellastoria:["case",5],urnabiconica:["case",9],mappavillanoviana1:["stand",11],vetrinacommerci:["case",2],esportoimporto:["plinth",3],portopyrgi:["case",6],storiadicaere:["case",5],tombafrancois:["case",9],mappacommerci1:["stand",11],vetrinatombe:["case",2],festaoaldila:["plinth",3],tombaleopardi:["case",6],storiatarquinia:["case",5],tombadellorco:["case",9],mappatombe1:["stand",11],vetrinadei:["case",2],etruscooromano:["plinth",3],sacrificio:["case",6],storiaaruspici:["case",5],fegatopiacenza:["case",9],mappadei1:["stand",11]};
+const ETR_KIND={vetrinavillanova:["case",2],lidiaoitalia:["plinth",3],villaggiovillanoviano:["case",6],origininellastoria:["case",5],urnabiconica:["case",9],mappavillanoviana1:["stand",11],vetrinacommerci:["case",2],esportoimporto:["plinth",3],portopyrgi:["case",6],storiadicaere:["case",5],tombafrancois:["case",9],mappacommerci1:["stand",11],vetrinatombe:["case",2],festaoaldila:["plinth",3],tombaleopardi:["case",6],storiatarquinia:["case",5],tombadellorco:["case",9],mappatombe1:["stand",11],vetrinadei:["case",2],etruscooromano:["plinth",3],sacrificio:["case",6],storiaaruspici:["case",5],fegatopiacenza:["case",9],mappadei1:["stand",11],vetrinaroma:["case",2],leggendaostoria:["plinth",3],pontesublicio:["case",6],storiaconquista:["case",5],arringatore:["case",9],mappaconquista1:["stand",11]};

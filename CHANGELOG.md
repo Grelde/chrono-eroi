@@ -1,5 +1,10 @@
 # Cambiamenti
 
+## v1.43.0
+- Etruschi, sala 5: Roma e la fine. L'ala degli Etruschi è completa.
+- 45 lezioni nuove: Porsenna, re di Chiusi (verde), Marco Furio Camillo (giallo), Aule Metele, l'Arringatore (rosso).
+- 6 giochi nella sala: vetrina degli eroi di Roma, leggenda o storia, ponte Sublicio, cronaca della conquista, l'Arringatore, plastico della conquista.
+
 ## v1.42.0
 - Etruschi, sala 4: Dèi e aruspici.
 - 45 lezioni nuove: l'aruspice (verde: dèi etruschi, sacrificio, fegato, fulmini, uccelli e prodigi, tempio, libri sacri, Liber linteus, Fanum Voltumnae), Tagete (giallo: la leggenda nelle versioni di Cicerone, Ovidio e Lido, Tarconte, specchio di Tuscania, Vegoia, libri tagetici e rituali, Fegato di Piacenza) e Spurinna (rosso: elogi tarquiniesi, Velthur e Aulo Spurinna, Cesare, idi di marzo, presagi, fonti a confronto, fine degli aruspici).

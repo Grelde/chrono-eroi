@@ -1,5 +1,10 @@
 # Cambiamenti
 
+## v1.40.0
+- Etruschi, sala 2: Città e commerci.
+- 45 lezioni nuove: Larth, mercante di Vulci (verde: città-stato, lega dei dodici popoli, ferro dell'Elba, bucchero, vino, brocche per i Celti, vasi attici, empori, monete, espansione al Po e in Campania), Thefarie Velianas (giallo: Caere e le sue necropoli, tomba Regolini-Galassi, tre porti, templi di Pyrgi, re o magistrato, Alalia, Delfi, Cuma e Siracusa, Caere e Roma) e l'imperatore Claudio (rosso: Tyrrhenika, lettere claudiane, aruspici, tavola di Lione, Mastarna e Celio Vibenna, tomba François, re etruschi di Roma).
+- 6 giochi nella sala: vetrina dei commerci, venduto o comprato?, la storia di Caere, scavo della tomba François, il porto di Pyrgi, plastico dei commerci.
+
 ## v1.39.0
 - Etruschi, sala 1: Villanoviani e origini.
 - 45 lezioni nuove: il fabbro villanoviano (verde: ferro, capanne, urne biconiche e a capanna, fibule, tombe, commerci, nascita degli Etruschi), Dionigi di Alicarnasso (giallo: Erodoto e la Lidia, Pelasgi, Rasenna, argomenti della lingua e dei costumi, Livio e i Reti, stele di Lemno, DNA antico) e Massimo Pallottino (rosso: carriera, guerriero falso del Metropolitan, Etruscologia, teoria della formazione, lingua etrusca, Veio e Vulca, Pyrgi, premio Balzan).

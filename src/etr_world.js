@@ -3,7 +3,7 @@
 // etruschi3 (Tombe e pitture), etruschi4 (Dèi e aruspici), etruschi5 (Roma e la fine).
 // Nell'ala di Roma c'è già Thana, l'etrusca (introduzione e re etruschi di Roma): qui si va più a fondo, senza ripetere a lungo.
 // Lezioni scritte, per id dell'insegnante (le altre restano lessons:[])
-const ETR_LES=()=>({});
+const ETR_LES=()=>({fabbro:FABBRO,dionigi:DIONIGI,pallottino:PALLOTTINO});
 const ETR_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:(ETR_LES()[id]||[]),look},f?{f:true}:{});
 const V=(id,room,gx,gy,name,chat,look,f)=>Object.assign({id,room,gx,gy,name,chat,look},f?{f:true}:{});
 const sk1="#e2b48a",sk2="#d8a878",sk3="#f1c27d",sk4="#c99a6a";
@@ -47,5 +47,12 @@ return [
  V("ve_alba","etruschi5",2.8,10.5,"Alba, linguista",[`Dopo la guerra sociale, all'inizio del I secolo a.C., gli Etruschi diventarono cittadini romani.`,`Piano piano smisero di parlare e scrivere la loro lingua, sostituita dal latino.`,`L'imperatore Claudio scrisse una storia degli Etruschi in 20 libri, oggi perduta.`],LK(sk1,"#5a3a1a","long","dress","#a0522d","#f5f5f4","none"),1)
 ];};
 const ETR_SEQ=()=>["fabbro","dionigi","pallottino","larth","thefarie","claudio","pittore","velia","dennis","aruspice","tagete","spurinna","porsenna","camillo","metello"].map(id=>[id,NPCS.find(n=>n.id==id).lessons]);
-const ETR_OBJS=(OBJ,OBJW)=>[];
-const ETR_KIND={};
+const ETR_OBJS=(OBJ,OBJW)=>[
+ OBJ("vetrinavillanova","etruschi","🔍","Vetrina di Villanova",`Chi c'entra con i Villanoviani e le origini?`),
+ OBJ("lidiaoitalia","etruschi","🗂️","Lidia o Italia?",`Gli argomenti di Erodoto e di Dionigi.`),
+ OBJ("origininellastoria","etruschi","⏳","Le domande sulle origini",`Da Esiodo al DNA antico.`),
+ OBJ("urnabiconica","etruschi","⚱️","Scavo di una tomba a pozzo",`Che cosa c'è sotto le pietre?`),
+ OBJ("villaggiovillanoviano","etruschi","🛖","Il villaggio villanoviano",`Capanne, fuochi e farro.`),
+ OBJ("mappavillanoviana1","etruschi","🗺️","Plastico delle origini",`Villanova, Lidia, Alpi e Pyrgi.`)
+];
+const ETR_KIND={vetrinavillanova:["case",2],lidiaoitalia:["plinth",3],villaggiovillanoviano:["case",6],origininellastoria:["case",5],urnabiconica:["case",9],mappavillanoviana1:["stand",11]};

@@ -1,5 +1,10 @@
 # Cambiamenti
 
+## v1.39.0
+- Etruschi, sala 1: Villanoviani e origini.
+- 45 lezioni nuove: il fabbro villanoviano (verde: ferro, capanne, urne biconiche e a capanna, fibule, tombe, commerci, nascita degli Etruschi), Dionigi di Alicarnasso (giallo: Erodoto e la Lidia, Pelasgi, Rasenna, argomenti della lingua e dei costumi, Livio e i Reti, stele di Lemno, DNA antico) e Massimo Pallottino (rosso: carriera, guerriero falso del Metropolitan, Etruscologia, teoria della formazione, lingua etrusca, Veio e Vulca, Pyrgi, premio Balzan).
+- 6 giochi nella sala: vetrina di Villanova, Lidia o Italia?, le domande sulle origini, scavo di una tomba a pozzo, villaggio villanoviano, plastico delle origini.
+
 ## v1.38.0
 - Si apre l'ala degli Etruschi, nel braccio Europa: cinque sale (Villanoviani e origini, Città e commerci, Tombe e pitture, Dèi e aruspici, Roma e la fine), ognuna con la sua forma, 15 insegnanti in attesa delle lezioni, la guida Ramtha e 15 visitatori con curiosità controllate.
 

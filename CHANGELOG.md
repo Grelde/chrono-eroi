@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.54.0
+- Sciti, sala 4: Greci e Sciti sul Mar Nero. 45 lezioni nuove: un mercante di Olbia (verde), Erodoto e il libro IV delle Storie (giallo), Ellis Minns e «Scythians and Greeks» (rosso). 6 giochi di sala: vetrina, esportato o importato, il porto di Olbia, la storia di Olbia, scavo a Olbia, plastico del Mar Nero.
+
 ## v1.53.0
 - Sciti, sala 3: Pazyryk e l'Altai. 45 lezioni nuove: un cavallaio dell'Altai (verde), la Principessa di Ukok (giallo), Sergej Rudenko e i kurgan di ghiaccio (rosso). 6 giochi di sala: vetrina, lana o seta, scavo nel ghiaccio, scavo a Ukok, la tenda di feltro, plastico dell'Altai.
 

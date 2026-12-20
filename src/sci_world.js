@@ -3,7 +3,7 @@
 // sciti3 (Pazyryk e l'Altai), sciti4 (Greci e Sciti sul Mar Nero), sciti5 (Sarmati, donne guerriere e la fine).
 // Fonte antica principale: Erodoto, Storie, libro IV. I Sciti non scrivevano: tutto ciò che sappiamo viene da Greci, Persiani, Assiri e dagli scavi.
 // Lezioni scritte, per id dell'insegnante (le altre restano lessons:[])
-const SCI_LES=()=>({cavaliere:SCI_CAVALIERE,idantirso:SCI_IDANTIRSO,rostovtzeff:SCI_ROSTOVTZEFF});
+const SCI_LES=()=>({cavaliere:SCI_CAVALIERE,idantirso:SCI_IDANTIRSO,rostovtzeff:SCI_ROSTOVTZEFF,orafo:SCI_ORAFO,ateas:SCI_ATEAS,mozolevskij:SCI_MOZOLEVSKIJ});
 const SCI_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:(SCI_LES()[id]||[]),look},f?{f:true}:{});
 const V=(id,room,gx,gy,name,chat,look,f)=>Object.assign({id,room,gx,gy,name,chat,look},f?{f:true}:{});
 const sk1="#e2b48a",sk2="#d8a878",sk3="#f1c27d",sk4="#c99a6a";
@@ -53,6 +53,12 @@ const SCI_OBJS=(OBJ,OBJW)=>[
  OBJ("carrocasa","sciti","🛖","Il campo del cavaliere",`Carri, cavalli e buoi.`),
  OBJ("campagnadario","sciti","⏳","La campagna di Dario",`Dal Bosforo al Danubio e ritorno.`),
  OBJ("scavokuloba","sciti","🥇","Scavo a Kul-Oba",`Che cosa luccica nel kurgan?`),
- OBJ("mappascizia1","sciti","🗺️","Plastico della Scizia",`Fiumi, ponti e musei.`)
+ OBJ("mappascizia1","sciti","🗺️","Plastico della Scizia",`Fiumi, ponti e musei.`),
+ OBJ("vetrinaoro","sciti2","🔍","Vetrina dell'oro",`Chi c'entra con i kurgan?`),
+ OBJ("grecoscita","sciti2","🗂️","Tecnica greca o gusto scita?",`Due mondi in un gioiello.`),
+ OBJ("bottegaorafo","sciti2","🔥","La bottega dell'orafo",`Forno, martello e oro.`),
+ OBJ("filippoateas","sciti2","⏳","Ateas e Filippo",`Dagli Istriani alla Dobrugia.`),
+ OBJ("scavotovsta","sciti2","🥇","Scavo a Tovsta Mohyla",`Che cosa luccica nel kurgan?`),
+ OBJ("mappaoro1","sciti2","🗺️","Plastico dell'oro scita",`Città, kurgan e guerra.`)
 ];
-const SCI_KIND={vetrinacavalieri:["case",2],scitiogreci:["plinth",3],carrocasa:["case",6],campagnadario:["case",5],scavokuloba:["case",9],mappascizia1:["stand",11]};
+const SCI_KIND={vetrinacavalieri:["case",2],scitiogreci:["plinth",3],carrocasa:["case",6],campagnadario:["case",5],scavokuloba:["case",9],mappascizia1:["stand",11],vetrinaoro:["case",2],grecoscita:["plinth",3],bottegaorafo:["case",6],filippoateas:["case",5],scavotovsta:["case",9],mappaoro1:["stand",11]};

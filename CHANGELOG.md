@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.52.0
+- Sciti, sala 2: Oro e kurgan. 45 lezioni nuove: un orafo greco del Bosforo (verde), Ateas e la guerra con Filippo II (giallo), Boris Mozolevskij e il pettorale di Tovsta Mohyla (rosso). 6 giochi di sala.
+
 ## v1.51.0
 - Nuova ala: Sciti e popoli delle steppe (IX-I secolo a.C.), nel braccio dell'Europa e del Mediterraneo (posto W4, piano terra). 5 sale: Cavalieri della steppa, Oro e kurgan, Pazyryk e l'Altai, Greci e Sciti sul Mar Nero, Sarmati, donne guerriere e la fine.
 - 15 insegnanti e 15 visitatori con curiosità.

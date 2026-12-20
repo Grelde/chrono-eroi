@@ -1,5 +1,11 @@
 # Cambiamenti
 
+## v1.46.0
+- Il museo ha due piani: al piano terra l'antichità (fino al 500 d.C.), al primo piano il Medioevo (500-1500). Ogni piano è una croce con quattro bracci; la scala 🪜 è nella rotonda.
+- Le ali medievali (Popoli del Nord, Rus e Perm, Medioevo, Marco Polo, Mali, Kilwa, Maya, Aztechi, Inca) sono salite al primo piano.
+- Nuovi posti al piano terra per le ali in arrivo: Sciti e popoli delle steppe, Celti e Nord Europa, Giappone antico, Nok, Ande (Chavín e Paracas).
+- La mappa ha i pulsanti per scegliere il piano.
+
 ## v1.45.0
 - Persiani, sala 1: Medi e Ciro.
 - 45 lezioni nuove: Mitradate, il pastore della leggenda (verde), Ciro il Grande (giallo), Senofonte (rosso).

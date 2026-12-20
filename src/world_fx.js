@@ -55,7 +55,7 @@ function mapGo(f,gx,gy,label){
  let best=null;for(let r=0;r<9&&!best;r+=.5)for(let a=0;a<16&&!best;a++){const x=gx+Math.cos(a/16*6.283)*r,y=gy+Math.sin(a/16*6.283)*r;if(!blocked(x,y)&&!(typeof npcAt=="function"&&npcAt(x,y)))best=[x,y]}
  if(best){hero.gx=best[0];hero.gy=best[1]}hero.path=[];hero.tx=null;pending=null;lastReg=regKey(room,hero.gx,hero.gy);snapCam();closeOv();if(label)toast("📍 "+label)}
 // pianta unica del museo: le ali hanno la forma vera delle loro sale (LAYDEF) e si incastrano come pezzi di Tetris intorno all'atrio
-const WCOL={cina:"#b91c1c",han:"#1f3a5f",indo:"#b45309",vedica:"#c2410c",maurya:"#1e3a8a",hindukush:"#1d4e89",preistoria:"#c8743a",sumeri:"#2563eb",assiri:"#0f766e",babilonesi:"#1d4ed8",micenei:"#be123c",fenici:"#7e22ce",egitto:"#d9a21b",grecia:"#3b8fd9",roma:"#d6334a",medioevo:"#9b4dca",persia:"#8a5a12",arabia:"#b08d3c",etruschi:"#a0522d",norreni:"#4b6584",steppe:"#6b8e23",marcopolo:"#c0392b",kush:"#8e5b2a",mali:"#c27c0e",kilwa:"#16838f",olmechi:"#5d6d3a",maya:"#2e8b57",aztechi:"#b03a2e",inca:"#9c6b1f"};
+const WCOL={cina:"#b91c1c",han:"#1f3a5f",indo:"#b45309",vedica:"#c2410c",maurya:"#1e3a8a",hindukush:"#1d4e89",preistoria:"#c8743a",sumeri:"#2563eb",assiri:"#0f766e",babilonesi:"#1d4ed8",micenei:"#be123c",fenici:"#7e22ce",egitto:"#d9a21b",grecia:"#3b8fd9",roma:"#d6334a",medioevo:"#9b4dca",persia:"#8a5a12",arabia:"#b08d3c",etruschi:"#a0522d",norreni:"#4b6584",steppe:"#6b8e23",marcopolo:"#c0392b",kush:"#8e5b2a",mali:"#c27c0e",kilwa:"#16838f",olmechi:"#5d6d3a",maya:"#2e8b57",aztechi:"#b03a2e",inca:"#9c6b1f",sciti:"#a16207",celti:"#3f7d3a",giappone:"#c2185b",nok:"#9a3412",chavin:"#6d5d2f"};
 // MAPPA. Vista d'insieme: la croce del museo in scala (unità di gioco), con una scheda per ogni ala accanto alla sua porta.
 // Vista di un'ala: le sue sale come caselle, nella forma vera (LAYDEF). Tocca una scheda per aprire l'ala, una sala per andarci.
 let mapV=null,mapWing=null;
@@ -69,11 +69,11 @@ const mOL='stroke="rgba(0,0,0,.4)" stroke-width=".35" paint-order="stroke"';
 // per ogni porta si cerca, dal posto più vicino in fuori, la prima posizione libera (prima con l'ingresso rivolto verso la porta, poi ruotata)
 const MAPK=.26,MORI=[[1,0,0,1],[0,-1,1,0],[-1,0,0,-1],[0,1,-1,0],[1,0,0,-1],[0,1,1,0],[-1,0,0,1],[0,-1,-1,0]];
 const roomPoly=r=>{const c=r.c||0,{x0,z0,x1,z1}=r;return c?[[x0+c,z0],[x1-c,z0],[x1,z0+c],[x1,z1-c],[x1-c,z1],[x0+c,z1],[x0,z1-c],[x0,z0+c]]:[[x0,z0],[x1,z0],[x1,z1],[x0,z1]]};
-let MAPLAY=null;
+let MAPLAY=null,MAPF="hall";
 function mapLayout(){if(MAPLAY)return MAPLAY;
  // il calcolo dell'incastro richiede un attimo: si conserva per versione del gioco
- const ck="mapLay:"+(typeof VERSION!="undefined"?VERSION:"")+":"+DOORS.length;try{const c=JSON.parse(localStorage.getItem("mapLay")||"null");if(c&&c.k==ck){Object.entries(c.v.w).forEach(([id,w])=>w.parts.forEach(p=>{if(p.i!=null&&LAY[id])p.r=LAY[id].rooms[p.i]}));return MAPLAY=c.v}}catch(e){}
- const res=mapLayout0();try{localStorage.setItem("mapLay",JSON.stringify({k:ck,v:{...res,w:Object.fromEntries(Object.entries(res.w).map(([id,w])=>[id,{...w,parts:w.parts.map(({r,...p})=>p)}]))}}))}catch(e){}return MAPLAY=res}
+ const ck="mapLay:"+MAPF+":"+(typeof VERSION!="undefined"?VERSION:"")+":"+DOORS.length;try{const c=JSON.parse(localStorage.getItem("mapLay"+MAPF)||"null");if(c&&c.k==ck){Object.entries(c.v.w).forEach(([id,w])=>w.parts.forEach(p=>{if(p.i!=null&&LAY[id])p.r=LAY[id].rooms[p.i]}));return MAPLAY=c.v}}catch(e){}
+ const res=mapLayout0();try{localStorage.setItem("mapLay"+MAPF,JSON.stringify({k:ck,v:{...res,w:Object.fromEntries(Object.entries(res.w).map(([id,w])=>[id,{...w,parts:w.parts.map(({r,...p})=>p)}]))}}))}catch(e){}return MAPLAY=res}
 // preparato in anticipo, così la prima apertura della mappa è subito pronta
 setTimeout(()=>{try{mapLayout()}catch(e){}},6000);
 function mapLayout0(){
@@ -82,10 +82,10 @@ function mapLayout0(){
  const mark=(x0,z0,x1,z1)=>{for(let i=Math.floor(x0);i<Math.ceil(x1);i++)for(let j=Math.floor(z0);j<Math.ceil(z1);j++){const c=cell(i,j);if(c>=0)G[c]=1}};
  for(let i=-3;i<HALL_N+3;i++)for(let j=-3;j<HALL_N+3;j++)if(hallIn(i+.5,j+.5,-2.2))mark(i,j,i+1,j+1);
  const out={};
- DOORS.filter(d=>d.room=="hall"&&d.sec).sort((a,b)=>(a.locked?1:0)-(b.locked?1:0)).forEach(d=>{const id=d.sec,L=LAY[id]&&!d.locked?LAY[id]:null;
+ DOORS.filter(d=>d.room==MAPF&&d.sec).sort((a,b)=>(a.locked?1:0)-(b.locked?1:0)).forEach(d=>{const id=d.sec,L=LAY[id]&&!d.locked?LAY[id]:null;
   const n=d.wall=="L"?[-1,0]:d.wall=="R"?[0,-1]:d.wall=="E"?[1,0]:[0,1],t=[-n[1],n[0]],A=d.wall=="L"||d.wall=="E"?[d.line,d.p]:[d.p,d.line];
   // forma in coordinate locali con l'ingresso in (0,0) e l'interno dell'ala verso +x
-  let parts;if(L){const bd=DOORS.find(q=>q.room==id&&q.portal=="hall"),E=[L.rooms[0].x0,bd?bd.p:(L.rooms[0].z0+L.rooms[0].z1)/2],sc=p=>[(p[0]-E[0])*MAPK,(p[1]-E[1])*MAPK];
+  let parts;if(L){const bd=DOORS.find(q=>q.room==id&&isHall(q.portal)),E=[L.rooms[0].x0,bd?bd.p:(L.rooms[0].z0+L.rooms[0].z1)/2],sc=p=>[(p[0]-E[0])*MAPK,(p[1]-E[1])*MAPK];
    parts=[...L.cors.map(c=>({cor:1,pts:roomPoly(c).map(sc)})),...L.rooms.map((r,i)=>({i,r,pts:roomPoly(r).map(sc)}))]}
   else parts=[{card:1,pts:[[0,-4.6],[11,-4.6],[11,4.6],[0,4.6]]}];
   let best=null;
@@ -109,15 +109,16 @@ function museumPlan(){
  const X0=ML.X0,Y0=ML.Y0,Wd=ML.X1-ML.X0,Hd=ML.Y1-ML.Y0;
  out.push(mR(X0,Y0,Wd,Hd,"#dcebd2"));
  // passaggi dalle porte alle ali (sotto a tutto)
- Object.entries(ML.w).forEach(([id,w])=>{const d=DOORS.find(q=>q.room=="hall"&&q.sec==id),col=d.locked?"#bdb6aa":WCOL[id]||"#888";out.push(`<path d="M${w.A[0]} ${w.A[1]}L${w.K[0]} ${w.K[1]}L${w.Q[0]} ${w.Q[1]}" fill="none" stroke="${col}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ${d.locked?'stroke-dasharray="1.2 1"':""}/>`)});
+ Object.entries(ML.w).forEach(([id,w])=>{const d=DOORS.find(q=>q.room==MAPF&&q.sec==id),col=d.locked?"#bdb6aa":WCOL[id]||"#888";out.push(`<path d="M${w.A[0]} ${w.A[1]}L${w.K[0]} ${w.K[1]}L${w.Q[0]} ${w.Q[1]}" fill="none" stroke="${col}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ${d.locked?'stroke-dasharray="1.2 1"':""}/>`)});
  out.push(`<path d="${cross}" fill="#f3e9d2" stroke="#3d3d3d" stroke-width="1.1"/>`);
  out.push(mR(HA0+6,1,4,N-2,"#b3222f33")+mR(1,HA0+6,N-2,4,"#b3222f33")+`<circle cx="56" cy="56" r="4.4" fill="#8fd0f0" stroke="#b39a6a" stroke-width=".5"/>`+mT(56,57.4,"⛲",4,'text-anchor="middle"'));
  ARMS.forEach(a=>{const [x,z]=a.mid,vert=a.id=="n"||a.id=="s",bx=vert?[HA0,a.id=="n"?0:HC1,16,HC0]:[a.id=="w"?0:HC1,HA0,HC0,16];
-  out.push(`<g class="mgo" data-f="hall" data-x="${x}" data-z="${z}" data-l="${mapEsc(a.name)}" style="cursor:pointer">${mR(...bx,"rgba(0,0,0,0)")}`+(vert?mT(x,a.id=="n"?HC0-2:HC1+4.6,mapEsc(a.emoji+" "+a.name.toUpperCase()),1.9,`text-anchor="middle" font-weight="800" fill="${a.col}"`):mT(a.id=="w"?HC0-2:HC1+2,HA0+3.4,mapEsc(a.emoji+" "+a.name.toUpperCase()),1.9,`text-anchor="${a.id=="w"?"end":"start"}" font-weight="800" fill="${a.col}"`))+"</g>")});
- out.push(`<g class="mgo" data-f="hall" data-x="${HALL_SPAWN[0]}" data-z="${HALL_SPAWN[1]}" data-l="Rotonda del museo" style="cursor:pointer">${mR(HC0+.6,HC0+.6,HC1-HC0-1.2,HC1-HC0-1.2,"rgba(0,0,0,0)")}${mT(56,HC1-3,"ROTONDA",2.2,'text-anchor="middle" font-weight="800" fill="#b8a27a" letter-spacing=".6"')}${mT(46,67.2,"🛎️",3,'text-anchor="middle"')}</g>`);
- OBJS.filter(o=>o.room=="hall"&&o.k!="wall").forEach(o=>out.push(`<circle cx="${o.gx}" cy="${o.gy}" r="1.6" fill="${S.found&&S.found[o.id]?"#ffe27a":"#fff8e8"}" stroke="#b39a6a" stroke-width=".3"/>`+mT(o.gx,o.gy+.7,o.emoji,1.9,'text-anchor="middle"')));
+  out.push(`<g class="mgo" data-f="${MAPF}" data-x="${x}" data-z="${z}" data-l="${mapEsc(a.name)}" style="cursor:pointer">${mR(...bx,"rgba(0,0,0,0)")}`+(vert?mT(x,a.id=="n"?HC0-2:HC1+4.6,mapEsc(a.emoji+" "+a.name.toUpperCase()),1.9,`text-anchor="middle" font-weight="800" fill="${a.col}"`):mT(a.id=="w"?HC0-2:HC1+2,HA0+3.4,mapEsc(a.emoji+" "+a.name.toUpperCase()),1.9,`text-anchor="${a.id=="w"?"end":"start"}" font-weight="800" fill="${a.col}"`))+"</g>")});
+ out.push(`<g class="mgo" data-f="${MAPF}" data-x="${HALL_SPAWN[0]}" data-z="${HALL_SPAWN[1]}" data-l="Rotonda del museo" style="cursor:pointer">${mR(HC0+.6,HC0+.6,HC1-HC0-1.2,HC1-HC0-1.2,"rgba(0,0,0,0)")}${mT(56,HC1-3,"ROTONDA",2.2,'text-anchor="middle" font-weight="800" fill="#b8a27a" letter-spacing=".6"')}${MAPF=="hall"?mT(46,67.2,"🛎️",3,'text-anchor="middle"'):""}</g>`);
+ out.push(`<g class="mgo" data-fl="${MAPF=="hall"?"hall1":"hall"}" style="cursor:pointer">${mR(64.6,40.6,7,5,"#fff3d6","#b39a6a",.4,'rx=".8"')}${mT(68,43.9,"🪜",3,'text-anchor="middle"')}</g>`);
+ OBJS.filter(o=>o.room==MAPF&&o.k!="wall").forEach(o=>out.push(`<circle cx="${o.gx}" cy="${o.gy}" r="1.6" fill="${S.found&&S.found[o.id]?"#ffe27a":"#fff8e8"}" stroke="#b39a6a" stroke-width=".3"/>`+mT(o.gx,o.gy+.7,o.emoji,1.9,'text-anchor="middle"')));
  // le ali
- Object.entries(ML.w).forEach(([id,w])=>{const sc=SECS.find(x=>x.id==id),d=DOORS.find(q=>q.room=="hall"&&q.sec==id),col=WCOL[id]||"#888",open=!d.locked&&LAY[id];
+ Object.entries(ML.w).forEach(([id,w])=>{const sc=SECS.find(x=>x.id==id),d=DOORS.find(q=>q.room==MAPF&&q.sec==id),col=WCOL[id]||"#888",open=!d.locked&&LAY[id];
   let g=`<g class="mgo" data-w="${open?id:""}" data-l="${mapEsc(sc.name)}" style="cursor:pointer">`;
   if(!open){const p=w.parts[0],[x0,y0,x1,y1]=p.bb,cx=(x0+x1)/2,cy=(y0+y1)/2,lines=mapWrap(sc.name,x1-x0>y1-y0?12:9);g+=mPoly(p.pts,"#dfd9cf","#9a9488",.5);
    g+=mT(cx,cy-lines.length*.8-.4,sc.emoji,2.8,'text-anchor="middle"')+lines.map((l,j)=>mT(cx,cy+.9+j*1.5-(lines.length-1)*.4,mapEsc(l),1.25,'text-anchor="middle" font-weight="800" fill="#6f6a60"')).join("")+mT(cx,y1-.7,"🔒",1.4,'text-anchor="middle"');out.push(g+"</g>");return}
@@ -130,14 +131,14 @@ function museumPlan(){
    if(here)top.push(mT(cx,cy-1,"📍",4,'text-anchor="middle" class="pin"'))});
   if(room==id&&!LAY[id].rooms.some(r=>inR(r,hero.gx,hero.gy,-.01)))top.push(mT(w.parts.find(p=>p.r).bb[0]+2,w.parts.find(p=>p.r).bb[1]+3,"📍",4,'text-anchor="middle" class="pin"'));
   out.push(g+"</g>")});
- if(room=="hall")top.push(mT(hero.gx,hero.gy,"📍",4.4,'text-anchor="middle" class="pin"'));
+ if(room==MAPF)top.push(mT(hero.gx,hero.gy,"📍",4.4,'text-anchor="middle" class="pin"'));
  return {svg:`<svg viewBox="${X0} ${Y0} ${Wd} ${Hd}" width="${Wd*4}" height="${Hd*4}" style="display:block;background:#dcebd2;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;transform-origin:0 0">${out.join("")}${top.join("")}</svg>`,X0,Y0,Wd,Hd}}
 // pianta di una sola ala, in scala vera: sale con la loro forma (ottagonali, colonne), corridoi, dove sei
 function wingPlan(id){
  const out=[],sc=SECS.find(x=>x.id==id),L=LAY[id],col=WCOL[id]||"#888";
  const tit=k=>(THEMES[k]&&THEMES[k].title||"").replace(/^[^·]*·\s*/,"");
- const bd=DOORS.find(q=>q.room==id&&q.portal=="hall"),ey=bd?bd.p:(L.rooms[0].z0+L.rooms[0].z1)/2;
- out.push(`<g class="mgo" data-f="hall" data-back="1" style="cursor:pointer">${mR(-12,ey-6,9,12,"#f3e9d2","#3d3d3d",.6,'rx="1.4"')}${mT(-7.5,ey,"🏛️",4.4,'text-anchor="middle"')}${mT(-7.5,ey+4,"MUSEO",1.9,'text-anchor="middle" font-weight="800" fill="#6f6a60"')}</g>`+mR(-3,ey-1.5,3.2,3,"#f3e9d2"));
+ const bd=DOORS.find(q=>q.room==id&&isHall(q.portal)),ey=bd?bd.p:(L.rooms[0].z0+L.rooms[0].z1)/2;
+ out.push(`<g class="mgo" data-f="${floorOf(id)}" data-back="1" style="cursor:pointer">${mR(-12,ey-6,9,12,"#f3e9d2","#3d3d3d",.6,'rx="1.4"')}${mT(-7.5,ey,"🏛️",4.4,'text-anchor="middle"')}${mT(-7.5,ey+4,"MUSEO",1.9,'text-anchor="middle" font-weight="800" fill="#6f6a60"')}</g>`+mR(-3,ey-1.5,3.2,3,"#f3e9d2"));
  L.cors.forEach(c=>out.push(mR(c.x0,c.z0,c.x1-c.x0,c.z1-c.z0,col+"aa")));
  L.rooms.forEach((r,i)=>{const num=sc.n*100+i+1,cx=(r.x0+r.x1)/2,cy=(r.z0+r.z1)/2,w=r.x1-r.x0;
   const inside=o=>o.room==id&&inR(r,o.gx,o.gy,-.3),tea=NPCS.filter(n=>inside(n)&&n.lessons&&n.lv);
@@ -154,12 +155,14 @@ function wingPlan(id){
  const m=5,X0=-12-m,Y0=-8-m,Wd=L.NX+12+2*m,Hd=L.NY+8+2*m;
  out.unshift(mT(0,-3,mapEsc((sc.emoji||"")+" "+sc.name.toUpperCase())+" · "+secPct(id)+"%",3.4,`font-weight="800" fill="${col}"`));
  return {svg:`<svg viewBox="${X0} ${Y0} ${Wd} ${Hd}" width="${Wd*4}" height="${Hd*4}" style="display:block;background:#fbeef0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;transform-origin:0 0">${out.join("")}</svg>`,X0,Y0,Wd,Hd}}
-function mapScreen(back,wing){
+function mapScreen(back,wing,fl){
  if(wing===undefined)wing=LAY[room]&&SECS.some(x=>x.id==room)?room:null;mapWing=wing;
+ MAPF=fl||(isHall(room)?room:wing?floorOf(wing):LAY[room]&&SECS.some(x=>x.id==room)?floorOf(room):MAPF);MAPLAY=null;
  const P=wing?wingPlan(wing):museumPlan();
  const leg=wing?`<p style="font-size:.75rem;color:var(--mut);margin:6px 0 8px">Pallini: insegnanti (verde, giallo, rosso = livello). 🔎 = reperti scoperti nella sala. 📍 = dove ti trovi. Tocca una sala per andarci.</p>`
-  :`<div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;font-size:.75rem">${ARMS.map(a=>`<span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${a.col}"></i> ${a.emoji} ${a.name}</span>`).join("")}</div><p style="font-size:.75rem;color:var(--mut);margin:0 0 8px">Il museo è a croce: un braccio per ogni parte del mondo, le ali in ordine di tempo dalla rotonda verso il fondo. Ogni ala ha la forma vera delle sue sale. Tocca un'ala per vedere le sale con i nomi, un braccio per andarci.</p>`;
+  :`<div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;font-size:.75rem">${ARMS.map(a=>`<span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${a.col}"></i> ${a.emoji} ${a.name}</span>`).join("")}</div><p style="font-size:.75rem;color:var(--mut);margin:0 0 8px">Il museo ha due piani a croce: al piano terra l'antichità, al primo piano il Medioevo (tocca 🪜 o i pulsanti in alto per cambiare piano). Un braccio per ogni parte del mondo, le ali in ordine di tempo dalla rotonda verso il fondo. Ogni ala ha la forma vera delle sue sale. Tocca un'ala per vedere le sale con i nomi, un braccio per andarci.</p>`;
  openOv(`<h2>🗺️ ${wing?"Mappa dell'ala":"Mappa del museo"}</h2>
+ ${wing?"":`<div style="display:flex;gap:6px;margin-bottom:6px">${FLOORS.map(F=>`<button class="mfl" data-fl="${F.id}" style="flex:1;border:2px solid ${F.id==MAPF?"#7c5cff":"#c9b98f"};background:${F.id==MAPF?"#efe9ff":"#fff8e8"};border-radius:10px;padding:4px 8px;font-weight:${F.id==MAPF?800:500}">${F.emoji} ${F.name}<br><small style="font-weight:400">${F.sub}</small></button>`).join("")}</div>`}
  <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px">${wing?`<button class="mz" data-z="-1" style="border:2px solid #c9b98f;background:#fff8e8;border-radius:10px;padding:4px 10px">🏛️ Tutto il museo</button>`:""}<button class="mz" data-z="1.4" style="border:2px solid #c9b98f;background:#fff8e8;border-radius:10px;padding:4px 10px">➕</button><button class="mz" data-z=".714" style="border:2px solid #c9b98f;background:#fff8e8;border-radius:10px;padding:4px 10px">➖</button><button class="mz" data-z="0" style="border:2px solid #c9b98f;background:#fff8e8;border-radius:10px;padding:4px 10px">⤢</button><small style="color:var(--mut)">Trascina · due dita per ingrandire</small></div>
  <div id="mapw" style="position:relative;overflow:hidden;height:62vh;border-radius:12px;border:3px solid #e2c9cf;background:${wing?"#fbeef0":"#dcebd2"};touch-action:none;user-select:none;-webkit-user-select:none">${P.svg}</div>
  ${leg}<button class="btn" id="mc">Chiudi</button>`);
@@ -186,11 +189,13 @@ function mapScreen(back,wing){
  wr.addEventListener("wheel",e=>{e.preventDefault();const p=rel(e);zoomAt(e.deltaY>0?.88:1.14,p.x,p.y)},{passive:false});
  wr.addEventListener("click",e=>{if(moved){e.stopPropagation();e.preventDefault();moved=0}},true);
  document.querySelectorAll(".mz").forEach(b=>b.onclick=()=>{const z=+b.dataset.z;if(z<0){mapScreen(back,null);return}if(!z){v={s:fit(),x:0,y:0};apply();return}zoomAt(z,wr.clientWidth/2,wr.clientHeight/2)});
+ document.querySelectorAll(".mfl").forEach(b=>b.onclick=()=>{mapV=null;mapScreen(back,null,b.dataset.fl)});
  document.querySelectorAll(".mgo").forEach(g=>g.onclick=()=>{
+  if(g.dataset.fl){mapV=null;mapScreen(back,null,g.dataset.fl);return}
   if(g.dataset.w!==undefined){if(g.dataset.w)mapScreen(back,g.dataset.w);else toast("🔒 "+g.dataset.l+": quest'ala aprirà presto!");return}
   const f=g.dataset.f;
   if(f=="ext"){enterRoom("ext");closeOv();return}
-  if(f=="hall"&&g.dataset.back){if(!S.briefed){toast("📣 Prima ascolta la professoressa!");return}const d=DOORS.find(x=>x.room=="hall"&&x.portal==wing);mapGo("hall",d?d.gx+(d.wall=="L"?1.6:d.wall=="E"?-1.6:0):HALL_SPAWN[0],d?d.gy+(d.wall=="R"?1.6:d.wall=="F"?-1.6:0):HALL_SPAWN[1],"Museo");return}
+  if(isHall(f)&&g.dataset.back){if(!S.briefed){toast("📣 Prima ascolta la professoressa!");return}const d=DOORS.find(x=>x.room==f&&x.portal==wing);mapGo(f,d?d.gx+(d.wall=="L"?1.6:d.wall=="E"?-1.6:0):HALL_SPAWN[0],d?d.gy+(d.wall=="R"?1.6:d.wall=="F"?-1.6:0):HALL_SPAWN[1],"Museo");return}
   mapGo(f,+g.dataset.x,+g.dataset.z,g.dataset.l)});
  $("#mc").onclick=()=>closeOv()}
 

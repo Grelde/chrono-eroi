@@ -50,7 +50,10 @@ const TTS={ok:typeof speechSynthesis!="undefined"&&typeof SpeechSynthesisUtteran
  pick(fem){let vs=[];const pref=fem?S.vf:S.vm;try{vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().replace("_","-").startsWith("it"))}catch(e){}
   if(!vs.length)return null;if(pref){const p=vs.find(v=>v.name==pref);if(p)return p}const sc=v=>(GOOD.test(v.name)?2:0)+((fem?FEM:MAL).test(v.name)?4:0)-((fem?MAL:FEM).test(v.name)?6:0)+(v.localService?0:1);
   return vs.sort((a,b)=>sc(b)-sc(a))[0]},
- stop(){this.tok=(this.tok||0)+1;try{if(this.ok)speechSynthesis.cancel()}catch(e){}},
+ key(t){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(a>>>0).toString(16).padStart(8,"0")+(b>>>0).toString(16).padStart(8,"0")},
+ // voce pregenerata (Gemini): file voci/<f|m>/<chiave>.mp3, la chiave dipende dal testo; se manca si usa la voce del dispositivo
+ url(txt,fem){return "voci/"+(fem?"f":"m")+"/"+this.key(this.prep(txt.join("\n")))+".mp3"},
+ stop(){this.tok=(this.tok||0)+1;try{if(this.au){this.au.onerror=this.au.ontimeupdate=this.au.onended=null;this.au.pause()}}catch(e){}this.au=null;try{if(this.ok)speechSynthesis.cancel()}catch(e){}},
  say(txt,end,fem){if(!this.ok){end&&end();return false}try{this.stop();const tk=this.tok;
   const parts=this.prep(txt).split(/(?<=[.!?;:])\s+|(?<=,)\s+/).filter(Boolean),v=this.pick(!!fem);
   const ok=v&&(fem?FEM:MAL).test(v.name),base=ok||(v&&GOOD.test(v.name))?1:(fem?1.18:.82);let k=0;

@@ -1,5 +1,10 @@
 # Cambiamenti
 
+## v1.50.0
+- Persiani, sala 5: Guerre greche e la fine. L'ala dei Persiani è completa (5 sale, 225 lezioni).
+- 45 lezioni nuove: l'Immortale (verde: nome discusso, armi, melograni d'oro, arcieri di Susa, esercito di popoli, ponti sull'Ellesponto, canale dell'Athos, numeri di Erodoto, Termopili, Efialte, Atene in fiamme, Platea, gli Immortali dopo Serse), Artemisia di Alicarnasso (giallo: famiglia, regno, consigli a Serse, Salamina, la nave speronata, la taglia ateniese, i figli di Serse a Efeso, Erodoto, la leggenda di Leucade, l'altra Artemisia del Mausoleo) e Dario III (rosso: nome e fonti, Artaserse III, duello coi Cadusi, Bagoa, Filippo e Alessandro, Granico e Memnone, Isso, famiglia prigioniera, lettere, Tiro ed Egitto, Gaugamela, caduta delle capitali, Besso, sepoltura, fine degli Achemenidi).
+- 6 oggetti con giochi: vetrina delle guerre, da che parte?, la flotta di Salamina, dai Greci ad Alessandro, scavo a Olimpia (elmo di Milziade), plastico delle battaglie.
+
 ## v1.49.0
 - Persiani, sala 4: Il fuoco e Zarathustra.
 - 45 lezioni nuove: il mago del fuoco (verde: magi, fuoco sacro, tempio del fuoco e Atash Behram, padan, acqua pura, barsom e haoma, sogni, morti e torri del silenzio, Gaumata, parola magia, Magi del Vangelo, buoni pensieri-parole-azioni, Nowruz, Parsi, zoroastriani oggi), Zarathustra (giallo: nome, data e luogo discussi, famiglia, rivelazione, Ahura Mazda, due spiriti, asha e druj, Amesha Spenta, Gatha, Vishtaspa, ponte Chinvat, fine del mondo, morte, Zarathustra nell'arte) e Anquetil-Duperron (rosso: studi, Oxford 1754, India 1755-1761, Surat e Darab, duello, 180 manoscritti, Zend-Avesta 1771, William Jones, Oupnek'hat, Napoleone, Rask e Burnouf).

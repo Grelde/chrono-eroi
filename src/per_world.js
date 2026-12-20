@@ -3,7 +3,7 @@
 // persia3 (Persepoli), persia4 (Il fuoco e Zarathustra), persia5 (Guerre greche e la fine).
 // Ciro a Babilonia è già raccontato nell'ala Babilonesi; i Persiani in Gandhara nell'ala Hindu Kush: qui si va più a fondo, senza ripetere a lungo.
 // Lezioni scritte, per id dell'insegnante (le altre restano lessons:[])
-const PER_LES=()=>({mitradate:MITRADATE,ciro:CIRO,senofonte:SENOFONTE,messaggero:MESSAGGERO,dario:DARIO,scilace:SCILACE,scalpellino:SCALPELLINO,irdabama:IRDABAMA,herzfeld:HERZFELD,mago:MAGO,zarathustra:ZARATHUSTRA,anquetil:ANQUETIL});
+const PER_LES=()=>({mitradate:MITRADATE,ciro:CIRO,senofonte:SENOFONTE,messaggero:MESSAGGERO,dario:DARIO,scilace:SCILACE,scalpellino:SCALPELLINO,irdabama:IRDABAMA,herzfeld:HERZFELD,mago:MAGO,zarathustra:ZARATHUSTRA,anquetil:ANQUETIL,immortale:IMMORTALE,artemisia:ARTEMISIA,dario3:DARIO3});
 const PER_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:(PER_LES()[id]||[]),look},f?{f:true}:{});
 const V=(id,room,gx,gy,name,chat,look,f)=>Object.assign({id,room,gx,gy,name,chat,look},f?{f:true}:{});
 const sk1="#e2b48a",sk2="#d8a878",sk3="#f1c27d",sk4="#c99a6a";
@@ -71,6 +71,12 @@ const PER_OBJS=(OBJ,OBJW)=>[
  OBJ("templofuoco","persia4","🔥","Il tempio del fuoco",`La fiamma che non si spegne.`),
  OBJ("storiaavesta","persia4","⏳","Il viaggio dell'Avesta",`Dalle Gatha a Rask.`),
  OBJ("placcaoxus","persia4","✨","Scavo sull'Oxus",`Che cosa luccica nel fiume?`),
- OBJ("mappazarathustra1","persia4","🗺️","Plastico del fuoco",`Battriana, Surat, Udvada.`)
+ OBJ("mappazarathustra1","persia4","🗺️","Plastico del fuoco",`Battriana, Surat, Udvada.`),
+ OBJ("vetrinaguerre","persia5","🔍","Vetrina delle guerre",`Chi non c'entra?`),
+ OBJ("persianiogreci","persia5","🗂️","Da che parte?",`Con la Persia o contro?`),
+ OBJ("triremesalamina","persia5","🚣","La flotta di Salamina",`Guarda bene le navi.`),
+ OBJ("storiaguerre","persia5","⏳","Dai Greci ad Alessandro",`Da Maratona a Gaugamela.`),
+ OBJ("elmomaratona","persia5","🪖","Scavo a Olimpia",`Che cosa c'è sotto la terra?`),
+ OBJ("mappaguerre1","persia5","🗺️","Plastico delle battaglie",`Termopili, Isso, Efeso.`)
 ];
-const PER_KIND={vetrinaciro:["case",2],erodotoosenofonte:["plinth",3],giardinopasargade:["case",6],storiaciro:["case",5],tombaciro:["case",9],mappaciro1:["stand",11],vetrinadario:["case",2],ciroodario:["plinth",3],stazioneposta:["case",6],storiadario:["case",5],scavodarico:["case",9],mappadario1:["stand",11],vetrinapersepoli:["case",2],muraotesoro:["plinth",3],scalaapadana:["case",6],storiapersepoli:["case",5],lamineapadana:["case",9],mappapersepoli1:["stand",11],vetrinafuoco:["case",2],beneomale:["plinth",3],templofuoco:["case",6],storiaavesta:["case",5],placcaoxus:["case",9],mappazarathustra1:["stand",11]};
+const PER_KIND={vetrinaciro:["case",2],erodotoosenofonte:["plinth",3],giardinopasargade:["case",6],storiaciro:["case",5],tombaciro:["case",9],mappaciro1:["stand",11],vetrinadario:["case",2],ciroodario:["plinth",3],stazioneposta:["case",6],storiadario:["case",5],scavodarico:["case",9],mappadario1:["stand",11],vetrinapersepoli:["case",2],muraotesoro:["plinth",3],scalaapadana:["case",6],storiapersepoli:["case",5],lamineapadana:["case",9],mappapersepoli1:["stand",11],vetrinafuoco:["case",2],beneomale:["plinth",3],templofuoco:["case",6],storiaavesta:["case",5],placcaoxus:["case",9],mappazarathustra1:["stand",11],vetrinaguerre:["case",2],persianiogreci:["plinth",3],triremesalamina:["case",6],storiaguerre:["case",5],elmomaratona:["case",9],mappaguerre1:["stand",11]};

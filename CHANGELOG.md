@@ -1,5 +1,10 @@
 # Cambiamenti
 
+## v1.51.0
+- Nuova ala: Sciti e popoli delle steppe (IX-I secolo a.C.), nel braccio dell'Europa e del Mediterraneo (posto W4, piano terra). 5 sale: Cavalieri della steppa, Oro e kurgan, Pazyryk e l'Altai, Greci e Sciti sul Mar Nero, Sarmati, donne guerriere e la fine.
+- 15 insegnanti e 15 visitatori con curiosità.
+- Sala 1, Cavalieri della steppa: 45 lezioni nuove: un giovane cavaliere scita (verde), Idantirso e la guerra contro Dario (giallo), Michail Rostovtzeff e lo studio dei Sciti (rosso). 6 giochi di sala.
+
 ## v1.50.0
 - Persiani, sala 5: Guerre greche e la fine. L'ala dei Persiani è completa (5 sale, 225 lezioni).
 - 45 lezioni nuove: l'Immortale (verde: nome discusso, armi, melograni d'oro, arcieri di Susa, esercito di popoli, ponti sull'Ellesponto, canale dell'Athos, numeri di Erodoto, Termopili, Efialte, Atene in fiamme, Platea, gli Immortali dopo Serse), Artemisia di Alicarnasso (giallo: famiglia, regno, consigli a Serse, Salamina, la nave speronata, la taglia ateniese, i figli di Serse a Efeso, Erodoto, la leggenda di Leucade, l'altra Artemisia del Mausoleo) e Dario III (rosso: nome e fonti, Artaserse III, duello coi Cadusi, Bagoa, Filippo e Alessandro, Granico e Memnone, Isso, famiglia prigioniera, lettere, Tiro ed Egitto, Gaugamela, caduta delle capitali, Besso, sepoltura, fine degli Achemenidi).

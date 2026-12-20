@@ -1,5 +1,10 @@
 # Cambiamenti
 
+## v1.48.0
+- Persiani, sala 3: Persepoli.
+- 45 lezioni nuove: lo scalpellino di Persepoli (verde: terrazza, pietra, paga in razioni, Apadana, capitelli, scala dei popoli, Porta di tutte le nazioni, palazzi, tesoro, canali, incendio del 330 a.C.), Irdabama (giallo: tavolette della fortificazione, lavoratori, sigilli, razioni, donne e madri, Parnakka, Artistone, viaggiatori, offerte agli dèi, le tavolette oggi) ed Ernst Herzfeld (rosso: Assur, Samarra, Paikuli, Teheran, Pasargade, scavi 1931-1934, scala orientale, archivio, lamine di fondazione, piede della statua, Schmidt, esilio).
+- 6 giochi nella sala: vetrina di Persepoli, mura o tesoro?, scala dei popoli, storia di Persepoli, scavo sotto l'Apadana, plastico di Persepoli.
+
 ## v1.47.0
 - Persiani, sala 2: Dario e l'impero.
 - 45 lezioni nuove: il messaggero della Via Reale (verde: stazioni, cavalli a staffetta, tavolette di Persepoli, Datiya), Dario I (giallo: Bardiya e i sette, Behistun, satrapie, darico, Susa, Persepoli, canale del Nilo, Sciti, rivolta ionica, tomba) e Scilace di Carianda (rosso: viaggio sull'Indo e intorno all'Arabia, Hinduš, libro perduto, dubbi, Pseudo-Scilace, Nearco, Ecateo).

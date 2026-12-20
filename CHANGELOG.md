@@ -1,5 +1,10 @@
 # Cambiamenti
 
+## v1.49.0
+- Persiani, sala 4: Il fuoco e Zarathustra.
+- 45 lezioni nuove: il mago del fuoco (verde: magi, fuoco sacro, tempio del fuoco e Atash Behram, padan, acqua pura, barsom e haoma, sogni, morti e torri del silenzio, Gaumata, parola magia, Magi del Vangelo, buoni pensieri-parole-azioni, Nowruz, Parsi, zoroastriani oggi), Zarathustra (giallo: nome, data e luogo discussi, famiglia, rivelazione, Ahura Mazda, due spiriti, asha e druj, Amesha Spenta, Gatha, Vishtaspa, ponte Chinvat, fine del mondo, morte, Zarathustra nell'arte) e Anquetil-Duperron (rosso: studi, Oxford 1754, India 1755-1761, Surat e Darab, duello, 180 manoscritti, Zend-Avesta 1771, William Jones, Oupnek'hat, Napoleone, Rask e Burnouf).
+- 6 giochi nella sala: vetrina del fuoco, bene o male?, tempio del fuoco, viaggio dell'Avesta, scavo sull'Oxus, plastico del fuoco.
+
 ## v1.48.0
 - Persiani, sala 3: Persepoli.
 - 45 lezioni nuove: lo scalpellino di Persepoli (verde: terrazza, pietra, paga in razioni, Apadana, capitelli, scala dei popoli, Porta di tutte le nazioni, palazzi, tesoro, canali, incendio del 330 a.C.), Irdabama (giallo: tavolette della fortificazione, lavoratori, sigilli, razioni, donne e madri, Parnakka, Artistone, viaggiatori, offerte agli dèi, le tavolette oggi) ed Ernst Herzfeld (rosso: Assur, Samarra, Paikuli, Teheran, Pasargade, scavi 1931-1934, scala orientale, archivio, lamine di fondazione, piede della statua, Schmidt, esilio).

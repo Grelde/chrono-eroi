@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.44.0
+- Nuova ala: Persiani (impero achemenide, 550-330 a.C.), nel braccio del Vicino Oriente. 5 sale: Medi e Ciro, Dario e l'impero, Persepoli, Il fuoco e Zarathustra, Guerre greche e la fine.
+- 15 insegnanti (lezioni in arrivo sala per sala) e 15 visitatori con curiosità.
+
 ## v1.43.0
 - Etruschi, sala 5: Roma e la fine. L'ala degli Etruschi è completa.
 - 45 lezioni nuove: Porsenna, re di Chiusi (verde), Marco Furio Camillo (giallo), Aule Metele, l'Arringatore (rosso).

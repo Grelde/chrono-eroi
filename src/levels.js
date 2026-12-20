@@ -5,6 +5,7 @@ const LV_ORDER={
  indo:["contadinamehrgarh","dentistamehrgarh","vasaiokotdiji","reisacerdote","danzatrice","costruttore","scriba","mercantelothal","navigatore","perlaio","tessitrice","donnarakhigarhi","banerji","marshall","mahadevan"],
  vedica:["vishvamitra","ghosha","sudas","janaka","gargi","yajnavalkya","buddha","mahapajapati","ananda","mahavira","amrapali","panini","bimbisara","ajatashatru","mahapadma"],
  maurya:["poro","ambhi","nearco","chandragupta","chanakya","megastene","ashoka","mahinda","sanghamitta","pushyamitra","kharavela","simuka","tolkappiyar","avvaiyar","dutugemunu"],
+ persia:["mitradate","ciro","senofonte","messaggero","dario","scilace","scalpellino","irdabama","herzfeld","mago","zarathustra","anquetil","immortale","artemisia","dario3"],
  etruschi:["fabbro","dionigi","pallottino","larth","thefarie","claudio","pittore","velia","dennis","aruspice","tagete","spurinna","porsenna","camillo","metello"],
  fenici:["hiram","wenamun","ahiram","tintora","cadmo","barthelemy","marinaio","annone","whitaker","elissa","magone","sacerdotessa","annibale","azemilco","polibio"],
  micenei:["minosse","saltatrice","scribalineara","pescatore","keftiu","marinatos","agamennone","damamicene","schliemann","nestore","guerrierogrifone","ventris","omero","attarissiya","eroelefkandi"],

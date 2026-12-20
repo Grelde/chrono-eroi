@@ -3,7 +3,7 @@
 // sciti3 (Pazyryk e l'Altai), sciti4 (Greci e Sciti sul Mar Nero), sciti5 (Sarmati, donne guerriere e la fine).
 // Fonte antica principale: Erodoto, Storie, libro IV. I Sciti non scrivevano: tutto ciò che sappiamo viene da Greci, Persiani, Assiri e dagli scavi.
 // Lezioni scritte, per id dell'insegnante (le altre restano lessons:[])
-const SCI_LES=()=>({cavaliere:SCI_CAVALIERE,idantirso:SCI_IDANTIRSO,rostovtzeff:SCI_ROSTOVTZEFF,orafo:SCI_ORAFO,ateas:SCI_ATEAS,mozolevskij:SCI_MOZOLEVSKIJ});
+const SCI_LES=()=>({cavaliere:SCI_CAVALIERE,idantirso:SCI_IDANTIRSO,rostovtzeff:SCI_ROSTOVTZEFF,orafo:SCI_ORAFO,ateas:SCI_ATEAS,mozolevskij:SCI_MOZOLEVSKIJ,cavallaio:SCI_CAVALLAIO,ukok:SCI_UKOK,rudenko:SCI_RUDENKO});
 const SCI_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:(SCI_LES()[id]||[]),look},f?{f:true}:{});
 const V=(id,room,gx,gy,name,chat,look,f)=>Object.assign({id,room,gx,gy,name,chat,look},f?{f:true}:{});
 const sk1="#e2b48a",sk2="#d8a878",sk3="#f1c27d",sk4="#c99a6a";
@@ -59,6 +59,12 @@ const SCI_OBJS=(OBJ,OBJW)=>[
  OBJ("bottegaorafo","sciti2","🔥","La bottega dell'orafo",`Forno, martello e oro.`),
  OBJ("filippoateas","sciti2","⏳","Ateas e Filippo",`Dagli Istriani alla Dobrugia.`),
  OBJ("scavotovsta","sciti2","🥇","Scavo a Tovsta Mohyla",`Che cosa luccica nel kurgan?`),
- OBJ("mappaoro1","sciti2","🗺️","Plastico dell'oro scita",`Città, kurgan e guerra.`)
+ OBJ("mappaoro1","sciti2","🗺️","Plastico dell'oro scita",`Città, kurgan e guerra.`),
+ OBJ("vetrinapazyryk","sciti3","🔍","Vetrina dell'Altai",`Chi c'entra con il ghiaccio?`),
+ OBJ("feltrovestiti","sciti3","🗂️","Lana o seta?",`Che cosa indossava la Principessa.`),
+ OBJ("bottegafeltro","sciti3","🧶","La tenda di feltro",`Cavalli, lana e fuoco.`),
+ OBJ("scavoghiaccio","sciti3","⏳","Scavo nel ghiaccio",`Piano piano, senza rompere nulla.`),
+ OBJ("scavoukok","sciti3","🥇","Scavo a Ukok",`Che cosa si nasconde nel ghiaccio?`),
+ OBJ("mappaaltai","sciti3","🗺️","Plastico dell'Altai",`Monti, valli e confini.`)
 ];
-const SCI_KIND={vetrinacavalieri:["case",2],scitiogreci:["plinth",3],carrocasa:["case",6],campagnadario:["case",5],scavokuloba:["case",9],mappascizia1:["stand",11],vetrinaoro:["case",2],grecoscita:["plinth",3],bottegaorafo:["case",6],filippoateas:["case",5],scavotovsta:["case",9],mappaoro1:["stand",11]};
+const SCI_KIND={vetrinacavalieri:["case",2],scitiogreci:["plinth",3],carrocasa:["case",6],campagnadario:["case",5],scavokuloba:["case",9],mappascizia1:["stand",11],vetrinaoro:["case",2],grecoscita:["plinth",3],bottegaorafo:["case",6],filippoateas:["case",5],scavotovsta:["case",9],mappaoro1:["stand",11],vetrinapazyryk:["case",2],feltrovestiti:["plinth",3],bottegafeltro:["case",6],scavoghiaccio:["case",5],scavoukok:["case",9],mappaaltai:["stand",11]};

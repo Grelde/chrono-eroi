@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.53.0
+- Sciti, sala 3: Pazyryk e l'Altai. 45 lezioni nuove: un cavallaio dell'Altai (verde), la Principessa di Ukok (giallo), Sergej Rudenko e i kurgan di ghiaccio (rosso). 6 giochi di sala: vetrina, lana o seta, scavo nel ghiaccio, scavo a Ukok, la tenda di feltro, plastico dell'Altai.
+
 ## v1.52.0
 - Sciti, sala 2: Oro e kurgan. 45 lezioni nuove: un orafo greco del Bosforo (verde), Ateas e la guerra con Filippo II (giallo), Boris Mozolevskij e il pettorale di Tovsta Mohyla (rosso). 6 giochi di sala.
 

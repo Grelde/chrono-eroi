@@ -1,5 +1,10 @@
 # Cambiamenti
 
+## v1.47.0
+- Persiani, sala 2: Dario e l'impero.
+- 45 lezioni nuove: il messaggero della Via Reale (verde: stazioni, cavalli a staffetta, tavolette di Persepoli, Datiya), Dario I (giallo: Bardiya e i sette, Behistun, satrapie, darico, Susa, Persepoli, canale del Nilo, Sciti, rivolta ionica, tomba) e Scilace di Carianda (rosso: viaggio sull'Indo e intorno all'Arabia, Hinduš, libro perduto, dubbi, Pseudo-Scilace, Nearco, Ecateo).
+- 6 giochi nella sala: vetrina di Dario, Ciro o Dario?, stazione di posta, la vita di Dario, scavo del darico, plastico dell'impero.
+
 ## v1.46.0
 - Il museo ha due piani: al piano terra l'antichità (fino al 500 d.C.), al primo piano il Medioevo (500-1500). Ogni piano è una croce con quattro bracci; la scala 🪜 è nella rotonda.
 - Le ali medievali (Popoli del Nord, Rus e Perm, Medioevo, Marco Polo, Mali, Kilwa, Maya, Aztechi, Inca) sono salite al primo piano.

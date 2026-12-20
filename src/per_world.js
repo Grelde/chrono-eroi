@@ -3,7 +3,7 @@
 // persia3 (Persepoli), persia4 (Il fuoco e Zarathustra), persia5 (Guerre greche e la fine).
 // Ciro a Babilonia è già raccontato nell'ala Babilonesi; i Persiani in Gandhara nell'ala Hindu Kush: qui si va più a fondo, senza ripetere a lungo.
 // Lezioni scritte, per id dell'insegnante (le altre restano lessons:[])
-const PER_LES=()=>({mitradate:MITRADATE,ciro:CIRO,senofonte:SENOFONTE});
+const PER_LES=()=>({mitradate:MITRADATE,ciro:CIRO,senofonte:SENOFONTE,messaggero:MESSAGGERO,dario:DARIO,scilace:SCILACE});
 const PER_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:(PER_LES()[id]||[]),look},f?{f:true}:{});
 const V=(id,room,gx,gy,name,chat,look,f)=>Object.assign({id,room,gx,gy,name,chat,look},f?{f:true}:{});
 const sk1="#e2b48a",sk2="#d8a878",sk3="#f1c27d",sk4="#c99a6a";
@@ -53,6 +53,12 @@ const PER_OBJS=(OBJ,OBJW)=>[
  OBJ("giardinopasargade","persia","🌹","Il giardino di Pasargade",`Alberi, fiori e canali.`),
  OBJ("storiaciro","persia","⏳","La vita di Ciro",`Da Anshan alla tomba.`),
  OBJ("tombaciro","persia","🏛️","Scavo a Pasargade",`Che cosa c'è sopra i sei gradini?`),
- OBJ("mappaciro1","persia","🗺️","Plastico di Ciro",`Sardi, Ecbatana, i Diecimila.`)
+ OBJ("mappaciro1","persia","🗺️","Plastico di Ciro",`Sardi, Ecbatana, i Diecimila.`),
+ OBJ("vetrinadario","persia2","🔍","Vetrina di Dario",`Chi c'entra con l'impero?`),
+ OBJ("ciroodario","persia2","🗂️","Ciro o Dario?",`Chi ha fatto che cosa?`),
+ OBJ("stazioneposta","persia2","🐎","Stazione di posta",`Cavalli freschi sulla Via Reale.`),
+ OBJ("storiadario","persia2","⏳","La vita di Dario",`Dall'Egitto a Naqsh-e Rostam.`),
+ OBJ("scavodarico","persia2","🪙","Scavo a Sardi",`Che cosa luccica nella terra?`),
+ OBJ("mappadario1","persia2","🗺️","Plastico di Dario",`Via Reale, Indo, grandi opere.`)
 ];
-const PER_KIND={vetrinaciro:["case",2],erodotoosenofonte:["plinth",3],giardinopasargade:["case",6],storiaciro:["case",5],tombaciro:["case",9],mappaciro1:["stand",11]};
+const PER_KIND={vetrinaciro:["case",2],erodotoosenofonte:["plinth",3],giardinopasargade:["case",6],storiaciro:["case",5],tombaciro:["case",9],mappaciro1:["stand",11],vetrinadario:["case",2],ciroodario:["plinth",3],stazioneposta:["case",6],storiadario:["case",5],scavodarico:["case",9],mappadario1:["stand",11]};

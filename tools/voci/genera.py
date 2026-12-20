@@ -4,7 +4,7 @@ Uso: GEMINI_API_KEY=... python3 tools/voci/genera.py unita.json [limite]
 Riprende da dove era rimasto (salta i file già presenti). Output: voci/<f|m>/<chiave>.mp3"""
 import os,sys,json,base64,subprocess,time,urllib.request,urllib.error,threading
 from concurrent.futures import ThreadPoolExecutor
-KEY=os.environ['GEMINI_API_KEY'];MODEL="gemini-2.5-flash-preview-tts"
+KEY=os.environ['GEMINI_API_KEY'];MODEL=os.environ.get("MODEL","gemini-3.8-flash-tts");GAP=float(os.environ.get("GAP","6.5"));nxt=[0.0];tl=threading.Lock()
 VOICE={"f":"Leda","m":"Orus"}
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","..","voci")
 unita=json.load(open(sys.argv[1]));lim=int(sys.argv[2]) if len(sys.argv)>2 else None
@@ -14,6 +14,9 @@ print(len(todo),"da generare",flush=True);done=[0];lock=threading.Lock()
 def call(txt,voice):
     body={"contents":[{"parts":[{"text":"Parla con calma e chiarezza, in italiano: "+txt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":voice}}}}}
     for tent in range(8):
+        with tl:  # limite di richieste al minuto: una partenza ogni GAP secondi
+            w=nxt[0]-time.time();nxt[0]=max(nxt[0],time.time())+GAP
+        if w>0:time.sleep(w)
         r=urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",json.dumps(body).encode(),{"Content-Type":"application/json","x-goog-api-key":KEY})
         try:
             d=json.load(urllib.request.urlopen(r,timeout=180))

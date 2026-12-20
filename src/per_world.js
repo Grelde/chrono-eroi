@@ -3,7 +3,7 @@
 // persia3 (Persepoli), persia4 (Il fuoco e Zarathustra), persia5 (Guerre greche e la fine).
 // Ciro a Babilonia è già raccontato nell'ala Babilonesi; i Persiani in Gandhara nell'ala Hindu Kush: qui si va più a fondo, senza ripetere a lungo.
 // Lezioni scritte, per id dell'insegnante (le altre restano lessons:[])
-const PER_LES=()=>({});
+const PER_LES=()=>({mitradate:MITRADATE,ciro:CIRO,senofonte:SENOFONTE});
 const PER_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:(PER_LES()[id]||[]),look},f?{f:true}:{});
 const V=(id,room,gx,gy,name,chat,look,f)=>Object.assign({id,room,gx,gy,name,chat,look},f?{f:true}:{});
 const sk1="#e2b48a",sk2="#d8a878",sk3="#f1c27d",sk4="#c99a6a";
@@ -47,5 +47,12 @@ return [
  V("vp_leo","persia5",2.8,10.5,"Leo, appassionato di Alessandro",[`Alessandro Magno vinse Dario III a Isso nel 333 a.C. e a Gaugamela nel 331 a.C.`,`Nel 330 a.C. Dario III fu ucciso dai suoi stessi uomini, guidati dal satrapo Besso.`,`Con la morte di Dario III finì l'impero achemenide.`],LK(sk3,"#5a3a1a","short","tunic","#b91c1c","#f5f5f4","none"))
 ];};
 const PER_SEQ=()=>["mitradate","ciro","senofonte","messaggero","dario","scilace","scalpellino","irdabama","herzfeld","mago","zarathustra","anquetil","immortale","artemisia","dario3"].map(id=>[id,NPCS.find(n=>n.id==id).lessons]);
-const PER_OBJS=(OBJ,OBJW)=>[];
-const PER_KIND={};
+const PER_OBJS=(OBJ,OBJW)=>[
+ OBJ("vetrinaciro","persia","🔍","Vetrina di Ciro",`Chi c'entra con i Medi e Ciro?`),
+ OBJ("erodotoosenofonte","persia","🗂️","Erodoto o Senofonte?",`Chi racconta che cosa?`),
+ OBJ("giardinopasargade","persia","🌹","Il giardino di Pasargade",`Alberi, fiori e canali.`),
+ OBJ("storiaciro","persia","⏳","La vita di Ciro",`Da Anshan alla tomba.`),
+ OBJ("tombaciro","persia","🏛️","Scavo a Pasargade",`Che cosa c'è sopra i sei gradini?`),
+ OBJ("mappaciro1","persia","🗺️","Plastico di Ciro",`Sardi, Ecbatana, i Diecimila.`)
+];
+const PER_KIND={vetrinaciro:["case",2],erodotoosenofonte:["plinth",3],giardinopasargade:["case",6],storiaciro:["case",5],tombaciro:["case",9],mappaciro1:["stand",11]};

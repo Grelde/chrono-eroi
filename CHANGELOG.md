@@ -1,5 +1,10 @@
 # Cambiamenti
 
+## v1.45.0
+- Persiani, sala 1: Medi e Ciro.
+- 45 lezioni nuove: Mitradate, il pastore della leggenda (verde), Ciro il Grande (giallo), Senofonte (rosso).
+- 6 giochi nella sala: vetrina di Ciro, Erodoto o Senofonte, giardino di Pasargade, vita di Ciro, scavo della tomba, plastico di Ciro.
+
 ## v1.44.0
 - Nuova ala: Persiani (impero achemenide, 550-330 a.C.), nel braccio del Vicino Oriente. 5 sale: Medi e Ciro, Dario e l'impero, Persepoli, Il fuoco e Zarathustra, Guerre greche e la fine.
 - 15 insegnanti (lezioni in arrivo sala per sala) e 15 visitatori con curiosità.

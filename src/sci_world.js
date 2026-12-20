@@ -3,7 +3,7 @@
 // sciti3 (Pazyryk e l'Altai), sciti4 (Greci e Sciti sul Mar Nero), sciti5 (Sarmati, donne guerriere e la fine).
 // Fonte antica principale: Erodoto, Storie, libro IV. I Sciti non scrivevano: tutto ciò che sappiamo viene da Greci, Persiani, Assiri e dagli scavi.
 // Lezioni scritte, per id dell'insegnante (le altre restano lessons:[])
-const SCI_LES=()=>({cavaliere:SCI_CAVALIERE,idantirso:SCI_IDANTIRSO,rostovtzeff:SCI_ROSTOVTZEFF,orafo:SCI_ORAFO,ateas:SCI_ATEAS,mozolevskij:SCI_MOZOLEVSKIJ,cavallaio:SCI_CAVALLAIO,ukok:SCI_UKOK,rudenko:SCI_RUDENKO,mercante:SCI_MERCANTE,erodoto:SCI_ERODOTO,minns:SCI_MINNS});
+const SCI_LES=()=>({cavaliere:SCI_CAVALIERE,idantirso:SCI_IDANTIRSO,rostovtzeff:SCI_ROSTOVTZEFF,orafo:SCI_ORAFO,ateas:SCI_ATEAS,mozolevskij:SCI_MOZOLEVSKIJ,cavallaio:SCI_CAVALLAIO,ukok:SCI_UKOK,rudenko:SCI_RUDENKO,mercante:SCI_MERCANTE,erodoto:SCI_ERODOTO,minns:SCI_MINNS,guerriera:SCI_GUERRIERA,scilur:SCI_SCILUR,davis:SCI_DAVIS});
 const SCI_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:(SCI_LES()[id]||[]),look},f?{f:true}:{});
 const V=(id,room,gx,gy,name,chat,look,f)=>Object.assign({id,room,gx,gy,name,chat,look},f?{f:true}:{});
 const sk1="#e2b48a",sk2="#d8a878",sk3="#f1c27d",sk4="#c99a6a";
@@ -71,6 +71,12 @@ const SCI_OBJS=(OBJ,OBJW)=>[
  OBJ("bottegaolbia","sciti4","⚓","Il porto di Olbia",`Ancore, anfore e grano.`),
  OBJ("storiaolbia","sciti4","⏳","La storia di Olbia",`Da Berezan ai Goti.`),
  OBJ("scavoolbia","sciti4","🥇","Scavo a Olbia",`Che cosa c'è sotto l'agorà?`),
- OBJ("mappamarnero","sciti4","🗺️","Plastico del Mar Nero",`Città, fiumi e stretti.`)
+ OBJ("mappamarnero","sciti4","🗺️","Plastico del Mar Nero",`Città, fiumi e stretti.`),
+ OBJ("vetrinasarmati","sciti5","🔍","Vetrina dei Sarmati",`Chi c'entra con le donne guerriere?`),
+ OBJ("armisarmati","sciti5","🗂️","Arma o ornamento?",`Che cosa c'è in una tomba.`),
+ OBJ("tendasarmati","sciti5","🐎","Il campo dei Sarmati",`Cavalli, archi e latte.`),
+ OBJ("fineSciti","sciti5","⏳","Gli ultimi Sciti",`Da Scilur ai Goti.`),
+ OBJ("scavopokrovka","sciti5","🥇","Scavo a Pokrovka",`Che cosa c'è nella tomba?`),
+ OBJ("mappasarmati","sciti5","🗺️","Plastico delle steppe",`Tribù, città e fiumi.`)
 ];
-const SCI_KIND={vetrinacavalieri:["case",2],scitiogreci:["plinth",3],carrocasa:["case",6],campagnadario:["case",5],scavokuloba:["case",9],mappascizia1:["stand",11],vetrinaoro:["case",2],grecoscita:["plinth",3],bottegaorafo:["case",6],filippoateas:["case",5],scavotovsta:["case",9],mappaoro1:["stand",11],vetrinapazyryk:["case",2],feltrovestiti:["plinth",3],bottegafeltro:["case",6],scavoghiaccio:["case",5],scavoukok:["case",9],mappaaltai:["stand",11],vetrinamarnero:["case",2],mercatoolbia:["plinth",3],bottegaolbia:["case",6],storiaolbia:["case",5],scavoolbia:["case",9],mappamarnero:["stand",11]};
+const SCI_KIND={vetrinacavalieri:["case",2],scitiogreci:["plinth",3],carrocasa:["case",6],campagnadario:["case",5],scavokuloba:["case",9],mappascizia1:["stand",11],vetrinaoro:["case",2],grecoscita:["plinth",3],bottegaorafo:["case",6],filippoateas:["case",5],scavotovsta:["case",9],mappaoro1:["stand",11],vetrinapazyryk:["case",2],feltrovestiti:["plinth",3],bottegafeltro:["case",6],scavoghiaccio:["case",5],scavoukok:["case",9],mappaaltai:["stand",11],vetrinamarnero:["case",2],mercatoolbia:["plinth",3],bottegaolbia:["case",6],storiaolbia:["case",5],scavoolbia:["case",9],mappamarnero:["stand",11],vetrinasarmati:["case",2],armisarmati:["plinth",3],tendasarmati:["case",6],fineSciti:["case",5],scavopokrovka:["case",9],mappasarmati:["stand",11]};

@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.55.0
+- Sciti, sala 5: Sarmati, donne guerriere e la fine. 45 lezioni nuove: una guerriera sarmata (verde), Scilur re di Crimea (giallo), Jeannine Davis-Kimball e Pokrovka (rosso). 6 giochi di sala. L'ala degli Sciti e delle steppe è completa (5 sale, 225 lezioni).
+
 ## v1.54.0
 - Sciti, sala 4: Greci e Sciti sul Mar Nero. 45 lezioni nuove: un mercante di Olbia (verde), Erodoto e il libro IV delle Storie (giallo), Ellis Minns e «Scythians and Greeks» (rosso). 6 giochi di sala: vetrina, esportato o importato, il porto di Olbia, la storia di Olbia, scavo a Olbia, plastico del Mar Nero.
 

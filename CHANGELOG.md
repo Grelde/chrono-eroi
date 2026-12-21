@@ -1,5 +1,22 @@
 # Cambiamenti
 
+## v1.55.0
+- Sciti, sala 5: Sarmati, donne guerriere e la fine. 45 lezioni nuove: una guerriera sarmata (verde), Scilur re di Crimea (giallo), Jeannine Davis-Kimball e Pokrovka (rosso). 6 giochi di sala. L'ala degli Sciti e delle steppe è completa (5 sale, 225 lezioni).
+
+## v1.54.0
+- Sciti, sala 4: Greci e Sciti sul Mar Nero. 45 lezioni nuove: un mercante di Olbia (verde), Erodoto e il libro IV delle Storie (giallo), Ellis Minns e «Scythians and Greeks» (rosso). 6 giochi di sala: vetrina, esportato o importato, il porto di Olbia, la storia di Olbia, scavo a Olbia, plastico del Mar Nero.
+
+## v1.53.0
+- Sciti, sala 3: Pazyryk e l'Altai. 45 lezioni nuove: un cavallaio dell'Altai (verde), la Principessa di Ukok (giallo), Sergej Rudenko e i kurgan di ghiaccio (rosso). 6 giochi di sala: vetrina, lana o seta, scavo nel ghiaccio, scavo a Ukok, la tenda di feltro, plastico dell'Altai.
+
+## v1.52.0
+- Sciti, sala 2: Oro e kurgan. 45 lezioni nuove: un orafo greco del Bosforo (verde), Ateas e la guerra con Filippo II (giallo), Boris Mozolevskij e il pettorale di Tovsta Mohyla (rosso). 6 giochi di sala.
+
+## v1.51.0
+- Nuova ala: Sciti e popoli delle steppe (IX-I secolo a.C.), nel braccio dell'Europa e del Mediterraneo (posto W4, piano terra). 5 sale: Cavalieri della steppa, Oro e kurgan, Pazyryk e l'Altai, Greci e Sciti sul Mar Nero, Sarmati, donne guerriere e la fine.
+- 15 insegnanti e 15 visitatori con curiosità.
+- Sala 1, Cavalieri della steppa: 45 lezioni nuove: un giovane cavaliere scita (verde), Idantirso e la guerra contro Dario (giallo), Michail Rostovtzeff e lo studio dei Sciti (rosso). 6 giochi di sala.
+
 ## v1.50.0
 - Persiani, sala 5: Guerre greche e la fine. L'ala dei Persiani è completa (5 sale, 225 lezioni).
 - 45 lezioni nuove: l'Immortale (verde: nome discusso, armi, melograni d'oro, arcieri di Susa, esercito di popoli, ponti sull'Ellesponto, canale dell'Athos, numeri di Erodoto, Termopili, Efialte, Atene in fiamme, Platea, gli Immortali dopo Serse), Artemisia di Alicarnasso (giallo: famiglia, regno, consigli a Serse, Salamina, la nave speronata, la taglia ateniese, i figli di Serse a Efeso, Erodoto, la leggenda di Leucade, l'altra Artemisia del Mausoleo) e Dario III (rosso: nome e fonti, Artaserse III, duello coi Cadusi, Bagoa, Filippo e Alessandro, Granico e Memnone, Isso, famiglia prigioniera, lettere, Tiro ed Egitto, Gaugamela, caduta delle capitali, Besso, sepoltura, fine degli Achemenidi).

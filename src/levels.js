@@ -6,6 +6,7 @@ const LV_ORDER={
  vedica:["vishvamitra","ghosha","sudas","janaka","gargi","yajnavalkya","buddha","mahapajapati","ananda","mahavira","amrapali","panini","bimbisara","ajatashatru","mahapadma"],
  maurya:["poro","ambhi","nearco","chandragupta","chanakya","megastene","ashoka","mahinda","sanghamitta","pushyamitra","kharavela","simuka","tolkappiyar","avvaiyar","dutugemunu"],
  persia:["mitradate","ciro","senofonte","messaggero","dario","scilace","scalpellino","irdabama","herzfeld","mago","zarathustra","anquetil","immortale","artemisia","dario3"],
+ celti:["salinaro", "hochdorf", "ramsauer", "forgiatore", "brenno", "vouga", "contadina", "pitea", "bersu", "druido", "tollund", "glob", "vercingetorige", "boudicca", "wheeler"],
  sciti:["cavaliere","idantirso","rostovtzeff","orafo","ateas","mozolevskij","cavallaio","ukok","rudenko","mercante","erodoto","minns","guerriera","scilur","davis"],
  etruschi:["fabbro","dionigi","pallottino","larth","thefarie","claudio","pittore","velia","dennis","aruspice","tagete","spurinna","porsenna","camillo","metello"],
  fenici:["hiram","wenamun","ahiram","tintora","cadmo","barthelemy","marinaio","annone","whitaker","elissa","magone","sacerdotessa","annibale","azemilco","polibio"],

@@ -135,8 +135,15 @@ function readLesson(n,title,txt,onGo,onBack,goLabel,extra){
  ${TTS.ok?`<button class="btn" id="pl">🔊 Ascolta la lezione</button>`:""}<button class="btn green" id="q">${goLabel}</button><button class="btn ghost" id="b">Indietro</button>`);
  const spans=[...document.querySelectorAll(".lesson .s")];let playing=false,i=0;
  const stop=()=>{playing=false;TTS.stop();spans.forEach(s=>s.classList.remove("cur"));const b=$("#pl");if(b)b.textContent="🔊 Ascolta la lezione"};
+ const lens=sents.map(x=>x.length+8),tot=lens.reduce((a,b)=>a+b,0);
+ const setCur=k=>{spans.forEach(s=>s.classList.remove("cur"));if(spans[k])spans[k].classList.add("cur")};
+ const playFile=()=>{TTS.stop();const au=new Audio(TTS.url(txt,!!n.f));TTS.au=au;let started=false;
+  au.onerror=()=>{if(TTS.au!==au)return;TTS.au=null;if(playing&&!started)next();else if(playing)stop()};
+  au.ontimeupdate=()=>{started=true;const d=au.duration;if(!d||!isFinite(d))return;let f=au.currentTime/d*tot,c=0,k=0;while(k<lens.length-1&&c+lens[k]<f){c+=lens[k];k++}setCur(k)};
+  au.onended=()=>{if(TTS.au===au){TTS.au=null;if(playing)stop()}};
+  au.play().catch(()=>{if(TTS.au===au&&!started){TTS.au=null;if(playing)next()}})};
  const next=()=>{if(!playing)return;if(i>=sents.length){stop();return}spans.forEach(s=>s.classList.remove("cur"));spans[i].classList.add("cur");TTS.say(sents[i],()=>{if(playing){i++;next()}},n.f)};
- const pl=$("#pl");if(pl)pl.onclick=()=>{if(playing){stop();return}playing=true;i=0;pl.textContent="⏹ Ferma";next()};
+ const pl=$("#pl");if(pl)pl.onclick=()=>{if(playing){stop();return}playing=true;i=0;pl.textContent="⏹ Ferma";playFile()};
  $("#q").onclick=()=>{stop();onGo()};$("#b").onclick=()=>{stop();onBack()};
 }
 // ================= LEZIONE: 15 ESERCIZI MISTI =================

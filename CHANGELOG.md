@@ -1,5 +1,11 @@
 # Cambiamenti
 
+## v1.56.0
+- Nuova ala: Celti e Nord Europa (800 a.C. - I secolo d.C.), nel braccio dell'Europa e del Mediterraneo (posto W5, piano terra). 5 sale: Hallstatt, La Tène, la Britannia, druidi e torbiere, i Celti contro Roma.
+- 15 insegnanti e 15 visitatori con curiosità.
+- Sala 1, Hallstatt: il sale e i principi: 45 lezioni nuove: un minatore di sale (verde), il principe di Hochdorf (giallo), Johann Georg Ramsauer e lo scavo del cimitero (rosso). 6 giochi di sala.
+- Le sale 2-5 hanno gli insegnanti ma non ancora le lezioni.
+
 ## v1.55.0
 - Sciti, sala 5: Sarmati, donne guerriere e la fine. 45 lezioni nuove: una guerriera sarmata (verde), Scilur re di Crimea (giallo), Jeannine Davis-Kimball e Pokrovka (rosso). 6 giochi di sala. L'ala degli Sciti e delle steppe è completa (5 sale, 225 lezioni).
 

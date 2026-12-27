@@ -1,5 +1,11 @@
 # Cambiamenti
 
+## v1.64.0
+- Nuova ala: Africa antica, Nok e Meroe (piano terra, braccio Africa e Americhe). 5 sale: le terrecotte dei Nok, ferro e villaggi, il regno di Kush, Meroe, le candace contro Roma. Aksum ha ora il suo posto a parte, ancora chiuso.
+- 15 insegnanti e 15 visitatori con curiosità.
+- Sala 1, i Nok: 45 lezioni nuove: una contadina (verde), un modellatore di terracotta (giallo), Bernard Fagg e la scoperta (rosso). 6 giochi di sala.
+- Le sale 2-5 hanno gli insegnanti ma non ancora le lezioni.
+
 ## v1.63.0
 - Celti, sala 5: i Celti contro Roma. 45 lezioni nuove: Vercingetorige (verde), Boudicca (giallo), Mortimer Wheeler e Maiden Castle (rosso). 6 giochi di sala. L'ala Celti e Nord Europa è completa.
 

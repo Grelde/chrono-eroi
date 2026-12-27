@@ -1,5 +1,11 @@
 # Cambiamenti
 
+## v1.63.0
+- Celti, sala 5: i Celti contro Roma. 45 lezioni nuove: Vercingetorige (verde), Boudicca (giallo), Mortimer Wheeler e Maiden Castle (rosso). 6 giochi di sala. L'ala Celti e Nord Europa è completa.
+
+## v1.62.0
+- Celti, sala 4: druidi e torbiere. 45 lezioni nuove: un druido (verde), l'uomo di Tollund (giallo), P.V. Glob (rosso). 6 giochi di sala.
+
 ## v1.61.0
 - Celti, sala 3: la Britannia. 45 lezioni nuove: una contadina britanna (verde), Pitea di Massalia (giallo), Gerhard Bersu e lo scavo di Little Woodbury (rosso). 6 giochi di sala.
 

@@ -12,7 +12,7 @@ todo=[(k,t) for k,t in unita.items() if not os.path.exists(os.path.join(OUT,k+".
 if lim:todo=todo[:lim]
 print(len(todo),"da generare",flush=True);done=[0];lock=threading.Lock()
 def call(txt,voice):
-    body={"contents":[{"parts":[{"text":"Parla con calma e chiarezza, in italiano: "+txt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":voice}}}}}
+    body={"contents":[{"parts":[{"text":txt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":voice}}}}}
     for tent in range(8):
         with tl:  # limite di richieste al minuto: una partenza ogni GAP secondi
             w=nxt[0]-time.time();nxt[0]=max(nxt[0],time.time())+GAP
@@ -31,6 +31,7 @@ def job(kt):
     # durata minima plausibile: ~ 1 s ogni 14 caratteri, accettiamo almeno metà
     if not pcm or len(pcm)/48000<len(t)/14/2:print("FALLITO",k,flush=True);return
     f=os.path.join(OUT,k+".mp3");os.makedirs(os.path.dirname(f),exist_ok=True)
+    pcm=pcm[:-int(0.22*24000)*2]  # il modello aggiunge un rumore negli ultimi 0,2 s
     subprocess.run(["ffmpeg","-loglevel","error","-y","-f","s16le","-ar","24000","-ac","1","-i","-","-codec:a","libmp3lame","-b:a","24k",f+".tmp.mp3"],input=pcm,check=True)
     os.replace(f+".tmp.mp3",f)
     with lock:

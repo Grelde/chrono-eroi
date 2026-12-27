@@ -20,7 +20,7 @@ function sortGame(o){const D=SORT[o.id];let cards=shuffle(D.items.map((x,i)=>({l
   $("#x").onclick=closeOv;
   document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{sel=+b.dataset.c;draw()});
   document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{if(sel==null){$("#fb").innerHTML=`<div class="fb bad">Scegli prima un cartellino.</div>`;return}
-   const c=cards[sel];if(c.b==+b.dataset.b){cards.splice(sel,1);sel=null;left--;if(!left)return ogDone(o,"Classificazione perfetta!",err?`Hai fatto ${err} errori, ma hai finito: bravo!`:"Nessun errore!",err?10:15);draw()}else{err++;sel=null;draw();$("#fb").innerHTML=`<div class="fb bad pop">❌ Non è nella scatola giusta: riprova!</div>`}})};
+   const c=cards[sel];if(c.b==+b.dataset.b){celebraPiccola(b);cards.splice(sel,1);sel=null;left--;if(!left)return ogDone(o,"Classificazione perfetta!",err?`Hai fatto ${err} errori, ma hai finito: bravo!`:"Nessun errore!",err?10:15);draw()}else{err++;sel=null;draw();$("#fb").innerHTML=`<div class="fb bad pop">❌ Non è nella scatola giusta: riprova!</div>`}})};
  draw()}
 function digGame(o){const W=6,H=5,N=W*H,pats=[[0,1,6,7,8,13],[1,2,3,8,9,14],[7,8,9,14,15,16],[6,7,12,13,18,19],[2,3,8,9,10,15]],p=pats[Math.random()*pats.length|0],off=(Math.random()*2|0)*6+[0,6,12][Math.random()*3|0]%1;
  const fos=new Set(p.map(x=>x+(Math.random()<.5?0:1)).filter(x=>x<N));while(fos.size<6){fos.add(Math.random()*N|0)}
@@ -38,5 +38,5 @@ function digGame(o){const W=6,H=5,N=W*H,pats=[[0,1,6,7,8,13],[1,2,3,8,9,14],[7,8
 function orderGame(o){const D=ORDERS[o.id];let step=0,err=0;const cards=shuffle(D.items.map((l,i)=>({l,i})));const done=new Set();
  const draw=()=>{openOv(`${ogHeader("🔢 "+D.t)}<div class="card center"><small>Tocca gli eventi nell'ordine giusto, dal primo all'ultimo.</small></div>${cards.map(c=>`<button class="opt" data-i="${c.i}" ${done.has(c.i)?"disabled":""} style="${done.has(c.i)?"background:#e6f7ea":""}">${done.has(c.i)?"✅ "+(c.i+1)+". ":""}${c.l}</button>`).join("")}<div id="fb"></div><div class="center"><small>Errori: ${err}</small></div>`);
   $("#x").onclick=closeOv;
-  document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i==step){done.add(i);step++;if(step==D.items.length)return ogDone(o,"Ordine perfetto!",err?`Con ${err} errori, ma ci sei arrivato!`:"Nessun errore!",err?10:15);draw()}else{err++;draw();$("#fb").innerHTML=`<div class="fb bad pop">❌ Non è questo l'evento successivo: riprova!</div>`}})};
+  document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i==step){celebraPiccola(b);done.add(i);step++;if(step==D.items.length)return ogDone(o,"Ordine perfetto!",err?`Con ${err} errori, ma ci sei arrivato!`:"Nessun errore!",err?10:15);draw()}else{err++;draw();$("#fb").innerHTML=`<div class="fb bad pop">❌ Non è questo l'evento successivo: riprova!</div>`}})};
  draw()}

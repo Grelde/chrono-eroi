@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.58.0
+- Mini giochi: finito uno (vinto o perso), bisogna completare 5 lezioni prima di giocarne un altro, qualsiasi esso sia. La missione giornaliera chiede ora 1 mini gioco invece di 2.
+
 ## v1.55.0
 - Sciti, sala 5: Sarmati, donne guerriere e la fine. 45 lezioni nuove: una guerriera sarmata (verde), Scilur re di Crimea (giallo), Jeannine Davis-Kimball e Pokrovka (rosso). 6 giochi di sala. L'ala degli Sciti e delle steppe è completa (5 sale, 225 lezioni).
 

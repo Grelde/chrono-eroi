@@ -13,10 +13,10 @@ function gObelisk(n){
    if(i==placed){placed++;if(placed==OBE.length)return win();render(`✅ ${OBE[i].f}`)}
    else{hearts--;b.classList.add("shake");if(hearts<=0)return lose();setTimeout(()=>render("❌ No: prima va quello più largo che resta! Hai perso una vita."),300)}});
  };
- const win=()=>{S.games.obelisk=(S.games.obelisk||0)+1;const g=S.games.obelisk==1?40:15;addXP(g);
-  openOv(`<div class="stack" style="min-height:300px">${OBE.map(o=>o.n=="Punta"?`<div class="blk py" style="width:${o.w}px">★</div>`:`<div class="blk" style="width:${o.w}px">${o.n}</div>`).join("")}</div><div class="center big pop">🎉</div><h3 class="center">Obelisco completato! +${g} XP</h3><p class="center">${OBE[5].f}</p><button class="btn" id="a">Rigioca</button><button class="btn ghost" id="b">Torna al mondo</button>`);
-  $("#a").onclick=()=>gObelisk(n);$("#b").onclick=closeOv;if(S.voice)TTS.say("Obelisco completato! Bravo "+S.nome,null,n.f)};
- const lose=()=>{openOv(`<div class="center big">💔</div><h3 class="center">L'obelisco è crollato!</h3><p class="center">Ricorda: si parte dal pezzo più largo.</p><button class="btn" id="a">Riprova</button><button class="btn ghost" id="b">Esci</button>`);$("#a").onclick=()=>gObelisk(n);$("#b").onclick=closeOv};
+ const win=()=>{S.games.obelisk=(S.games.obelisk||0)+1;const g=S.games.obelisk==1?40:15;addXP(g);mgFatto();
+  openOv(`<div class="stack" style="min-height:300px">${OBE.map(o=>o.n=="Punta"?`<div class="blk py" style="width:${o.w}px">★</div>`:`<div class="blk" style="width:${o.w}px">${o.n}</div>`).join("")}</div><div class="center big pop">🎉</div><h3 class="center">Obelisco completato! +${g} XP</h3><p class="center">${OBE[5].f}</p>${mgAvviso()}<button class="btn" id="b">Torna al mondo</button>`);
+  $("#b").onclick=closeOv;if(S.voice)TTS.say("Obelisco completato! Bravo "+S.nome,null,n.f)};
+ const lose=()=>{mgFatto();openOv(`<div class="center big">💔</div><h3 class="center">L'obelisco è crollato!</h3><p class="center">Ricorda: si parte dal pezzo più largo.</p>${mgAvviso()}<button class="btn" id="b">Esci</button>`);$("#b").onclick=closeOv};
  render();
 }
 // ================= MINIGIOCO: PAROLA MANCANTE =================
@@ -35,7 +35,7 @@ function gCloze(n){
    $("#fb").innerHTML=`<div class="fb ${good?"ok":"bad"} pop">${good?"✅ Giusto! +5 XP":"❌ Era: "+q[1]}<br><i>${q[0].replace("___",q[1])}</i></div>`;
    const nx=$("#nx");nx.style.display="block";nx.onclick=()=>{i++;next()}});
  };
- const end=()=>{S.games.cloze=(S.games.cloze||0)+1;save();openOv(`<div class="center big pop">📜</div><h3 class="center">Papiro completato!</h3><p class="center">Parole indovinate: ${ok}</p><button class="btn" id="a">Rigioca</button><button class="btn ghost" id="b">Torna al mondo</button>`);$("#a").onclick=()=>gCloze(n);$("#b").onclick=closeOv};
+ const end=()=>{S.games.cloze=(S.games.cloze||0)+1;mgFatto();openOv(`<div class="center big pop">📜</div><h3 class="center">Papiro completato!</h3><p class="center">Parole indovinate: ${ok}</p>${mgAvviso()}<button class="btn" id="b">Torna al mondo</button>`);$("#b").onclick=closeOv};
  next();
 }
 // ================= MINIGIOCO: GEROGLIFICI =================
@@ -76,6 +76,6 @@ function gGlyph(n){
     const nx=$("#nx");nx.style.display="block";nx.onclick=()=>round(r+1,score+(ok?1:0))};
   }
  }
- function end(score){S.games.glyph=(S.games.glyph||0)+1;save();openOv(`<div class="center big pop">✍️</div><h3 class="center">Ottimo scriba, ${S.nome}!</h3><p class="center">Parole giuste: ${score}/${ws.length}</p><button class="btn" id="a">Rigioca</button><button class="btn ghost" id="b">Torna al mondo</button>`);$("#a").onclick=()=>gGlyph(n);$("#b").onclick=closeOv}
+ function end(score){S.games.glyph=(S.games.glyph||0)+1;mgFatto();openOv(`<div class="center big pop">✍️</div><h3 class="center">Ottimo scriba, ${S.nome}!</h3><p class="center">Parole giuste: ${score}/${ws.length}</p>${mgAvviso()}<button class="btn" id="b">Torna al mondo</button>`);$("#b").onclick=closeOv}
 }
 S.nome?screenWorld():screenCreate();

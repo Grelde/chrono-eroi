@@ -108,7 +108,7 @@ function talk(n){
  ${has?`<div class="card"><b>${n.sub}</b><div class="bar" style="margin:6px 0"><i style="width:${d/L.length*100}%"></i></div><small>Lezioni superate: ${d}/${L.length}</small></div><button class="btn green" id="ls">📚 Scegli una lezione</button>`:""}
  ${n.game?`<button class="btn ${has?"ghost":"green"}" id="gm">${gl[n.game]}</button>`:""}<button class="btn ghost" id="x">Chiudi</button>`);
  $("#x").onclick=closeOv;if($("#ls"))$("#ls").onclick=()=>lessonList(n);
- if($("#gm"))$("#gm").onclick=()=>({glyph:gGlyph,obelisk:gObelisk,cloze:gCloze})[n.game](n);
+ if($("#gm"))$("#gm").onclick=()=>{if(!mgPausa())({glyph:gGlyph,obelisk:gObelisk,cloze:gCloze})[n.game](n)};
  if(S.voice&&!n.silent)TTS.say(hi,null,n.f);
 }
 const DL=["","🟢 Facile","🟡 Medio","🔴 Difficile"];
@@ -237,7 +237,8 @@ function nextItem(){
 function winLesson(){
  const {n,i,les}=run,first=!S.les[n.id+i],stars=run.hearts>=5?3:run.hearts>=3?2:1;
  const bonus=first?20:5;addXP(bonus);S.les[n.id+i]=Math.max(S.les[n.id+i]||0,stars);
- const pct=run.tot?Math.round(run.ok1/run.tot*100):100;S.pct=S.pct||{};const oldP=S.pct[n.id+i];S.pct[n.id+i]=Math.max(S.pct[n.id+i]||0,pct);save();
+ const pct=run.tot?Math.round(run.ok1/run.tot*100):100;S.pct=S.pct||{};const oldP=S.pct[n.id+i];S.pct[n.id+i]=Math.max(S.pct[n.id+i]||0,pct);
+ if(S.mgWait>0&&!--S.mgWait)setTimeout(()=>toast("🎮 I mini giochi sono di nuovo disponibili!"),1200);save();
  if(typeof markDay=="function"){markDay();dBump("les");if(pct>=80)dBump("p80");if(pct>=90)dBump("p90");if(pct>=100)dBump("p100");if(first)dBump("new");else if(oldP!=null&&pct>oldP)dBump("imp")}
  const nextOpen=i+1<n.lessons.length;
  openOv(`<div class="npcrow">${portHTML(n.id)}<div class="bubble"><b>${n.name}</b><br>Bravissimo, ${S.nome}! Hai superato la lezione "${les.t}".</div></div>

@@ -1,5 +1,10 @@
 # Cambiamenti
 
+## v1.59.0
+- Nuova mascotte, Tic la clessidra: esulta a ogni risposta giusta.
+- Anche le risposte sbagliate hanno la loro animazione: Tic abbassa le braccia, scuote la testa, perde un po' di sabbia e ti incoraggia.
+- Animazione per ogni risposta giusta: Tic con un complimento, coriandoli (a turno stelle, anfore e corone, festoni), contatore «di fila» da 3 risposte e fuochi extra ogni 5. Piccole scintille per i passi giusti nei giochi (coppie, ordine, classificazione, sfida lampo). Con «riduci movimento» attivo resta solo la scritta.
+
 ## v1.58.0
 - Mini giochi: finito uno (vinto o perso), bisogna completare 5 lezioni prima di giocarne un altro, qualsiasi esso sia. La missione giornaliera chiede ora 1 mini gioco invece di 2.
 

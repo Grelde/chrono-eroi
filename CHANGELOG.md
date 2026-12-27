@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.58.0
+- Mini giochi: finito uno (vinto o perso), bisogna completare 5 lezioni prima di giocarne un altro, qualsiasi esso sia. La missione giornaliera chiede ora 1 mini gioco invece di 2.
+
 ## v1.56.0
 - Nuova ala: Celti e Nord Europa (800 a.C. - I secolo d.C.), nel braccio dell'Europa e del Mediterraneo (posto W5, piano terra). 5 sale: Hallstatt, La Tène, la Britannia, druidi e torbiere, i Celti contro Roma.
 - 15 insegnanti e 15 visitatori con curiosità.

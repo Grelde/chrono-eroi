@@ -4495,7 +4495,7 @@ three/build/three.module.js:
    *)
 */
 
-const VERSION="1.56.0";
+const VERSION="1.58.0";
 // (contenuti: vedi content.js)
 const CLOZE=[
  [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`],"r"],
@@ -103904,10 +103904,10 @@ function inspect(o){
  const done=S.games["og_"+o.id];
  openOv(`<div class="center big pop">${o.emoji}</div><h2 class="center">${o.name}</h2><div class="card lesson" style="font-size:1.05rem;line-height:1.55"><span class="s">${o.txt}</span></div>
  <div class="center" style="margin:6px">${first?"🔎 Nuovo oggetto scoperto! +4 XP · ":""}${PH_OBJ[o.id]?"💬 Frase imparata! · ":""}Scoperti in questa sala: ${got}/${tot}</div>
- ${mg?`<button class="btn green" id="mg">${S.unlock[o.id]?"🎮 Gioca al mini gioco"+(done?" (già completato ✓)":""):"🔒 Sblocca il mini gioco"}</button>`:""}
+ ${mg?`<button class="btn green" id="mg">${S.unlock[o.id]?(mgAttesa()?"⏳ Mini gioco tra "+mgTra():"🎮 Gioca al mini gioco"+(done?" (già completato ✓)":"")):"🔒 Sblocca il mini gioco"}</button>`:""}
  ${TTS.ok?`<button class="btn" id="sp">🔊 Ascolta</button>`:""}<button class="btn ghost" id="x">Chiudi</button>`);
  $("#x").onclick=closeOv;const sp=$("#sp");if(sp)sp.onclick=()=>TTS.say(o.name+". "+o.txt,null,false);
- if($("#mg"))$("#mg").onclick=()=>{TTS.stop();S.unlock[o.id]?playObj(o):unlockQuiz(o)};
+ if($("#mg"))$("#mg").onclick=()=>{TTS.stop();if(!S.unlock[o.id])unlockQuiz(o);else if(!mgPausa())playObj(o)};
  if(S.voice)TTS.say(o.name+". "+o.txt,null,false);
 }
 function moveScreen(sx,sy,dist){const dg=(sx/32+sy/16)/2*dist,dh=(sy/16-sx/32)/2*dist,cl=(v,m)=>Math.max(.5,Math.min(m-.5,v));
@@ -104496,7 +104496,7 @@ function talk(n){
  ${has?`<div class="card"><b>${n.sub}</b><div class="bar" style="margin:6px 0"><i style="width:${d/L.length*100}%"></i></div><small>Lezioni superate: ${d}/${L.length}</small></div><button class="btn green" id="ls">📚 Scegli una lezione</button>`:""}
  ${n.game?`<button class="btn ${has?"ghost":"green"}" id="gm">${gl[n.game]}</button>`:""}<button class="btn ghost" id="x">Chiudi</button>`);
  $("#x").onclick=closeOv;if($("#ls"))$("#ls").onclick=()=>lessonList(n);
- if($("#gm"))$("#gm").onclick=()=>({glyph:gGlyph,obelisk:gObelisk,cloze:gCloze})[n.game](n);
+ if($("#gm"))$("#gm").onclick=()=>{if(!mgPausa())({glyph:gGlyph,obelisk:gObelisk,cloze:gCloze})[n.game](n)};
  if(S.voice&&!n.silent)TTS.say(hi,null,n.f);
 }
 const DL=["","🟢 Facile","🟡 Medio","🔴 Difficile"];
@@ -104625,7 +104625,8 @@ function nextItem(){
 function winLesson(){
  const {n,i,les}=run,first=!S.les[n.id+i],stars=run.hearts>=5?3:run.hearts>=3?2:1;
  const bonus=first?20:5;addXP(bonus);S.les[n.id+i]=Math.max(S.les[n.id+i]||0,stars);
- const pct=run.tot?Math.round(run.ok1/run.tot*100):100;S.pct=S.pct||{};const oldP=S.pct[n.id+i];S.pct[n.id+i]=Math.max(S.pct[n.id+i]||0,pct);save();
+ const pct=run.tot?Math.round(run.ok1/run.tot*100):100;S.pct=S.pct||{};const oldP=S.pct[n.id+i];S.pct[n.id+i]=Math.max(S.pct[n.id+i]||0,pct);
+ if(S.mgWait>0&&!--S.mgWait)setTimeout(()=>toast("🎮 I mini giochi sono di nuovo disponibili!"),1200);save();
  if(typeof markDay=="function"){markDay();dBump("les");if(pct>=80)dBump("p80");if(pct>=90)dBump("p90");if(pct>=100)dBump("p100");if(first)dBump("new");else if(oldP!=null&&pct>oldP)dBump("imp")}
  const nextOpen=i+1<n.lessons.length;
  openOv(`<div class="npcrow">${portHTML(n.id)}<div class="bubble"><b>${n.name}</b><br>Bravissimo, ${S.nome}! Hai superato la lezione "${les.t}".</div></div>
@@ -104700,6 +104701,16 @@ const DRESS={
   {n:"Collo",o:[["📿","Collare usekh",1],["👔","Cravatta",0],["🧣","Sciarpa di lana",0]]},
   {n:"Insegne",o:[["🌾","Pastorale e flagello",1],["☂️","Ombrello",0],["🏑","Mazza da hockey",0]]},
   {n:"Piedi",o:[["🩴","Sandali di papiro",1],["⛷️","Scarponi da sci",0],["🧦","Calzini",0]]}]}};
+// ---- pausa tra un mini gioco e l'altro (regola utente 27/12): finito un mini gioco, servono 5 lezioni prima del prossimo ----
+const MG_PAUSA=5;
+const mgAttesa=()=>S.mgWait>0?S.mgWait:0;
+const mgTra=()=>mgAttesa()==1?"1 lezione":mgAttesa()+" lezioni";
+function mgFatto(){S.mgWait=MG_PAUSA;save()}
+const mgAvviso=()=>`<div class="card center">⏳ Il prossimo mini gioco si apre quando finisci ancora <b>${mgTra()}</b>.</div>`;
+function mgPausa(){ // true (e spiega perché) se i mini giochi sono in pausa
+ if(!mgAttesa())return false;
+ openOv(`${ogHeader("⏳ Mini giochi in pausa")}<p class="center">Hai appena giocato!</p>${mgAvviso()}<button class="btn" id="ok">Va bene</button>`);
+ $("#x").onclick=$("#ok").onclick=closeOv;return true}
 function ogHeader(title){return `<div class="top"><button class="chip" id="x">✕</button><b>${title}</b><span></span></div>`}
 function unlockQuiz(o){
  const q=UQ[o.id],opts=shuffle([q[1],...q[2]]);
@@ -104707,15 +104718,15 @@ function unlockQuiz(o){
  $("#x").onclick=closeOv;$("#b").onclick=()=>inspect(o);
  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=opts[+b.dataset.o]==q[1];
   document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(opts[+x.dataset.o]==q[1])x.classList.add("ok")});
-  if(ok){S.unlock[o.id]=1;save();$("#fb").innerHTML=`<div class="fb ok pop">✅ Giusto! Mini gioco sbloccato!</div><button class="btn green" id="go">🎮 Gioca ora</button>`;$("#go").onclick=()=>playObj(o)}
+  if(ok){S.unlock[o.id]=1;save();$("#fb").innerHTML=`<div class="fb ok pop">✅ Giusto! Mini gioco sbloccato!</div>${mgAttesa()?mgAvviso():`<button class="btn green" id="go">🎮 Gioca ora</button>`}`;if($("#go"))$("#go").onclick=()=>playObj(o)}
   else{b.classList.add("bad","shake");$("#fb").innerHTML=`<div class="fb bad pop">❌ Non è la risposta giusta. Rileggi le informazioni sull'oggetto e riprova!</div>`}});
 }
 function playObj(o){const g=MG[o.id];if(g[0]=="puzzle")puzzleGame(o);else if(g[0]=="phrase")phraseGame(o);else if(g[0]=="dress")dressGame(o,g[1]);else glyphFromObj(o)}
 function glyphFromObj(o){gGlyph(NPCS.find(n=>n.id=="nefer"))}
 function ogDone(o,title,msg,xp){
- const first=!S.games["og_"+o.id];S.games["og_"+o.id]=(S.games["og_"+o.id]||0)+1;save();const g=first?xp:Math.ceil(xp/4);addXP(g);if(typeof dBump=="function")dBump("mg");
- openOv(`<div class="center big pop">🏆</div><h2 class="center">${title}</h2><p class="center">${msg}</p><div class="card center">+${g} XP${first?"":" (ripetizione)"}</div><button class="btn" id="a">🎮 Rigioca</button><button class="btn ghost" id="b">Torna al museo</button>`);
- $("#a").onclick=()=>playObj(o);$("#b").onclick=closeOv;if(S.voice)TTS.say(msg,null,false)}
+ const first=!S.games["og_"+o.id];S.games["og_"+o.id]=(S.games["og_"+o.id]||0)+1;save();const g=first?xp:Math.ceil(xp/4);addXP(g);mgFatto();if(typeof dBump=="function")dBump("mg");
+ openOv(`<div class="center big pop">🏆</div><h2 class="center">${title}</h2><p class="center">${msg}</p><div class="card center">+${g} XP${first?"":" (ripetizione)"}</div>${mgAvviso()}<button class="btn" id="b">Torna al museo</button>`);
+ $("#b").onclick=closeOv;if(S.voice)TTS.say(msg,null,false)}
 // ---- puzzle: rimetti in ordine l'immagine ----
 function puzzleGame(o){
  const T=3,SZ=288,TS=SZ/T,src=document.createElement("canvas");src.width=src.height=SZ;const c=src.getContext("2d"),fm=o.room;
@@ -104836,7 +104847,7 @@ function digGame(o){const W=6,H=5,N=W*H,pats=[[0,1,6,7,8,13],[1,2,3,8,9,14],[7,8
   $("#x").onclick=closeOv;
   document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{dug.add(+b.dataset.i);br--;const f=[...dug].filter(i=>fos.has(i)).length;
    if(f==6)return ogDone(o,DIGS[o.id][1],`${DIGS[o.id][0]} Hai usato ${16-br} pennelli: scavare con pazienza dà i suoi frutti!`,br>=6?15:10);
-   if(br<=0){openOv(`${ogHeader("⛏️ Scavo")}<div class="center big">🏜️</div><p class="center">I pennelli sono finiti: il fossile resta sotto la sabbia. Riprova con più attenzione ai numeri!</p><button class="btn" id="a">Riprova</button>`);$("#x").onclick=closeOv;$("#a").onclick=()=>digGame(o);return}
+   if(br<=0){mgFatto();openOv(`${ogHeader("⛏️ Scavo")}<div class="center big">🏜️</div><p class="center">I pennelli sono finiti: il fossile resta sotto la sabbia. La prossima volta fai più attenzione ai numeri!</p>${mgAvviso()}<button class="btn" id="a">Torna al museo</button>`);$("#x").onclick=$("#a").onclick=closeOv;return}
    draw()})};
  draw()}
 function orderGame(o){const D=ORDERS[o.id];let step=0,err=0;const cards=shuffle(D.items.map((l,i)=>({l,i})));const done=new Set();
@@ -104920,7 +104931,7 @@ function diffGame(o){const D=DIFFS[o.id],B=D.a.slice();D.d.forEach(([i,e])=>B[i]
   $("#x").onclick=closeOv;
   document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const i=+b.dataset.b;if(found.has(i))return;
    if(D.d.some(x=>x[0]==i)){found.add(i);if(found.size==D.d.length)return ogDone(o,"Occhio di falco!",`${D.ex}`,err?10:15);draw();$("#fb").innerHTML=`<div class="fb ok pop">✅ Ecco una differenza: ${D.a[i]} è diventato ${B[i]}!</div>`}
-   else{err++;if(err>=5){openOv(`${ogHeader("🔍 "+D.t)}<div class="center big">🙈</div><p class="center">Troppi tocchi a vuoto! Guarda bene casella per casella e riprova.</p><button class="btn" id="a">Riprova</button>`);$("#x").onclick=closeOv;$("#a").onclick=()=>diffGame(o);return}
+   else{err++;if(err>=5){mgFatto();openOv(`${ogHeader("🔍 "+D.t)}<div class="center big">🙈</div><p class="center">Troppi tocchi a vuoto! Guarda bene casella per casella.</p>${mgAvviso()}<button class="btn" id="a">Torna al museo</button>`);$("#x").onclick=$("#a").onclick=closeOv;return}
     draw();$("#fb").innerHTML=`<div class="fb bad pop">❌ Questa casella è uguale all'originale.</div>`}})};
  draw()}
 
@@ -104968,7 +104979,7 @@ function placeGame(o){const D=PLACES[o.id];let k=0,err=0;
     $("#fb").innerHTML=`<div class="fb ok pop">✅ Giusto: ${f[1].charAt(0).toLowerCase()+f[1].slice(1)} stava qui, ${R.s[si][1].toLowerCase()=="arena"?"nell'arena":"nel posto «"+R.s[si][1]+"»"}.</div>`;
     if(done.size==R.f.length){$("#fb").innerHTML=`<div class="fb ok pop">✅ Scena completata! ${R.ex}</div>`;const nx=$("#nx");nx.style.display="block";nx.onclick=()=>{k++;if(k>=D.rounds.length)return ogDone(o,"Regista della storia!",err?`Hai sistemato tutte le figure con ${err} errori.`:"Tutte le figure al posto giusto al primo colpo!",err?10:15);draw()}}}
    else{err++;b.classList.add("shake");setTimeout(()=>b.classList.remove("shake"),400);$("#perr").textContent=err;
-    if(err>=5){openOv(`${ogHeader("📍 "+D.t)}<div class="center big">🤔</div><p class="center">Troppi errori! Ripensa a che cosa si faceva in ogni luogo e riprova.</p><button class="btn" id="a">Riprova</button>`);$("#x").onclick=closeOv;$("#a").onclick=()=>placeGame(o);return}
+    if(err>=5){mgFatto();openOv(`${ogHeader("📍 "+D.t)}<div class="center big">🤔</div><p class="center">Troppi errori! Ripensa a che cosa si faceva in ogni luogo.</p>${mgAvviso()}<button class="btn" id="a">Torna al museo</button>`);$("#x").onclick=$("#a").onclick=closeOv;return}
     $("#fb").innerHTML=`<div class="fb bad pop">❌ ${f[1]} non stava nel posto «${R.s[si][1]}». Prova un altro posto!</div>`}};
   document.querySelectorAll(".pspot").forEach(sp=>sp.onclick=()=>drop(+sp.dataset.s));
   document.querySelectorAll(".pfig").forEach(b=>{b.onclick=()=>{if(!b.classList.contains("used"))pick(b)};
@@ -107554,7 +107565,7 @@ const GOALS=[
  {id:"p90",t:"Completa 3 lezioni con almeno il 90% di risposte giuste",k:"p90",n:3},
  {id:"p80",t:"Completa 4 lezioni con almeno l'80% di risposte giuste",k:"p80",n:4},
  {id:"obj3",t:"Esamina 3 oggetti diversi nel museo",k:"obj",n:3},
- {id:"mg2",t:"Gioca a 2 mini giochi degli oggetti",k:"mg",n:2},
+ {id:"mg2",t:"Gioca a 1 mini gioco degli oggetti",k:"mg",n:1},
  {id:"vis2",t:"Parla con 2 visitatori del museo",k:"vis",n:2},
  {id:"imp1",t:"Rifai una lezione già fatta e migliora la percentuale",k:"imp",n:1,need:"done"},
  {id:"row10",t:"Rispondi bene a 10 domande di fila in una lezione",k:"row",n:1},
@@ -107905,10 +107916,10 @@ function gObelisk(n){
    if(i==placed){placed++;if(placed==OBE.length)return win();render(`✅ ${OBE[i].f}`)}
    else{hearts--;b.classList.add("shake");if(hearts<=0)return lose();setTimeout(()=>render("❌ No: prima va quello più largo che resta! Hai perso una vita."),300)}});
  };
- const win=()=>{S.games.obelisk=(S.games.obelisk||0)+1;const g=S.games.obelisk==1?40:15;addXP(g);
-  openOv(`<div class="stack" style="min-height:300px">${OBE.map(o=>o.n=="Punta"?`<div class="blk py" style="width:${o.w}px">★</div>`:`<div class="blk" style="width:${o.w}px">${o.n}</div>`).join("")}</div><div class="center big pop">🎉</div><h3 class="center">Obelisco completato! +${g} XP</h3><p class="center">${OBE[5].f}</p><button class="btn" id="a">Rigioca</button><button class="btn ghost" id="b">Torna al mondo</button>`);
-  $("#a").onclick=()=>gObelisk(n);$("#b").onclick=closeOv;if(S.voice)TTS.say("Obelisco completato! Bravo "+S.nome,null,n.f)};
- const lose=()=>{openOv(`<div class="center big">💔</div><h3 class="center">L'obelisco è crollato!</h3><p class="center">Ricorda: si parte dal pezzo più largo.</p><button class="btn" id="a">Riprova</button><button class="btn ghost" id="b">Esci</button>`);$("#a").onclick=()=>gObelisk(n);$("#b").onclick=closeOv};
+ const win=()=>{S.games.obelisk=(S.games.obelisk||0)+1;const g=S.games.obelisk==1?40:15;addXP(g);mgFatto();
+  openOv(`<div class="stack" style="min-height:300px">${OBE.map(o=>o.n=="Punta"?`<div class="blk py" style="width:${o.w}px">★</div>`:`<div class="blk" style="width:${o.w}px">${o.n}</div>`).join("")}</div><div class="center big pop">🎉</div><h3 class="center">Obelisco completato! +${g} XP</h3><p class="center">${OBE[5].f}</p>${mgAvviso()}<button class="btn" id="b">Torna al mondo</button>`);
+  $("#b").onclick=closeOv;if(S.voice)TTS.say("Obelisco completato! Bravo "+S.nome,null,n.f)};
+ const lose=()=>{mgFatto();openOv(`<div class="center big">💔</div><h3 class="center">L'obelisco è crollato!</h3><p class="center">Ricorda: si parte dal pezzo più largo.</p>${mgAvviso()}<button class="btn" id="b">Esci</button>`);$("#b").onclick=closeOv};
  render();
 }
 // ================= MINIGIOCO: PAROLA MANCANTE =================
@@ -107927,7 +107938,7 @@ function gCloze(n){
    $("#fb").innerHTML=`<div class="fb ${good?"ok":"bad"} pop">${good?"✅ Giusto! +5 XP":"❌ Era: "+q[1]}<br><i>${q[0].replace("___",q[1])}</i></div>`;
    const nx=$("#nx");nx.style.display="block";nx.onclick=()=>{i++;next()}});
  };
- const end=()=>{S.games.cloze=(S.games.cloze||0)+1;save();openOv(`<div class="center big pop">📜</div><h3 class="center">Papiro completato!</h3><p class="center">Parole indovinate: ${ok}</p><button class="btn" id="a">Rigioca</button><button class="btn ghost" id="b">Torna al mondo</button>`);$("#a").onclick=()=>gCloze(n);$("#b").onclick=closeOv};
+ const end=()=>{S.games.cloze=(S.games.cloze||0)+1;mgFatto();openOv(`<div class="center big pop">📜</div><h3 class="center">Papiro completato!</h3><p class="center">Parole indovinate: ${ok}</p>${mgAvviso()}<button class="btn" id="b">Torna al mondo</button>`);$("#b").onclick=closeOv};
  next();
 }
 // ================= MINIGIOCO: GEROGLIFICI =================
@@ -107968,7 +107979,7 @@ function gGlyph(n){
     const nx=$("#nx");nx.style.display="block";nx.onclick=()=>round(r+1,score+(ok?1:0))};
   }
  }
- function end(score){S.games.glyph=(S.games.glyph||0)+1;save();openOv(`<div class="center big pop">✍️</div><h3 class="center">Ottimo scriba, ${S.nome}!</h3><p class="center">Parole giuste: ${score}/${ws.length}</p><button class="btn" id="a">Rigioca</button><button class="btn ghost" id="b">Torna al mondo</button>`);$("#a").onclick=()=>gGlyph(n);$("#b").onclick=closeOv}
+ function end(score){S.games.glyph=(S.games.glyph||0)+1;mgFatto();openOv(`<div class="center big pop">✍️</div><h3 class="center">Ottimo scriba, ${S.nome}!</h3><p class="center">Parole giuste: ${score}/${ws.length}</p>${mgAvviso()}<button class="btn" id="b">Torna al mondo</button>`);$("#b").onclick=closeOv}
 }
 if(S.nome){room=S.briefed?"hall":"ext";[NX,NY]=DIMS[room];hero.gx=room=="hall"?7:6;hero.gy=room=="hall"?HALL_N-7:10.5;unstick();snapCam();S.intro?screenWorld():story()}else screenCreate();
 </script></body></html>

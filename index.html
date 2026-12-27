@@ -59,6 +59,14 @@ div.port,canvas.port{flex:0 0 auto;background:linear-gradient(#cfe8ff,#f3e6c8);b
 .lesson span.s{transition:background .2s;border-radius:4px}.lesson span.cur{background:#ffe9a8}
 .center{text-align:center}.big{font-size:3.5rem}
 .pop{animation:pop .4s}@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+#cel{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+#cel i{position:absolute;font-style:normal;line-height:1;will-change:transform}#cel i.cor{width:9px;height:14px;border-radius:2px}
+.celtxt{position:absolute;left:50%;top:16%;display:flex;flex-direction:column;align-items:center;gap:6px;white-space:nowrap;transform:translateX(-50%);animation:celtxt 1.3s ease-out forwards}
+.celtxt b{width:64px;height:64px;border-radius:50%;background:#22c55e;color:#fff;font-size:2.2rem;display:flex;align-items:center;justify-content:center;border:4px solid #fff;box-shadow:0 8px 24px #16a34a88}
+.celtxt span{font-size:1.9rem;font-weight:900;color:#fff;background:#16a34a;padding:4px 18px;border-radius:24px;box-shadow:0 8px 20px #0004}
+.celtxt small{font-size:1rem;font-weight:800;color:#7a3e00;background:#ffe9a8;padding:3px 12px;border-radius:16px}
+@keyframes celtxt{0%{opacity:0;transform:translateX(-50%) scale(.3)}20%{opacity:1;transform:translateX(-50%) scale(1.12)}32%{transform:translateX(-50%) scale(1)}75%{opacity:1;transform:translateX(-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-30px) scale(.95)}}
+@media (prefers-reduced-motion:reduce){.celtxt{animation:none}}
 .shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .stack{display:flex;flex-direction:column-reverse;align-items:center;min-height:250px;background:linear-gradient(#bfe3ff,#f3e2b8);border-radius:14px;padding-bottom:6px;justify-content:flex-start}
 .blk{height:34px;background:linear-gradient(90deg,#b8656a,#d88f8f,#b8656a);border:1px solid #7d3f44;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.78rem;font-weight:700;border-radius:3px}
@@ -4350,7 +4358,7 @@ three/build/three.module.js:
    *)
 */
 
-const VERSION="1.55.0";
+const VERSION="1.57.0";
 // (contenuti: vedi content.js)
 const CLOZE=[
  [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`],"r"],
@@ -104354,6 +104362,7 @@ function nextItem(){
   document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{if(b.disabled)return;document.querySelectorAll("[data-l]").forEach(o=>o.style.outline="");sel=b.dataset.l;b.style.outline="3px solid var(--pri)"});
   document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{if(b.disabled||sel==null)return;
    if(b.dataset.r==sel){b.classList.add("ok");b.disabled=true;const l=document.querySelector(`[data-l="${sel}"]`);l.classList.add("ok");l.disabled=true;l.style.outline="";sel=null;got++;
+    if(got<4)celebraPiccola(b);
     if(got==4){const good=miss<=1;finishItem(good,good?`✅ Tutte collegate! +${it.rep?3:5} XP`:`❌ Troppi errori. Riproviamo tra poco!`,it.rep?3:5,{...it,f:null})}}
    else{miss++;run.hearts--;b.classList.add("bad","shake");setTimeout(()=>b.classList.remove("bad","shake"),400);$("#hh").textContent="❤️".repeat(Math.max(0,run.hearts))||"💔";
     if(run.hearts<=0){run.hearts++;finishItem(false,"❌ Hai finito le vite!",0,{...it,f:null});run.hearts=0;$("#hh").textContent="💔"}}});
@@ -104561,7 +104570,7 @@ function sortGame(o){const D=SORT[o.id];let cards=shuffle(D.items.map((x,i)=>({l
   $("#x").onclick=closeOv;
   document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{sel=+b.dataset.c;draw()});
   document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{if(sel==null){$("#fb").innerHTML=`<div class="fb bad">Scegli prima un cartellino.</div>`;return}
-   const c=cards[sel];if(c.b==+b.dataset.b){cards.splice(sel,1);sel=null;left--;if(!left)return ogDone(o,"Classificazione perfetta!",err?`Hai fatto ${err} errori, ma hai finito: bravo!`:"Nessun errore!",err?10:15);draw()}else{err++;sel=null;draw();$("#fb").innerHTML=`<div class="fb bad pop">❌ Non è nella scatola giusta: riprova!</div>`}})};
+   const c=cards[sel];if(c.b==+b.dataset.b){celebraPiccola(b);cards.splice(sel,1);sel=null;left--;if(!left)return ogDone(o,"Classificazione perfetta!",err?`Hai fatto ${err} errori, ma hai finito: bravo!`:"Nessun errore!",err?10:15);draw()}else{err++;sel=null;draw();$("#fb").innerHTML=`<div class="fb bad pop">❌ Non è nella scatola giusta: riprova!</div>`}})};
  draw()}
 function digGame(o){const W=6,H=5,N=W*H,pats=[[0,1,6,7,8,13],[1,2,3,8,9,14],[7,8,9,14,15,16],[6,7,12,13,18,19],[2,3,8,9,10,15]],p=pats[Math.random()*pats.length|0],off=(Math.random()*2|0)*6+[0,6,12][Math.random()*3|0]%1;
  const fos=new Set(p.map(x=>x+(Math.random()<.5?0:1)).filter(x=>x<N));while(fos.size<6){fos.add(Math.random()*N|0)}
@@ -104579,7 +104588,7 @@ function digGame(o){const W=6,H=5,N=W*H,pats=[[0,1,6,7,8,13],[1,2,3,8,9,14],[7,8
 function orderGame(o){const D=ORDERS[o.id];let step=0,err=0;const cards=shuffle(D.items.map((l,i)=>({l,i})));const done=new Set();
  const draw=()=>{openOv(`${ogHeader("🔢 "+D.t)}<div class="card center"><small>Tocca gli eventi nell'ordine giusto, dal primo all'ultimo.</small></div>${cards.map(c=>`<button class="opt" data-i="${c.i}" ${done.has(c.i)?"disabled":""} style="${done.has(c.i)?"background:#e6f7ea":""}">${done.has(c.i)?"✅ "+(c.i+1)+". ":""}${c.l}</button>`).join("")}<div id="fb"></div><div class="center"><small>Errori: ${err}</small></div>`);
   $("#x").onclick=closeOv;
-  document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i==step){done.add(i);step++;if(step==D.items.length)return ogDone(o,"Ordine perfetto!",err?`Con ${err} errori, ma ci sei arrivato!`:"Nessun errore!",err?10:15);draw()}else{err++;draw();$("#fb").innerHTML=`<div class="fb bad pop">❌ Non è questo l'evento successivo: riprova!</div>`}})};
+  document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i==step){celebraPiccola(b);done.add(i);step++;if(step==D.items.length)return ogDone(o,"Ordine perfetto!",err?`Con ${err} errori, ma ci sei arrivato!`:"Nessun errore!",err?10:15);draw()}else{err++;draw();$("#fb").innerHTML=`<div class="fb bad pop">❌ Non è questo l'evento successivo: riprova!</div>`}})};
  draw()}
 // ===== Preistoria: oggetti delle sale 2-5 (domande di sblocco e mini giochi) =====
 Object.assign(UQ,{
@@ -107159,7 +107168,7 @@ function xMem(it){const d=it.d,cards=shuffle(d.p.flatMap((p,i)=>[{i,t:p[0]},{i,t
  document.querySelectorAll("#xb [data-c]").forEach(b=>b.onclick=()=>{if(lock||b.disabled||b===first)return;const k=+b.dataset.c,c=cards[k];b.textContent=c.t;b.style.background="#efe9ff";
   if(!first){first=b;return}
   const fk=+first.dataset.c,a=cards[fk];
-  if(a.i==c.i){[first,b].forEach(x=>{x.disabled=true;x.classList.add("ok");x.style.background=""});first=null;found++;
+  if(a.i==c.i){[first,b].forEach(x=>{x.disabled=true;x.classList.add("ok");x.style.background=""});first=null;found++;if(found<d.p.length)celebraPiccola(b);
    if(found==d.p.length){const good=err<=2;finishItem(good,good?`✅ Tutte le coppie! (${err} ${err==1?"errore":"errori"}) +${it.rep?3:5} XP`:`❌ Troppi errori (${err}). Ci riproviamo tra poco!`,it.rep?3:5,it)}return}
   const known=seen.has(fk)&&seen.has(k);seen.add(fk);seen.add(k);lock=true;const f=first;
   if(known){err++;run.hearts--;$("#hh").textContent="❤️".repeat(Math.max(0,run.hearts))||"💔";$("#mn").innerHTML=`<div class="fb bad pop">⚠️ Errore: avevi già visto entrambe le caselle. −1 vita.</div>`;f.classList.add("bad","shake");b.classList.add("bad","shake");
@@ -107192,7 +107201,7 @@ function xLamp(it){const Q=shuffle(run.les.f).slice(0,4);let i=0,ok=0,iv=null;
   $("#xb").innerHTML=`<div class="bar" style="margin:6px 0"><i id="lb" style="width:100%;background:#f5a623"></i></div><div class="card"><b>${i+1}/4 · ${f[0]}</b></div>${opts.map((o,j)=>`<button class="opt" data-o="${j}">${o}</button>`).join("")}`;
   const next=()=>{stop();i++;setTimeout(nq,700)};
   stop();iv=setInterval(()=>{if(!$("#lb")){stop();return}t--;$("#lb").style.width=t+"%";if(t<=0&&!ans){ans=true;document.querySelectorAll("#xb .opt").forEach(o=>{o.disabled=true;if(opts[+o.dataset.o]==f[1])o.classList.add("ok")});next()}},100);
-  document.querySelectorAll("#xb .opt").forEach(b=>b.onclick=()=>{if(ans)return;ans=true;const g=opts[+b.dataset.o]==f[1];if(g)ok++;document.querySelectorAll("#xb .opt").forEach(o=>{o.disabled=true;if(opts[+o.dataset.o]==f[1])o.classList.add("ok")});if(!g)b.classList.add("bad","shake");next()})};
+  document.querySelectorAll("#xb .opt").forEach(b=>b.onclick=()=>{if(ans)return;ans=true;const g=opts[+b.dataset.o]==f[1];if(g){ok++;celebraPiccola(b)}document.querySelectorAll("#xb .opt").forEach(o=>{o.disabled=true;if(opts[+o.dataset.o]==f[1])o.classList.add("ok")});if(!g)b.classList.add("bad","shake");next()})};
  nq()}
 // ===== Livelli: ogni persona è un livello (15 lezioni); colori verde/giallo/rosso; domande d'ingresso =====
 const LV_ORDER={
@@ -107596,6 +107605,40 @@ async function rxToggle(b,RX,nk){if(b.disabled)return;const [id,e]=b.dataset.rx.
  if(!ok){b.disabled=false;toast("Reazione non riuscita. Riprova.");return}
  if(me>=0)RX.splice(me,1);else RX.push({feed_id:fid,user_id:sess.uid,emoji:e});
  const box=$("#rx"+fid);if(box){box.innerHTML=rxBar({id:fid},RX,true,nk);box.querySelectorAll("[data-rx]").forEach(x=>x.onclick=()=>rxToggle(x,RX,nk))}}
+// ================= FESTA PER LE RISPOSTE GIUSTE =================
+// Ogni riquadro «.fb.ok» che compare accende la festa grande; i passi giusti dentro un gioco (coppie, ordine...) chiamano celebraPiccola().
+const CEL_PAROLE=["Esatto!","Bravissimo!","Ottimo!","Perfetto!","Grande!","Che memoria!"];
+const CEL_TEMI=[null,["⭐","🌟","✨"],["🏺","🏛️","👑","📜"],["🎉","🎊","💫"]]; // null = coriandoli
+const CEL_COLORI=["#22c55e","#eab308","#ef4444","#7c4dff","#0ea5e9","#f97316"];
+let celSerie=0,celN=0,celUltima=0;
+const celCalma=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function celLayer(){let c=document.getElementById("cel");if(!c){c=document.createElement("div");c.id="cel";c.setAttribute("aria-hidden","true");document.body.appendChild(c)}return c}
+function celParticelle(x,y,n,tema,raggio){
+ if(celCalma())return;const layer=celLayer();
+ for(let i=0;i<n;i++){const p=document.createElement("i");
+  if(tema){p.textContent=tema[i%tema.length];p.style.fontSize=(16+Math.random()*16)+"px"}
+  else{p.className="cor";p.style.background=CEL_COLORI[i%CEL_COLORI.length];if(i%3==0)p.style.borderRadius="50%"}
+  p.style.left=x+"px";p.style.top=y+"px";layer.appendChild(p);
+  const a=Math.random()*Math.PI*2,v=raggio*(.35+Math.random()*.65),dx=Math.cos(a)*v,dy=Math.sin(a)*v-raggio*.35,r=Math.random()*720-360;
+  const an=p.animate([{transform:"translate(-50%,-50%) scale(.3)",opacity:1},{transform:`translate(${dx}px,${dy}px) rotate(${r/2}deg) scale(1)`,opacity:1,offset:.55},{transform:`translate(${dx*1.15}px,${dy+raggio*.9}px) rotate(${r}deg) scale(.8)`,opacity:0}],{duration:900+Math.random()*600,easing:"cubic-bezier(.2,.7,.4,1)",fill:"forwards"});
+  an.onfinish=()=>p.remove()}
+}
+function celebra(){
+ const t=Date.now();if(t-celUltima<400)return;celUltima=t;celSerie++;
+ const layer=celLayer();layer.querySelectorAll(".celtxt").forEach(e=>e.remove());
+ const b=document.createElement("div");b.className="celtxt";
+ b.innerHTML=`<b>✔</b><span>${CEL_PAROLE[celN%CEL_PAROLE.length]}</span>${celSerie>=3?`<small>🔥 ${celSerie} di fila!</small>`:""}`;
+ layer.appendChild(b);setTimeout(()=>b.remove(),1300);
+ const w=innerWidth,h=innerHeight,tema=CEL_TEMI[celN%CEL_TEMI.length],forte=celSerie%5==0;celN++;
+ celParticelle(w/2,h*.3,tema?22:46,tema,Math.min(w,520)*.5);
+ if(forte){celParticelle(w*.15,h*.6,24,null,w*.3);celParticelle(w*.85,h*.6,24,null,w*.3)}
+}
+function celebraPiccola(el){const r=el&&el.getBoundingClientRect();if(r&&r.width)celParticelle(r.left+r.width/2,r.top+r.height/2,12,["✨","⭐"],70)}
+new MutationObserver(ms=>{for(const m of ms)for(const e of m.addedNodes){
+ if(e.nodeType!=1||e.id=="cel")continue;
+ if(e.matches(".fb.ok")||e.querySelector(".fb.ok"))celebra();
+ else if(e.matches(".fb.bad")||e.querySelector(".fb.bad"))celSerie=0;
+}}).observe(document.body,{childList:true,subtree:true});
 // ================= MINIGIOCO: OBELISCO =================
 function gObelisk(n){
  let hearts=3,placed=0;const order=shuffle(OBE.map((_,i)=>i));

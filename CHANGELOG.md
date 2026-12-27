@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.57.0
+- Animazione per ogni risposta giusta: spunta verde con un complimento, coriandoli (a turno stelle, anfore e corone, festoni), contatore «di fila» da 3 risposte e fuochi extra ogni 5. Piccole scintille per i passi giusti nei giochi (coppie, ordine, classificazione, sfida lampo). Con «riduci movimento» attivo resta solo la scritta.
+
 ## v1.55.0
 - Sciti, sala 5: Sarmati, donne guerriere e la fine. 45 lezioni nuove: una guerriera sarmata (verde), Scilur re di Crimea (giallo), Jeannine Davis-Kimball e Pokrovka (rosso). 6 giochi di sala. L'ala degli Sciti e delle steppe è completa (5 sale, 225 lezioni).
 

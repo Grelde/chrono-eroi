@@ -229,6 +229,7 @@ function nextItem(){
   document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{if(b.disabled)return;document.querySelectorAll("[data-l]").forEach(o=>o.style.outline="");sel=b.dataset.l;b.style.outline="3px solid var(--pri)"});
   document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{if(b.disabled||sel==null)return;
    if(b.dataset.r==sel){b.classList.add("ok");b.disabled=true;const l=document.querySelector(`[data-l="${sel}"]`);l.classList.add("ok");l.disabled=true;l.style.outline="";sel=null;got++;
+    if(got<4)celebraPiccola(b);
     if(got==4){const good=miss<=1;finishItem(good,good?`✅ Tutte collegate! +${it.rep?3:5} XP`:`❌ Troppi errori. Riproviamo tra poco!`,it.rep?3:5,{...it,f:null})}}
    else{miss++;run.hearts--;b.classList.add("bad","shake");setTimeout(()=>b.classList.remove("bad","shake"),400);$("#hh").textContent="❤️".repeat(Math.max(0,run.hearts))||"💔";
     if(run.hearts<=0){run.hearts++;finishItem(false,"❌ Hai finito le vite!",0,{...it,f:null});run.hearts=0;$("#hh").textContent="💔"}}});

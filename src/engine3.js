@@ -61,5 +61,5 @@ function xLamp(it){const Q=shuffle(run.les.f).slice(0,4);let i=0,ok=0,iv=null;
   $("#xb").innerHTML=`<div class="bar" style="margin:6px 0"><i id="lb" style="width:100%;background:#f5a623"></i></div><div class="card"><b>${i+1}/4 · ${f[0]}</b></div>${opts.map((o,j)=>`<button class="opt" data-o="${j}">${o}</button>`).join("")}`;
   const next=()=>{stop();i++;setTimeout(nq,700)};
   stop();iv=setInterval(()=>{if(!$("#lb")){stop();return}t--;$("#lb").style.width=t+"%";if(t<=0&&!ans){ans=true;document.querySelectorAll("#xb .opt").forEach(o=>{o.disabled=true;if(opts[+o.dataset.o]==f[1])o.classList.add("ok")});next()}},100);
-  document.querySelectorAll("#xb .opt").forEach(b=>b.onclick=()=>{if(ans)return;ans=true;const g=opts[+b.dataset.o]==f[1];if(g){ok++;celebraPiccola(b)}document.querySelectorAll("#xb .opt").forEach(o=>{o.disabled=true;if(opts[+o.dataset.o]==f[1])o.classList.add("ok")});if(!g)b.classList.add("bad","shake");next()})};
+  document.querySelectorAll("#xb .opt").forEach(b=>b.onclick=()=>{if(ans)return;ans=true;const g=opts[+b.dataset.o]==f[1];if(g){ok++;celebraPiccola(b)}document.querySelectorAll("#xb .opt").forEach(o=>{o.disabled=true;if(opts[+o.dataset.o]==f[1])o.classList.add("ok")});if(!g){b.classList.add("bad","shake");celebraNo()}next()})};
  nq()}

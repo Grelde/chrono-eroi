@@ -32,7 +32,7 @@ function digGame(o){const W=6,H=5,N=W*H,pats=[[0,1,6,7,8,13],[1,2,3,8,9,14],[7,8
   $("#x").onclick=closeOv;
   document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{dug.add(+b.dataset.i);br--;const f=[...dug].filter(i=>fos.has(i)).length;
    if(f==6)return ogDone(o,DIGS[o.id][1],`${DIGS[o.id][0]} Hai usato ${16-br} pennelli: scavare con pazienza dà i suoi frutti!`,br>=6?15:10);
-   if(br<=0){openOv(`${ogHeader("⛏️ Scavo")}<div class="center big">🏜️</div><p class="center">I pennelli sono finiti: il fossile resta sotto la sabbia. Riprova con più attenzione ai numeri!</p><button class="btn" id="a">Riprova</button>`);$("#x").onclick=closeOv;$("#a").onclick=()=>digGame(o);return}
+   if(br<=0){mgFatto();openOv(`${ogHeader("⛏️ Scavo")}<div class="center big">🏜️</div><p class="center">I pennelli sono finiti: il fossile resta sotto la sabbia. La prossima volta fai più attenzione ai numeri!</p>${mgAvviso()}<button class="btn" id="a">Torna al museo</button>`);$("#x").onclick=$("#a").onclick=closeOv;return}
    draw()})};
  draw()}
 function orderGame(o){const D=ORDERS[o.id];let step=0,err=0;const cards=shuffle(D.items.map((l,i)=>({l,i})));const done=new Set();

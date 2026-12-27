@@ -64,6 +64,16 @@ const DRESS={
   {n:"Collo",o:[["📿","Collare usekh",1],["👔","Cravatta",0],["🧣","Sciarpa di lana",0]]},
   {n:"Insegne",o:[["🌾","Pastorale e flagello",1],["☂️","Ombrello",0],["🏑","Mazza da hockey",0]]},
   {n:"Piedi",o:[["🩴","Sandali di papiro",1],["⛷️","Scarponi da sci",0],["🧦","Calzini",0]]}]}};
+// ---- pausa tra un mini gioco e l'altro (regola utente 27/12): finito un mini gioco, servono 5 lezioni prima del prossimo ----
+const MG_PAUSA=5;
+const mgAttesa=()=>S.mgWait>0?S.mgWait:0;
+const mgTra=()=>mgAttesa()==1?"1 lezione":mgAttesa()+" lezioni";
+function mgFatto(){S.mgWait=MG_PAUSA;save()}
+const mgAvviso=()=>`<div class="card center">⏳ Il prossimo mini gioco si apre quando finisci ancora <b>${mgTra()}</b>.</div>`;
+function mgPausa(){ // true (e spiega perché) se i mini giochi sono in pausa
+ if(!mgAttesa())return false;
+ openOv(`${ogHeader("⏳ Mini giochi in pausa")}<p class="center">Hai appena giocato!</p>${mgAvviso()}<button class="btn" id="ok">Va bene</button>`);
+ $("#x").onclick=$("#ok").onclick=closeOv;return true}
 function ogHeader(title){return `<div class="top"><button class="chip" id="x">✕</button><b>${title}</b><span></span></div>`}
 function unlockQuiz(o){
  const q=UQ[o.id],opts=shuffle([q[1],...q[2]]);
@@ -71,15 +81,15 @@ function unlockQuiz(o){
  $("#x").onclick=closeOv;$("#b").onclick=()=>inspect(o);
  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=opts[+b.dataset.o]==q[1];
   document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(opts[+x.dataset.o]==q[1])x.classList.add("ok")});
-  if(ok){S.unlock[o.id]=1;save();$("#fb").innerHTML=`<div class="fb ok pop">✅ Giusto! Mini gioco sbloccato!</div><button class="btn green" id="go">🎮 Gioca ora</button>`;$("#go").onclick=()=>playObj(o)}
+  if(ok){S.unlock[o.id]=1;save();$("#fb").innerHTML=`<div class="fb ok pop">✅ Giusto! Mini gioco sbloccato!</div>${mgAttesa()?mgAvviso():`<button class="btn green" id="go">🎮 Gioca ora</button>`}`;if($("#go"))$("#go").onclick=()=>playObj(o)}
   else{b.classList.add("bad","shake");$("#fb").innerHTML=`<div class="fb bad pop">❌ Non è la risposta giusta. Rileggi le informazioni sull'oggetto e riprova!</div>`}});
 }
 function playObj(o){const g=MG[o.id];if(g[0]=="puzzle")puzzleGame(o);else if(g[0]=="phrase")phraseGame(o);else if(g[0]=="dress")dressGame(o,g[1]);else glyphFromObj(o)}
 function glyphFromObj(o){gGlyph(NPCS.find(n=>n.id=="nefer"))}
 function ogDone(o,title,msg,xp){
- const first=!S.games["og_"+o.id];S.games["og_"+o.id]=(S.games["og_"+o.id]||0)+1;save();const g=first?xp:Math.ceil(xp/4);addXP(g);if(typeof dBump=="function")dBump("mg");
- openOv(`<div class="center big pop">🏆</div><h2 class="center">${title}</h2><p class="center">${msg}</p><div class="card center">+${g} XP${first?"":" (ripetizione)"}</div><button class="btn" id="a">🎮 Rigioca</button><button class="btn ghost" id="b">Torna al museo</button>`);
- $("#a").onclick=()=>playObj(o);$("#b").onclick=closeOv;if(S.voice)TTS.say(msg,null,false)}
+ const first=!S.games["og_"+o.id];S.games["og_"+o.id]=(S.games["og_"+o.id]||0)+1;save();const g=first?xp:Math.ceil(xp/4);addXP(g);mgFatto();if(typeof dBump=="function")dBump("mg");
+ openOv(`<div class="center big pop">🏆</div><h2 class="center">${title}</h2><p class="center">${msg}</p><div class="card center">+${g} XP${first?"":" (ripetizione)"}</div>${mgAvviso()}<button class="btn" id="b">Torna al museo</button>`);
+ $("#b").onclick=closeOv;if(S.voice)TTS.say(msg,null,false)}
 // ---- puzzle: rimetti in ordine l'immagine ----
 function puzzleGame(o){
  const T=3,SZ=288,TS=SZ/T,src=document.createElement("canvas");src.width=src.height=SZ;const c=src.getContext("2d"),fm=o.room;

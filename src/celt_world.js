@@ -1,13 +1,13 @@
 // ===== Celti e Nord Europa (800 a.C. - I secolo d.C. circa), ala aperta il 25/12 =====
 // 5 sale da 3 livelli (verde, giallo, rosso): celti (Hallstatt: il sale e i principi), celti2 (La Tène),
 // celti3 (La Britannia dell'età del ferro), celti4 (Druidi, dèi e torbiere), celti5 (Celti contro Roma).
-// Le sale si scrivono una alla volta: per ora è scritta solo la sala 1.
-const CELT_LES=()=>({salinaro:CELT_SALINARO,hochdorf:CELT_HOCHDORF,ramsauer:CELT_RAMSAUER});
+// Le sale si scrivono una alla volta: per ora sono scritte le sale 1 e 2.
+const CELT_LES=()=>({salinaro:CELT_SALINARO,hochdorf:CELT_HOCHDORF,ramsauer:CELT_RAMSAUER,forgiatore:CELT_FORGIATORE,brenno:CELT_BRENNO,vouga:CELT_VOUGA});
 const CELT_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:(CELT_LES()[id]||[]),look},f?{f:true}:{});
 const V=(id,room,gx,gy,name,chat,look,f)=>Object.assign({id,room,gx,gy,name,chat,look},f?{f:true}:{});
 const sk1="#e2b48a",sk2="#d8a878",sk3="#f1c27d",sk4="#c99a6a";
 return [
- V("brigid","celti",9,20.2,"Guida Brigid",["Benvenuto tra i Celti e i popoli del Nord! Cinque sale: Hallstatt, La Tène, la Britannia, druidi e torbiere, i Celti contro Roma.", "In ogni sala i tre livelli ripropongono lo stesso periodo con domande sempre più difficili: verde, giallo, rosso.", "Le sale aprono una alla volta: per ora puoi studiare la prima, quella del sale e dei principi."],LK(sk1,"#c2410c","long","dress","#166534","#facc15","none"),1),
+ V("brigid","celti",9,20.2,"Guida Brigid",["Benvenuto tra i Celti e i popoli del Nord! Cinque sale: Hallstatt, La Tène, la Britannia, druidi e torbiere, i Celti contro Roma.", "In ogni sala i tre livelli ripropongono lo stesso periodo con domande sempre più difficili: verde, giallo, rosso.", "Le sale aprono una alla volta: per ora puoi studiare le prime due, Hallstatt e La Tène."],LK(sk1,"#c2410c","long","dress","#166534","#facc15","none"),1),
  T("salinaro","celti",6,10,"Giovane minatore di sale","La miniera di Hallstatt",LK(sk3,"#7a4a1a","short","tunic","#166534","#f5f5f4","none")),
  T("hochdorf","celti",10,6,"Il principe di Hochdorf","Banchetti, oro e potere",LK(sk2,"#5a3a1a","long","tunic","#7c2d12","#facc15","crown")),
  T("ramsauer","celti",10,14,"Johann Georg Ramsauer","Lo scavo del cimitero",LK(sk3,"#9ca3af","short","tunic","#334155","#f5f5f4","none")),
@@ -46,6 +46,12 @@ const CELT_OBJS=(OBJ,OBJW)=>[
  OBJ("galleriasale","celti","🔥","La galleria del sale","Luce, piccone e sacco."),
  OBJ("viasale","celti","⏳","La via del sale","Dalla parete al banchetto."),
  OBJ("scavohochdorf","celti","🥇","Scavo a Hochdorf","Che cosa c'è sotto il tumulo?"),
- OBJ("mappahallstatt1","celti","🗺️","Plastico di Hallstatt","Alpi, fiumi e mare.")
+ OBJ("mappahallstatt1","celti","🗺️","Plastico di Hallstatt","Alpi, fiumi e mare."),
+ OBJ("vetrinalatene","celti2","🔍","Vetrina di La Tène","Chi c'entra con il ferro?"),
+ OBJ("ferrobronzo","celti2","🗂️","Bottega o sacco di Roma?","Due storie di ferro."),
+ OBJ("bottegaferro","celti2","🔥","La bottega del fabbro","Forno, martello e spade."),
+ OBJ("saccoroma","celti2","⏳","I Galli a Roma","Da Chiusi al riscatto."),
+ OBJ("scavolatene","celti2","🥇","Scavo a La Tène","Che cosa c'è nel fango?"),
+ OBJ("mappalatene","celti2","🗺️","Plastico di La Tène","Laghi, città e santuari.")
 ];
-const CELT_KIND={vetrinasale:["case",2],saleotomba:["plinth",3],galleriasale:["case",6],viasale:["case",5],scavohochdorf:["case",9],mappahallstatt1:["stand",11]};
+const CELT_KIND={vetrinasale:["case",2],saleotomba:["plinth",3],galleriasale:["case",6],viasale:["case",5],scavohochdorf:["case",9],mappahallstatt1:["stand",11],vetrinalatene:["case",2],ferrobronzo:["plinth",3],bottegaferro:["case",6],saccoroma:["case",5],scavolatene:["case",9],mappalatene:["stand",11]};

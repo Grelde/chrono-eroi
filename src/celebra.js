@@ -3,6 +3,10 @@
 const CEL_PAROLE=["Esatto!","Bravissimo!","Ottimo!","Perfetto!","Grande!","Che memoria!"];
 const CEL_TEMI=[null,["⭐","🌟","✨"],["🏺","🏛️","👑","📜"],["🎉","🎊","💫"]]; // null = coriandoli
 const CEL_COLORI=["#22c55e","#eab308","#ef4444","#7c4dff","#0ea5e9","#f97316"];
+// Tic, la clessidra mascotte del gioco: braccia al cielo ed esulta (a turno salta, si capovolge, dondola)
+const TIC_L='stroke="#3b2a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+const TIC_SVG=`<svg class="tic" viewBox="0 0 240 244" aria-hidden="true"><path d="M88 222v14h-14M152 222v14h14" fill="none" ${TIC_L}/><path d="M62 120Q30 112 30 76M178 120q30-6 30-44" fill="none" ${TIC_L}/><circle cx="30" cy="72" r="10" fill="#fde68a" ${TIC_L}/><circle cx="208" cy="72" r="10" fill="#fde68a" ${TIC_L}/><path d="M62 48H178C178 100 140 108 140 126S178 152 178 204H62C62 152 100 144 100 126S62 100 62 48Z" fill="#dbf1ff" ${TIC_L}/><path d="M75 186Q120 150 165 186L168 201H72Z" fill="#f5b942"/><path d="M120 126V165" stroke="#f5b942" stroke-width="6"/><rect x="48" y="28" width="144" height="24" rx="12" fill="#7c4dff" ${TIC_L}/><rect x="48" y="198" width="144" height="24" rx="12" fill="#7c4dff" ${TIC_L}/><circle cx="100" cy="76" r="9" fill="#2b1d12"/><circle cx="103" cy="73" r="3" fill="#fff"/><circle cx="140" cy="76" r="9" fill="#2b1d12"/><circle cx="143" cy="73" r="3" fill="#fff"/><ellipse cx="82" cy="92" rx="9" ry="6" fill="#f87171" opacity=".6"/><ellipse cx="158" cy="92" rx="9" ry="6" fill="#f87171" opacity=".6"/><path d="M106 92q14 16 28 0Z" fill="#7f1d1d" ${TIC_L}/></svg>`;
+const TIC_MOSSE=["salta","gira","dondola"];
 let celSerie=0,celN=0,celUltima=0;
 const celCalma=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 function celLayer(){let c=document.getElementById("cel");if(!c){c=document.createElement("div");c.id="cel";c.setAttribute("aria-hidden","true");document.body.appendChild(c)}return c}
@@ -20,7 +24,7 @@ function celebra(){
  const t=Date.now();if(t-celUltima<400)return;celUltima=t;celSerie++;
  const layer=celLayer();layer.querySelectorAll(".celtxt").forEach(e=>e.remove());
  const b=document.createElement("div");b.className="celtxt";
- b.innerHTML=`<b>✔</b><span>${CEL_PAROLE[celN%CEL_PAROLE.length]}</span>${celSerie>=3?`<small>🔥 ${celSerie} di fila!</small>`:""}`;
+ b.innerHTML=`<div class="${TIC_MOSSE[celN%TIC_MOSSE.length]}">${TIC_SVG}</div><span>${CEL_PAROLE[celN%CEL_PAROLE.length]}</span>${celSerie>=3?`<small>🔥 ${celSerie} di fila!</small>`:""}`;
  layer.appendChild(b);setTimeout(()=>b.remove(),1300);
  const w=innerWidth,h=innerHeight,tema=CEL_TEMI[celN%CEL_TEMI.length],forte=celSerie%5==0;celN++;
  celParticelle(w/2,h*.3,tema?22:46,tema,Math.min(w,520)*.5);

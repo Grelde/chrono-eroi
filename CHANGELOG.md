@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.61.0
+- Celti, sala 3: la Britannia. 45 lezioni nuove: una contadina britanna (verde), Pitea di Massalia (giallo), Gerhard Bersu e lo scavo di Little Woodbury (rosso). 6 giochi di sala.
+
 ## v1.60.0
 - Celti, sala 2: La Tène. 45 lezioni nuove: un fabbro (verde), Brenno e il sacco di Roma (giallo), Paul Vouga e lo scavo di La Tène (rosso). 6 giochi di sala.
 

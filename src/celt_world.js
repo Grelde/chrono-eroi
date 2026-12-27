@@ -1,13 +1,13 @@
 // ===== Celti e Nord Europa (800 a.C. - I secolo d.C. circa), ala aperta il 25/12 =====
 // 5 sale da 3 livelli (verde, giallo, rosso): celti (Hallstatt: il sale e i principi), celti2 (La Tène),
 // celti3 (La Britannia dell'età del ferro), celti4 (Druidi, dèi e torbiere), celti5 (Celti contro Roma).
-// Le sale si scrivono una alla volta: per ora sono scritte le sale 1, 2, 3 e 4.
-const CELT_LES=()=>({salinaro:CELT_SALINARO,hochdorf:CELT_HOCHDORF,ramsauer:CELT_RAMSAUER,forgiatore:CELT_FORGIATORE,brenno:CELT_BRENNO,vouga:CELT_VOUGA,contadina:CELT_CONTADINA,pitea:CELT_PITEA,bersu:CELT_BERSU,druido:CELT_DRUIDO,tollund:CELT_TOLLUND,glob:CELT_GLOB});
+// Le sale si scrivono una alla volta: tutte le cinque sale sono scritte.
+const CELT_LES=()=>({salinaro:CELT_SALINARO,hochdorf:CELT_HOCHDORF,ramsauer:CELT_RAMSAUER,forgiatore:CELT_FORGIATORE,brenno:CELT_BRENNO,vouga:CELT_VOUGA,contadina:CELT_CONTADINA,pitea:CELT_PITEA,bersu:CELT_BERSU,druido:CELT_DRUIDO,tollund:CELT_TOLLUND,glob:CELT_GLOB,vercingetorige:CELT_VERCINGETORIGE,boudicca:CELT_BOUDICCA,wheeler:CELT_WHEELER});
 const CELT_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:(CELT_LES()[id]||[]),look},f?{f:true}:{});
 const V=(id,room,gx,gy,name,chat,look,f)=>Object.assign({id,room,gx,gy,name,chat,look},f?{f:true}:{});
 const sk1="#e2b48a",sk2="#d8a878",sk3="#f1c27d",sk4="#c99a6a";
 return [
- V("brigid","celti",9,20.2,"Guida Brigid",["Benvenuto tra i Celti e i popoli del Nord! Cinque sale: Hallstatt, La Tène, la Britannia, druidi e torbiere, i Celti contro Roma.", "In ogni sala i tre livelli ripropongono lo stesso periodo con domande sempre più difficili: verde, giallo, rosso.", "Le sale aprono una alla volta: per ora puoi studiare le prime quattro: Hallstatt, La Tène, la Britannia e druidi e torbiere."],LK(sk1,"#c2410c","long","dress","#166534","#facc15","none"),1),
+ V("brigid","celti",9,20.2,"Guida Brigid",["Benvenuto tra i Celti e i popoli del Nord! Cinque sale: Hallstatt, La Tène, la Britannia, druidi e torbiere, i Celti contro Roma.", "In ogni sala i tre livelli ripropongono lo stesso periodo con domande sempre più difficili: verde, giallo, rosso.", "Puoi studiare tutte e cinque le sale, nell'ordine che preferisci."],LK(sk1,"#c2410c","long","dress","#166534","#facc15","none"),1),
  T("salinaro","celti",6,10,"Giovane minatore di sale","La miniera di Hallstatt",LK(sk3,"#7a4a1a","short","tunic","#166534","#f5f5f4","none")),
  T("hochdorf","celti",10,6,"Il principe di Hochdorf","Banchetti, oro e potere",LK(sk2,"#5a3a1a","long","tunic","#7c2d12","#facc15","crown")),
  T("ramsauer","celti",10,14,"Johann Georg Ramsauer","Lo scavo del cimitero",LK(sk3,"#9ca3af","short","tunic","#334155","#f5f5f4","none")),
@@ -64,6 +64,12 @@ const CELT_OBJS=(OBJ,OBJW)=>[
  OBJ("boscosacro","celti4","🌳","Il bosco sacro","Querce, fuochi e animali."),
  OBJ("viaggiotollund","celti4","⏳","La storia di Tollund","Dalla torbiera al museo."),
  OBJ("scavotorbiera","celti4","🥇","Scavo in torbiera","Che cosa si conserva?"),
- OBJ("mappatorbiere","celti4","🗺️","Plastico delle torbiere","Corpi, boschi e sorgenti.")
+ OBJ("mappatorbiere","celti4","🗺️","Plastico delle torbiere","Corpi, boschi e sorgenti."),
+ OBJ("vetrinaresistenza","celti5","🔍","Vetrina delle guerre","Chi non c'entra?"),
+ OBJ("galloromano","celti5","🗂️","Gallia o Britannia?","Due rivolte contro Roma."),
+ OBJ("campobattaglia","celti5","⚔️","L'accampamento","Scudi, spade e cavalli."),
+ OBJ("storiaboudicca","celti5","⏳","La rivolta di Boudicca","Dall'invasione alla battaglia."),
+ OBJ("scavomaiden","celti5","🥇","Scavo a Maiden Castle","Che cosa c'è sotto i bastioni?"),
+ OBJ("mappaceltiroma","celti5","🗺️","Plastico delle guerre","Gallia e Britannia.")
 ];
-const CELT_KIND={vetrinasale:["case",2],saleotomba:["plinth",3],galleriasale:["case",6],viasale:["case",5],scavohochdorf:["case",9],mappahallstatt1:["stand",11],vetrinalatene:["case",2],ferrobronzo:["plinth",3],bottegaferro:["case",6],saccoroma:["case",5],scavolatene:["case",9],mappalatene:["stand",11],vetrinabritannia:["case",2],casaocampo:["plinth",3],fattoriabritanna:["case",6],viaggiopitea:["case",5],scavowoodbury:["case",9],mappabritannia:["stand",11],vetrinadruidi:["case",2],certooipotesi:["plinth",3],boscosacro:["case",6],viaggiotollund:["case",5],scavotorbiera:["case",9],mappatorbiere:["stand",11]};
+const CELT_KIND={vetrinasale:["case",2],saleotomba:["plinth",3],galleriasale:["case",6],viasale:["case",5],scavohochdorf:["case",9],mappahallstatt1:["stand",11],vetrinalatene:["case",2],ferrobronzo:["plinth",3],bottegaferro:["case",6],saccoroma:["case",5],scavolatene:["case",9],mappalatene:["stand",11],vetrinabritannia:["case",2],casaocampo:["plinth",3],fattoriabritanna:["case",6],viaggiopitea:["case",5],scavowoodbury:["case",9],mappabritannia:["stand",11],vetrinadruidi:["case",2],certooipotesi:["plinth",3],boscosacro:["case",6],viaggiotollund:["case",5],scavotorbiera:["case",9],mappatorbiere:["stand",11],vetrinaresistenza:["case",2],galloromano:["plinth",3],campobattaglia:["case",6],storiaboudicca:["case",5],scavomaiden:["case",9],mappaceltiroma:["stand",11]};

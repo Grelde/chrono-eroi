@@ -1,14 +1,14 @@
 // ===== Africa antica: Nok e Meroe (1500 a.C. - IV secolo d.C. circa), ala aperta il 27/12 =====
 // 5 sale da 3 livelli (verde, giallo, rosso): nok (le statue di terracotta), nok2 (ferro e villaggi),
 // nok3 (Kush, da Napata a Meroe), nok4 (Meroe: piramidi, ferro e scrittura), nok5 (le candace, Roma e Aksum).
-// Le sale si scrivono una alla volta: per ora la sala 1.
-const NOK_LES=()=>({coltivatrice:NOK_COLTIVATRICE,plasmatore:NOK_MODELLATORE,fagg:NOK_FAGG});
+// Le sale si scrivono una alla volta: per ora le sale 1 e 2.
+const NOK_LES=()=>({coltivatrice:NOK_COLTIVATRICE,plasmatore:NOK_MODELLATORE,fagg:NOK_FAGG,fabbronok:NOK_FABBRO,cacciatorenok:NOK_CACCIATORE,botanica:NOK_BOTANICA});
 const NOK_IDS=["coltivatrice","plasmatore","fagg","fabbronok","cacciatorenok","botanica","arcierekush","arkamani","reisner","scribameroe","shanakdakheto","griffith","soldatokush","amanirenas","garstang"];
 const NOK_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:(NOK_LES()[id]||[]),look},f?{f:true}:{});
 const V=(id,room,gx,gy,name,chat,look,f)=>Object.assign({id,room,gx,gy,name,chat,look},f?{f:true}:{});
 const sk1="#6b4226",sk2="#7a4a2b",sk3="#f1c27d",sk4="#8d5a36";
 return [
- V("amara","nok",9,20.2,"Guida Amara",["Benvenuto nell'Africa antica! Cinque sale: i Nok e le loro statue, il ferro dei Nok, il regno di Kush, la città di Meroe, le regine di Kush contro Roma.", "In ogni sala i tre livelli ripropongono lo stesso periodo con domande sempre più difficili: verde, giallo, rosso.", "Per ora è pronta la prima sala. Le altre quattro arriveranno una alla volta."],LK(sk1,"#1a1008","long","dress","#9a3412","#facc15","band"),1),
+ V("amara","nok",9,20.2,"Guida Amara",["Benvenuto nell'Africa antica! Cinque sale: i Nok e le loro statue, il ferro dei Nok, il regno di Kush, la città di Meroe, le regine di Kush contro Roma.", "In ogni sala i tre livelli ripropongono lo stesso periodo con domande sempre più difficili: verde, giallo, rosso.", "Per ora sono pronte le prime due sale. Le altre tre arriveranno una alla volta."],LK(sk1,"#1a1008","long","dress","#9a3412","#facc15","band"),1),
  T("coltivatrice","nok",6,10,"Contadina Nok","Il miglio e il villaggio",LK(sk2,"#1a1008","long","dress","#a16207","#f5f5f4","none"),1),
  T("plasmatore","nok",10,6,"Il modellatore di terracotta","Le statue Nok",LK(sk1,"#1a1008","short","tunic","#9a3412","#f5f5f4","band")),
  T("fagg","nok",10,14,"Bernard Fagg, archeologo","La scoperta dei Nok",LK(sk3,"#5a3a1a","short","tunic","#334155","#f5f5f4","none")),
@@ -47,6 +47,12 @@ const NOK_OBJS=(OBJ,OBJW)=>[
  OBJ("bottegaargilla","nok","🏺","La bottega dell'argilla","Cordoni, fuoco e teste."),
  OBJ("viaggiotesta","nok","⏳","La testa di Jemaa","Dal campo al museo."),
  OBJ("scavonok","nok","⚒️","Scavo a Taruga","Che cosa c'è sotto terra?"),
- OBJ("mappanok1","nok","🗺️","Plastico dei Nok","La terra delle terrecotte.")
+ OBJ("mappanok1","nok","🗺️","Plastico dei Nok","La terra delle terrecotte."),
+ OBJ("vetrinaferro","nok2","🔍","Vetrina dell'officina","Chi non c'entra?"),
+ OBJ("ferropietra","nok2","🗂️","Ferro, pietra o argilla?","Tre materiali."),
+ OBJ("officina","nok2","⚒️","L'officina del fabbro","Fuoco, legna e martelli."),
+ OBJ("dalminerale","nok2","⏳","Dal minerale all'attrezzo","Il lavoro del ferro."),
+ OBJ("scavovillaggio","nok2","🕳️","Scavo di una buca","Che cosa c'è dentro?"),
+ OBJ("mappaferro","nok2","🗺️","Plastico del villaggio","Dal campo al laboratorio.")
 ];
-const NOK_KIND={vetrinanok:["case",2],sapereipotesinok:["plinth",3],bottegaargilla:["case",6],viaggiotesta:["case",5],scavonok:["case",9],mappanok1:["stand",11]};
+const NOK_KIND={vetrinanok:["case",2],sapereipotesinok:["plinth",3],bottegaargilla:["case",6],viaggiotesta:["case",5],scavonok:["case",9],mappanok1:["stand",11],vetrinaferro:["case",2],ferropietra:["plinth",3],officina:["case",6],dalminerale:["case",5],scavovillaggio:["case",9],mappaferro:["stand",11]};

@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.65.0
+- Africa antica, sala 2: i Nok, ferro e villaggi. 45 lezioni nuove: un fabbro (verde), un cacciatore (giallo), un'archeobotanica (rosso). 6 giochi di sala.
+- L'etichetta Facile, Medio, Difficile delle lezioni ora segue il colore del livello in tutte le ali (prima mostrava quasi sempre Difficile).
+
 ## v1.64.0
 - Nuova ala: Africa antica, Nok e Meroe (piano terra, braccio Africa e Americhe). 5 sale: le terrecotte dei Nok, ferro e villaggi, il regno di Kush, Meroe, le candace contro Roma. Aksum ha ora il suo posto a parte, ancora chiuso.
 - 15 insegnanti e 15 visitatori con curiosità.

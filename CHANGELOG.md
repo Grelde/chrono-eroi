@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.66.0
+- Africa antica, sala 3: il regno di Kush. 45 lezioni nuove: un arciere (verde), il re Arkamani (giallo), l'archeologo George Reisner (rosso). 6 giochi di sala.
+
 ## v1.65.0
 - Africa antica, sala 2: i Nok, ferro e villaggi. 45 lezioni nuove: un fabbro (verde), un cacciatore (giallo), un'archeobotanica (rosso). 6 giochi di sala.
 - L'etichetta Facile, Medio, Difficile delle lezioni ora segue il colore del livello in tutte le ali (prima mostrava quasi sempre Difficile).

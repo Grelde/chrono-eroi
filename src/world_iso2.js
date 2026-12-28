@@ -76,10 +76,10 @@ function inspect(o){
  const done=S.games["og_"+o.id];
  openOv(`<div class="center big pop">${o.emoji}</div><h2 class="center">${o.name}</h2><div class="card lesson" style="font-size:1.05rem;line-height:1.55"><span class="s">${o.txt}</span></div>
  <div class="center" style="margin:6px">${first?"🔎 Nuovo oggetto scoperto! +4 XP · ":""}${PH_OBJ[o.id]?"💬 Frase imparata! · ":""}Scoperti in questa sala: ${got}/${tot}</div>
- ${mg?`<button class="btn green" id="mg">${S.unlock[o.id]?"🎮 Gioca al mini gioco"+(done?" (già completato ✓)":""):"🔒 Sblocca il mini gioco"}</button>`:""}
+ ${mg?`<button class="btn green" id="mg">${S.unlock[o.id]?(mgAttesa()?"⏳ Mini gioco tra "+mgTra():"🎮 Gioca al mini gioco"+(done?" (già completato ✓)":"")):"🔒 Sblocca il mini gioco"}</button>`:""}
  ${TTS.ok?`<button class="btn" id="sp">🔊 Ascolta</button>`:""}<button class="btn ghost" id="x">Chiudi</button>`);
  $("#x").onclick=closeOv;const sp=$("#sp");if(sp)sp.onclick=()=>TTS.say(o.name+". "+o.txt,null,false);
- if($("#mg"))$("#mg").onclick=()=>{TTS.stop();S.unlock[o.id]?playObj(o):unlockQuiz(o)};
+ if($("#mg"))$("#mg").onclick=()=>{TTS.stop();if(!S.unlock[o.id])unlockQuiz(o);else if(!mgPausa())playObj(o)};
  if(S.voice)TTS.say(o.name+". "+o.txt,null,false);
 }
 function moveScreen(sx,sy,dist){const dg=(sx/32+sy/16)/2*dist,dh=(sy/16-sx/32)/2*dist,cl=(v,m)=>Math.max(.5,Math.min(m-.5,v));

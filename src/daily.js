@@ -10,7 +10,7 @@ const GOALS=[
  {id:"p90",t:"Completa 3 lezioni con almeno il 90% di risposte giuste",k:"p90",n:3},
  {id:"p80",t:"Completa 4 lezioni con almeno l'80% di risposte giuste",k:"p80",n:4},
  {id:"obj3",t:"Esamina 3 oggetti diversi nel museo",k:"obj",n:3},
- {id:"mg2",t:"Gioca a 2 mini giochi degli oggetti",k:"mg",n:2},
+ {id:"mg2",t:"Gioca a 1 mini gioco degli oggetti",k:"mg",n:1},
  {id:"vis2",t:"Parla con 2 visitatori del museo",k:"vis",n:2},
  {id:"imp1",t:"Rifai una lezione già fatta e migliora la percentuale",k:"imp",n:1,need:"done"},
  {id:"row10",t:"Rispondi bene a 10 domande di fila in una lezione",k:"row",n:1},

@@ -1,5 +1,58 @@
 # Cambiamenti
 
+## v1.65.0
+- Africa antica, sala 2: i Nok, ferro e villaggi. 45 lezioni nuove: un fabbro (verde), un cacciatore (giallo), un'archeobotanica (rosso). 6 giochi di sala.
+- L'etichetta Facile, Medio, Difficile delle lezioni ora segue il colore del livello in tutte le ali (prima mostrava quasi sempre Difficile).
+
+## v1.64.0
+- Nuova ala: Africa antica, Nok e Meroe (piano terra, braccio Africa e Americhe). 5 sale: le terrecotte dei Nok, ferro e villaggi, il regno di Kush, Meroe, le candace contro Roma. Aksum ha ora il suo posto a parte, ancora chiuso.
+- 15 insegnanti e 15 visitatori con curiosità.
+- Sala 1, i Nok: 45 lezioni nuove: una contadina (verde), un modellatore di terracotta (giallo), Bernard Fagg e la scoperta (rosso). 6 giochi di sala.
+- Le sale 2-5 hanno gli insegnanti ma non ancora le lezioni.
+
+## v1.63.0
+- Celti, sala 5: i Celti contro Roma. 45 lezioni nuove: Vercingetorige (verde), Boudicca (giallo), Mortimer Wheeler e Maiden Castle (rosso). 6 giochi di sala. L'ala Celti e Nord Europa è completa.
+
+## v1.62.0
+- Celti, sala 4: druidi e torbiere. 45 lezioni nuove: un druido (verde), l'uomo di Tollund (giallo), P.V. Glob (rosso). 6 giochi di sala.
+
+## v1.61.0
+- Celti, sala 3: la Britannia. 45 lezioni nuove: una contadina britanna (verde), Pitea di Massalia (giallo), Gerhard Bersu e lo scavo di Little Woodbury (rosso). 6 giochi di sala.
+
+## v1.60.0
+- Celti, sala 2: La Tène. 45 lezioni nuove: un fabbro (verde), Brenno e il sacco di Roma (giallo), Paul Vouga e lo scavo di La Tène (rosso). 6 giochi di sala.
+
+## v1.59.0
+- Nuova mascotte, Tic la clessidra: esulta a ogni risposta giusta.
+- Anche le risposte sbagliate hanno la loro animazione: Tic abbassa le braccia, scuote la testa, perde un po' di sabbia e ti incoraggia.
+- Animazione per ogni risposta giusta: Tic con un complimento, coriandoli (a turno stelle, anfore e corone, festoni), contatore «di fila» da 3 risposte e fuochi extra ogni 5. Piccole scintille per i passi giusti nei giochi (coppie, ordine, classificazione, sfida lampo). Con «riduci movimento» attivo resta solo la scritta.
+
+## v1.58.0
+- Mini giochi: finito uno (vinto o perso), bisogna completare 5 lezioni prima di giocarne un altro, qualsiasi esso sia. La missione giornaliera chiede ora 1 mini gioco invece di 2.
+
+## v1.56.0
+- Nuova ala: Celti e Nord Europa (800 a.C. - I secolo d.C.), nel braccio dell'Europa e del Mediterraneo (posto W5, piano terra). 5 sale: Hallstatt, La Tène, la Britannia, druidi e torbiere, i Celti contro Roma.
+- 15 insegnanti e 15 visitatori con curiosità.
+- Sala 1, Hallstatt: il sale e i principi: 45 lezioni nuove: un minatore di sale (verde), il principe di Hochdorf (giallo), Johann Georg Ramsauer e lo scavo del cimitero (rosso). 6 giochi di sala.
+- Le sale 2-5 hanno gli insegnanti ma non ancora le lezioni.
+
+## v1.55.0
+- Sciti, sala 5: Sarmati, donne guerriere e la fine. 45 lezioni nuove: una guerriera sarmata (verde), Scilur re di Crimea (giallo), Jeannine Davis-Kimball e Pokrovka (rosso). 6 giochi di sala. L'ala degli Sciti e delle steppe è completa (5 sale, 225 lezioni).
+
+## v1.54.0
+- Sciti, sala 4: Greci e Sciti sul Mar Nero. 45 lezioni nuove: un mercante di Olbia (verde), Erodoto e il libro IV delle Storie (giallo), Ellis Minns e «Scythians and Greeks» (rosso). 6 giochi di sala: vetrina, esportato o importato, il porto di Olbia, la storia di Olbia, scavo a Olbia, plastico del Mar Nero.
+
+## v1.53.0
+- Sciti, sala 3: Pazyryk e l'Altai. 45 lezioni nuove: un cavallaio dell'Altai (verde), la Principessa di Ukok (giallo), Sergej Rudenko e i kurgan di ghiaccio (rosso). 6 giochi di sala: vetrina, lana o seta, scavo nel ghiaccio, scavo a Ukok, la tenda di feltro, plastico dell'Altai.
+
+## v1.52.0
+- Sciti, sala 2: Oro e kurgan. 45 lezioni nuove: un orafo greco del Bosforo (verde), Ateas e la guerra con Filippo II (giallo), Boris Mozolevskij e il pettorale di Tovsta Mohyla (rosso). 6 giochi di sala.
+
+## v1.51.0
+- Nuova ala: Sciti e popoli delle steppe (IX-I secolo a.C.), nel braccio dell'Europa e del Mediterraneo (posto W4, piano terra). 5 sale: Cavalieri della steppa, Oro e kurgan, Pazyryk e l'Altai, Greci e Sciti sul Mar Nero, Sarmati, donne guerriere e la fine.
+- 15 insegnanti e 15 visitatori con curiosità.
+- Sala 1, Cavalieri della steppa: 45 lezioni nuove: un giovane cavaliere scita (verde), Idantirso e la guerra contro Dario (giallo), Michail Rostovtzeff e lo studio dei Sciti (rosso). 6 giochi di sala.
+
 ## v1.50.0
 - Persiani, sala 5: Guerre greche e la fine. L'ala dei Persiani è completa (5 sale, 225 lezioni).
 - 45 lezioni nuove: l'Immortale (verde: nome discusso, armi, melograni d'oro, arcieri di Susa, esercito di popoli, ponti sull'Ellesponto, canale dell'Athos, numeri di Erodoto, Termopili, Efialte, Atene in fiamme, Platea, gli Immortali dopo Serse), Artemisia di Alicarnasso (giallo: famiglia, regno, consigli a Serse, Salamina, la nave speronata, la taglia ateniese, i figli di Serse a Efeso, Erodoto, la leggenda di Leucade, l'altra Artemisia del Mausoleo) e Dario III (rosso: nome e fonti, Artaserse III, duello coi Cadusi, Bagoa, Filippo e Alessandro, Granico e Memnone, Isso, famiglia prigioniera, lettere, Tiro ed Egitto, Gaugamela, caduta delle capitali, Besso, sepoltura, fine degli Achemenidi).

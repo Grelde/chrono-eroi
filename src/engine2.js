@@ -108,14 +108,16 @@ function talk(n){
  ${has?`<div class="card"><b>${n.sub}</b><div class="bar" style="margin:6px 0"><i style="width:${d/L.length*100}%"></i></div><small>Lezioni superate: ${d}/${L.length}</small></div><button class="btn green" id="ls">📚 Scegli una lezione</button>`:""}
  ${n.game?`<button class="btn ${has?"ghost":"green"}" id="gm">${gl[n.game]}</button>`:""}<button class="btn ghost" id="x">Chiudi</button>`);
  $("#x").onclick=closeOv;if($("#ls"))$("#ls").onclick=()=>lessonList(n);
- if($("#gm"))$("#gm").onclick=()=>({glyph:gGlyph,obelisk:gObelisk,cloze:gCloze})[n.game](n);
+ if($("#gm"))$("#gm").onclick=()=>{if(!mgPausa())({glyph:gGlyph,obelisk:gObelisk,cloze:gCloze})[n.game](n)};
  if(S.voice&&!n.silent)TTS.say(hi,null,n.f);
 }
 const DL=["","🟢 Facile","🟡 Medio","🔴 Difficile"];
+// l'etichetta segue il colore del livello dell'insegnante (verde, giallo, rosso)
+const lesD=(n,l)=>n.lv?n.tier+1:l.d;
 function lessonList(n){
  TTS.stop();
  openOv(`<div class="top"><button class="chip" id="b">←</button><b>${n.sub}</b><span></span></div>
- ${n.lessons.map((l,i)=>{const st=S.les[n.id+i],ok=lesOpen(n,i);return `<button class="opt" data-i="${i}" ${ok?"":"disabled"} style="${ok?"":"opacity:.5"}"><b>${ok?(st?"✅":"▶️"):"🔒"} Lezione ${i+1}: ${l.t}</b><br><small>${DL[l.d]} · 15 esercizi ${st?"· "+"⭐".repeat(st)+(S.pct&&S.pct[n.id+i]!=null?" · "+S.pct[n.id+i]+"%":""):""}</small></button>`}).join("")}${typeof examCardHTML=="function"?examCardHTML(n):""}`);
+ ${n.lessons.map((l,i)=>{const st=S.les[n.id+i],ok=lesOpen(n,i);return `<button class="opt" data-i="${i}" ${ok?"":"disabled"} style="${ok?"":"opacity:.5"}"><b>${ok?(st?"✅":"▶️"):"🔒"} Lezione ${i+1}: ${l.t}</b><br><small>${DL[lesD(n,l)]} · 15 esercizi ${st?"· "+"⭐".repeat(st)+(S.pct&&S.pct[n.id+i]!=null?" · "+S.pct[n.id+i]+"%":""):""}</small></button>`}).join("")}${typeof examCardHTML=="function"?examCardHTML(n):""}`);
  $("#b").onclick=()=>talk(n);
  document.querySelectorAll(".opt[data-i]").forEach(b=>b.onclick=()=>lessonIntro(n,+b.dataset.i));if($("#exm"))$("#exm").onclick=()=>examStart(n);
 }
@@ -176,7 +178,7 @@ let run=null;
 function startLesson(n,i){if(typeof studyLast!="undefined")studyLast=Date.now();const les=n.lessons[i];run={n,i,les,hearts:5,queue:makeItems(les,n,i),total:15,done:0,right:0,rep:0};nextItem()}
 function hdr(){return `<div class="top"><button class="chip" id="x">✕</button><div style="flex:1"><div class="bar"><i style="width:${run.done/run.total*100}%"></i></div></div><span class="chip" id="hh">${"❤️".repeat(Math.max(0,run.hearts))||"💔"}</span></div>`+pwHTML()}
 function bubbleHTML(it,body){const kind=it.lab?it.lab:it.sc?"🎭 Cosa avresti fatto?":it.t=="ord"?"🎮 Metti in ordine":it.t=="mc"?"Domanda":it.t=="vf"?"Vero o falso":it.t=="cloze"?"Completa la frase":"Abbina";
- return `<div class="npcrow">${portHTML(run.n.id)}<div class="bubble"><span class="tag">${DL[run.les.d]}</span><span class="tag">${it.t=="match"||it.t=="cloze"?"🎮 ":""}${kind}</span>${it.oq?`<span class="tag" style="background:#fff3c4;color:#8a6200">🔎 Dall'oggetto</span>`:""}${it.rev?(it.rev.done?`<span class="tag rep">🧠 Ripasso</span>`:`<span class="tag" style="background:#fde8e8;color:#a3262a">🔒 Lezione precedente</span>`):""}${it.rep?`<span class="tag rep">🔁 Ripetizione</span>`:""}<br>${body}</div></div>`}
+ return `<div class="npcrow">${portHTML(run.n.id)}<div class="bubble"><span class="tag">${DL[lesD(run.n,run.les)]}</span><span class="tag">${it.t=="match"||it.t=="cloze"?"🎮 ":""}${kind}</span>${it.oq?`<span class="tag" style="background:#fff3c4;color:#8a6200">🔎 Dall'oggetto</span>`:""}${it.rev?(it.rev.done?`<span class="tag rep">🧠 Ripasso</span>`:`<span class="tag" style="background:#fde8e8;color:#a3262a">🔒 Lezione precedente</span>`):""}${it.rep?`<span class="tag rep">🔁 Ripetizione</span>`:""}<br>${body}</div></div>`}
 function finishItem(ok,msg,gain,it){
  const st=run;
  if(!it.rep){st.tot=(st.tot||0)+1;if(ok)st.ok1=(st.ok1||0)+1}
@@ -236,15 +238,17 @@ function nextItem(){
   document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{if(b.disabled)return;document.querySelectorAll("[data-l]").forEach(o=>o.style.outline="");sel=b.dataset.l;b.style.outline="3px solid var(--pri)"});
   document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{if(b.disabled||sel==null)return;
    if(b.dataset.r==sel){b.classList.add("ok");b.disabled=true;const l=document.querySelector(`[data-l="${sel}"]`);l.classList.add("ok");l.disabled=true;l.style.outline="";sel=null;got++;
+    if(got<4)celebraPiccola(b);
     if(got==4){const good=miss<=1;finishItem(good,good?`✅ Tutte collegate! +${it.rep?3:5} XP`:`❌ Troppi errori. Riproviamo tra poco!`,it.rep?3:5,{...it,f:null})}}
-   else{miss++;run.hearts--;b.classList.add("bad","shake");setTimeout(()=>b.classList.remove("bad","shake"),400);$("#hh").textContent="❤️".repeat(Math.max(0,run.hearts))||"💔";
+   else{miss++;run.hearts--;celebraNo();b.classList.add("bad","shake");setTimeout(()=>b.classList.remove("bad","shake"),400);$("#hh").textContent="❤️".repeat(Math.max(0,run.hearts))||"💔";
     if(run.hearts<=0){run.hearts++;finishItem(false,"❌ Hai finito le vite!",0,{...it,f:null});run.hearts=0;$("#hh").textContent="💔"}}});
  }
 }
 function winLesson(){
  const {n,i,les}=run,first=!S.les[n.id+i],stars=run.hearts>=5?3:run.hearts>=3?2:1;
  const bonus=first?20:5;addXP(bonus);S.les[n.id+i]=Math.max(S.les[n.id+i]||0,stars);
- const pct=run.tot?Math.round(run.ok1/run.tot*100):100;S.pct=S.pct||{};const oldP=S.pct[n.id+i];S.pct[n.id+i]=Math.max(S.pct[n.id+i]||0,pct);save();
+ const pct=run.tot?Math.round(run.ok1/run.tot*100):100;S.pct=S.pct||{};const oldP=S.pct[n.id+i];S.pct[n.id+i]=Math.max(S.pct[n.id+i]||0,pct);
+ if(S.mgWait>0&&!--S.mgWait)setTimeout(()=>toast("🎮 I mini giochi sono di nuovo disponibili!"),1200);save();
  if(typeof markDay=="function"){markDay();dBump("les");if(pct>=80)dBump("p80");if(pct>=90)dBump("p90");if(pct>=100)dBump("p100");if(first)dBump("new");else if(oldP!=null&&pct>oldP)dBump("imp")}
  const nextOpen=i+1<n.lessons.length;
  openOv(`<div class="npcrow">${portHTML(n.id)}<div class="bubble"><b>${n.name}</b><br>Bravissimo, ${S.nome}! Hai superato la lezione "${les.t}".</div></div>

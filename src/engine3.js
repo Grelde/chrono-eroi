@@ -28,7 +28,7 @@ function xMem(it){const d=it.d,cards=shuffle(d.p.flatMap((p,i)=>[{i,t:p[0]},{i,t
  document.querySelectorAll("#xb [data-c]").forEach(b=>b.onclick=()=>{if(lock||b.disabled||b===first)return;const k=+b.dataset.c,c=cards[k];b.textContent=c.t;b.style.background="#efe9ff";
   if(!first){first=b;return}
   const fk=+first.dataset.c,a=cards[fk];
-  if(a.i==c.i){[first,b].forEach(x=>{x.disabled=true;x.classList.add("ok");x.style.background=""});first=null;found++;
+  if(a.i==c.i){[first,b].forEach(x=>{x.disabled=true;x.classList.add("ok");x.style.background=""});first=null;found++;if(found<d.p.length)celebraPiccola(b);
    if(found==d.p.length){const good=err<=2;finishItem(good,good?`✅ Tutte le coppie! (${err} ${err==1?"errore":"errori"}) +${it.rep?3:5} XP`:`❌ Troppi errori (${err}). Ci riproviamo tra poco!`,it.rep?3:5,it)}return}
   const known=seen.has(fk)&&seen.has(k);seen.add(fk);seen.add(k);lock=true;const f=first;
   if(known){err++;run.hearts--;$("#hh").textContent="❤️".repeat(Math.max(0,run.hearts))||"💔";$("#mn").innerHTML=`<div class="fb bad pop">⚠️ Errore: avevi già visto entrambe le caselle. −1 vita.</div>`;f.classList.add("bad","shake");b.classList.add("bad","shake");
@@ -61,5 +61,5 @@ function xLamp(it){const Q=shuffle(run.les.f).slice(0,4);let i=0,ok=0,iv=null;
   $("#xb").innerHTML=`<div class="bar" style="margin:6px 0"><i id="lb" style="width:100%;background:#f5a623"></i></div><div class="card"><b>${i+1}/4 · ${f[0]}</b></div>${opts.map((o,j)=>`<button class="opt" data-o="${j}">${o}</button>`).join("")}`;
   const next=()=>{stop();i++;setTimeout(nq,700)};
   stop();iv=setInterval(()=>{if(!$("#lb")){stop();return}t--;$("#lb").style.width=t+"%";if(t<=0&&!ans){ans=true;document.querySelectorAll("#xb .opt").forEach(o=>{o.disabled=true;if(opts[+o.dataset.o]==f[1])o.classList.add("ok")});next()}},100);
-  document.querySelectorAll("#xb .opt").forEach(b=>b.onclick=()=>{if(ans)return;ans=true;const g=opts[+b.dataset.o]==f[1];if(g)ok++;document.querySelectorAll("#xb .opt").forEach(o=>{o.disabled=true;if(opts[+o.dataset.o]==f[1])o.classList.add("ok")});if(!g)b.classList.add("bad","shake");next()})};
+  document.querySelectorAll("#xb .opt").forEach(b=>b.onclick=()=>{if(ans)return;ans=true;const g=opts[+b.dataset.o]==f[1];if(g){ok++;celebraPiccola(b)}document.querySelectorAll("#xb .opt").forEach(o=>{o.disabled=true;if(opts[+o.dataset.o]==f[1])o.classList.add("ok")});if(!g){b.classList.add("bad","shake");celebraNo()}next()})};
  nq()}

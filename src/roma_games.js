@@ -42,7 +42,7 @@ function diffGame(o){const D=DIFFS[o.id],B=D.a.slice();D.d.forEach(([i,e])=>B[i]
   $("#x").onclick=closeOv;
   document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const i=+b.dataset.b;if(found.has(i))return;
    if(D.d.some(x=>x[0]==i)){found.add(i);if(found.size==D.d.length)return ogDone(o,"Occhio di falco!",`${D.ex}`,err?10:15);draw();$("#fb").innerHTML=`<div class="fb ok pop">✅ Ecco una differenza: ${D.a[i]} è diventato ${B[i]}!</div>`}
-   else{err++;if(err>=5){openOv(`${ogHeader("🔍 "+D.t)}<div class="center big">🙈</div><p class="center">Troppi tocchi a vuoto! Guarda bene casella per casella e riprova.</p><button class="btn" id="a">Riprova</button>`);$("#x").onclick=closeOv;$("#a").onclick=()=>diffGame(o);return}
+   else{err++;if(err>=5){mgFatto();openOv(`${ogHeader("🔍 "+D.t)}<div class="center big">🙈</div><p class="center">Troppi tocchi a vuoto! Guarda bene casella per casella.</p>${mgAvviso()}<button class="btn" id="a">Torna al museo</button>`);$("#x").onclick=$("#a").onclick=closeOv;return}
     draw();$("#fb").innerHTML=`<div class="fb bad pop">❌ Questa casella è uguale all'originale.</div>`}})};
  draw()}
 
@@ -90,7 +90,7 @@ function placeGame(o){const D=PLACES[o.id];let k=0,err=0;
     $("#fb").innerHTML=`<div class="fb ok pop">✅ Giusto: ${f[1].charAt(0).toLowerCase()+f[1].slice(1)} stava qui, ${R.s[si][1].toLowerCase()=="arena"?"nell'arena":"nel posto «"+R.s[si][1]+"»"}.</div>`;
     if(done.size==R.f.length){$("#fb").innerHTML=`<div class="fb ok pop">✅ Scena completata! ${R.ex}</div>`;const nx=$("#nx");nx.style.display="block";nx.onclick=()=>{k++;if(k>=D.rounds.length)return ogDone(o,"Regista della storia!",err?`Hai sistemato tutte le figure con ${err} errori.`:"Tutte le figure al posto giusto al primo colpo!",err?10:15);draw()}}}
    else{err++;b.classList.add("shake");setTimeout(()=>b.classList.remove("shake"),400);$("#perr").textContent=err;
-    if(err>=5){openOv(`${ogHeader("📍 "+D.t)}<div class="center big">🤔</div><p class="center">Troppi errori! Ripensa a che cosa si faceva in ogni luogo e riprova.</p><button class="btn" id="a">Riprova</button>`);$("#x").onclick=closeOv;$("#a").onclick=()=>placeGame(o);return}
+    if(err>=5){mgFatto();openOv(`${ogHeader("📍 "+D.t)}<div class="center big">🤔</div><p class="center">Troppi errori! Ripensa a che cosa si faceva in ogni luogo.</p>${mgAvviso()}<button class="btn" id="a">Torna al museo</button>`);$("#x").onclick=$("#a").onclick=closeOv;return}
     $("#fb").innerHTML=`<div class="fb bad pop">❌ ${f[1]} non stava nel posto «${R.s[si][1]}». Prova un altro posto!</div>`}};
   document.querySelectorAll(".pspot").forEach(sp=>sp.onclick=()=>drop(+sp.dataset.s));
   document.querySelectorAll(".pfig").forEach(b=>{b.onclick=()=>{if(!b.classList.contains("used"))pick(b)};

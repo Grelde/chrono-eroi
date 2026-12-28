@@ -3,6 +3,9 @@
 ## v1.66.0
 - Africa antica, sala 3: il regno di Kush. 45 lezioni nuove: un arciere (verde), il re Arkamani (giallo), l'archeologo George Reisner (rosso). 6 giochi di sala.
 
+## v1.65.1
+- Voci vere per gli insegnanti: la lettura delle lezioni di Preistoria, Roma ed Egitto usa file audio pregenerati (voce femminile e maschile). Se il file non c'è, resta la voce del dispositivo. Le altre lezioni arriveranno a lotti.
+
 ## v1.65.0
 - Africa antica, sala 2: i Nok, ferro e villaggi. 45 lezioni nuove: un fabbro (verde), un cacciatore (giallo), un'archeobotanica (rosso). 6 giochi di sala.
 - L'etichetta Facile, Medio, Difficile delle lezioni ora segue il colore del livello in tutte le ali (prima mostrava quasi sempre Difficile).

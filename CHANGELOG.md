@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.72.0
+- Clearcoat: marmo, legno verniciato, pavimenti, ceramiche, metalli, veicoli e acqua hanno una finitura lucida che riflette lampade e sala. Alla qualità minima è spenta.
+
 ## v1.71.0
 - Il museo ha le sue luci vere (practical lighting): torce accanto alle porte, bracieri negli angoli, lampade sopra i quadri, vetrine illuminate, faretti sui grandi allestimenti, candelabri nell’atrio, lampioni nel piazzale. L’atmosfera è da sera al museo; alla qualità minima resta la luce del giorno.
 

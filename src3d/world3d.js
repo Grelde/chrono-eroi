@@ -10,13 +10,15 @@ const api={ok:false,room:null};
 // di sera il museo vive delle sue lampade; alla qualita' minima (senza luci vere) si torna al giorno
 const SERA={cielo:[0xc4ccf0,0x7a6450,.4],sole:0xdfe0ff,forza:1.15,env:.2},GIORNO={cielo:[0xfff6e8,0xb89a6e,.7],sole:0xffe9c4,forza:2.7,env:.35};
 const atmosfera=a=>{hemi.color.setHex(a.cielo[0]);hemi.groundColor.setHex(a.cielo[1]);hemi.intensity=a.cielo[2];sun.color.setHex(a.sole);sun.intensity=a.forza;scene.environmentIntensity=a.env};
-let luci,hemi,fades=[],renderer,scene,camera,sun,host,glc,root,hl,pickables=[],people=new Map(),hero=null,dynObjs=[],spinners=[];
+let riflessi=null,luci,hemi,fades=[],renderer,scene,camera,sun,host,glc,root,hl,pickables=[],people=new Map(),hero=null,dynObjs=[],spinners=[];
 const cam={x:0,z:0,zoom:1},tmp=new THREE.Vector3();
 const gm=new THREE.DataTexture(new Uint8Array([90,90,90,255,170,170,170,255,225,225,225,255,255,255,255,255]),4,1,THREE.RGBAFormat);gm.minFilter=gm.magFilter=THREE.NearestFilter;gm.needsUpdate=true;
 const col=c=>{if(typeof c=='string'&&c[0]=='#'&&c.length==5)c=c.slice(0,4);return new THREE.Color(c||'#cccccc')};
 const mats=new Map(),PBR=new Set();
 // materiale PBR: colore + superficie (rilievo, ruvidezza, metallo). box = le UV si calcolano a scatola
-function pbr(c,o={},tipo){const t=superficie(tipo||tipoDi(c));const m=new THREE.MeshStandardMaterial({color:col(c),roughness:t.roughness,metalness:t.metalness,...o});
+// materiale con clearcoat se la superficie ne ha (costa di piu': spento alla qualita' minima)
+function lucida(o,cc,ccr){if(!cc)return new THREE.MeshStandardMaterial(o);const m=new THREE.MeshPhysicalMaterial({...o,clearcoat:api.q===0?0:cc,clearcoatRoughness:ccr,envMap:riflessi,envMapIntensity:.42});m.userData.cc=cc;return m}
+function pbr(c,o={},tipo){const t=superficie(tipo||tipoDi(c));const m=lucida({color:col(c),roughness:t.roughness,metalness:t.metalness,...o},t.cc,t.ccr);
  if(t.map&&!o.map){m.map=t.map;m.normalMap=t.normalMap;m.roughnessMap=t.roughnessMap;m.userData.box=1;m.userData.nm=t.normalMap}return m}
 const M=(c,o={},tipo)=>{const k=c+JSON.stringify(o)+(tipo||'');if(!mats.has(k)){const m=pbr(c,o,tipo);m.userData.keep=1;mats.set(k,m)}return mats.get(k)};
 let OLD=false;
@@ -59,7 +61,7 @@ api.attach=function(h){host=h;if(renderer){host.insertBefore(glc,host.firstChild
  const w=host.clientWidth||900,hh=host.clientHeight||520;renderer.setSize(w,hh,false);
  scene=new THREE.Scene();scene.background=new THREE.Color(0x86c85a);camera=new THREE.PerspectiveCamera(28,w/hh,1,400);
  hemi=new THREE.HemisphereLight(...SERA.cielo);scene.add(hemi);
- {const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=SERA.env;pm.dispose()}
+ {const pm=new THREE.PMREMGenerator(renderer);riflessi=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environment=riflessi;scene.environmentIntensity=SERA.env;pm.dispose()}
  sun=new THREE.DirectionalLight(SERA.sole,SERA.forza);sun.castShadow=true;sun.shadow.mapSize.set(api.mobile?1024:2048,api.mobile?1024:2048);const sc=sun.shadow.camera;sc.left=-26;sc.right=26;sc.top=26;sc.bottom=-26;sc.near=1;sc.far=100;sun.shadow.radius=4;sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;scene.add(sun,sun.target);luci=creaLuci(scene,api.mobile?5:10);
  hl=new THREE.Mesh(new THREE.RingGeometry(.9,1.25,32),new THREE.MeshBasicMaterial({color:0xffe27a,transparent:true,opacity:.85,side:THREE.DoubleSide,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));hl.rotation.x=-Math.PI/2;hl.renderOrder=5;hl.visible=false;scene.add(hl);
  api.ok=true;api.glc=glc}catch(e){console.warn('3D non disponibile',e);api.ok=false}return api.ok};
@@ -162,7 +164,7 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
  OLD=false;
  // pavimento per regione
  const floorTex=new Map(),ftex=k=>{if(!floorTex.has(k)){const th=themes[k]||themes[Object.keys(themes)[0]];const pv=(String(k).match(/(\d)$/)||[0,'1'])[1]|0;floorTex.set(k,tex(128,128,(x,w,h)=>{if(pv>1&&!/hall|ext/.test(k)){drawFloor(x,pv,th);return}[[0,0],[1,1]].forEach(([a,b])=>{x.fillStyle=th.a;x.fillRect(a*64,b*64,64,64)});[[1,0],[0,1]].forEach(([a,b])=>{x.fillStyle=th.b;x.fillRect(a*64,b*64,64,64)});x.strokeStyle='rgba(80,60,30,.18)';x.lineWidth=2;x.strokeRect(0,0,128,128);x.strokeRect(64,0,64,64);x.strokeRect(0,64,64,64)}))}const t=floorTex.get(k).clone();t.needsUpdate=true;return t};
- const NR=new Map(),piano=t=>{if(!NR.has(t.image))NR.set(t.image,rilievoDa(t.image,3));const n=NR.get(t.image).clone();n.repeat.copy(t.repeat);n.offset.copy(t.offset);n.needsUpdate=true;return new THREE.MeshStandardMaterial({map:t,normalMap:n,roughness:.38,metalness:0})};
+ const NR=new Map(),piano=t=>{if(!NR.has(t.image))NR.set(t.image,rilievoDa(t.image,3));const n=NR.get(t.image).clone();n.repeat.copy(t.repeat);n.offset.copy(t.offset);n.needsUpdate=true;return lucida({map:t,normalMap:n,roughness:.45,metalness:0},.8,.12)};
  rects.forEach(r=>{const w=r.x1-r.x0,l=r.z1-r.z0,t=ftex(r.key);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(w/2,l/2);t.offset.set((r.x0%2)/2,(r.z0%2)/2);
   const f=mesh(new THREE.PlaneGeometry(w,l),piano(t),r.x0+w/2,0,r.z0+l/2,false,true);f.rotation.x=-Math.PI/2;add(f);
   const cc=r.carpet||(r.cor?{col:fam=='roma'?'#b3222f':fam=='preistoria'?'#9a4a2a':'#2a6fd6'}:null);
@@ -432,7 +434,8 @@ function setQ(q){api.q=q;const pr=Math.min(devicePixelRatio||1,q>=2?2:q==1?1.5:1
  renderer.shadowMap.enabled=q>=1;sun.castShadow=q>=1;
  // qualita' minima: niente luci puntiformi, sole di nuovo pieno
  luci.accese(q>=1);atmosfera(q>=1?SERA:GIORNO);scene.traverse(o=>{if(o.material&&o.material.needsUpdate!==undefined)o.material.needsUpdate=true});
- mats.forEach(m=>{if(m.userData.nm)m.normalMap=q>=1?m.userData.nm:null})}
+ mats.forEach(m=>{if(m.userData.nm)m.normalMap=q>=1?m.userData.nm:null;if(m.userData.cc)m.clearcoat=q>=1?m.userData.cc:0});
+ scene.traverse(o=>{const m=o.material;if(m&&m.userData.cc)m.clearcoat=q>=1?m.userData.cc:0})}
 api.setQ=setQ;
 api.frame=function(st,dt){if(!api.ok||!api.room)return;const t=st.t;
  perf.acc+=dt;perf.n++;if(perf.n>=90&&api.auto!==false){const avg=perf.acc/perf.n;perf.acc=0;perf.n=0;

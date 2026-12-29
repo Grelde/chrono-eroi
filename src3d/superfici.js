@@ -16,21 +16,21 @@ const mattoni=(u,v,nx,ny,g)=>{const r=Math.floor(v*ny),x=u*nx+(r%2)*.5,y=v*ny,fx
 // tipo: size = lato della piastrella in unita' di gioco, r = ruvidezza, m = metallo, rilievo = forza della normal map
 // f(u,v) -> [altezza 0..1, chiaro 0..1, ruvidezza relativa 0..1]
 const TIPI={
- legno:{size:1.6,r:.68,rilievo:1.6,f:(u,v)=>{const q=frattale(u,v,3,1),g=Math.abs(Math.sin((u*9+q*2.6)*Math.PI*2)),fi=rumore(u,v,96,4,2);return[g*.35+fi*.4,.74+.2*g+.12*(fi-.5),.85+.15*(1-g)]}},
+ legno:{size:1.6,cc:0.7,ccr:0.16,r:.68,rilievo:1.6,f:(u,v)=>{const q=frattale(u,v,3,1),g=Math.abs(Math.sin((u*9+q*2.6)*Math.PI*2)),fi=rumore(u,v,96,4,2);return[g*.35+fi*.4,.74+.2*g+.12*(fi-.5),.85+.15*(1-g)]}},
  corteccia:{size:1.1,r:.95,rilievo:5,f:(u,v)=>{const a=rumore(u,v,18,3,3),b=frattale(u,v,8,4),h=a*.7+b*.3;return[h,.55+.55*h,1]}},
  pietra:{size:2.2,r:.86,rilievo:3,f:(u,v)=>{const a=frattale(u,v,5,11,5),p=rumore(u,v,64,64,12),buco=liscio(.78,.9,p);return[a*.8-buco*.3,.8+.3*(a-.4)-buco*.14,1]}},
  arenaria:{size:2,r:.93,rilievo:2.6,f:(u,v)=>{const s=rumore(u,v+frattale(u,v,3,13)*.08,2,22,14),g=rumore(u,v,128,128,15);return[s*.5+g*.35,.82+.18*s+.14*(g-.5),1]}},
- marmo:{size:2.4,r:.24,rilievo:.35,f:(u,v)=>{const q=frattale(u,v,4,21,5),ve=Math.pow(1-Math.abs(Math.sin((u*2+v+q*2.2)*Math.PI*2)),7);return[q,.98-.3*ve-.07*q,.8+ve]}},
+ marmo:{size:2.4,cc:1,ccr:0.06,r:.24,rilievo:.35,f:(u,v)=>{const q=frattale(u,v,4,21,5),ve=Math.pow(1-Math.abs(Math.sin((u*2+v+q*2.2)*Math.PI*2)),7);return[q,.98-.3*ve-.07*q,.8+ve]}},
  mattoni:{size:1.5,r:.9,rilievo:4,f:(u,v)=>{const[g,c]=mattoni(u,v,4,8,.07),n=frattale(u,v,16,23);return[g*.8+n*.2,(.6+.4*g)*(.84+.24*c)+.1*(n-.5),1]}},
- coccio:{size:1,r:.72,rilievo:2,f:(u,v)=>{const a=frattale(u,v,6,31),p=rumore(u,v,90,90,32);return[a*.6+p*.25,.82+.3*(a-.45)+.08*(p-.5),.9+.2*p]}},
+ coccio:{size:1,cc:0.4,ccr:0.2,r:.72,rilievo:2,f:(u,v)=>{const a=frattale(u,v,6,31),p=rumore(u,v,90,90,32);return[a*.6+p*.25,.82+.3*(a-.45)+.08*(p-.5),.9+.2*p]}},
  intonaco:{size:3,r:.93,rilievo:1.3,f:(u,v)=>{const a=frattale(u,v,6,41),g=rumore(u,v,96,96,42);return[a*.6+g*.4,.92+.14*(a-.5)+.06*(g-.5),1]}},
- piastrelle:{size:2,r:.42,rilievo:1.6,f:(u,v)=>{const x=u*2%1,y=v*2%1,d=Math.min(x,1-x,y,1-y),g=liscio(0,.025,d),n=frattale(u,v,5,43,5);return[g,(.72+.28*g)*(.95+.14*(n-.5)),1.9-g*.9+n*.2]}},
+ piastrelle:{size:2,cc:0.8,ccr:0.1,r:.42,rilievo:1.6,f:(u,v)=>{const x=u*2%1,y=v*2%1,d=Math.min(x,1-x,y,1-y),g=liscio(0,.025,d),n=frattale(u,v,5,43,5);return[g,(.72+.28*g)*(.95+.14*(n-.5)),1.9-g*.9+n*.2]}},
  stoffa:{size:.55,r:.95,rilievo:1.4,f:(u,v)=>{const a=Math.sin(u*Math.PI*96),b=Math.sin(v*Math.PI*96),t=(a*b+1)/2,n=frattale(u,v,5,51);return[t,.86+.14*t+.14*(n-.5),1]}},
- cuoio:{size:.8,r:.6,rilievo:1.8,f:(u,v)=>{const[,b]=celle(u,v,14,53),h=liscio(0,.25,b);return[h,.8+.2*h,.9+.2*(1-h)]}},
+ cuoio:{size:.8,cc:0.3,ccr:0.3,r:.6,rilievo:1.8,f:(u,v)=>{const[,b]=celle(u,v,14,53),h=liscio(0,.25,b);return[h,.8+.2*h,.9+.2*(1-h)]}},
  pelliccia:{size:.7,r:1,rilievo:3,f:(u,v)=>{const a=rumore(u,v+rumore(u,v,9,9,55)*.06,70,9,56),b=frattale(u,v,8,57);return[a*.8+b*.2,.6+.55*a,1]}},
  pelle:{size:.8,r:.58,rilievo:.45,f:(u,v)=>{const a=frattale(u,v,12,61),p=rumore(u,v,80,80,62);return[a*.5+p*.5,.96+.08*(a-.5),.95+.1*p]}},
  capelli:{size:.6,r:.5,rilievo:2.6,f:(u,v)=>{const a=rumore(u+rumore(u,v,6,6,63)*.05,v,90,6,64),b=rumore(u,v,40,3,65);return[a*.7+b*.3,.62+.5*a+.12*(b-.5),.8+.4*(1-a)]}},
- metallo:{size:1.2,r:.34,m:.9,rilievo:.5,f:(u,v)=>{const g=rumore(u,v,128,3,71),n=frattale(u,v,6,72);return[g*.5+n*.5,.9+.14*(n-.5)+.1*(g-.5),.7+.8*n]}},
+ metallo:{size:1.2,cc:0.6,ccr:0.12,r:.34,m:.9,rilievo:.5,f:(u,v)=>{const g=rumore(u,v,128,3,71),n=frattale(u,v,6,72);return[g*.5+n*.5,.9+.14*(n-.5)+.1*(g-.5),.7+.8*n]}},
  ferro:{size:.8,r:.55,m:.75,rilievo:1.4,f:(u,v)=>{const n=frattale(u,v,10,73);return[n,.85+.3*(n-.5),.7+.6*n]}},
  foglie:{size:1,r:.78,rilievo:3.4,f:(u,v)=>{const[a,b,id]=celle(u,v,11,81),h=liscio(.75,.1,a);return[h,.66+.3*h+.28*(id-.4),1]}},
  erba:{size:3,r:.97,rilievo:2.4,f:(u,v)=>{const a=rumore(u,v,110,30,83),b=frattale(u,v,7,84);return[a*.6+b*.4,.7+.3*a+.3*(b-.4),1]}},
@@ -38,14 +38,15 @@ const TIPI={
  osso:{size:1.2,r:.6,rilievo:1.6,f:(u,v)=>{const a=frattale(u,v,7,91),[,b]=celle(u,v,7,92),c=1-liscio(0,.05,b);return[a*.7-c*.25,.92+.2*(a-.5)-c*.12,.9+.2*a]}},
  sabbia:{size:2,r:1,rilievo:2,f:(u,v)=>{const g=rumore(u,v,128,128,93),o=Math.sin((v*7+frattale(u,v,3,94))*Math.PI*2)*.5+.5;return[g*.5+o*.35,.88+.2*(g-.5)+.08*o,1]}},
  carta:{size:1.4,r:.9,rilievo:.8,f:(u,v)=>{const a=frattale(u,v,20,95);return[a,.95+.1*(a-.5),1]}},
- vernice:{size:2,r:.3,m:.25,rilievo:.25,f:(u,v)=>{const a=frattale(u,v,8,96);return[a,.98+.04*(a-.5),.8+.4*a]}},
+ vernice:{size:2,cc:1,ccr:0.04,r:.3,m:.25,rilievo:.25,f:(u,v)=>{const a=frattale(u,v,8,96);return[a,.98+.04*(a-.5),.8+.4*a]}},
  asfalto:{size:2.5,r:.95,rilievo:2.4,f:(u,v)=>{const g=rumore(u,v,96,96,97),b=frattale(u,v,5,98);return[g,.75+.45*g+.2*(b-.5),1]}},
  roccia:{size:2,r:.92,rilievo:6,f:(u,v)=>{const a=frattale(u,v,4,101,6),[,b]=celle(u,v,5,102),c=1-liscio(0,.09,b);return[a-c*.3,.72+.5*(a-.35)-c*.12,1]}},
  liscio:{size:1,r:.55,rilievo:0},
- lucido:{size:1,r:.12,m:.1,rilievo:0},
- acqua:{size:2.5,r:.08,rilievo:1.2,f:(u,v)=>{const a=frattale(u,v,6,103);return[a,.96+.14*(a-.5),1]}},
+ lucido:{size:1,cc:1,ccr:0.03,r:.12,m:.1,rilievo:0},
+ acqua:{size:2.5,cc:1,ccr:0.02,r:.08,rilievo:1.2,f:(u,v)=>{const a=frattale(u,v,6,103);return[a,.96+.14*(a-.5),1]}},
 };
 
+// cc/ccr = clearcoat: la mano di vernice o cera lucida sopra il materiale, e quanto e' opaca
 // colore del modello -> tipo di superficie
 const COLORI={
  metallo:'a8702c d4a017 f5b800 b8801f d9a838 b8a24a f0d58a b8c0cc b8bcc4 8a94a6 8a8f99 6a6e76 8a8a92 e8c040 8a6a2a e2b53c facc15 c9a15a',
@@ -82,7 +83,7 @@ function tela(dati,srgb,size){const c=document.createElement('canvas');c.width=c
 // normal map da una griglia di altezze che si ripete
 function normali(h,w,hh,forza){const d=new ImageData(w,hh),p=(x,y)=>h[((y+hh)%hh)*w+(x+w)%w];
  for(let y=0;y<hh;y++)for(let x=0;x<w;x++){const dx=(p(x+1,y)-p(x-1,y))*forza,dy=(p(x,y+1)-p(x,y-1))*forza,l=Math.hypot(dx,dy,1),i=(y*w+x)*4;d.data[i]=128-127*dx/l;d.data[i+1]=128+127*dy/l;d.data[i+2]=128+127/l;d.data[i+3]=255}return d}
-export function superficie(tipo){if(fatte[tipo])return fatte[tipo];const T=TIPI[tipo]||TIPI.liscio,out={tipo,size:T.size,roughness:T.r,metalness:T.m||0};
+export function superficie(tipo){if(fatte[tipo])return fatte[tipo];const T=TIPI[tipo]||TIPI.liscio,out={tipo,size:T.size,roughness:T.r,metalness:T.m||0,cc:T.cc||0,ccr:T.ccr||0};
  if(T.f){const h=new Float32Array(N*N),col=new ImageData(N,N),ru=new ImageData(N,N);
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){const[a,c,r]=T.f(x/N,y/N),i=y*N+x,j=i*4,g=Math.round(255*Math.min(1,Math.max(0,c)));h[i]=a;col.data[j]=col.data[j+1]=col.data[j+2]=g;col.data[j+3]=255;
    const q=Math.round(255*Math.min(1,T.r*r));ru.data[j]=ru.data[j+1]=ru.data[j+2]=q;ru.data[j+3]=255}

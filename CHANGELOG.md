@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.87.0
+- La missione giornaliera del mini gioco compare solo se dall’ultimo gioco sono passate almeno 5 lezioni; vale qualsiasi mini gioco, vinto o perso.
+
 ## v1.86.0
 - A fine lezione compare il riepilogo degli obiettivi di oggi: ogni barra avanza di quanto fatto nella lezione (per esempio +33% su un obiettivo da 3). Il punto per il badge del mese arriva solo quando l’obiettivo è al 100%.
 

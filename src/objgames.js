@@ -68,7 +68,8 @@ const DRESS={
 const MG_PAUSA=5;
 const mgAttesa=()=>S.mgWait>0?S.mgWait:0;
 const mgTra=()=>mgAttesa()==1?"1 lezione":mgAttesa()+" lezioni";
-function mgFatto(){S.mgWait=MG_PAUSA;save()}
+// ogni gioco finito (vinto o perso, anche quelli dei personaggi) vale per la missione, prima che parta la pausa
+function mgFatto(){if(typeof dBump=="function")dBump("mg");S.mgWait=MG_PAUSA;save()}
 const mgAvviso=()=>`<div class="card center">⏳ Il prossimo mini gioco si apre quando finisci ancora <b>${mgTra()}</b>.</div>`;
 function mgPausa(){ // true (e spiega perché) se i mini giochi sono in pausa
  if(!mgAttesa())return false;
@@ -87,7 +88,7 @@ function unlockQuiz(o){
 function playObj(o){const g=MG[o.id];if(g[0]=="puzzle")puzzleGame(o);else if(g[0]=="phrase")phraseGame(o);else if(g[0]=="dress")dressGame(o,g[1]);else glyphFromObj(o)}
 function glyphFromObj(o){gGlyph(NPCS.find(n=>n.id=="nefer"))}
 function ogDone(o,title,msg,xp){
- const first=!S.games["og_"+o.id];S.games["og_"+o.id]=(S.games["og_"+o.id]||0)+1;save();const g=first?xp:Math.ceil(xp/4);addXP(g);mgFatto();if(typeof dBump=="function")dBump("mg");
+ const first=!S.games["og_"+o.id];S.games["og_"+o.id]=(S.games["og_"+o.id]||0)+1;save();const g=first?xp:Math.ceil(xp/4);addXP(g);mgFatto();
  openOv(`<div class="center big pop">🏆</div><h2 class="center">${title}</h2><p class="center">${msg}</p><div class="card center">+${g} XP${first?"":" (ripetizione)"}</div>${mgAvviso()}<button class="btn" id="b">Torna al museo</button>`);
  $("#b").onclick=closeOv;if(S.voice)TTS.say(msg,null,false)}
 // ---- puzzle: rimetti in ordine l'immagine ----

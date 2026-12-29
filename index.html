@@ -4716,7 +4716,7 @@ three/build/three.module.js:
    *)
 */
 
-const VERSION="1.86.0";
+const VERSION="1.87.0";
 // (contenuti: vedi content.js)
 const CLOZE=[
  [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`],"r"],
@@ -105926,7 +105926,8 @@ const DRESS={
 const MG_PAUSA=5;
 const mgAttesa=()=>S.mgWait>0?S.mgWait:0;
 const mgTra=()=>mgAttesa()==1?"1 lezione":mgAttesa()+" lezioni";
-function mgFatto(){S.mgWait=MG_PAUSA;save()}
+// ogni gioco finito (vinto o perso, anche quelli dei personaggi) vale per la missione, prima che parta la pausa
+function mgFatto(){if(typeof dBump=="function")dBump("mg");S.mgWait=MG_PAUSA;save()}
 const mgAvviso=()=>`<div class="card center">⏳ Il prossimo mini gioco si apre quando finisci ancora <b>${mgTra()}</b>.</div>`;
 function mgPausa(){ // true (e spiega perché) se i mini giochi sono in pausa
  if(!mgAttesa())return false;
@@ -105945,7 +105946,7 @@ function unlockQuiz(o){
 function playObj(o){const g=MG[o.id];if(g[0]=="puzzle")puzzleGame(o);else if(g[0]=="phrase")phraseGame(o);else if(g[0]=="dress")dressGame(o,g[1]);else glyphFromObj(o)}
 function glyphFromObj(o){gGlyph(NPCS.find(n=>n.id=="nefer"))}
 function ogDone(o,title,msg,xp){
- const first=!S.games["og_"+o.id];S.games["og_"+o.id]=(S.games["og_"+o.id]||0)+1;save();const g=first?xp:Math.ceil(xp/4);addXP(g);mgFatto();if(typeof dBump=="function")dBump("mg");
+ const first=!S.games["og_"+o.id];S.games["og_"+o.id]=(S.games["og_"+o.id]||0)+1;save();const g=first?xp:Math.ceil(xp/4);addXP(g);mgFatto();
  openOv(`<div class="center big pop">🏆</div><h2 class="center">${title}</h2><p class="center">${msg}</p><div class="card center">+${g} XP${first?"":" (ripetizione)"}</div>${mgAvviso()}<button class="btn" id="b">Torna al museo</button>`);
  $("#b").onclick=closeOv;if(S.voice)TTS.say(msg,null,false)}
 // ---- puzzle: rimetti in ordine l'immagine ----
@@ -109185,7 +109186,8 @@ function charsScreen(back){
 // ===== Calendario, obiettivi giornalieri e premi =====
 const todayKey=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 // Missioni giornaliere (regola utente 12/12): ogni giorno 3 a caso tra queste; ognuna completata vale 1 punto per il badge del mese.
-// need: "done" = serve almeno una lezione già fatta; "todo" = serve una lezione ancora da fare.
+// need: "done" = serve almeno una lezione già fatta; "todo" = serve una lezione ancora da fare; "mg" = i mini giochi non sono in pausa.
+// Regola utente 29/12: un gioco è richiesto solo se dall'ultimo sono passate almeno 5 lezioni.
 const GOALS=[
  {id:"les5",t:"Completa 5 lezioni",k:"les",n:5},
  {id:"rev3",t:"Rispondi bene a 3 domande a sorpresa su lezioni già fatte",k:"rev",n:3,need:"done"},
@@ -109194,7 +109196,7 @@ const GOALS=[
  {id:"p90",t:"Completa 3 lezioni con almeno il 90% di risposte giuste",k:"p90",n:3},
  {id:"p80",t:"Completa 4 lezioni con almeno l'80% di risposte giuste",k:"p80",n:4},
  {id:"obj3",t:"Esamina 3 oggetti diversi nel museo",k:"obj",n:3},
- {id:"mg2",t:"Gioca a 1 mini gioco degli oggetti",k:"mg",n:1},
+ {id:"mg2",t:"Gioca a 1 mini gioco",k:"mg",n:1,need:"mg"},
  {id:"vis2",t:"Parla con 2 visitatori del museo",k:"vis",n:2},
  {id:"imp1",t:"Rifai una lezione già fatta e migliora la percentuale",k:"imp",n:1,need:"done"},
  {id:"row10",t:"Rispondi bene a 10 domande di fila in una lezione",k:"row",n:1},
@@ -109203,14 +109205,18 @@ const GOALS=[
 const REW={x2:{e:"✖️2",n:"Doppio dei punti",d:"Per una lezione, ogni punto XP guadagnato vale il doppio."},
  life:{e:"❤️",n:"Recupero vita",d:"Durante una lezione ti restituisce una vita."},
  skip:{e:"⏭️",n:"Salta domanda",d:"Durante una lezione salta una domanda senza penalità."}};
-const goalOk=G=>!G.need||(G.need=="done"?Object.keys(S.les||{}).length>0:NPCS.some(n=>(n.lessons||[]).some((l,i)=>!S.les[n.id+i])));
+const goalOk=G=>!G.need||(G.need=="mg"?!mgAttesa():G.need=="done"?Object.keys(S.les||{}).length>0:NPCS.some(n=>(n.lessons||[]).some((l,i)=>!S.les[n.id+i])));
 function daily(){const t=todayKey();
  if(!S.daily||S.daily.d!=t||S.daily.g.some(x=>!GOALS.find(q=>q.id==x.id))){let s=[...t].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);const nx=()=>(s=(s*1103515245+12345)>>>0);
   const pool=GOALS.filter(goalOk),g=[],used=new Set();while(g.length<3&&used.size<pool.length){const c=pool[nx()%pool.length];if(!used.has(c.id)){used.add(c.id);g.push(c.id)}}
   const rw=["x2","life","skip"];for(let i=2;i>0;i--){const j=nx()%(i+1);[rw[i],rw[j]]=[rw[j],rw[i]]}
   const keep=S.daily&&S.daily.d==t?S.daily.p:{}; // stesso giorno, missioni vecchie: si tiene quanto già fatto
   S.daily={d:t,g:g.map((id,i)=>({id,r:rw[i],done:false,claimed:false})),p:Object.assign({},keep)};save();if(Object.keys(keep).length)dBump("les",0)}
- S.inv=S.inv||{x2:0,life:0,skip:0};return S.daily}
+ S.inv=S.inv||{x2:0,life:0,skip:0};
+ // missione del gioco assegnata mentre i giochi sono in pausa (es. salvata da prima): se ne prende un'altra
+ const x=S.daily.g.find(x=>x.id=="mg2"&&!x.done);
+ if(x&&mgAttesa()){const G=GOALS.find(q=>goalOk(q)&&!S.daily.g.some(y=>y.id==q.id));if(G){x.id=G.id;save();dBump("les",0)}}
+ return S.daily}
 function dBump(k,n=1){if(!S.nome)return;const D=daily();D.p[k]=(D.p[k]||0)+n;
  D.g.forEach(x=>{const G=GOALS.find(q=>q.id==x.id);if(!x.done&&(D.p[G.k]||0)>=G.n){x.done=true;if(typeof monthPoint=="function")monthPoint();toast("🎯 Missione completata: "+G.t+"! Ritira il premio da 🎯")}});save();if(typeof achTick=="function")achTick()}
 // conta una sola volta al giorno la stessa cosa (oggetto, visitatore)

@@ -40,6 +40,7 @@ const g3={w:0,h:0};
 // staff riconoscibile: camice per gli scienziati, pelli per i personaggi della preistoria, divisa per guide e reception; tutti col cartellino
 const PELT=["tok","lia","dag","marek","nuria","bran","otzi"],COAT=["elena","bruni","noor","paolo","tadesse","amina","yara","kemal"];
 function staffLook(n){const L={...n.look};
+ if(n.id=="gaio")L.hd=1; // personaggio campione di alta qualita'
  if(PELT.includes(n.id)){L.outfit="pelt";L.staff="teacher"}
  else if(COAT.includes(n.id)){L.outfit="coat";L.staff="teacher"}
  else if(/^Guida /.test(n.name)||n.id=="recep"){L.outfit="uniform";L.staff="guide";if(L.head=="crown"||L.head=="laurel")L.head="none"}

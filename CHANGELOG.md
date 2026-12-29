@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.84.0
+- Giappone antico, sala 5: Himiko e il paese di Wa. 45 lezioni nuove: un inviato di Wa (verde), la regina Himiko (giallo), il cronista cinese (rosso). 6 giochi di sala e 3 visitatori. L'ala del Giappone è completa: 5 sale, 225 lezioni, 30 giochi.
+
 ## v1.83.0
 - Ambienti ridisegnati: ogni ala ha il suo pavimento, fregio, zoccolo, lesene e tappeti; ombre di contatto sotto arredi e pareti; alberi, cespugli, erba e fioriere nuovi; facciata e piazzale più ricchi; finestre, porte, vasi e fuoco della preistoria con più dettagli. Personaggi e meccaniche invariati.
 

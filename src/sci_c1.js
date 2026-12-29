@@ -30,7 +30,7 @@ MK("Da Kiev a San Pietroburgo",3,6,[
 [["Dove sono cresciuto?","A Kiev","A Roma|A Londra|A Parigi"],
 ["Che liceo ho frequentato?","Un liceo classico, con latino e greco","Un liceo di musica|Un liceo scientifico|Un liceo navale"],
 ["A quale università mi sono iscritto per prima?","A quella di Kiev","A Oxford|A Yale|A Bologna"],
-["E poi?","A San Pietroburgo","Ad Atene|A Parigi|Al Cairo"],
+["Dopo Kiev, a quale università si iscrisse Rostovtzeff?","A San Pietroburgo","Ad Atene|A Parigi|Al Cairo"],
 ["Che cos'era San Pietroburgo allora?","La capitale della Russia","Un piccolo villaggio|Una città greca|Una colonia"],
 ["Dal 1903 che cosa sono stato?","Professore all'università","Soldato|Marinaio|Re"],
 ["Che cosa mi appassionava?","Iscrizioni antiche e monete","Cavalli da corsa|Navi|Spezie"],

@@ -122,7 +122,7 @@ MK("Il nipote e il cavallo sacro",3,6,[
 ["Che cosa fece il cavallo per un anno?","Vagò libero","Restò chiuso|Fu venduto|Dormì"],
 ["Chi lo scortava?","Vasumitra e cento principi","Nessuno|I greci|Un solo bambino"],
 ["Chi cercò di catturarlo?","Cavalieri greci","Monaci buddhisti|Pirati|Elefanti"],
-["Dove?","Sulle rive del fiume Sindhu","A Roma|In mare aperto|A Lanka"],
+["Dove i cavalieri greci cercarono di catturare il cavallo sacro di Pushyamitra?","Sulle rive del fiume Sindhu","A Roma|In mare aperto|A Lanka"],
 ["Che cosa fece Vasumitra?","Sconfisse i greci e riportò il cavallo","Fuggì|Perse il cavallo|Si arrese"],
 ["Che fiume è il Sindhu?","Non sappiamo con certezza","Il Nilo sicuramente|Il Tevere|Il Gange sicuramente"],
 ["Che tipo di testo è quello di Kalidasa?","Una commedia","Un editto|Una cronaca ufficiale|Una moneta"]],

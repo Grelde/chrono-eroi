@@ -125,7 +125,7 @@ MK("I figli di Sargon",3,6,[
 ["Che cosa registra l'obelisco?","L'acquisto di grandi terreni","Una ricetta|Una canzone|Un elenco di re egizi"],
 ["Chi portò via l'obelisco come bottino?","Gli Elamiti","I Romani|I Greci|Gli Egizi"],
 ["In quale città lo portarono?","Susa, in Iran","Roma|Atene|Menfi"],
-["Dove si trova oggi?","Al Louvre, a Parigi","A Baghdad|A Londra|A Berlino"]],
+["Dove si trova oggi il monumento di Sargon portato a Susa?","Al Louvre, a Parigi","A Baghdad|A Londra|A Berlino"]],
 null,
 ["I successori",`Rimush combatté le ribellioni; Manishtushu andò oltre il Golfo.`,`L'obelisco di Manishtushu, portato a Susa dagli Elamiti, è oggi al Louvre.`],
 [`L'obelisco di Manishtushu è coperto di scrittura su tutte e quattro le facce: è uno dei più lunghi testi accadici antichi.`,`Gli archeologi francesi a Susa trovarono tanti monumenti mesopotamici portati lì come bottino, tra cui il Codice di Hammurabi.`],

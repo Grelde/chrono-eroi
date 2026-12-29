@@ -7,7 +7,7 @@ MK("Io sono il dentista di Mehrgarh",3,6,[
 [["Che cosa sa fare il dentista con le pietre?","Forarle per fare perline","Scolpirle in statue giganti|Fonderle|Mangiarle"],
 ["A che cos'altro serve la sua abilità?","A curare i denti","A costruire navi|A scrivere|A cacciare"],
 ["Quale rivista pubblicò la scoperta?","Nature","Topolino|Vogue|Il Corriere dei Piccoli"],
-["In che anno?","Nel 2006","Nel 1906|Nel 1974|Nel 7000 a.C."],
+["In che anno Nature pubblicò la scoperta dei denti trapanati di Mehrgarh?","Nel 2006","Nel 1906|Nel 1974|Nel 7000 a.C."],
 ["Dove sono stati trovati i denti?","Nel cimitero di Mehrgarh","In un fiume|In una grotta in Francia|In Egitto"],
 ["Quanti denti avevano buchi?","Undici","Due|Cento|Mille"],
 ["Di quante persone?","Nove adulti","Un bambino|Cinquanta neonati|Nessuno"],

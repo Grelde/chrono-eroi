@@ -12,7 +12,7 @@ MK("Io sono il «re sacerdote»",3,6,[
 ["Che cosa copre il mantello?","Una spalla","Tutta la testa|Solo i piedi|Niente"],
 ["Che disegni ha il mantello?","Trifogli","Stelle|Leoni|Lettere"],
 ["Dove è stata trovata la statua?","A Mohenjo-daro","A Mehrgarh|A Roma|In Egitto"],
-["Quando?","Negli anni Venti del Novecento","Nel Medioevo|Nel 1492|Nel 2020"],
+["Quando fu trovata a Mohenjo-daro la statua del «re sacerdote»?","Negli anni Venti del Novecento","Nel Medioevo|Nel 1492|Nel 2020"],
 ["Chi l'ha chiamata «re sacerdote»?","Gli archeologi","Gli abitanti antichi|Un re vero|Un poeta indiano"],
 ["Il nome «re sacerdote» è sicuro?","No, è solo un soprannome","Sì, è scritto sulla statua|Sì, lo dice un libro antico|Sì, per legge"],
 ["Chi potrebbe rappresentare?","Un capo, un sacerdote o un antenato","Un astronauta|Un faraone egizio|Un imperatore romano"]],

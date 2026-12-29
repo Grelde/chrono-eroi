@@ -156,7 +156,7 @@ MK("La scelta",3,6,[
 ["Perché scelse così?","La sua opera non era finita","Aveva paura della morte|Voleva diventare ricco|Per caso"],
 ["A chi aveva fatto una promessa?","A suo padre","All'imperatore|A Li Ling|Agli Xiongnu"],
 ["In che anno subì la punizione?","Nel 98 a.C.","Nel 145 a.C.|Nel 87 a.C.|Nel 110 a.C."],
-["Che cosa fece dopo?","Tornò al lavoro per anni","Lasciò la corte per sempre|Diventò generale|Smise di scrivere"]],
+["Che cosa fece Sima Qian dopo la punizione del 98 a.C.?","Tornò al lavoro per anni","Lasciò la corte per sempre|Diventò generale|Smise di scrivere"]],
 [["Perché la possibilità di pagare per evitare la morte era ingiusta?","Salvava i ricchi e condannava i poveri per la stessa colpa","Perché costava poco|Era giustissima|Perché era vietata"],
 ["Perché nessun amico osò aiutare Sima Qian?","Aiutare chi aveva offeso l'imperatore poteva costare la vita","Perché non aveva amici|Perché lo odiavano|Lo aiutarono tutti"],
 ["Perché la scelta di vivere fu, per Sima Qian, la più difficile?","Doveva sopportare la vergogna ogni giorno, mentre morire era considerato più onorevole","Perché era facile|Non fu difficile|Perché era malato"],

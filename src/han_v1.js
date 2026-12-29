@@ -190,7 +190,7 @@ MK("Le mura di Chang'an",3,6,[
 [["Che cosa mancava a Chang'an all'inizio?","La cinta di mura","I palazzi|Il fiume|Le strade"],
 ["Durante il regno di chi si costruirono le mura?","Dell'imperatore Hui","Del Primo imperatore|Di Xiang Yu|Dell'imperatore Wu"],
 ["Quanto durarono i lavori?","Circa cinque anni","Un mese|Cento anni|Un giorno"],
-["Tra quali anni?","Dal 194 al 190 a.C.","Dal 221 al 210 a.C.|Dal 100 al 50 a.C.|Dal 9 al 23 d.C."],
+["Tra quali anni furono costruite le mura di Chang'an?","Dal 194 al 190 a.C.","Dal 221 al 210 a.C.|Dal 100 al 50 a.C.|Dal 9 al 23 d.C."],
 ["Quante persone furono chiamate in un solo anno?","Più di centoquarantamila","Mille|Dieci milioni|Cento"],
 ["Chi lavorava alle mura?","Uomini e donne","Solo soldati|Solo prigionieri stranieri|Solo bambini"],
 ["Per quanti giorni lavorava ciascuno?","Trenta","Tre|Trecento|Un anno intero"],

@@ -130,7 +130,7 @@ MK("Il papiro di Mosca",3,6,[
 `Nel 1891 lo comprò al Cairo un collezionista russo, Vladimir Golenishchev, che lo pubblicò alla fine dell'Ottocento. Oggi è al Museo Pushkin di Mosca, con il nome di Papiro Pushkin 120.`,
 `È scritto in ieratico, una scrittura corsiva egizia, in lingua neoegiziana. Gli studiosi pensano che sia una copia fatta 100-150 anni dopo il viaggio, non l'originale.`],
 [["In che anno fu trovato il papiro?","Nel 1890","Nel 1922|Nel 1500|Nel 1075 a.C."],
-["Dove fu trovato?","A el-Hiba, in Egitto","A Biblo|A Mosca|A Cipro"],
+["Dove fu trovato il papiro di Wenamun?","A el-Hiba, in Egitto","A Biblo|A Mosca|A Cipro"],
 ["In che tipo di scavi?","Scavi illegali","Scavi di Schliemann|Scavi subacquei|Scavi di una miniera"],
 ["Dove era conservato?","In un vaso con altri papiri","In una cassaforte|In una piramide|Sotto il mare"],
 ["Come si chiama un altro papiro trovato con lui?","Onomastico di Amenope","Libro dei morti di Ani|Papiro di Rhind|Iliade"],

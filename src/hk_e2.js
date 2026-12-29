@@ -112,7 +112,7 @@ MK("L'altare di Kuliab",3,6,[
 ["Come chiama Eutidemo?","Il più grande di tutti i re","Il piccolo re|Il traditore|Il re del mare"],
 ["Come chiama Demetrio?","Glorioso vincitore","Bambino gentile|Re del mondo|Figlio di Zeus"],
 ["Per che cosa era l'altare?","Per la salute del re e del figlio","Per un matrimonio|Per una vittoria sui Romani|Per il raccolto"],
-["Di quali anni è?","Tra il 200 e il 195 a.C.","Tra il 500 e il 495 a.C.|Del 1961|Del 44 a.C."],
+["Di quali anni è l'altare di Kuliab dedicato alla salute del re?","Tra il 200 e il 195 a.C.","Tra il 500 e il 495 a.C.|Del 1961|Del 44 a.C."],
 ["In che forma era scritta?","In versi","In cifre|In disegni|In note musicali"],
 ["Che cosa ci mostra l'iscrizione?","Che i Greci della Battriana onoravano il re","Che i Greci erano spariti|Che Eutidemo era romano|Niente"],
 ["Il focolare è...","Il fuoco della casa","Un fiume|Una montagna|Una moneta"]],

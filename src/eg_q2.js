@@ -27,7 +27,7 @@ MK("Arrivano i Persiani",3,6,[
 `L'Egitto diventò una satrapia, cioè una provincia dell'impero persiano, governata da un satrapo. I re persiani si fecero chiamare faraoni, ma vivevano lontano, in Persia. Per gli Egizi era la prima volta, dopo tanto tempo, di essere governati da re che non abitavano nel paese.`],
 [["Quale impero nacque a est?","La Persia","Roma|Cartagine|Kush"],
 ["Quale re persiano attaccò l'Egitto?","Cambise","Dario III|Serse|Ciro il Giovane"],
-["In che anno?","Nel 525 a.C.","Nel 728 a.C.|Nel 332 a.C.|Nel 30 a.C."],
+["In che anno il re persiano Cambise attaccò l'Egitto?","Nel 525 a.C.","Nel 728 a.C.|Nel 332 a.C.|Nel 30 a.C."],
 ["Dove vinse Cambise?","A Pelusio","A Qadesh|A Megiddo|Ad Azio"],
 ["Dove si trova Pelusio?","Alla porta orientale del Delta","In Nubia|In Grecia|Nell'oasi di Siwa"],
 ["Quale faraone fu catturato?","Psammetico III","Taharqa|Ramses II|Nectanebo II"],

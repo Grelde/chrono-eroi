@@ -114,7 +114,7 @@ MK("Appunti su cocci di pietra",3,6,[
 ["Quanti ostraca sono stati trovati a Deir el-Medina?","Migliaia","Tre|Nessuno|Uno solo"],
 ["Dove erano molti ostraca?","In una grande buca a nord del villaggio","Nella tomba di Ramses|In fondo al Nilo|A Roma"],
 ["Per che cosa era stata scavata la buca?","Per cercare l'acqua","Per nascondere il tesoro|Per un tempio|Per giocare"],
-["Poi come fu usata?","Come discarica","Come piscina|Come prigione|Come tomba del re"],
+["La buca scavata per cercare l'acqua, poi, come fu usata?","Come discarica","Come piscina|Come prigione|Come tomba del re"],
 ["Che cosa conosciamo grazie agli ostraca?","Nomi, liti e vita quotidiana di persone comuni","Solo le guerre dei re|Il futuro|Le leggi romane"]],
 [["Perché gli ostraca ci dicono di più sulla gente comune dei grandi monumenti?","I monumenti parlano dei re e degli dèi, gli ostraca sono appunti quotidiani scritti dalla gente","Perché sono più grandi|Perché sono d'oro|Perché li scrissero i re"],
 ["Perché una discarica è un tesoro per gli archeologi?","Contiene oggetti di ogni giorno buttati via, che raccontano la vita vera","Perché è piena d'oro|Perché è profumata|Perché è vicina al mare"],

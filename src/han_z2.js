@@ -91,7 +91,7 @@ MK("La principessa del cigno giallo",3,6,[
 ["Che lingua parlava il re?","Un'altra lingua","Il cinese perfetto|Il latino|Nessuna"],
 ["Dove viveva Xijun?","In un palazzo che si era fatta costruire","In una grotta|In una nave|A Chang'an"],
 ["Quante volte all'anno vedeva il marito?","Una o due","Ogni giorno|Mai|Cento"],
-["Che cosa scrisse?","Una canzone triste","Una legge|Una lettera di guerra|Un libro di cucina"],
+["Che cosa scrisse la principessa mandata in sposa ai Wusun?","Una canzone triste","Una legge|Una lettera di guerra|Un libro di cucina"],
 ["Che cosa era la sua casa nella canzone?","Una tenda","Un palazzo d'oro|Una barca|Una torre"],
 ["Che cosa beveva?","Latte","Vino di riso|Tè|Acqua di mare"],
 ["In quale uccello voleva trasformarsi?","Un cigno giallo","Un'aquila|Un corvo|Un passero"]],

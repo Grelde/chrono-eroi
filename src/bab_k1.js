@@ -117,7 +117,7 @@ MK("Una nuova città",3,6,[
 [["Quando fondò la città, più o meno?","Verso il 1390 a.C.","Nel 753 a.C.|Nel 1492|Nel 44 a.C."],
 ["Come si chiamava la città?","Dur-Kurigalzu","Babilonia|Ninive|Ur"],
 ["Che cosa vuol dire Dur-Kurigalzu?","La fortezza di Kurigalzu","La porta del dio|La casa splendente|Il fiume del re"],
-["Dove si trova?","A circa 30 km a ovest di Baghdad","In Egitto|In Grecia|Sul Golfo"],
+["Dove si trova Dur-Kurigalzu?","A circa 30 km a ovest di Baghdad","In Egitto|In Grecia|Sul Golfo"],
 ["Come si chiama oggi il luogo?","Aqar Quf","Susa|Mari|Larsa"],
 ["Com'era la città?","Enorme","Minuscola|Fatta di tende|Sott'acqua"],
 ["Che cosa chiudevano le mura?","Centinaia di ettari","Pochi metri|Una sola casa|Niente"],

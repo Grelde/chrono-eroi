@@ -36,7 +36,7 @@ MK("Il gruppo d'avorio",3,6,[
 ["Chi potrebbero essere secondo alcuni?","Due dee con un bambino divino","Due regine di Troia|Due pescatrici|Due scribe"],
 ["Quale altra ipotesi c'è?","Due donne, forse madre e figlia o nutrici","Due soldati|Due statue di Roma|Nessuna"],
 ["La loro identità è sicura?","No, è discussa","Sì, sono Elena e Clitemnestra|Sì, sono dee egizie|Sì, c'è scritto"],
-["Dove si trova oggi?","Al Museo archeologico nazionale di Atene","Al Louvre|A Micene in una tomba|Al British Museum"],
+["Dove si trova oggi il gruppo d'avorio di Micene?","Al Museo archeologico nazionale di Atene","Al Louvre|A Micene in una tomba|Al British Museum"],
 ["Da quali animali veniva l'avorio?","Da elefanti o ippopotami","Da mucche|Da pesci|Da uccelli"],
 ["Come arrivava l'avorio a Micene?","Con il commercio da terre lontane","Dagli elefanti di Micene|Dal mare di Thera|Dai boschi"],
 ["Che cos'è una nutrice?","Una donna che allatta e cura bambini non suoi","Una regina|Una sacerdotessa del mare|Una guerriera"],

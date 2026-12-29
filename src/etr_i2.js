@@ -12,7 +12,7 @@ MK("I giochi in onore del morto",3,6,[
 ["Davanti a chi si correva?","A un pubblico sulle tribune","Da soli al buio|Davanti al re di Persia|In una stanza chiusa"],
 ["Chi altro faceva giochi per i funerali?","I Greci","I Cinesi|Gli Aztechi|I Vichinghi"],
 ["In quale poema Achille organizza gare?","Nell'Iliade","Nell'Eneide|Nella Divina Commedia|Nell'Odissea soltanto"],
-["Per chi?","Per l'amico Patroclo","Per Ettore|Per Ulisse|Per Agamennone"],
+["Nell'Iliade, per chi Achille organizza le gare?","Per l'amico Patroclo","Per Ettore|Per Ulisse|Per Agamennone"],
 ["Che cosa forse derivano da questi giochi?","Alcuni spettacoli dei Romani","Le Olimpiadi moderne di sicuro|Il calcio|Niente"],
 ["Che cosa fanno i pugili?","Combattono con i pugni","Corrono|Nuotano|Saltano in alto"],
 ["Dove dipinge i giochi il pittore?","Sulle pareti delle tombe","Sui vasi soltanto|Sulle navi|Sui muri della città"]],

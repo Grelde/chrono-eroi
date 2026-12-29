@@ -153,7 +153,7 @@ function readLesson(n,title,txt,onGo,onBack,goLabel,extra){
 // ================= LEZIONE: 15 ESERCIZI MISTI =================
 const PATTERN=["mc","mc","vf","mc","match","mc","cloze","vf","ord","mc","match","sc","vf","mc","mc"];
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
-function blankIt(f){const m=new RegExp("(?<![\\wàèéìòù])"+esc(f[1].toLowerCase())+"(?![\\wàèéìòù])").exec(f[3].toLowerCase());
+function blankIt(f){if(/^Risposta:/.test(f[3]))return null;const m=new RegExp("(?<![\\wàèéìòù])"+esc(f[1].toLowerCase())+"(?![\\wàèéìòù])").exec(f[3].toLowerCase());
  if(!m)return null;return f[3].slice(0,m.index)+"___"+f[3].slice(m.index+f[1].length)}
 function makeItems(les,n,li){
  const k=les.nOld||les.f.length;
@@ -162,12 +162,15 @@ function makeItems(les,n,li){
  const used=new Set();
  const take=()=>{let f=F.find(x=>!used.has(x));if(!f){used.clear();f=F[0]}used.add(f);return f};
  const takeClz=()=>{const f=F.find(x=>!used.has(x)&&blankIt(x));if(f)used.add(f);return f||null};
+ // abbina: quattro domande con risposte diverse tra loro, altrimenti due caselle uguali confondono
+ const takeMatch=()=>{const fs=[],k=s=>s.trim().toLowerCase();for(let g=0;fs.length<4&&g<60;g++){const f=take();if(!fs.some(x=>k(x[1])==k(f[1])||k(x[0])==k(f[0])))fs.push(f)}while(fs.length<4)fs.push(take());return fs};
  const items=PATTERN.map(t=>{
   if(t=="mc")return{t:"mc",f:take()};
   if(t=="vf"){const f=take(),tr=Math.random()<.5;return{t:"vf",f,tr,shown:tr?f[1]:shuffle(f[2])[0]}}
-  if(t=="match"){return{t:"match",fs:[take(),take(),take(),take()]}}
+  if(t=="match"){return{t:"match",fs:takeMatch()}}
   if(t=="cloze"){const f=takeClz();return f?{t:"cloze",f,s:blankIt(f)}:{t:"mc",f:take()}}
   if(t=="ord")return les.ord&&!(les.xs&&les.xs.some(x=>x.k=="tl"))?{t:"ord",o:les.ord}:{t:"mc",f:take()};
+  if(t=="sc"&&les.sc&&/ogni risposta va bene/.test(les.sc.ok))return{t:"rif",q:les.sc.q};
   if(t=="sc")return les.sc?{t:"mc",sc:true,f:[les.sc.q,les.sc.ok,les.sc.bad,les.sc.ex]}:{t:"mc",f:take()};
  });
  if(les.xs)[1,7,12].forEach((pos,j)=>{if(les.xs[j])items[pos]=xsToItem(les.xs[j])});
@@ -179,7 +182,7 @@ function makeItems(les,n,li){
 let run=null;
 function startLesson(n,i){if(typeof studyLast!="undefined")studyLast=Date.now();const les=n.lessons[i];run={n,i,les,hearts:5,queue:makeItems(les,n,i),total:15,done:0,right:0,rep:0};run.gs=typeof goalsSnap=="function"?goalsSnap():null;nextItem()}
 function hdr(){return `<div class="top"><button class="chip" id="x">✕</button><div style="flex:1"><div class="bar"><i style="width:${run.done/run.total*100}%"></i></div></div><span class="chip" id="hh">${"❤️".repeat(Math.max(0,run.hearts))||"💔"}</span></div>`+pwHTML()}
-function bubbleHTML(it,body){const kind=it.lab?it.lab:it.sc?"🎭 Cosa avresti fatto?":it.t=="ord"?"🎮 Metti in ordine":it.t=="mc"?"Domanda":it.t=="vf"?"Vero o falso":it.t=="cloze"?"Completa la frase":"Abbina";
+function bubbleHTML(it,body){const kind=it.lab?it.lab:it.t=="rif"?"💭 Pensaci un momento":it.sc?"🎭 Cosa avresti fatto?":it.t=="ord"?"🎮 Metti in ordine":it.t=="mc"?"Domanda":it.t=="vf"?"Vero o falso":it.t=="cloze"?"Completa la frase":"Abbina";
  return `<div class="npcrow">${portHTML(run.n.id)}<div class="bubble"><span class="tag">${DL[lesD(run.n,run.les)]}</span><span class="tag">${it.t=="match"||it.t=="cloze"?"🎮 ":""}${kind}</span>${it.oq?`<span class="tag" style="background:#fff3c4;color:#8a6200">🔎 Dall'oggetto</span>`:""}${it.rev?(it.rev.done?`<span class="tag rep">🧠 Ripasso</span>`:`<span class="tag" style="background:#fde8e8;color:#a3262a">🔒 Lezione precedente</span>`):""}${it.rep?`<span class="tag rep">🔁 Ripetizione</span>`:""}<br>${body}</div></div>`}
 function finishItem(ok,msg,gain,it){
  const st=run;
@@ -218,7 +221,12 @@ function nextItem(){
   document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=(b.dataset.v=="1")==it.tr;
    document.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if((o.dataset.v=="1")==it.tr)o.classList.add("ok")});if(!ok)b.classList.add("bad","shake");
    finishItem(ok,ok?`✅ Giusto! +${it.rep?3:5} XP. ${f[3]}`:`❌ Non proprio. ${f[3]} Te la rifarò tra poco!`,it.rep?3:5,it)});
-}else if(it.t=="xt"){runExtra(it)
+}else if(it.t=="rif"){
+  // domanda di riflessione: non c'è una risposta giusta, non conta nella correttezza
+  openOv(hdr()+bubbleHTML(it,`<b>${it.q}</b><br><small>Non c'è una risposta giusta o sbagliata: pensaci e poi continua.</small>`)+`<button class="btn" id="rf">✅ Ci ho pensato</button><div id="fb"></div><button class="btn" id="nx" style="display:none">Continua</button>`);
+  $("#x").onclick=()=>lessonList(n);if(S.voice)TTS.say(it.q,null,n.f);
+  $("#rf").onclick=()=>{$("#rf").style.display="none";finishItem(true,"👍 Bene! +3 XP",3,{...it,rep:true})};
+ }else if(it.t=="xt"){runExtra(it)
  }else if(it.t=="ord"){
   const O=it.o;let tries=0;const cur=shuffle(O.items.map((_,k)=>k));
   openOv(hdr()+bubbleHTML(it,`<b>${O.q||"Metti in ordine gli eventi"}</b><br><small>Trascina le caselle (tieni premuto e sposta) in ordine: in alto il più antico.</small>`)+`<div id="ol" style="touch-action:none">${cur.map(k=>`<div class="opt ordi" data-k="${k}" style="display:flex;align-items:center;gap:10px;cursor:grab;touch-action:none;user-select:none"><span style="font-size:1.3rem">☰</span><span>${O.items[k]}</span></div>`).join("")}</div><div id="fb"></div><button class="btn" id="chk">✔️ Controlla l'ordine</button><button class="btn" id="nx" style="display:none">Continua</button>`);

@@ -38,7 +38,7 @@ MK("Il tofet",3,6,[
 ["Che cosa accompagnava le urne?","Stele di pietra","Statue di bronzo enormi|Navi|Niente"],
 ["Il significato del tofet è certo?","No, è molto discusso","Sì, certissimo|È scritto sulle urne|Non se ne parla"],
 ["Di che cosa accusavano i Fenici alcuni autori antichi?","Di sacrificare i bambini agli dèi","Di rubare navi|Di non saper scrivere|Di essere romani"],
-["A quali dèi?","Baal Hammon e Tanit","Zeus ed Era|Amon e Ra|Odino e Thor"],
+["A quali dèi alcuni autori antichi dicevano che i Fenici sacrificassero i bambini?","Baal Hammon e Tanit","Zeus ed Era|Amon e Ra|Odino e Thor"],
 ["Che cosa pensano altri studiosi?","Che fosse il cimitero dei bimbi nati morti o morti presto","Che fosse un giardino|Che fosse un porto|Che fosse un deposito di grano"],
 ["Uno storico deve nascondere gli argomenti difficili?","No","Sì, sempre|Solo il martedì|Sì, per legge"],
 ["Dove si parlerà meglio del tofet?","Nella sala di Cartagine","Nella sala dei Micenei|In nessuna sala|Nella sala egizia"],

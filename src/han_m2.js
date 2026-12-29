@@ -151,7 +151,7 @@ MK("Una fine nel silenzio",3,6,[
 ["Quando forse morì?","Verso l'86 a.C.","Verso il 145 a.C.|Verso il 300 d.C.|Verso il 210 a.C."],
 ["Dopo quale imperatore forse morì?","L'imperatore Wu","Liu Bang|Il Primo imperatore|Wang Mang"],
 ["Che cosa dicono alcuni racconti?","Che fu imprigionato di nuovo","Che diventò imperatore|Che partì per Roma|Che diventò monaco"],
-["Che cosa dicono altri?","Che morì in pace","Che morì in battaglia|Che fu mangiato da una tigre|Che non morì mai"],
+["Sulla fine di Sima Qian, alcuni dicono che fu imprigionato di nuovo: che cosa dicono altri?","Che morì in pace","Che morì in battaglia|Che fu mangiato da una tigre|Che non morì mai"],
 ["Gli storici sono d'accordo?","No","Sì, tutti|Non ne parlano|Sì, per legge"],
 ["Dove c'è il tempio dedicato a lui?","A Hancheng","A Pei|A Chang'an|A Dunhuang"],
 ["Sopra quale fiume si trova la collina?","Il fiume Giallo","Lo Yangzi|Il fiume Wei|Il fiume Ili"],

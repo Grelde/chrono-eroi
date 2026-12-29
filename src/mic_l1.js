@@ -6,7 +6,7 @@ MK("Una scrittura muta",3,6,[
 `Gli studiosi chiamano «minoica» la lingua scritta in Lineare A, ma è solo un nome di comodo: non sappiamo a quale famiglia di lingue appartenga, né se ne abbia una.`],
 [["Come si chiama la scrittura dello scriba?","Lineare A","Cuneiforme|Geroglifico egizio|Alfabeto greco"],
 ["Perché si chiama «lineare»?","Perché i segni sono fatti di linee","Perché si scriveva su una sola riga|Perché la inventò un certo Lineo|Perché era dritta come una strada"],
-["Perché «A»?","Perché è più antica della Lineare B","Perché era la prima lettera|Perché la usava il re A|Perché era la migliore"],
+["Perché la scrittura si chiama Lineare «A»?","Perché è più antica della Lineare B","Perché era la prima lettera|Perché la usava il re A|Perché era la migliore"],
 ["Quando si usò all'incirca?","Dal 1800 al 1450 a.C.","Dal 3000 al 2500 a.C.|Dal 500 al 100 a.C.|Dal 100 al 400 d.C."],
 ["Oggi la sappiamo leggere?","No, non davvero","Sì, perfettamente|Sì, la insegnano a scuola|Sì, grazie a Evans"],
 ["Perché possiamo pronunciare molti segni?","La Lineare B ne ha ereditati tanti","Perché c'è un dizionario minoico|Perché li disse Omero|Perché sono lettere latine"],

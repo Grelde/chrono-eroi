@@ -21,14 +21,14 @@ function xInd(it){const d=it.d,opts=shuffle([d.ok,...d.bad]);let k=1,done=false;
   document.querySelectorAll("#xb .opt").forEach(b=>b.onclick=()=>{if(done)return;done=true;const ok=opts[+b.dataset.o]==d.ok,gn=it.rep?3:6-k;
    document.querySelectorAll("#xb .opt").forEach(o=>{o.disabled=true;if(opts[+o.dataset.o]==d.ok)o.classList.add("ok")});if(!ok)b.classList.add("bad","shake");if($("#mr"))$("#mr").style.display="none";
    finishItem(ok,ok?`✅ Giusto con ${k} indizi! +${gn} XP. ${d.ex}`:`❌ Non proprio. ${d.ex} Te la rifarò tra poco!`,gn,it)})};render()}
-function xMem(it){const d=it.d,cards=shuffle(d.p.flatMap((p,i)=>[{i,t:p[0]},{i,t:p[1]}])),seen=new Set();let first=null,lock=false,found=0,err=0;
+function xMem(it){const d=it.d,cards=shuffle(d.p.flatMap((p,i)=>[{i,s:0,t:p[0]},{i,s:1,t:p[1]}])),seen=new Set();let first=null,lock=false,found=0,err=0;
  xShell(it,`<b>Trova le coppie</b><br><small>Tocca due caselle: se vanno insieme restano scoperte. Sbagliare è gratis, a meno che tu scelga due caselle che avevi già visto: allora è un errore (−1 vita).</small>`);
  $("#xb").innerHTML=`<div id="mn"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${cards.map((c,k)=>`<button class="opt" data-c="${k}" style="min-height:72px;text-align:center;margin:0">❔</button>`).join("")}</div>`;
  const flipBack=(a,b)=>{[a,b].forEach(x=>{x.textContent="❔";x.style.background=""});first=null;lock=false};
  document.querySelectorAll("#xb [data-c]").forEach(b=>b.onclick=()=>{if(lock||b.disabled||b===first)return;const k=+b.dataset.c,c=cards[k];b.textContent=c.t;b.style.background="#efe9ff";
   if(!first){first=b;return}
   const fk=+first.dataset.c,a=cards[fk];
-  if(a.i==c.i){[first,b].forEach(x=>{x.disabled=true;x.classList.add("ok");x.style.background=""});first=null;found++;if(found<d.p.length)celebraPiccola(b);
+  if(a.s!=c.s&&d.p.some(p=>p[0]==(c.s?a:c).t&&p[1]==(c.s?c:a).t)){[first,b].forEach(x=>{x.disabled=true;x.classList.add("ok");x.style.background=""});first=null;found++;if(found<d.p.length)celebraPiccola(b);
    if(found==d.p.length){const good=err<=2;finishItem(good,good?`✅ Tutte le coppie! (${err} ${err==1?"errore":"errori"}) +${it.rep?3:5} XP`:`❌ Troppi errori (${err}). Ci riproviamo tra poco!`,it.rep?3:5,it)}return}
   const known=seen.has(fk)&&seen.has(k);seen.add(fk);seen.add(k);lock=true;const f=first;
   if(known){err++;run.hearts--;$("#hh").textContent="❤️".repeat(Math.max(0,run.hearts))||"💔";$("#mn").innerHTML=`<div class="fb bad pop">⚠️ Errore: avevi già visto entrambe le caselle. −1 vita.</div>`;f.classList.add("bad","shake");b.classList.add("bad","shake");

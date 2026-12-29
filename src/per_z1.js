@@ -112,7 +112,7 @@ MK("La rivelazione",3,6,[
 ["Che cosa vuol dire Vohu Manah?","Buon Pensiero","Cattivo spirito|Grande fuoco|Re dei re"],
 ["Davanti a chi lo portò?","Ahura Mazda","Dario|Ciro|Mitra"],
 ["Che cosa gli insegnò Ahura Mazda?","La verità","Una ricetta|Una guerra|Un gioco"],
-["Che cosa fece poi?","Cominciò a predicare","Si nascose|Diventò re|Partì per la Grecia"],
+["Che cosa fece Zarathustra dopo che Ahura Mazda gli insegnò la verità?","Cominciò a predicare","Si nascose|Diventò re|Partì per la Grecia"],
 ["All'inizio lo ascoltarono in molti?","No, pochi","Sì, tutti|Solo i re|Solo i Greci"],
 ["Chi gli fu nemico?","I sacerdoti della vecchia religione","I pastori tutti|Le donne|I bambini"],
 ["Questa storia viene da?","La tradizione","Un documento firmato|Una foto|Erodoto"]],

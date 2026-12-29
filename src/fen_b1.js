@@ -117,7 +117,7 @@ MK("I cippi di Melqart",3,6,[
 ["Dove furono trovati?","A Malta","A Tiro|A Parigi|A Cartagine"],
 ["Che cos'è un cippo?","Un piccolo pilastro","Una nave|Un vaso|Una moneta"],
 ["Che cosa vuol dire «votivo»?","Offerto a un dio","Venduto al mercato|Rubato|Dimenticato"],
-["Di quale secolo sono?","Del II secolo a.C.","Del X secolo a.C.|Del XVIII secolo|Del I secolo d.C."],
+["Di quale secolo sono i cippi votivi di Melqart?","Del II secolo a.C.","Del X secolo a.C.|Del XVIII secolo|Del I secolo d.C."],
 ["In quali lingue è l'iscrizione?","In fenicio e in greco","In latino ed egizio|In arabo e inglese|Solo in fenicio"],
 ["Che cosa dicono i due testi?","Quasi la stessa cosa","Cose opposte|Niente|Solo numeri"],
 ["A quale dio sono dedicati?","A Melqart","A Zeus|Ad Amon|A Baal Hammon"],

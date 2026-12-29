@@ -182,7 +182,7 @@ MK("Eroe o cattivo?",3,6,[
 ["Come lo descriveva Guo Moruo?","Grande stratega, poeta e buon governatore","Un vigliacco|Un analfabeta|Un pirata"],
 ["In che anno fu annunciata la scoperta della sua tomba?","Nel 2009","Nel 1959|Nel 1784|Nel 1900"],
 ["Dove sarebbe la tomba?","A Xigaoxue, vicino ad Anyang","A Luoyang|A Qiao|A Xu"],
-["Che cosa fu trovato?","Il cranio di un uomo di circa sessant'anni e oggetti con il suo titolo","Un esercito di terracotta|Una nave|Niente"],
+["Che cosa fu trovato nella presunta tomba di Cao Cao a Xigaoxue?","Il cranio di un uomo di circa sessant'anni e oggetti con il suo titolo","Un esercito di terracotta|Una nave|Niente"],
 ["Tutti gli studiosi sono d'accordo?","No, alcuni ne dubitano","Sì, tutti|Nessuno l'ha studiata|Solo i romanzieri"]],
 [["Perché il romanzo I Tre Regni rese Cao Cao un cattivo?","Raccontava la storia dal punto di vista di Liu Bei, presentato come erede legittimo degli Han","Perché fu scritto da Liu Bei|Perché Cao Cao era davvero un demone|Per caso"],
 ["Perché l'opera di Pechino usa i colori del viso?","Il pubblico capisce subito il carattere del personaggio","Per bellezza soltanto|Perché gli attori erano malati|Non li usa"],

@@ -143,7 +143,7 @@ MK("Leggenda o storia?",3,6,[
 ["Quale re della Mesopotamia ha una leggenda simile?","Sargon di Akkad","Hammurabi|Nabucodonosor|Gilgamesh"],
 ["Queste storie sono tipiche di?","Tanti popoli","Un solo popolo|Solo i Persiani|Solo i Greci"],
 ["Quale parte è la più probabile?","La ribellione dell'esercito dei Medi","Il sogno della vite|La lepre|La cagna"],
-["In che anno?","Nel 550 a.C.","Nel 1000 a.C.|Nel 44 a.C.|Nel 330 a.C."],
+["In che anno l'esercito dei Medi si ribellò a favore di Ciro?","Nel 550 a.C.","Nel 1000 a.C.|Nel 44 a.C.|Nel 330 a.C."],
 ["Di chi diventò re Ciro?","Anche dei Medi","Dei Romani|Dei Cinesi|Degli Egizi subito"],
 ["Che cosa inizia da qui?","La storia vera dell'impero persiano","La storia di Roma|Il Medioevo|La storia della Cina"],
 ["Tutto il racconto è sicuro?","No, gran parte è leggenda","Sì, tutto|Niente è antico|È inventato oggi"],

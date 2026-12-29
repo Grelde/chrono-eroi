@@ -143,7 +143,7 @@ MK("Contadini e soldati",3,6,[
 ["Che cosa facevano allora le famiglie?","Si dividevano","Si univano ancora di più|Fuggivano tutte|Smettevano di lavorare"],
 ["Che cosa nasceva dalla divisione delle famiglie?","Più case","Meno case|Più templi|Più mercati"],
 ["Che cosa aumentava?","La terra coltivata","Il numero dei mercanti|Le feste|I banditi"],
-["E che cosa altro?","I soldati da registrare","Le poesie|I servi dei nobili|I commerci di lusso"],
+["Con le riforme di Shang Yang, oltre alla terra coltivata, che cosa aumentava?","I soldati da registrare","Le poesie|I servi dei nobili|I commerci di lusso"],
 ["Che cosa erano considerati il commercio di lusso e la pigrizia?","Un danno per lo Stato","Il meglio per lo Stato|Una virtù|Un gioco"],
 ["Che cosa voleva ottenere Shang Yang?","Uno Stato con tanto grano e tanti soldati","Uno Stato di mercanti|Uno Stato di artisti|Uno Stato senza esercito"]],
 [["Perché il grano era così importante per la guerra?","Senza grano non si potevano nutrire grandi eserciti","Perché si lanciava sui nemici|Non era importante|Per le feste"],

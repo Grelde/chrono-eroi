@@ -144,7 +144,7 @@ MK("Mito o storia?",3,6,[
 ["Quale città conquistò Micene nel 468 a.C.?","Argo","Atene|Sparta|Troia"],
 ["Che cosa fece Argo agli abitanti?","Li cacciò","Li fece re|Li invitò a una festa|Non fece nulla"],
 ["Per quanto tempo è sopravvissuto il mito di Agamennone?","Circa tremila anni","Un anno|Dieci anni|Un secolo"],
-["Allora Agamennone è sicuramente esistito?","Non lo sappiamo","Sì, sicuramente|No, mai, è dimostrato|Sì, ed era egizio"],
+["Se il mito di Agamennone dura da tremila anni, Agamennone è sicuramente esistito?","Non lo sappiamo","Sì, sicuramente|No, mai, è dimostrato|Sì, ed era egizio"],
 ["Che cosa è sicuramente esistito?","La cittadella di Micene","Il cavallo di legno|Le Erinni|I Ciclopi"],
 ["Perché il nome della maschera è sbagliato?","È più antica dell'epoca di Agamennone del mito","Perché è d'argento|Perché è di Creta|Perché è moderna"],
 ["Che cosa ci insegna questa sala?","A distinguere il mito dalle prove","Che il mito è sempre vero|Che l'archeologia non serve|Niente"]],

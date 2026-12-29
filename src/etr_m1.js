@@ -7,7 +7,7 @@ MK("Io sono Camillo",3,6,[
 [["Chi è Camillo?","Un generale romano","Un re etrusco|Un aruspice|Un pittore"],
 ["Qual è il suo nome completo?","Marco Furio Camillo","Gaio Giulio Cesare|Tito Livio|Lucio Tarquinio"],
 ["Quale città etrusca conquistò secondo la tradizione?","Veio","Chiusi|Tarquinia|Vulci"],
-["In che anno?","Nel 396 a.C.","Nel 509 a.C.|Nel 44 a.C.|Nel 264 a.C."],
+["In che anno, secondo la tradizione, Camillo conquistò Veio?","Nel 396 a.C.","Nel 509 a.C.|Nel 44 a.C.|Nel 264 a.C."],
 ["Da chi salvò Roma secondo la tradizione?","Dai Galli","Dai Cartaginesi|Dai Persiani|Dai Greci"],
 ["Come lo chiamarono i Romani?","Secondo fondatore di Roma","Ultimo re|Primo imperatore|Aruspice di Roma"],
 ["Chi era il primo fondatore di Roma?","Romolo","Camillo|Porsenna|Enea"],

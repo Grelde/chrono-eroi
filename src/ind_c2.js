@@ -148,7 +148,7 @@ MK("Perché Mehrgarh è importante",3,6,[
 ["Quale fibra?","Il cotone","Il nylon|La seta|La lana d'alpaca"],
 ["Dove si vedranno queste cose più tardi?","Nelle città dell'Indo","A Roma|In Egitto|In America"],
 ["A chi il Pakistan ha proposto Mehrgarh?","All'UNESCO","Alle Olimpiadi|Alla FIFA|A un museo di Parigi"],
-["Come cosa?","Patrimonio dell'umanità","Stadio|Aeroporto|Parco giochi"],
+["Come che cosa il Pakistan ha proposto Mehrgarh all'UNESCO?","Patrimonio dell'umanità","Stadio|Aeroporto|Parco giochi"],
 ["Che cosa rovina il sito?","Scavi illegali e piogge","I turisti spaziali|I dinosauri|Le api"],
 ["Che cosa vuol dire avere radici in qualcosa?","Esserne nati o derivati","Essere una pianta|Essere sotto terra per sempre|Niente"],
 ["Che cosa va fatto con il sito?","Protetto","Distrutto|Venduto|Dimenticato"],

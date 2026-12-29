@@ -86,7 +86,7 @@ MK("La stele rapita",3,6,[
 `Tra questi c'era la stele. Gli studiosi pensano che venisse forse da Sippar, la città di Shamash, ma non è sicuro. Sulla parte bassa della stele sette colonne di leggi furono raschiate e cancellate.`,
 `Padre Scheil, che pubblicò la stele, pensò che il re elamita volesse scriverci un suo testo, che però non fu mai inciso. Le leggi mancanti le conosciamo grazie alle altre copie su tavoletta.`],
 [["Chi portò la stele a Susa?","Il re elamita Shutruk-Nakhunte","Hammurabi stesso|Un archeologo francese|Alessandro Magno"],
-["Più o meno quando?","Verso il 1158 a.C.","Nel 1750 a.C.|Nel 1902|Nel 539 a.C."],
+["Più o meno quando il re elamita portò la stele di Hammurabi a Susa?","Verso il 1158 a.C.","Nel 1750 a.C.|Nel 1902|Nel 539 a.C."],
 ["Come portò via i monumenti?","Come bottino di guerra","Come regalo|Comprandoli|Per sbaglio"],
 ["Da quale città veniva forse la stele?","Da Sippar","Da Roma|Da Menfi|Da Atene"],
 ["È sicuro da dove venisse?","No","Sì, lo dice la stele|Sì, al cento per cento|Sì, lo dice un film"],

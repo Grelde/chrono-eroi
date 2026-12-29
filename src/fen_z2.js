@@ -90,7 +90,7 @@ MK("Le monete di Azemilco",3,6,[
 ["Che cosa indicavano i numeri sulle monete?","L'anno del regno","Il prezzo del pane|Il peso del re|L'ora"],
 ["In quale scrittura erano i numeri?","Fenicia","Romana|Cinese|Araba moderna"],
 ["Per quanti anni almeno coniò le monete Azemilco?","Quindici","Uno|Cento|Tre"],
-["Da che anno a che anno?","Dal 347 al 332 a.C.","Dall'814 al 800 a.C.|Dal 146 al 100 a.C.|Dal 1000 al 900 a.C."]],
+["Da che anno a che anno Azemilco coniò le sue monete?","Dal 347 al 332 a.C.","Dall'814 al 800 a.C.|Dal 146 al 100 a.C.|Dal 1000 al 900 a.C."]],
 [["Perché i numeri del regno sono preziosi per gli storici?","Permettono di datare le monete e il regno","Perché sono belli|Per caso|Non lo sono"],
 ["Perché su una moneta fenicia ci sono simboli egizi?","Tiro aveva da secoli scambi e influssi con l'Egitto","Perché era egizia|Per caso|Non ci sono"],
 ["Perché Melqart sull'ippocampo parlava di Tiro?","Univa il dio della città e il mare","Perché era un gioco|Per caso|Non ne parlava"],

@@ -149,7 +149,7 @@ MK("Le interviste ai testimoni",3,6,[
 ["A quando risaliva il trattato più antico, secondo Polibio?","Ai primi anni della repubblica romana","Al 146 a.C.|Al Medioevo|All'epoca di Alessandro"],
 ["Che cosa fece Polibio per capire la marcia di Annibale?","Attraversò una parte delle Alpi","Lesse una poesia|Chiese agli elefanti|Nulla"],
 ["Quanti strumenti doveva usare lo storico secondo Polibio?","Tre","Uno|Dieci|Nessuno"],
-["Quali erano?","Documenti, luoghi visti e testimoni","Sogni, oracoli e canzoni|Solo libri|Solo leggende"],
+["Quali sono i tre strumenti dello storico secondo Polibio?","Documenti, luoghi visti e testimoni","Sogni, oracoli e canzoni|Solo libri|Solo leggende"],
 ["Che cos'è un trattato tra due città?","Un accordo scritto","Una guerra|Una festa|Una moneta"]],
 [["Perché interrogare i testimoni era un metodo moderno?","Confrontava i racconti di chi aveva visto i fatti","Perché usava il telefono|Per caso|Non lo era"],
 ["Perché i trattati in bronzo erano fonti preziose?","Erano documenti originali, non racconti","Perché erano lucidi|Per caso|Non lo erano"],

@@ -135,7 +135,7 @@ MK("Il libro dell'Imperatore Giallo",3,6,[
 `È scritto come un dialogo: il leggendario Imperatore Giallo fa domande e il suo medico Qi Bo risponde, spiegando come funziona il corpo e perché ci si ammala.`,
 `Il libro parla dello yin e dello yang, due forze opposte che devono restare in equilibrio, e del qi, l'energia che scorre nel corpo lungo dei canali. Su queste idee si basano gli aghi e le erbe della medicina cinese.`],
 [["Come si chiama il libro antico studiato dai medici?","Il Classico interno dell'Imperatore Giallo","Il Libro degli Han|Le Memorie storiche|Il Libro dei Mutamenti"],
-["Chi lo scrisse?","Molti autori","Solo Hua Tuo|Solo Cao Cao|Un solo imperatore"],
+["Chi scrisse il Classico interno dell'Imperatore Giallo?","Molti autori","Solo Hua Tuo|Solo Cao Cao|Un solo imperatore"],
 ["In che periodo fu messo insieme probabilmente?","Tra gli Stati combattenti e gli Han","Sotto i Tang|Nel XIV secolo|Ieri"],
 ["Come è scritto?","Come un dialogo","Come una poesia d'amore|Come una lista della spesa|Come una mappa"],
 ["Chi fa le domande?","L'Imperatore Giallo","Hua Tuo|Cao Cao|Qi Bo"],

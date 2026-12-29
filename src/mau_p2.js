@@ -71,7 +71,7 @@ MK("Re e alleato",3,6,[
 `Mi fece anche fare pace con Ambhi di Taxila, il mio vecchio rivale. Per Alessandro era meglio avere due re amici che due nemici alle sue spalle.`,
 `Così il Punjab restò nelle mani dei re indiani, ma sotto la protezione dei Macedoni. Io e i miei soldati aiutammo Alessandro nelle battaglie successive.`],
 [["Che cosa restituì Alessandro a Poro?","Il suo regno","Solo il cavallo|Niente|Un tempio"],
-["Che cosa fece in più?","Allargò il regno","Lo divise|Lo bruciò|Lo diede ad Ambhi"],
+["Oltre a restituire il regno a Poro, che cosa fece Alessandro?","Allargò il regno","Lo divise|Lo bruciò|Lo diede ad Ambhi"],
 ["Che cosa diventò Poro?","Alleato e governatore","Schiavo|Monaco|Re di Persia"],
 ["Con chi fece pace Poro?","Con Ambhi","Con Dario|Con i Nanda|Con Aristotele"],
 ["Chi era Ambhi per Poro?","Il vecchio rivale","Il fratello|Il figlio|Il maestro"],

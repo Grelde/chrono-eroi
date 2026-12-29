@@ -157,7 +157,7 @@ MK("Il mio nome a tavola",3,6,[
 [["Da quanto tempo è vissuta Amat-Mamu, più o meno?","Quasi quattromila anni","Cento anni|Mille anni|Diecimila anni"],
 ["Perché conosciamo il suo nome?","Perché le tavolette d'argilla sono sopravvissute","Perché c'è un suo ritratto|Perché lo dice un film|Per caso"],
 ["Chi creò «The Dinner Party»?","Judy Chicago","Leonardo da Vinci|Pablo Picasso|Frida Kahlo"],
-["In quale anno?","Nel 1979","Nel 1492|Nel 1800|Nel 2020"],
+["In quale anno Judy Chicago presentò «The Dinner Party»?","Nel 1979","Nel 1492|Nel 1800|Nel 2020"],
 ["Di che paese era l'artista?","Americana","Babilonese|Egizia|Cinese"],
 ["Che cos'è l'opera?","Una grande tavola apparecchiata","Una statua di bronzo|Un film|Un palazzo"],
 ["In onore di chi è?","Di donne importanti della storia","Dei re di Babilonia|Degli dèi greci|Degli animali"],

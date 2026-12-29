@@ -58,7 +58,7 @@ MK("I principi dell'Anatolia",3,6,[
 ["Che cosa facevano i capi di Assur con i principi?","Patti e accordi","Guerre continue|Niente|Gare di corsa"],
 ["Che cosa pagavano gli Assiri?","Le tasse","Niente|Soldati|Statue"],
 ["Che cosa garantivano i principi?","Strade protette","Pioggia|Oro gratis|Asini nuovi"],
-["E se un mercante veniva derubato?","Il principe doveva risarcirlo","Nessuno lo aiutava|Veniva arrestato lui|Doveva tornare a piedi"],
+["Se un mercante veniva derubato sulle strade protette, che cosa doveva fare il principe?","Il principe doveva risarcirlo","Nessuno lo aiutava|Veniva arrestato lui|Doveva tornare a piedi"],
 ["Perché i patti erano utili a tutti?","I mercanti lavoravano sicuri e i principi guadagnavano","Non servivano|Solo per divertimento|Per fare guerra"]],
 null,
 ["Patti con i principi",`L'Anatolia era divisa in tante città con re, principi e regine.`,`Assur faceva patti: tasse in cambio di strade sicure e risarcimenti.`],

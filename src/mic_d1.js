@@ -137,7 +137,7 @@ MK("Le statuette Phi e Psi",3,6,[
 ["Perché hanno nomi di lettere greche?","Per la loro forma che somiglia alle lettere","Perché ci sono scritte sopra|Per caso|Perché le fece un Greco moderno"],
 ["Quando furono fatte?","Dal XIV al XII secolo a.C. circa","Nel Novecento|Nel I secolo d.C.|Nel 5000 a.C."],
 ["Quante se ne sono trovate?","Migliaia","Una sola|Dieci|Nessuna"],
-["Dove si trovano?","A Micene e in tutto il mondo miceneo","Solo in Egitto|Solo a Roma|Solo in Cina"],
+["Dove si trovano le statuette micenee Phi e Psi?","A Micene e in tutto il mondo miceneo","Solo in Egitto|Solo a Roma|Solo in Cina"],
 ["Il loro uso è sicuro?","No, è discusso","Sì, erano sempre giocattoli|Sì, erano monete|Sì, erano pesi"],
 ["Quale di questi è un uso possibile?","Offerte nelle tombe","Fischietti per le navi|Chiavi di casa|Monete"],
 ["Che cos'è la terracotta?","Argilla cotta nel forno","Pietra dura|Metallo fuso|Legno dipinto"]],

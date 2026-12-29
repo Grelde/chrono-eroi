@@ -16,7 +16,7 @@ MK("Una tazza di zuppa",3,6,[
 ["Chi convinse Xiang Yu a non uccidere il padre?","Xiang Bo","Fan Zeng|Fan Kuai|Han Xin"],
 ["Dove fu colpito Liu Bang dalla freccia?","Al petto","Al piede|Alla mano|Non fu colpito"],
 ["Che cosa disse ai soldati?","Che era stato colpito a un dito del piede","Che stava morendo|Che non era successo niente|Che dovevano fuggire"],
-["Perché lo disse?","Per non spaventare i soldati","Per scherzo|Perché era vero|Per avere un medico"]],
+["Perché Liu Bang, ferito al petto, disse di essere stato colpito a un dito del piede?","Per non spaventare i soldati","Per scherzo|Perché era vero|Per avere un medico"]],
 null,
 ["La guerra di Chu e Han",`Dal 206 al 202 a.C. Liu Bang combatté contro Xiang Yu, più forte in battaglia.`,`Con astuzia salvò suo padre e nascose ai soldati una ferita grave.`],
 [`Questa risposta di Liu Bang è diventata un modo di dire: «chiedere una tazza di zuppa» significa voler avere una parte di un guadagno.`,`Per anni i due eserciti si fronteggiarono intorno a Xingyang e Chenggao, città che custodivano grandi magazzini di grano.`],

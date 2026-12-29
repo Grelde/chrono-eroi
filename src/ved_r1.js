@@ -86,7 +86,7 @@ MK("Su che cosa è tessuto il mondo?",3,6,[
 ["Su che cosa è tessuto il mondo secondo la domanda?","Sull'acqua","Sul fuoco|Sull'oro|Sulla sabbia"],
 ["Con quale immagine?","Un tessuto sull'ordito","Una casa sui pali|Una nave sul mare|Un albero sulle radici"],
 ["Su che cosa è tessuta l'acqua secondo Yajnavalkya?","Sull'aria","Sulla terra|Sul fuoco|Sul ferro"],
-["E l'aria?","Sui mondi dello spazio","Sull'acqua|Su niente|Sulle montagne"],
+["Secondo Yajnavalkya, su che cosa è tessuta l'aria?","Sui mondi dello spazio","Sull'acqua|Su niente|Sulle montagne"],
 ["Fino a quali mondi arriva?","Ai mondi del brahman","Ai mondi del mare|Al mondo di Roma|Al mondo dei dadi"],
 ["Quali mondi ci sono in mezzo?","Del sole, della luna, delle stelle, degli dèi","Delle città|Dei mercati|Dei fiumi soltanto"],
 ["Gargi si accontenta?","No, insiste","Sì, subito|Se ne va|Si arrabbia e piange"],

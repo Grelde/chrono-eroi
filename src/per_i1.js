@@ -14,7 +14,7 @@ MK("Io sono Irdabama",3,6,[
 ["Le Irdabama potevano essere?","Due donne diverse","Cento|Tre uomini|Un dio"],
 ["Che cosa possedeva?","Terre, magazzini e lavoratori","Solo una casa|Niente|Una nave pirata"],
 ["Quanti lavoratori aveva circa?","Centinaia","Due|Nessuno|Un milione"],
-["Come la chiamano oggi?","La donna d'affari di Persepoli","La regina dei mari|La sacerdotessa|La guerriera"],
+["Come viene chiamata oggi Irdabama?","La donna d'affari di Persepoli","La regina dei mari|La sacerdotessa|La guerriera"],
 ["Il V secolo a.C. va?","Dal 500 al 401 a.C.","Dal 1500 al 1401|Dal 100 al 1 a.C.|Dal 500 al 599 d.C."]],
 [["Perché sappiamo di Irdabama anche se nessuno storico greco ne parla?","Il suo nome è nei documenti dei magazzini","Per caso|Lo dice Erodoto|Da una statua"],
 ["Perché è difficile capire chi fosse?","Le tavolette registrano cose e persone ma non raccontano biografie","Per caso|Sono illeggibili|Nessuno le ha lette"],

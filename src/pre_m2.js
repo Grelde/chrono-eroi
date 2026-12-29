@@ -7,7 +7,7 @@ MAREK.push(
 f:[
 Q(`Da quale animale discende l'asino?`,`Dall'asino selvatico africano`,`Dal cavallo|Dal cinghiale|Dalla zebra`,`Dall'asino selvatico africano.`),
 Q(`Dove fu addomesticato l'asino?`,`Nell'Africa nord-orientale`,`In Cina|In Messico|In Islanda`,`Nell'Africa nord-orientale.`),
-Q(`Quanti anni fa circa?`,`7.000`,`700|70.000|7 milioni`,`Circa 7.000 anni fa.`),
+Q(`Quanti anni fa circa fu addomesticato l'asino?`,`7.000`,`700|70.000|7 milioni`,`Circa 7.000 anni fa.`),
 Q(`Perché l'asino era utile?`,`È resistente e sobrio`,`Vola|Non mangia mai|È velocissimo`,`È resistente e sobrio.`),
 Q(`Quante gobbe ha il dromedario?`,`Una`,`Due|Tre|Nessuna`,`Una.`),
 Q(`Quante gobbe ha il cammello battriano?`,`Due`,`Una|Tre|Nessuna`,`Due.`),

@@ -16,7 +16,7 @@ MK("Il cervo e il cavallo",3,6,[
 ["Perché alcuni dissero «cavallo»?","Per compiacere Zhao Gao","Perché erano miopi|Perché era davvero un cavallo|Per scherzo"],
 ["Che cosa fece Zhao Gao a chi disse «cervo»?","Li fece punire di nascosto","Li premiò|Li fece generali|Li perdonò"],
 ["Che cosa voleva scoprire Zhao Gao?","Chi gli obbediva e chi no","Se il cervo era sano|Chi sapeva cacciare|Niente"],
-["Che cosa accadde dopo?","Nessuno osò più contraddirlo","Huhai lo cacciò|I ministri si ribellarono|Zhao Gao si dimise"]],
+["Dopo la prova del cervo chiamato cavallo, che cosa accadde a corte?","Nessuno osò più contraddirlo","Huhai lo cacciò|I ministri si ribellarono|Zhao Gao si dimise"]],
 [["Perché la prova del cervo era più pericolosa di un ordine qualsiasi?","Obbligava tutti a scegliere davanti a tutti tra la verità e la paura","Perché il cervo era feroce|Non era pericolosa|Perché era una festa"],
 ["Perché Zhao Gao punì proprio chi disse la verità?","Chi diceva il vero mostrava di non temerlo, e poteva opporsi a lui","Perché odiava i cervi|Per sbaglio|Non li punì"],
 ["Che cosa ci dice l'episodio sul potere dell'imperatore?","Huhai aveva il titolo, ma il potere vero era passato a un altro","Che Huhai era fortissimo|Che i ministri erano liberi|Niente"],

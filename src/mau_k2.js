@@ -9,7 +9,7 @@ MK("Gli occhi del re",3,6,[
 ["Come si travestono alcune spie?","Da monaci","Da elefanti|Da statue|Da alberi"],
 ["Quale altro travestimento?","Da mercanti","Da re stranieri|Da dèi|Da animali"],
 ["Che cosa fanno alcune spie?","Restano ferme in un luogo","Volano|Dormono sempre|Non fanno niente"],
-["E altre?","Viaggiano","Restano nel palazzo|Si nascondono nel fiume|Diventano re"],
+["Tra le spie di Chanakya, alcune restano ferme in un luogo: e altre?","Viaggiano","Restano nel palazzo|Si nascondono nel fiume|Diventano re"],
 ["Chi controllano?","Ministri, funzionari, soldati e principi","Solo i contadini|Solo gli stranieri|Nessuno"],
 ["Che cosa riferiscono sul popolo?","Che cosa pensa","Quanto è alto|Che colore ha|Niente"],
 ["Che cosa fanno fuori dal regno?","Osservano i re vicini","Commerciano spezie|Insegnano|Niente"],

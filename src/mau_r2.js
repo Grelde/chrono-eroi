@@ -36,7 +36,7 @@ MK("Il cancello di Bharhut",3,6,[
 ["Il Buddha è rappresentato come uomo?","No, mai","Sì, ovunque|Sì, come un re|Sì, come un greco"],
 ["Che cosa c'è al suo posto?","Dei simboli","Un ritratto|Una statua d'oro|Niente"],
 ["Quale simbolo, per esempio?","Un trono vuoto","Un cavallo|Una spada|Una corona"],
-["E quale altro?","Delle impronte","Una nave|Una moneta|Un leone che ruggisce"],
+["Oltre a un trono vuoto, quale altro simbolo indicava il Buddha a Bharhut?","Delle impronte","Una nave|Una moneta|Un leone che ruggisce"],
 ["Dove sono oggi molte pietre?","Nel Museo Indiano di Calcutta","Al Louvre|Ad Atene|Sono perdute tutte"]],
 null,
 ["Storie di pietra",`A Bharhut una porta della balaustra dello stupa dice di essere stata fatta durante il regno degli Shunga.`,`Le sculture raccontano le vite del Buddha con simboli, senza mai mostrarlo come uomo.`],

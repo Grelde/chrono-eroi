@@ -116,7 +116,7 @@ MK("Il Metauro e la testa di Asdrubale",3,6,[
 ["Quale console partì di nascosto dal sud?","Gaio Claudio Nerone","Marco Livio Salinatore|Scipione|Fabio Massimo"],
 ["Chi era l'altro console?","Marco Livio Salinatore","Terenzio Varrone|Gaio Duilio|Flaminio"],
 ["Su quale fiume fu sconfitto Asdrubale?","Metauro","Ticino|Trebbia|Ebro"],
-["In che anno?","207 a.C.","216 a.C.|202 a.C.|241 a.C."],
+["In che anno Asdrubale fu sconfitto sul Metauro?","207 a.C.","216 a.C.|202 a.C.|241 a.C."],
 ["Che cosa successe ad Asdrubale?","Morì in battaglia","Fuggì in Spagna|Divenne re|Si alleò con Roma"],
 ["Che cosa fece gettare Nerone nel campo di Annibale?","La testa di Asdrubale","Una lettera di pace|Un sacco d'oro|Un'aquila"],
 ["Dove rimase chiuso Annibale dopo il Metauro?","Nel Bruzio, l'attuale Calabria","A Roma|In Sicilia|In Spagna"]],

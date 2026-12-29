@@ -89,7 +89,7 @@ MK("La coppia di Rakhigarhi",3,6,[
 `Gli studiosi che l'hanno pubblicata nel 2018 pensano che fossero una coppia. Le ossa non mostrano segni di ferite, e non sappiamo come morirono.`,
 `Tombe doppie come questa sono rare nell'Indo. Ci ricordano che dietro le ossa ci sono persone, con legami e affetti, anche se non possiamo conoscere la loro storia.`],
 [["Quante persone ci sono nella tomba?","Due","Una|Dieci|Nessuna"],
-["Chi erano?","Un uomo e una donna","Due bambini|Due soldati|Un re e un cane"],
+["Chi erano le due persone sepolte insieme a Rakhigarhi?","Un uomo e una donna","Due bambini|Due soldati|Un re e un cane"],
 ["Come furono sepolti?","Insieme, nello stesso momento","In secoli diversi|In città diverse|Uno sopra l'altro dopo cento anni"],
 ["Come erano rivolti i loro visi?","L'uno verso l'altra","Verso il cielo|Verso il basso|Verso il mare"],
 ["In che anno è stata pubblicata la tomba?","Nel 2018","Nel 1921|Nel 1960|Nel 2000"],

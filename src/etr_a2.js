@@ -76,7 +76,7 @@ MK("Il libro di lino",3,6,[
 ["Che fine fece il telo?","Fu tagliato a strisce per avvolgere una mummia","Fu bruciato|Fu messo in un tempio|Fu venduto ai Cinesi"],
 ["In quale paese fu usato per la mummia?","In Egitto","In Etruria|In Grecia|In Inghilterra"],
 ["Quando arrivò in Europa la mummia?","Nell'Ottocento","Nel 500 a.C.|Nel Medioevo|Ieri"],
-["Dove si trova oggi?","Nel museo di Zagabria","Al Louvre|A Tarquinia|Al Cairo"],
+["Dove si trova oggi la mummia avvolta nel libro di lino?","Nel museo di Zagabria","Al Louvre|A Tarquinia|Al Cairo"],
 ["In quale paese è Zagabria?","In Croazia","In Francia|In Egitto|In Italia"],
 ["Che cosa ha di speciale questo testo?","È il testo etrusco più lungo","È il più corto|È tutto disegni|È in cinese"],
 ["A che cosa somiglia il testo?","A un calendario di riti","A un romanzo|A una ricetta|A una mappa"],

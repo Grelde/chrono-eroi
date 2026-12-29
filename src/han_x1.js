@@ -44,7 +44,7 @@ MK("La collina del re Ma",3,6,[
 ["Di chi era la tomba numero 1?","Di Xin Zhui","Di Li Cang|Del figlio|Del re Ma"],
 ["Quando furono aperte le tombe 2 e 3?","Tra il 1973 e il 1974","Nel 1900|Nel 2000|Mai"],
 ["Quanti oggetti furono trovati?","Più di tremila","Dieci|Un milione|Nessuno"],
-["Dove sono oggi?","Nel Museo provinciale dello Hunan","Al British Museum|Nella Città proibita|In un deposito segreto"]],
+["Dove sono oggi gli oggetti trovati nelle tombe di Mawangdui?","Nel Museo provinciale dello Hunan","Al British Museum|Nella Città proibita|In un deposito segreto"]],
 [["Perché la gente credeva che fosse la tomba di un re Ma?","Le tradizioni locali collegavano le colline a un re del X secolo, e nessuno le aveva mai scavate","Perché c'era scritto|Perché lo diceva Sima Qian|Per uno scherzo"],
 ["Perché il gas che bruciava faceva pensare a una tomba sigillata?","Il materiale chiuso senza aria si era decomposto producendo gas rimasto intrappolato","Perché le tombe sono piene di benzina|Non faceva pensare a niente|Perché il re Ma era un mago"],
 ["Perché bisogna dire «secondo i racconti» per la fiamma azzurra?","La storia è stata raccontata in molte versioni e non tutte coincidono nei dettagli","Perché è sicuramente falsa|Non serve|Perché è un film"],

@@ -167,7 +167,7 @@ MK("Le lettere dei re",3,6,[
 `Non sono scritte in egiziano ma in accadico, con la scrittura cuneiforme della Mesopotamia: era la lingua diplomatica del tempo. Mi scrivevano i re di Babilonia, di Mitanni, degli Ittiti, di Assiria e di Cipro. Si chiamavano tra loro «fratello» e si scambiavano doni e principesse.`,
 `I re chiedevano sempre oro. Tushratta, re di Mitanni, si lamentava che le statue d'oro promesse erano arrivate di legno dorato. Altre lettere vengono da piccoli principi di Canaan, come Rib-Hadda di Biblo, che mi scrisse decine di volte per chiedere soldati contro i nemici.`],
 [["Quando furono trovate le lettere di Amarna?","Nel 1887","Nel 1922|Nel 1799|Nel 2010"],
-["Chi le trovò?","Una donna che cercava terra fertile","Howard Carter|Napoleone|Un soldato romano"],
+["Chi trovò le lettere di Amarna?","Una donna che cercava terra fertile","Howard Carter|Napoleone|Un soldato romano"],
 ["Di che materiale sono le lettere?","Tavolette di argilla","Papiro|Pergamena|Bronzo"],
 ["Quante lettere conosciamo, circa?","Circa 380","Circa 3|Circa 38.000|Circa 3 milioni"],
 ["In che lingua sono scritte?","In accadico","In egiziano|In greco|In latino"],

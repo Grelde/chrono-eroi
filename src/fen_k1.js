@@ -62,7 +62,7 @@ MK("Gli uccelli di Tunisia",3,6,[
 ["Per che cosa era conosciuto Whitaker prima di Mozia?","Come ornitologo","Come pittore|Come re|Come capitano di nave"],
 ["Che cosa faceva come ornitologo?","Osservava, raccoglieva esemplari e prendeva appunti","Cacciava leoni|Costruiva gabbie d'oro|Niente"],
 ["In quale Paese fece molte spedizioni?","In Tunisia","In Cina|In Islanda|In Messico"],
-["In quali anni?","Tra il 1894 e il 1904","Tra il 1700 e il 1710|Tra il 1950 e il 1960|Nel 814 a.C."],
+["In quali anni Whitaker fece le spedizioni in Tunisia?","Tra il 1894 e il 1904","Tra il 1700 e il 1710|Tra il 1950 e il 1960|Nel 814 a.C."],
 ["Quale antica città sorgeva in Tunisia?","Cartagine","Tiro|Atene|Babilonia"],
 ["Quali uccelli studiò?","Del deserto, delle oasi e delle coste","Solo pinguini|Solo pappagalli|Solo galline"],
 ["Quando pubblicò il suo libro sugli uccelli?","Nel 1905","Nel 1850|Nel 1921|Nel 1979"],

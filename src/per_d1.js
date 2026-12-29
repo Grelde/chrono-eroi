@@ -163,7 +163,7 @@ MK("La roccia di Behistun",3,6,[
 ["Che cosa vola sopra la scena?","Un simbolo alato","Un'aquila romana|Un drago|Una nave"],
 ["A quale dio lo collegano molti?","Ahura Mazda","Zeus|Marduk|Ra"],
 ["In quante lingue è il testo?","Tre","Una|Dieci|Due"],
-["Quali?","Persiano antico, elamita e babilonese","Greco, latino ed egizio|Cinese, giapponese e coreano|Arabo, ebraico e turco"],
+["In quali tre lingue è il testo di Behistun?","Persiano antico, elamita e babilonese","Greco, latino ed egizio|Cinese, giapponese e coreano|Arabo, ebraico e turco"],
 ["Verso che anno fu fatta?","Verso il 520 a.C.","Verso il 1000 a.C.|Verso il 100 d.C.|Verso il 330 a.C."],
 ["Dove fu mandato il racconto?","In copie in tutto l'impero","Solo in Grecia|Da nessuna parte|Solo a Roma"]],
 [["Perché scolpire così in alto?","Perché nessuno potesse rovinarla e si vedesse da lontano","Per caso|Per nasconderla|Per errore"],

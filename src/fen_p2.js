@@ -113,7 +113,7 @@ MK("L'ultima battaglia",3,6,[
 `Il settimo giorno circa 50.000 abitanti si arresero e furono venduti come schiavi. Il comandante cartaginese Asdrubale si consegnò a Scipione chiedendo salva la vita.`,
 `Sua moglie, secondo le fonti, lo rimproverò dall'alto del tempio di Eshmun e poi scelse di morire con i figli nell'incendio del tempio, insieme a circa 900 disertori romani che non potevano arrendersi. Così cadde Cartagine.`],
 [["In quale stagione entrarono i Romani in città?","In primavera","In inverno|In autunno|Mai"],
-["In che anno?","Nel 146 a.C.","Nel 149 a.C.|Nel 202 a.C.|Nel 332 a.C."],
+["In che anno i Romani entrarono a Cartagine in primavera?","Nel 146 a.C.","Nel 149 a.C.|Nel 202 a.C.|Nel 332 a.C."],
 ["Da quale parte entrarono?","Dalla parte dei porti","Dal deserto|Dalle montagne|Da un tunnel"],
 ["Quanti giorni durarono i combattimenti in città?","Sei","Uno|Sessanta|Sei mesi"],
 ["Come si combatteva?","Strada per strada, casa per casa","Solo in mare|Solo con gli elefanti|A distanza con frecce"],

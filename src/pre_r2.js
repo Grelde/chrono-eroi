@@ -35,7 +35,7 @@ Q(`Quali segni compaiono?`,`Punti, linee, reticoli, zigzag`,`Lettere|Numeri arab
 Q(`Perché si pensa che avessero un significato condiviso?`,`Perché si ripetono in luoghi ed epoche diverse`,`Perché sono grandi|Perché sono rosa|Perché sono nascosti`,`Perché si ripetono in tanti luoghi.`),
 Q(`Chi ha catalogato i segni?`,`Genevieve von Petzinger`,`Marie Curie|Mary Leakey|Rosalind Franklin`,`Genevieve von Petzinger.`),
 Q(`Quanti segni ricorrenti circa?`,`Circa 30`,`Circa 3|Circa 3.000|Circa 300.000`,`Circa 30.`),
-Q(`In quale periodo?`,`Tra circa 40.000 e 10.000 anni fa`,`Tra 400 e 100 anni fa|Tra 4 e 1 milione di anni fa|Tra 4.000 e 1.000 anni fa`,`Tra circa 40.000 e 10.000 anni fa.`),
+Q(`In quale periodo furono usati i circa 30 segni ricorrenti delle grotte?`,`Tra circa 40.000 e 10.000 anni fa`,`Tra 400 e 100 anni fa|Tra 4 e 1 milione di anni fa|Tra 4.000 e 1.000 anni fa`,`Tra circa 40.000 e 10.000 anni fa.`),
 Q(`Sono una scrittura?`,`No, ma forse un sistema di segni`,`Sì, un alfabeto|Sì, una lingua scritta|Sì, un libro`,`Non sono una scrittura.`),
 Q(`Che cosa potevano indicare?`,`Luoghi, gruppi, numeri, calendari o storie`,`Solo animali|Solo cibo|Solo nomi`,`Forse luoghi, gruppi, numeri o storie.`),
 Q(`Sappiamo il loro significato?`,`No, non lo sappiamo`,`Sì, esattamente|Sì, sono parole|Sì, sono preghiere`,`Non lo sappiamo.`),

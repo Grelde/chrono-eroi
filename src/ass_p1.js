@@ -144,7 +144,7 @@ MK("Comprare e vendere",3,6,[
 ["Con che cosa compra ad Assur?","Con l'argento","Con il grano soltanto|Con le pietre|Con i cavalli"],
 ["Che cosa ottiene a Kanesh?","Più argento di quanto ha speso","Meno argento|Niente|Solo pecore"],
 ["Quanto ricava più o meno dallo stagno?","Circa il doppio","Circa la metà|Cento volte tanto|Lo stesso"],
-["E dai tessuti?","Anche di più","Molto meno|Niente|Li regala"],
+["Quanto ricava più o meno un mercante assiro dai tessuti, rispetto al doppio dello stagno?","Anche di più","Molto meno|Niente|Li regala"],
 ["Che cosa va tolto dal guadagno?","Le spese","Le tavolette|Gli dei|Niente"],
 ["Quali spese ci sono?","Cibo, pedaggi, tasse, asini persi","Biglietti del treno|Benzina|Affitto di navi"],
 ["Come tiene i conti un buon mercante?","Su tavolette, tavoletta dopo tavoletta","A memoria|Non li tiene|Su fogli di carta"]],

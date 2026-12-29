@@ -78,7 +78,7 @@ MK("Sigilli per controllare",3,6,[
 ["A che cosa erano attaccate?","A sacchi, vasi e casse","Agli alberi|Agli animali|Alle stelle"],
 ["Da dove arrivavano quei carichi?","Da fuori città","Dal cielo|Dal mare soltanto|Da nessuna parte"],
 ["Che cosa si poteva vedere dal sigillo?","Chi aveva spedito il carico","Il peso esatto|Il prezzo in euro|L'ora di arrivo"],
-["E che cos'altro?","Se qualcuno lo aveva aperto","Se pioveva|Se il carico era buono da mangiare|Niente"],
+["Oltre a chi aveva spedito il carico, che cosa si vedeva dall'impronta del sigillo?","Se qualcuno lo aveva aperto","Se pioveva|Se il carico era buono da mangiare|Niente"],
 ["Che cosa succede alla cretula se si apre il sacco?","Si rompe","Diventa d'oro|Si allunga|Niente"],
 ["A che cosa somiglia il sigillo come segno personale?","A una firma","A un cappello|A una scarpa|A una canzone"],
 ["Chi poteva avere un sigillo?","Mercanti, funzionari o famiglie importanti","Solo i bambini|Solo gli animali|Nessuno"],

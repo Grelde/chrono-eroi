@@ -4509,7 +4509,7 @@ three/build/three.module.js:
    *)
 */
 
-const VERSION="1.67.1";
+const VERSION="1.67.2";
 // (contenuti: vedi content.js)
 const CLOZE=[
  [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`],"r"],
@@ -103673,7 +103673,7 @@ const NOK_KIND={vetrinanok:["case",2],sapereipotesinok:["plinth",3],bottegaargil
 const LK=(skin,hair,style,outfit,c1,c2,head)=>({skin,hair,style,outfit,c1,c2,head});
 const L_PROF=LK("#e8b88a","#6b3a1e","long","dress","#3b82f6","#1d4ed8","none"),L_LUCA=LK("#f2c7a0","#3a2a1a","short","tunic","#22c55e","#fff8","none"),L_SOFIA=LK("#d9a273","#1a1a1a","long","tunic","#f59e0b","#fff8","none");
 // MUSEO A CROCE: una rotonda al centro (40-72) e quattro bracci larghi 16 (48-64), uno per ogni parte del mondo.
-const HALL_N=112,HC0=40,HC1=72,HA0=48,HA1=64,HALL_SPAWN=[50,64];
+const HALL_N=112,HC0=40,HC1=72,HA0=48,HA1=64,HALL_SPAWN=[59.8,59.8];
 // piani del museo: ogni piano è una croce uguale, con la scala nella rotonda
 const HALLS=["hall","hall1"],isHall=r=>HALLS.includes(r),FLOORS=[{id:"hall",name:"Piano terra",sub:"Antichità, fino al 500 d.C.",emoji:"🏛️"},{id:"hall1",name:"Primo piano",sub:"Medioevo, dal 500 al 1500",emoji:"🏰"}];
 const floorOf=id=>{const w=MWINGS.find(x=>x[0]==id);return w&&w[7]?"hall1":"hall"};
@@ -108849,5 +108849,5 @@ function gGlyph(n){
  }
  function end(score){S.games.glyph=(S.games.glyph||0)+1;mgFatto();openOv(`<div class="center big pop">✍️</div><h3 class="center">Ottimo scriba, ${S.nome}!</h3><p class="center">Parole giuste: ${score}/${ws.length}</p>${mgAvviso()}<button class="btn" id="b">Torna al mondo</button>`);$("#b").onclick=closeOv}
 }
-if(S.nome){room=S.briefed?"hall":"ext";[NX,NY]=DIMS[room];hero.gx=room=="hall"?7:6;hero.gy=room=="hall"?HALL_N-7:10.5;unstick();snapCam();S.intro?screenWorld():story()}else screenCreate();
+if(S.nome){room=S.briefed?"hall":"ext";[NX,NY]=DIMS[room];[hero.gx,hero.gy]=room=="hall"?HALL_SPAWN:[6,10.5];unstick();snapCam();S.intro?screenWorld():story()}else screenCreate();
 </script></body></html>

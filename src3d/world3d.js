@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import GIARDINO from './giardino.js';
 // Motore 3D del museo: riceve dal gioco la descrizione della stanza e lo stato (persone, eroe) e disegna.
 const api={ok:false,room:null};
 let fades=[],renderer,scene,camera,sun,host,glc,root,hl,pickables=[],people=new Map(),hero=null,dynObjs=[],spinners=[];
@@ -11,6 +12,13 @@ const mats=new Map();
 const M=(c,o={})=>{const k=c+JSON.stringify(o);if(!mats.has(k)){const m=new THREE.MeshToonMaterial({color:col(c),gradientMap:gm,...o});m.userData.keep=1;mats.set(k,m)}return mats.get(k)};
 const OUTM=new THREE.MeshBasicMaterial({color:0x3a2416,side:THREE.BackSide});OUTM.userData.keep=1;OUTM.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <begin_vertex>','vec3 transformed=position+normal*0.03;')};
 let OLD=false;
+// piante fatte con i Geometry Nodes di Blender (tools/blender/giardino.py): si decodificano una volta sola
+const gnc=new Map();const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
+function gnParts(nome){if(!gnc.has(nome))gnc.set(nome,GIARDINO[nome].map(p=>{const g=new THREE.BufferGeometry();
+ g.setAttribute('position',new THREE.BufferAttribute(Float32Array.from(new Int16Array(bytes(p.p)),v=>v/1000),3));
+ g.setAttribute('normal',new THREE.BufferAttribute(Float32Array.from(new Int8Array(bytes(p.n)),v=>v/127),3));
+ g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(g.attributes.position.count*2),2));
+ g.setIndex(new THREE.BufferAttribute(new Uint16Array(bytes(p.i)),1));g.userData.keep=1;return{g,c:p.c}}));return gnc.get(nome)}
 const rbc=new Map();const RB=(w,h,d,r=.08)=>{const k=[w,h,d,r].join();if(!rbc.has(k)){const g=new RoundedBoxGeometry(w,h,d,2,Math.min(r,w/2-.001,h/2-.001,d/2-.001));g.userData.keep=1;rbc.set(k,g)}return rbc.get(k)};
 function mesh(g,m,x,y,z,cast=true,rec=true,ol=OLD){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=rec;if(ol&&!m.transparent)o.add(new THREE.Mesh(g,OUTM));return o}
 function tex(w,h,fn,rep){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...rep)}return t}
@@ -140,18 +148,19 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
  const nearRect=(x,z,m)=>rects.some(r=>x>r.x0-m&&x<r.x1+m&&z>r.z0-m&&z<r.z1+m);
  let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
  OLD=true;
+ const plant=(g,nome,s)=>gnParts(nome).forEach(p=>{const m=mesh(p.g,M(p.c),0,0,0);m.scale.setScalar(s);g.add(m)});
+ const bush=(x,z,s)=>{const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=(x*5.7+z*2.3)%6.28;plant(g,'cespuglio',s);add(g)};
  const tree=(x,z,s=1,kind=0)=>{const g=new THREE.Group();g.position.set(x,0,z);const gr=DES?'palm':kind;
   if(gr=='palm'){g.add(mesh(new THREE.CylinderGeometry(.2*s,.3*s,3.6*s,8),M(0x9a6a3a),0,1.8*s,0));for(let i=0;i<6;i++){const l=mesh(RB(.5*s,.08,2.2*s,.04),M(0x3f9d3a),Math.sin(i)*.9*s,3.6*s,Math.cos(i)*.9*s);l.rotation.y=i;l.rotation.x=.4;g.add(l)}}
-  else{g.add(mesh(new THREE.CylinderGeometry(.22*s,.34*s,2.4*s,10),M(0x8a5a2b),0,1.2*s,0));
-   if(kind==1){for(let i=0;i<4;i++)g.add(mesh(new THREE.ConeGeometry((1.9-i*.38)*s,1.8*s,12),M(0x2f8f4a),0,(2.2+i*1.05)*s,0))}
-   else{const cs=[0x4fae3f,0x5cc24a,0x44a038];[[0,3.4,0,1.9],[-1.1,2.8,.4,1.4],[1.1,2.9,-.3,1.5],[.2,4.3,.2,1.3]].forEach(([a,b,c,r],i)=>g.add(mesh(new THREE.IcosahedronGeometry(r*s,2),M(cs[i%3]),a*s,b*s,c*s)))}}
+  else{plant(g,kind==1?'pino':'quercia',s);g.rotation.y=(x*7.3+z*3.1)%6.28}
   add(g)};
  const flower=(x,z)=>{const c=[0xff6fa5,0xffd23f,0xffffff,0xc77dff][rnd()*4|0];const g=new THREE.Group();g.position.set(x,0,z);g.add(mesh(new THREE.CylinderGeometry(.03,.03,.4,6),M(0x3a8a3a),0,.2,0,false,false,false));g.add(mesh(new THREE.SphereGeometry(.14,10,8),M(c),0,.45,0,false,false,false));add(g)};
  const per=(NX+NY)*2;
  if(!ext&&!spec.lay&&!DES){const hm=M(0x2f9a45);for(let i=-4;i<NX+4;i++){for(const [x,z] of [[i,-4.5],[i,NY+4.5]])add(mesh(RB(1.05,1.1,1.05,.35),hm,x+.5,.55,z+.5))}
   for(let j=-4;j<NY+4;j++){for(const [x,z] of [[-4.5,j],[NX+4.5,j]])add(mesh(RB(1.05,1.1,1.05,.35),hm,x+.5,.55,z+.5))}}
  if(spec.lay){const nt=Math.min(140,(NX+30)*(NY+30)/90|0);for(let i=0;i<nt;i++){const x=-16+rnd()*(NX+32),z=-16+rnd()*(NY+32);if(nearRect(x,z,4.5))continue;tree(x,z,.9+rnd()*.7,rnd()<.3?1:0)}
-  for(let i=0;i<220;i++){const x=-10+rnd()*(NX+20),z=-10+rnd()*(NY+20);if(nearRect(x,z,2.2)||DES)continue;flower(x,z)}}
+  for(let i=0;i<220;i++){const x=-10+rnd()*(NX+20),z=-10+rnd()*(NY+20);if(nearRect(x,z,2.2)||DES)continue;flower(x,z)}
+  if(!DES)for(let i=0;i<60;i++){const x=-10+rnd()*(NX+20),z=-10+rnd()*(NY+20);if(nearRect(x,z,2.6))continue;bush(x,z,.8+rnd()*.6)}}
  else{const nt=Math.min(90,22+per/4|0);
  for(let i=0;i<nt;i++){const a=rnd()*Math.PI*2,r=Math.max(NX,NY)*.5+12+rnd()*30;let x=NX/2+Math.cos(a)*(r+NX*.3*Math.abs(Math.cos(a))),z=NY/2+Math.sin(a)*(r*.8+NY*.45*Math.abs(Math.sin(a)));
   if(x>-7&&x<NX+7&&z>-7&&z<NY+7)continue;if(ext&&z<2)continue;tree(x,z,.9+rnd()*.7,rnd()<.3?1:0)}
@@ -193,7 +202,8 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
   {const pm=M(0xcdbf9f);add(mesh(new THREE.CylinderGeometry(4.2,4.4,.6,28),pm,m,.3,m,false,true));add(mesh(new THREE.CylinderGeometry(3.6,3.6,.62,28),M(0x58b8e8),m,.31,m,false,false));add(mesh(new THREE.CylinderGeometry(.4,.5,1.4,12),pm,m,.9,m,false,true));add(mesh(new THREE.CylinderGeometry(1.3,1.1,.25,20),pm,m,1.6,m,false,true))}
   OLD=true;const inC=(x,z,g)=>(x>X.c0-g&&x<X.c1+g&&z>X.c0-g&&z<X.c1+g)||(x>X.a0-g&&x<X.a1+g)||(z>X.a0-g&&z<X.a1+g);
   for(let i=0;i<70;i++){const x=-3+rnd()*(N+6),z=-3+rnd()*(N+6);if(inC(x,z,5))continue;tree(x,z,.9+rnd()*.6,rnd()<.35?1:0)}
-  for(let i=0;i<260;i++){const x=rnd()*N,z=rnd()*N;if(inC(x,z,2.2))continue;flower(x,z)}OLD=false;
+  for(let i=0;i<260;i++){const x=rnd()*N,z=rnd()*N;if(inC(x,z,2.2))continue;flower(x,z)}
+  for(let i=0;i<90;i++){const x=rnd()*N,z=rnd()*N;if(inC(x,z,2.6))continue;bush(x,z,.8+rnd()*.6)}OLD=false;
   const lab=(t,x,z)=>{const lb=label(t,{size:26,sc:60,bg:'rgba(90,55,25,.9)'});lb.position.set(x,3.9,z);add(lb)};
   const ar=id=>(X.arms.find(a=>a.id==id)||{name:''});lab(ar('e').emoji+' '+ar('e').name.toUpperCase(),X.c1+.6,m);lab(ar('s').emoji+' '+ar('s').name.toUpperCase(),m,X.c1+.6)}
  // bordi bassi davanti (a spaccato)

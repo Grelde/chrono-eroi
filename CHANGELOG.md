@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.76.0
+- Giappone antico, sala 4: fossati, capi e campane. 45 lezioni nuove: il guardiano del villaggio (verde), la capovillaggio (giallo), l'archeologo di Yoshinogari (rosso). 6 giochi di sala e 3 visitatori con curiosità.
+
 ## v1.75.0
 - Giappone antico, sala 3: il riso e i metalli degli Yayoi. 45 lezioni nuove: un contadino Yayoi (verde), la bronzista (giallo), l'archeologo di Toro (rosso). 6 giochi di sala e 3 visitatori con curiosità.
 

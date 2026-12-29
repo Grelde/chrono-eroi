@@ -132,18 +132,19 @@ function lessonIntro(n,i){
 }
 function readLesson(n,title,txt,onGo,onBack,goLabel,extra){
  const sents=[];const html=txt.map(p=>`<p>${p.split(/(?<=[.!?])\s+/).map(s=>{sents.push(s);return `<span class="s">${s}</span>`}).join(" ")}</p>`).join("");
- openOv(`<div class="npcrow">${portHTML(n.id)}<div class="bubble"><b>${title}</b><br><small>${TTS.ok?"Premi Ascolta e ti leggo la lezione.":"La lettura vocale non è disponibile su questo dispositivo."}</small></div></div>
+ openOv(`<div class="npcrow">${portHTML(n.id)}<div class="bubble"><b>${title}</b><br><small>Premi Ascolta e ti leggo la lezione.</small></div></div>
  <div class="card lesson" style="font-size:1.05rem;line-height:1.55">${html}<p style="font-size:.8rem;color:var(--mut)">a.C. = avanti Cristo (prima della nascita di Cristo) · d.C. = dopo Cristo</p></div>${extra||""}
- ${TTS.ok?`<button class="btn" id="pl">🔊 Ascolta la lezione</button>`:""}<button class="btn green" id="q">${goLabel}</button><button class="btn ghost" id="b">Indietro</button>`);
+ <button class="btn" id="pl">🔊 Ascolta la lezione</button><button class="btn green" id="q">${goLabel}</button><button class="btn ghost" id="b">Indietro</button>`);
  const spans=[...document.querySelectorAll(".lesson .s")];let playing=false,i=0;
  const stop=()=>{playing=false;TTS.stop();spans.forEach(s=>s.classList.remove("cur"));const b=$("#pl");if(b)b.textContent="🔊 Ascolta la lezione"};
  const lens=sents.map(x=>x.length+8),tot=lens.reduce((a,b)=>a+b,0);
  const setCur=k=>{spans.forEach(s=>s.classList.remove("cur"));if(spans[k])spans[k].classList.add("cur")};
  const playFile=()=>{TTS.stop();const au=new Audio(TTS.url(txt,!!n.f));TTS.au=au;let started=false;
-  au.onerror=()=>{if(TTS.au!==au)return;TTS.au=null;if(playing&&!started)next();else if(playing)stop()};
+  const fb=()=>{if(TTS.ok)next();else{stop();toast("🔇 Per questa lezione l'audio non è ancora pronto")}};
+  au.onerror=()=>{if(TTS.au!==au)return;TTS.au=null;if(playing&&!started)fb();else if(playing)stop()};
   au.ontimeupdate=()=>{started=true;const d=au.duration;if(!d||!isFinite(d))return;let f=au.currentTime/d*tot,c=0,k=0;while(k<lens.length-1&&c+lens[k]<f){c+=lens[k];k++}setCur(k)};
   au.onended=()=>{if(TTS.au===au){TTS.au=null;if(playing)stop()}};
-  au.play().catch(()=>{if(TTS.au===au&&!started){TTS.au=null;if(playing)next()}})};
+  au.play().catch(()=>{if(TTS.au===au&&!started){TTS.au=null;if(playing)fb()}})};
  const next=()=>{if(!playing)return;if(i>=sents.length){stop();return}spans.forEach(s=>s.classList.remove("cur"));spans[i].classList.add("cur");TTS.say(sents[i],()=>{if(playing){i++;next()}},n.f)};
  const pl=$("#pl");if(pl)pl.onclick=()=>{if(playing){stop();return}playing=true;i=0;pl.textContent="⏹ Ferma";playFile()};
  $("#q").onclick=()=>{stop();onGo()};$("#b").onclick=()=>{stop();onBack()};

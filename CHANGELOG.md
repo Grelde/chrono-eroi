@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.70.0
+- Grafica 3D con superfici PBR (rilievo, ruvidezza, metallo): legno, pietra, marmo, stoffa, metallo, foglie, tegole e altro, generate dal gioco. Luce con riflessi; tolti i contorni neri.
+
 ## v1.69.0
 - Grafica 3D rifatta con i Geometry Nodes di Blender (tools/blender/): 79 modelli tra piante, arredi, vetrine, allestimenti delle sale, porte, finestre, quadri, facciata, bus e taxi, personaggi.
 

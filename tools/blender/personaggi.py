@@ -78,7 +78,7 @@ def abito_coat(k):
 
 @modello
 def abito_pelt(k):
-    _capsula(k, .36, .5, '#8a5a2b', 1.0)
+    _capsula(k, .36, .5, '#8b5e2e', 1.0)
     base = k.muovi(k.cono(.42, .36, .7, 16, True), (0, .62, 0))
     k.metti(k.sparsi(base, k.cono(.055, 0, .2, 4), 30, .14, 6, .7, 1.2), '#a9743f')
     for i in range(11):

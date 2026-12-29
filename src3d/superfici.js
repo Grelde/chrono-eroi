@@ -3,14 +3,14 @@
 import * as THREE from 'three';
 
 const N=256;
-const caso=(x,y,s)=>{let h=Math.imul(x*374761393+y*668265263+s*1442695041,1274126177);h^=h>>>13;h=Math.imul(h,1274126177);return((h^h>>>16)>>>0)/4294967295};
+export const caso=(x,y,s)=>{let h=Math.imul(x*374761393+y*668265263+s*1442695041,1274126177);h^=h>>>13;h=Math.imul(h,1274126177);return((h^h>>>16)>>>0)/4294967295};
 // rumore a valori che si ripete ai bordi (u,v in 0..1)
-function rumore(u,v,fx,fy,s){const x=u*fx,y=v*fy,x0=Math.floor(x),y0=Math.floor(y),tx=x-x0,ty=y-y0,sx=tx*tx*(3-2*tx),sy=ty*ty*(3-2*ty),p=(i,j)=>caso((i%fx+fx)%fx,(j%fy+fy)%fy,s);
+export function rumore(u,v,fx,fy,s){const x=u*fx,y=v*fy,x0=Math.floor(x),y0=Math.floor(y),tx=x-x0,ty=y-y0,sx=tx*tx*(3-2*tx),sy=ty*ty*(3-2*ty),p=(i,j)=>caso((i%fx+fx)%fx,(j%fy+fy)%fy,s);
  const a=p(x0,y0),b=p(x0+1,y0),c=p(x0,y0+1),d=p(x0+1,y0+1);return a+(b-a)*sx+(c-a)*sy+(a-b-c+d)*sx*sy}
-const frattale=(u,v,f,s,o=4)=>{let r=0,a=.5;for(let i=0;i<o;i++){r+=a*rumore(u,v,f<<i,f<<i,s+i);a*=.5}return r/(1-Math.pow(.5,o))};
+export const frattale=(u,v,f,s,o=4)=>{let r=0,a=.5;for(let i=0;i<o;i++){r+=a*rumore(u,v,f<<i,f<<i,s+i);a*=.5}return r/(1-Math.pow(.5,o))};
 // celle (pietre, pelle, foglie): distanza dal centro piu' vicino e dal secondo
 function celle(u,v,f,s){const x=u*f,y=v*f,x0=Math.floor(x),y0=Math.floor(y);let d1=9,d2=9,id=0;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const cx=x0+i,cy=y0+j,w=(cx%f+f)%f,h=(cy%f+f)%f,d=Math.hypot(cx+caso(w,h,s)-x,cy+caso(w,h,s+7)-y);if(d<d1){d2=d1;d1=d;id=caso(w,h,s+3)}else if(d<d2)d2=d}return[d1,d2-d1,id]}
-const liscio=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+export const liscio=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
 const mattoni=(u,v,nx,ny,g)=>{const r=Math.floor(v*ny),x=u*nx+(r%2)*.5,y=v*ny,fx=x-Math.floor(x),fy=y-Math.floor(y),d=Math.min(fx,1-fx,(Math.min(fy,1-fy))*nx/ny);return[liscio(0,g,d),caso(Math.floor(x)%nx,r,5)]};
 
 // tipo: size = lato della piastrella in unita' di gioco, r = ruvidezza, m = metallo, rilievo = forza della normal map
@@ -90,7 +90,7 @@ const fatte={};let aniso=4;
 export const setAniso=a=>{aniso=a};
 function tela(dati,srgb,size){const c=document.createElement('canvas');c.width=c.height=dati.width;c.getContext('2d',{willReadFrequently:true}).putImageData(dati,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=aniso;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.repeat.set(1/size,1/size);t.userData.keep=1;return t}
 // normal map da una griglia di altezze che si ripete
-function normali(h,w,hh,forza){const d=new ImageData(w,hh),p=(x,y)=>h[((y+hh)%hh)*w+(x+w)%w];
+export function normali(h,w,hh,forza){const d=new ImageData(w,hh),p=(x,y)=>h[((y+hh)%hh)*w+(x+w)%w];
  for(let y=0;y<hh;y++)for(let x=0;x<w;x++){const dx=(p(x+1,y)-p(x-1,y))*forza,dy=(p(x,y+1)-p(x,y-1))*forza,l=Math.hypot(dx,dy,1),i=(y*w+x)*4;d.data[i]=128-127*dx/l;d.data[i+1]=128+127*dy/l;d.data[i+2]=128+127/l;d.data[i+3]=255}return d}
 export function superficie(tipo){if(fatte[tipo])return fatte[tipo];const T=TIPI[tipo]||TIPI.liscio,out={tipo,size:T.size,roughness:T.r,metalness:T.m||0,cc:T.cc||0,ccr:T.ccr||0};
  if(T.f){const n=T.n||N,h=new Float32Array(n*n),col=new ImageData(n,n),ru=new ImageData(n,n),tono=v=>Math.round(255*Math.min(1,Math.max(0,v)));

@@ -20,6 +20,12 @@ def finestra(k):
         k.B(.12, .24, .16, '#cdbb92', (x, .8, .13))
     k.B(2.0, .14, .14, CAPPA, (0, 2.57, .3))
     k.B(.24, .26, .18, '#cdbb92', (0, 2.6, .31))
+    for x in (-.4, .4):  # vetri a losanghe
+        for s in (-1, 1):
+            k.metti(k.segmento((x - .32, 1.45 - s * .3, 0), (x + .32, 1.45 + s * .3, 0), .012, 4), '#c9a15a')
+    k.metti(k.segmento((-.95, 2.4, .2), (.95, 2.4, .2), .025), '#d4a017')  # bastone e tendine raccolte
+    for q in (-1, 1):
+        k.S(.05, '#d4a017', (q * .97, 2.4, .2))
 
 
 @modello
@@ -58,6 +64,14 @@ def portone(k):
         k.B(.3, .2, .36, '#cfc0a0', (q * 1.2, 2.68, .06))
     k.B(2.65, .25, .32, PIETRA, (0, 2.85, .06))
     k.B(2.85, .08, .42, '#cfc0a0', (0, 3.0, .08))
+    k.metti(k.anello(.62, .05, PI, 6, 18), '#d4a017', (0, 2.2, .14))  # lunetta a raggiera e cerniere
+    for i in range(1, 6):
+        a = i * PI / 6
+        k.metti(k.segmento((0, 2.2, .14), (math.cos(a) * .6, 2.2 + math.sin(a) * .6, .14), .02, 4), '#d4a017')
+    for q in (-1, 1):
+        for y in (.45, 1.5, 2.45):
+            k.B(.34, .08, .04, '#3a3a42', (q * .8, y, .12), r=.01)
+            k.S(.05, '#3a3a42', (q * .97, y, .13), sub=1)
 
 
 @modello

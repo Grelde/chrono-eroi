@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.83.0
+- Ambienti ridisegnati: ogni ala ha il suo pavimento, fregio, zoccolo, lesene e tappeti; ombre di contatto sotto arredi e pareti; alberi, cespugli, erba e fioriere nuovi; facciata e piazzale più ricchi; finestre, porte, vasi e fuoco della preistoria con più dettagli. Personaggi e meccaniche invariati.
+
 ## v1.82.0
 - Vestiti rifatti per tutti i personaggi: pieghe, orli ricamati e cuciture su tuniche e abiti, toga drappeggiata, armatura a lamine, collare egizio, camice con tasche, divisa e pelliccia. Volti e corpi restano quelli di prima.
 

@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.72.0
+- Suoni ambientali: il museo ora ha un sottofondo diverso in ogni zona (giardino, atrio con la fontana, e un paesaggio sonoro per ciascuna delle ali aperte). Si abbassa quando parla un insegnante. Si regola dal menù (normali, bassi, spenti); il pulsante 🔇 spegne tutto.
+
 ## v1.71.0
 - Nuova ala: Giappone antico (piano terra, braccio Asia). 5 sale: i Jōmon e la ceramica, villaggi e dogū, il riso degli Yayoi, fossati e campane di bronzo, la regina Himiko. 15 insegnanti.
 - Sala 1, i Jōmon: 45 lezioni nuove: una ragazza Jōmon (verde), una vasaia (giallo), Edward S. Morse e il cumulo di Ōmori (rosso). 6 giochi di sala e 3 visitatori con curiosità.

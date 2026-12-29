@@ -81,14 +81,17 @@ function person(look,name,lv){const o={skin:look.skin,hair:look.hair,cloth:look.
   manica:out=='coat'?chiaro:out=='uniform'?blu:['dress','lorica','kilt','pelt'].includes(out)?o.skin:o.cloth};
  pal.polso=pal.manica==o.skin?'#d4a017':pal.manica;
  pal.gamba=(out=='coat'||out=='uniform')?'#2e2e3a':['tunic','kilt','lorica','dress','toga','pelt'].includes(out)?o.skin:'#3a3550';
- gn(up,'abito_'+(MODELLI['abito_'+out]?out:'tunic'),{pal,ol:true});
+  // texture dedicate: piu' dense di quelle delle sale, e il colore secondario e' ricamato
+ const PERS={stoffa:'p_stoffa',pelle:'p_pelle',capelli:'p_capelli',cuoio:'p_cuoio',metallo:'p_metallo',pelliccia:'p_pelliccia'};
+ const mat=(c,o,tipo)=>{let k=tipo||tipoDi(c);if(c=='#ffffff'||c=='#1d1d1d')k='lucido';else if(c=='#e9967a'||c=='#8a3b2e')k='p_pelle';else if(c==pal.pelle)k='p_pelle';else if(c==pal.sec&&pal.sec!=pal.veste&&k=='stoffa')k='p_ricamo';return M(c,o,PERS[k]||k)};
+ gn(up,'abito_'+(MODELLI['abito_'+out]?out:'tunic'),{pal,mat,ol:true});
  if(look.staff){up.add(mesh(RB(.24,.3,.05,.03),M('#ffffff'),-.17,1.12,.42,false,false,false));up.add(mesh(RB(.24,.08,.06,.02),M(look.staff=='guide'?'#d62839':'#2a6fd6'),-.17,1.24,.43,false,false,false));up.add(mesh(new THREE.CylinderGeometry(.008,.008,.5,4),M('#2a6fd6'),-.1,1.42,.34,false,false,false).rotateZ(.35))}
- const legs=[-1,1].map(q=>{const lg=new THREE.Group();lg.position.set(q*.17,.6,0);gn(lg,'gamba',{pal,ol:false});g.add(lg);return lg});
- const arms=[-1,1].map(q=>{const a=new THREE.Group();a.position.set(q*.46,1.3,0);gn(a,'braccio',{pal,ol:false});up.add(a);return a});
- const head=new THREE.Group();head.position.y=1.92;up.add(head);gn(head,'testa',{pal,ol:true});
+ const legs=[-1,1].map(q=>{const lg=new THREE.Group();lg.position.set(q*.17,.6,0);gn(lg,'gamba',{pal,mat,ol:false});g.add(lg);return lg});
+ const arms=[-1,1].map(q=>{const a=new THREE.Group();a.position.set(q*.46,1.3,0);gn(a,'braccio',{pal,mat,ol:false});up.add(a);return a});
+ const head=new THREE.Group();head.position.y=1.92;up.add(head);gn(head,'testa',{pal,mat,ol:true});
  const st=look.style,h=look.head;
- if(h!='helmet'&&h!='nemes')gn(head,'capelli_'+(st=='long'||st=='bob'||st=='bald'?st:'short'),{pal,ol:false});
- if(MODELLI['capo_'+h])gn(head,'capo_'+h,{pal,ol:false});
+ if(h!='helmet'&&h!='nemes')gn(head,'capelli_'+(st=='long'||st=='bob'||st=='bald'?st:'short'),{pal,mat,ol:false});
+ if(MODELLI['capo_'+h])gn(head,'capo_'+h,{pal,mat,ol:false});
  const sh=mesh(new THREE.CircleGeometry(.6,16),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.22}),0,.02,0,false,false,false);sh.rotation.x=-Math.PI/2;g.add(sh);
  const lb=label(name,lv?{size:24,dot:['#22c55e','#eab308','#ef4444'][lv[1]||0],dn:lv[0]}:{size:24});lb.position.set(0,3.5,0);g.add(lb);
  const mk=new THREE.Sprite(new THREE.SpriteMaterial({transparent:true,depthTest:false}));mk.scale.set(1.1,1.1,1);mk.position.set(0,4.35,0);mk.renderOrder=11;mk.visible=false;g.add(mk);
@@ -476,7 +479,7 @@ api.zoom=d=>{cam.zoom=Math.max(.45,Math.min(1.6,cam.zoom*d));return cam.zoom};ap
 // ritratti 3D per le schermate (lezioni, dialoghi): stesso modello del museo, inquadrato a mezzo busto
 let prR=null,prS=null,prC=null;const prCache=new Map();
 api.portrait=(look,pose)=>{const key=JSON.stringify(look)+(pose||'');if(prCache.has(key))return prCache.get(key);
- try{if(!prR){const cv=document.createElement('canvas');cv.width=360;cv.height=420;prR=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true});prR.setClearColor(0,0);prR.outputColorSpace=THREE.SRGBColorSpace;
+ try{if(!prR){const cv=document.createElement('canvas');cv.width=720;cv.height=840;prR=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true});prR.setClearColor(0,0);prR.outputColorSpace=THREE.SRGBColorSpace;
    prS=new THREE.Scene();prS.add(new THREE.HemisphereLight(0xffffff,0xb9a58a,1.7));const d=new THREE.DirectionalLight(0xffffff,1.9);d.position.set(3,5,6);prS.add(d);const r=new THREE.DirectionalLight(0xfff0d8,.8);r.position.set(-4,3,-2);prS.add(r);
    prC=new THREE.PerspectiveCamera(30,360/420,.1,50)}
   const g=person(look,'',null).g;g.traverse(o=>{if(o.isSprite)o.visible=false;if(o.isMesh&&o.material&&o.material.transparent&&o.geometry.type=='CircleGeometry')o.visible=false});

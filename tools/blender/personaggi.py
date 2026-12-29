@@ -140,8 +140,16 @@ def _calotta(k, fino, col='@capelli', r=.6):
 
 def _capelli(k, fino, ciuffi):
     base = k.metti(_calotta(k, fino), '@capelli', (0, .06, -.03), (-.3, 0, 0))
-    if ciuffi:
-        k.metti(k.sparsi(base, k.muovi(k.palla(.085, 1), s=(1, .6, 1.2)), 60, .19, 5, .9, 1.4), '@capelli')
+    if ciuffi:  # ciocche pettinate dalla sommita' verso l'attaccatura, leggermente a vortice
+        def punto(t, f, r=.6):
+            x, y, z = r * math.sin(t) * math.sin(f), r * math.cos(t), r * math.sin(t) * math.cos(f)
+            c, sn = math.cos(-.3), math.sin(-.3)  # la stessa inclinazione della calotta
+            return (x, y * c - z * sn + .06, y * sn + z * c - .03)
+        for i in range(30):
+            f = i * 2 * PI / 30
+            fine = PI * fino * (.97 if i % 2 else .86) - .06
+            k.metti(k.bezier(punto(.1, f, .6), punto(fine * .4, f + .12, .66 + .012 * (i % 3)),
+                             punto(fine * .75, f + .26, .665), punto(fine, f + .34, .6), .062, .016, 5, 9), '@capelli')
 
 
 @modello

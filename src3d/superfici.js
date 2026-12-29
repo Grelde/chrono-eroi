@@ -42,6 +42,14 @@ const TIPI={
  asfalto:{size:2.5,r:.95,rilievo:2.4,f:(u,v)=>{const g=rumore(u,v,96,96,97),b=frattale(u,v,5,98);return[g,.75+.45*g+.2*(b-.5),1]}},
  roccia:{size:2,r:.92,rilievo:6,f:(u,v)=>{const a=frattale(u,v,4,101,6),[,b]=celle(u,v,5,102),c=1-liscio(0,.09,b);return[a-c*.3,.72+.5*(a-.35)-c*.12,1]}},
  liscio:{size:1,r:.55,rilievo:0},
+ // personaggi: piastrelle piccole e dense (n pixel), a misura di un pupazzo alto tre unita'. Il colore puo' essere [r,g,b]
+ p_stoffa:{n:512,size:.55,r:.9,rilievo:2.2,f:(u,v)=>{const x=u*28,y=v*28,sopra=(Math.floor(x)+Math.floor(y))&1,a=Math.sin((x%1)*Math.PI),b=Math.sin((y%1)*Math.PI),filo=sopra?a*.8+b*.2:b*.8+a*.2,n=frattale(u,v,6,111),piega=rumore(u,v,4,1,112);return[filo*.2+piega*1.6,.82+.14*filo+.1*(n-.5)+.18*(piega-.5),1]}},
+ p_ricamo:{n:512,size:.34,cc:.25,ccr:.3,r:.6,rilievo:3,f:(u,v)=>{const a=(u*4)%1-.5,b=(v*4)%1-.5,d=Math.abs(a)+Math.abs(b),rombo=1-liscio(.03,.07,Math.abs(d-.34)),punto=1-liscio(.07,.11,d),m=Math.max(rombo,punto),filo=Math.sin((u+v)*Math.PI*128)*.5+.5;return[m*.8+filo*.2,.74+.26*m+.1*(filo-.5),1.1-.5*m]}},
+ p_pelle:{n:512,size:1.3,r:.55,rilievo:.05,f:(u,v)=>{const a=frattale(u,v,3,121,3),p=rumore(u,v,150,150,122),l=liscio(.88,.95,rumore(u,v,60,60,123)),k=.97+.05*(p-.5)-.07*l;return[p,[k+.03*(a-.3),k-.07*(a-.5),k-.09*(a-.5)],.92+.16*a]}},
+ p_capelli:{n:512,size:.7,cc:.35,ccr:.28,r:.45,rilievo:1.3,f:(u,v)=>{const o=rumore(u,v,5,3,131)*.05,a=rumore(u+o,v,110,4,132),b=rumore(u+o,v,38,2,133),c=rumore(u+o,v,14,3,134),h=a*.6+b*.4;return[h,.5+.42*a+.3*b+.2*(c-.5),.85+.3*(1-a)]}},
+ p_cuoio:{n:512,size:.6,cc:.35,ccr:.28,r:.55,rilievo:2,f:(u,v)=>{const[,b]=celle(u,v,22,141),h=liscio(0,.22,b),n=frattale(u,v,5,142),x=(u*5)%1,y=(v*5)%1,cuc=Math.abs(y-.5)<.035&&x<.55?1:0;return[h*.7+cuc*.6,.72+.2*h+.3*(n-.5)+.25*cuc,.9+.2*(1-h)]}},
+ p_metallo:{n:512,size:.8,cc:.7,ccr:.1,r:.28,m:.9,rilievo:.8,f:(u,v)=>{const[a]=celle(u,v,9,151),g=rumore(u,v,200,6,152),n=frattale(u,v,5,153);return[(1-a*a)*.5+g*.08,.92+.16*(n-.5)+.08*(g-.5),.6+.9*n]}},
+ p_pelliccia:{n:512,size:.55,r:1,rilievo:4,f:(u,v)=>{const o=rumore(u,v,8,8,161)*.07,a=rumore(u,v+o,120,14,162),b=rumore(u+o,v,30,9,163),c=frattale(u,v,6,164);return[a*.7+b*.3,.42+.55*a+.35*b*c,1]}},
  lucido:{size:1,cc:1,ccr:0.03,r:.12,m:.1,rilievo:0},
  acqua:{size:2.5,cc:1,ccr:0.02,r:.08,rilievo:1.2,f:(u,v)=>{const a=frattale(u,v,6,103);return[a,.96+.14*(a-.5),1]}},
 };
@@ -80,15 +88,15 @@ export const tipoDi=c=>{const h=typeof c=='number'?c.toString(16).padStart(6,'0'
 
 const fatte={};let aniso=4;
 export const setAniso=a=>{aniso=a};
-function tela(dati,srgb,size){const c=document.createElement('canvas');c.width=c.height=N;c.getContext('2d',{willReadFrequently:true}).putImageData(dati,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=aniso;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.repeat.set(1/size,1/size);t.userData.keep=1;return t}
+function tela(dati,srgb,size){const c=document.createElement('canvas');c.width=c.height=dati.width;c.getContext('2d',{willReadFrequently:true}).putImageData(dati,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=aniso;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.repeat.set(1/size,1/size);t.userData.keep=1;return t}
 // normal map da una griglia di altezze che si ripete
 function normali(h,w,hh,forza){const d=new ImageData(w,hh),p=(x,y)=>h[((y+hh)%hh)*w+(x+w)%w];
  for(let y=0;y<hh;y++)for(let x=0;x<w;x++){const dx=(p(x+1,y)-p(x-1,y))*forza,dy=(p(x,y+1)-p(x,y-1))*forza,l=Math.hypot(dx,dy,1),i=(y*w+x)*4;d.data[i]=128-127*dx/l;d.data[i+1]=128+127*dy/l;d.data[i+2]=128+127/l;d.data[i+3]=255}return d}
 export function superficie(tipo){if(fatte[tipo])return fatte[tipo];const T=TIPI[tipo]||TIPI.liscio,out={tipo,size:T.size,roughness:T.r,metalness:T.m||0,cc:T.cc||0,ccr:T.ccr||0};
- if(T.f){const h=new Float32Array(N*N),col=new ImageData(N,N),ru=new ImageData(N,N);
-  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const[a,c,r]=T.f(x/N,y/N),i=y*N+x,j=i*4,g=Math.round(255*Math.min(1,Math.max(0,c)));h[i]=a;col.data[j]=col.data[j+1]=col.data[j+2]=g;col.data[j+3]=255;
+ if(T.f){const n=T.n||N,h=new Float32Array(n*n),col=new ImageData(n,n),ru=new ImageData(n,n),tono=v=>Math.round(255*Math.min(1,Math.max(0,v)));
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const[a,c,r]=T.f(x/n,y/n),i=y*n+x,j=i*4,rgb=Array.isArray(c)?c:null;h[i]=a;if(rgb){col.data[j]=tono(rgb[0]);col.data[j+1]=tono(rgb[1]);col.data[j+2]=tono(rgb[2])}else col.data[j]=col.data[j+1]=col.data[j+2]=tono(c);col.data[j+3]=255;
    const q=Math.round(255*Math.min(1,T.r*r));ru.data[j]=ru.data[j+1]=ru.data[j+2]=q;ru.data[j+3]=255}
-  out.map=tela(col,true,T.size);out.normalMap=tela(normali(h,N,N,T.rilievo),false,T.size);out.roughnessMap=tela(ru,false,T.size);out.roughness=1}
+  out.map=tela(col,true,T.size);out.normalMap=tela(normali(h,n,n,T.rilievo),false,T.size);out.roughnessMap=tela(ru,false,T.size);out.roughness=1}
  return fatte[tipo]=out}
 // rilievo ricavato da un disegno gia' fatto (pavimenti): le fughe scure diventano solchi
 export function rilievoDa(canvas,forza=2){const w=canvas.width,h=canvas.height,d=canvas.getContext('2d').getImageData(0,0,w,h).data,a=new Float32Array(w*h);for(let i=0;i<w*h;i++)a[i]=(d[i*4]*.3+d[i*4+1]*.6+d[i*4+2]*.1)/255;

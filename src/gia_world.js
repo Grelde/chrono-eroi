@@ -1,14 +1,14 @@
 // ===== Giappone antico: Jōmon e Yayoi (circa 14000 a.C. - III secolo d.C.), ala aperta il 29/12 =====
 // 5 sale da 3 livelli (verde, giallo, rosso): giappone (i Jōmon e la ceramica), giappone2 (villaggi, dogū e cerchi di pietre),
 // giappone3 (Yayoi: riso e metalli), giappone4 (villaggi fortificati e campane di bronzo), giappone5 (Himiko e il paese di Wa).
-// Le sale si scrivono una alla volta: finora la sala 1.
-const GIA_LES=()=>({raccoglitrice:GIA_RACC,vasaia:GIA_VASAIA,morse:GIA_MORSE});
+// Le sale si scrivono una alla volta: finora le sale 1 e 2.
+const GIA_LES=()=>({raccoglitrice:GIA_RACC,vasaia:GIA_VASAIA,morse:GIA_MORSE,ragazzosannai:GIA_RAGAZZO,custodedogu:GIA_CUSTODE,archeosannai:GIA_ARCHEOSANNAI});
 const GIA_IDS=["raccoglitrice","vasaia","morse","ragazzosannai","custodedogu","archeosannai","risicoltore","bronzista","archeotoro","guerrieroyayoi","capoyayoi","archeoyoshi","inviatowa","himiko","cronistawei"];
 const GIA_NPCS=LK=>{const T=(id,room,gx,gy,name,sub,look,f)=>Object.assign({id,room,gx,gy,name,sub,lessons:(GIA_LES()[id]||[]),look},f?{f:true}:{});
 const V=(id,room,gx,gy,name,chat,look,f)=>Object.assign({id,room,gx,gy,name,chat,look},f?{f:true}:{});
 const sk="#f0c9a0",sk2="#e2b48a",sk3="#f1c27d";
 return [
- V("haruka","giappone",9,20.2,"Guida Haruka",["Benvenuto nel Giappone antico! Cinque sale: i Jōmon e i loro vasi, i villaggi e le figurine dogū, l'arrivo del riso con gli Yayoi, i villaggi fortificati e la regina Himiko.", "In ogni sala i tre livelli ripropongono lo stesso periodo con domande sempre più difficili: verde, giallo, rosso.", "Per ora è pronta la prima sala, quella dei Jōmon. Le altre si apriranno una alla volta."],LK(sk,"#111111","long","dress","#be185d","#fce7f3","band"),1),
+ V("haruka","giappone",9,20.2,"Guida Haruka",["Benvenuto nel Giappone antico! Cinque sale: i Jōmon e i loro vasi, i villaggi e le figurine dogū, l'arrivo del riso con gli Yayoi, i villaggi fortificati e la regina Himiko.", "In ogni sala i tre livelli ripropongono lo stesso periodo con domande sempre più difficili: verde, giallo, rosso.", "Per ora sono pronte le prime due sale: i Jōmon e la ceramica, poi i villaggi e i dogū. Le altre si apriranno una alla volta."],LK(sk,"#111111","long","dress","#be185d","#fce7f3","band"),1),
  T("raccoglitrice","giappone",6,10,"Ragazza Jōmon","Il bosco, il mare e la capanna",LK(sk2,"#111111","long","dress","#8a5a2a","#f5f5f4","none"),1),
  T("vasaia","giappone",10,6,"La vasaia Jōmon","La ceramica segnata con la corda",LK(sk2,"#1a1008","long","tunic","#a0461f","#fde68a","band"),1),
  T("morse","giappone",10,14,"Edward S. Morse, naturalista","Il cumulo di conchiglie di Ōmori",LK(sk3,"#6b4a2a","short","tunic","#334155","#f5f5f4","none")),
@@ -26,7 +26,10 @@ return [
  T("cronistawei","giappone5",10,14,"Il cronista cinese","Le cronache di Wei",LK(sk3,"#111111","bald","toga","#f5f5f4","#be185d","none")),
  V("vgi_ken","giappone",6,14,"Ken, studente",["Jōmon vuol dire segno di corda.", "I cocci più antichi del Giappone hanno circa sedicimila anni.", "I Jōmon non coltivavano grandi campi."],LK(sk,"#111111","short","tunic","#1d4ed8","#f5f5f4","none")),
  V("vgi_yuki","giappone",2.8,10.5,"Yuki, restauratrice",["Molti vasi arrivano a noi in cocci.", "Il disegno della corda si riconosce anche su un pezzo piccolo.", "Prima di incollare, si fotografa ogni frammento."],LK(sk2,"#3a2a1a","long","dress","#a16207","#f5f5f4","none"),1),
- V("vgi_taro","giappone",14,6.5,"Taro, pescatore",["Kaizuka vuol dire cumulo di conchiglie.", "Il salmone risale i fiumi del nord in autunno.", "Con una piroga si arrivava fino alle isole."],LK(sk3,"#3a2a1a","short","tunic","#0f766e","#f5f5f4","none"))
+ V("vgi_taro","giappone",14,6.5,"Taro, pescatore",["Kaizuka vuol dire cumulo di conchiglie.", "Il salmone risale i fiumi del nord in autunno.", "Con una piroga si arrivava fino alle isole."],LK(sk3,"#3a2a1a","short","tunic","#0f766e","#f5f5f4","none")),
+ V("vgi_mei","giappone2",14,6.5,"Mei, guida",["Sannai-Maruyama è il più grande villaggio Jōmon trovato finora.", "Si trova ad Aomori, nel nord dell'isola di Honshū.", "Dal 2021 fa parte del patrimonio UNESCO."],LK(sk,"#111111","long","dress","#3f6212","#f5f5f4","none"),1),
+ V("vgi_sora","giappone2",6,14,"Sora, curioso",["Dogū vuol dire figura di terra.", "Molte figurine sono state trovate rotte.", "Perché fossero fatte non lo sa nessuno con certezza."],LK(sk2,"#1a1008","short","tunic","#1d4ed8","#f5f5f4","none")),
+ V("vgi_nao","giappone2",2.8,10.5,"Nao, studentessa",["A Ōyu ci sono due grandi cerchi di pietre.", "Le pietre venivano da un fiume a circa sette chilometri.", "Un gruppo di pietre è chiamato meridiana."],LK(sk3,"#3a2a1a","long","dress","#a16207","#f5f5f4","none"),1)
 ];};
 const GIA_SEQ=()=>GIA_IDS.map(id=>[id,NPCS.find(n=>n.id==id).lessons]);
 const GIA_OBJS=(OBJ,OBJW)=>[
@@ -35,6 +38,12 @@ const GIA_OBJS=(OBJ,OBJW)=>[
  OBJ("bottegavasaio","giappone","🏺","La capanna della vasaia","Argilla, corda e fuoco."),
  OBJ("nascitavaso","giappone","⏳","Nasce un vaso","Dall'argilla al falò."),
  OBJ("scavoomori","giappone","🐚","Scavo a Ōmori","Sotto le conchiglie."),
- OBJ("mappagiappone1","giappone","🗺️","Plastico del Giappone","Le terre dei Jōmon.")
+ OBJ("mappagiappone1","giappone","🗺️","Plastico del Giappone","Le terre dei Jōmon."),
+ OBJ("vetrinasannai","giappone2","🔍","Vetrina del villaggio","Chi non c'entra?"),
+ OBJ("trovatoimmaginato","giappone2","🗂️","Trovato o immaginato?","Dati e ipotesi."),
+ OBJ("bottegadogu","giappone2","🗿","Il banco dei dogū","Argilla e piccole figure."),
+ OBJ("storiasannai","giappone2","⏳","La storia del villaggio","Dalle case all'UNESCO."),
+ OBJ("scavosannai","giappone2","🪵","Scavo a Sannai-Maruyama","Che cosa c'è nelle buche?"),
+ OBJ("mappagiappone2","giappone2","🗺️","Plastico del nord","Villaggi e cerchi.")
 ];
-const GIA_KIND={vetrinajomon:["case",2],stagionijomon:["plinth",3],bottegavasaio:["case",6],nascitavaso:["case",5],scavoomori:["case",9],mappagiappone1:["stand",11]};
+const GIA_KIND={vetrinajomon:["case",2],stagionijomon:["plinth",3],bottegavasaio:["case",6],nascitavaso:["case",5],scavoomori:["case",9],mappagiappone1:["stand",11],vetrinasannai:["case",2],trovatoimmaginato:["plinth",3],bottegadogu:["case",6],storiasannai:["case",5],scavosannai:["case",9],mappagiappone2:["stand",11]};

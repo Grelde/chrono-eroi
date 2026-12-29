@@ -48,8 +48,8 @@ const TIPI={
 
 // colore del modello -> tipo di superficie
 const COLORI={
- metallo:'d4a017 f5b800 b8801f d9a838 b8a24a f0d58a b8c0cc b8bcc4 8a94a6 8a8f99 6a6e76 8a8a92 e8c040 8a6a2a e2b53c facc15 c9a15a',
- ferro:'3a3a44 3a3a40 4a3a2a',
+ metallo:'a8702c d4a017 f5b800 b8801f d9a838 b8a24a f0d58a b8c0cc b8bcc4 8a94a6 8a8f99 6a6e76 8a8a92 e8c040 8a6a2a e2b53c facc15 c9a15a',
+ ferro:'3a3a42 5a2a12 3a3a44 3a3a40 4a3a2a',
  legno:'8a5a2b 7a4a22 c28a4a a9733a a8672a 8a5220 8a5a2e b97a36 6b4a24 6b4423 5a3d24 5a3415 8b5a2b c49a5c 4a2c14 5e3a1e 3a2414 7a3a1a 8a6a3a 6b5a44 6b5a45 9a7a4a a9854d c9a06a 3a2a10 f1d9a8 b08a5a 7f1d1d 3b2a1a 7c3a12 5b4636 6b3a2a 5b3a2a 6b3a22 5a3d1a 6b4a1f 4a3a22 6b3a1a 6b4a2a b08a4a 8a6a4a',
  corteccia:'9a6a3a 8a5a2e',
  pietra:'cfc6b3 e2dac8 b9ae97 cdbf9f b3a380 d8cfbb bdb3a2 cfc7b6 d8d0c0 d9cbb0 c9b99a d9cdb2 b9aa88 cfc6b0 d5cab2 c4b89e cfc0a0 e2d6b8 e6dece cfc4ac 9a8f78 e8d3a8 cdbb92 b8a98a 5a4a38 e6dcc6',

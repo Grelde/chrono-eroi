@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.71.0
+- Il museo ha le sue luci vere (practical lighting): torce accanto alle porte, bracieri negli angoli, lampade sopra i quadri, vetrine illuminate, faretti sui grandi allestimenti, candelabri nell’atrio, lampioni nel piazzale. L’atmosfera è da sera al museo; alla qualità minima resta la luce del giorno.
+
 ## v1.70.0
 - Grafica 3D con superfici PBR (rilievo, ruvidezza, metallo): legno, pietra, marmo, stoffa, metallo, foglie, tegole e altro, generate dal gioco. Luce con riflessi; tolti i contorni neri.
 

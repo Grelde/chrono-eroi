@@ -2,11 +2,15 @@ import * as THREE from 'three';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import MODELLI from './modelli.js';
+import {creaLuci} from './luci.js';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {superficie,tipoDi,PER_NOME,rilievoDa,uvScatola} from './superfici.js';
 // Motore 3D del museo: riceve dal gioco la descrizione della stanza e lo stato (persone, eroe) e disegna.
 const api={ok:false,room:null};
-let fades=[],renderer,scene,camera,sun,host,glc,root,hl,pickables=[],people=new Map(),hero=null,dynObjs=[],spinners=[];
+// di sera il museo vive delle sue lampade; alla qualita' minima (senza luci vere) si torna al giorno
+const SERA={cielo:[0xc4ccf0,0x7a6450,.4],sole:0xdfe0ff,forza:1.15,env:.2},GIORNO={cielo:[0xfff6e8,0xb89a6e,.7],sole:0xffe9c4,forza:2.7,env:.35};
+const atmosfera=a=>{hemi.color.setHex(a.cielo[0]);hemi.groundColor.setHex(a.cielo[1]);hemi.intensity=a.cielo[2];sun.color.setHex(a.sole);sun.intensity=a.forza;scene.environmentIntensity=a.env};
+let luci,hemi,fades=[],renderer,scene,camera,sun,host,glc,root,hl,pickables=[],people=new Map(),hero=null,dynObjs=[],spinners=[];
 const cam={x:0,z:0,zoom:1},tmp=new THREE.Vector3();
 const gm=new THREE.DataTexture(new Uint8Array([90,90,90,255,170,170,170,255,225,225,225,255,255,255,255,255]),4,1,THREE.RGBAFormat);gm.minFilter=gm.magFilter=THREE.NearestFilter;gm.needsUpdate=true;
 const col=c=>{if(typeof c=='string'&&c[0]=='#'&&c.length==5)c=c.slice(0,4);return new THREE.Color(c||'#cccccc')};
@@ -54,9 +58,9 @@ api.attach=function(h){host=h;if(renderer){host.insertBefore(glc,host.firstChild
  glc=renderer.domElement;glc.id='gl3d';glc.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;display:block';host.insertBefore(glc,host.firstChild);
  const w=host.clientWidth||900,hh=host.clientHeight||520;renderer.setSize(w,hh,false);
  scene=new THREE.Scene();scene.background=new THREE.Color(0x86c85a);camera=new THREE.PerspectiveCamera(28,w/hh,1,400);
- scene.add(new THREE.HemisphereLight(0xfff6e8,0xb89a6e,.7));
- {const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.35;pm.dispose()}
- sun=new THREE.DirectionalLight(0xffe9c4,2.7);sun.castShadow=true;sun.shadow.mapSize.set(api.mobile?1024:2048,api.mobile?1024:2048);const sc=sun.shadow.camera;sc.left=-26;sc.right=26;sc.top=26;sc.bottom=-26;sc.near=1;sc.far=100;sun.shadow.radius=4;sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;scene.add(sun,sun.target);
+ hemi=new THREE.HemisphereLight(...SERA.cielo);scene.add(hemi);
+ {const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=SERA.env;pm.dispose()}
+ sun=new THREE.DirectionalLight(SERA.sole,SERA.forza);sun.castShadow=true;sun.shadow.mapSize.set(api.mobile?1024:2048,api.mobile?1024:2048);const sc=sun.shadow.camera;sc.left=-26;sc.right=26;sc.top=26;sc.bottom=-26;sc.near=1;sc.far=100;sun.shadow.radius=4;sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;scene.add(sun,sun.target);luci=creaLuci(scene,api.mobile?5:10);
  hl=new THREE.Mesh(new THREE.RingGeometry(.9,1.25,32),new THREE.MeshBasicMaterial({color:0xffe27a,transparent:true,opacity:.85,side:THREE.DoubleSide,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));hl.rotation.x=-Math.PI/2;hl.renderOrder=5;hl.visible=false;scene.add(hl);
  api.ok=true;api.glc=glc}catch(e){console.warn('3D non disponibile',e);api.ok=false}return api.ok};
 api.resize=function(){if(!api.ok)return;const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
@@ -102,7 +106,7 @@ function mergeStatic(){root.updateMatrixWorld(true);const groups=new Map(),del=[
  del.forEach(o=>{o.parent.remove(o);if(!o.geometry.userData.keep)o.geometry.dispose()});
  groups.forEach(g=>{if(g.gs.length==1&&0)return;const ge=mergeGeometries(g.gs,false);g.gs.forEach(x=>x.dispose());if(!ge)return;if(g.m.userData.box)uvScatola(ge);const me=new THREE.Mesh(ge,g.m);me.castShadow=g.c;me.receiveShadow=g.r;root.add(me)})}
 // ---------- costruzione stanza ----------
-function clearRoom(){if(root){scene.remove(root);const ms=new Set(),gs=new Set();root.traverse(o=>{if(o.geometry&&!o.geometry.userData.keep)gs.add(o.geometry);const m=o.material;if(m)(Array.isArray(m)?m:[m]).forEach(x=>{if(!x.userData.keep)ms.add(x)})});gs.forEach(g=>g.dispose());ms.forEach(m=>{if(m.map&&!m.map.userData.keep)m.map.dispose();m.dispose()})}root=new THREE.Group();scene.add(root);pickables=[];fades=[];flames.length=0;people.clear();hero=null;spinners=[];dynObjs=[]}
+function clearRoom(){if(root){scene.remove(root);const ms=new Set(),gs=new Set();root.traverse(o=>{if(o.geometry&&!o.geometry.userData.keep)gs.add(o.geometry);const m=o.material;if(m)(Array.isArray(m)?m:[m]).forEach(x=>{if(!x.userData.keep)ms.add(x)})});gs.forEach(g=>g.dispose());ms.forEach(m=>{if(m.map&&!m.map.userData.keep)m.map.dispose();m.dispose()})}root=new THREE.Group();scene.add(root);pickables=[];fades=[];flames.length=0;if(luci)luci.svuota();people.clear();hero=null;spinners=[];dynObjs=[]}
 const L_=(o,x,y,z)=>{o.position.set(x,y,z);return o};
 api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.spec=spec;
  const {NX,NY,fam,regs,part,doors,objs,decor,themes,ext}=spec,WALL=3.4,add=o=>{root.add(o);return o},DES=fam=='egitto'||fam=='sumeri';
@@ -173,7 +177,7 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
    add(mesh(g(4,.06,L),cm,X,.03,Z,false,true));[-1,1].forEach(sg=>add(mesh(g(.18,.07,L),gold,ax=='x'?X:X+sg*1.8,.03,ax=='x'?Z+sg*1.8:Z,false,true)))});
   const k0=RW,k1=NX-RW;
   for(let i=k0;i<k1;i++){[[i+.5,k0+.5],[i+.5,k1-.5],[k0+.5,i+.5],[k1-.5,i+.5]].forEach(([x,z])=>siepe(x,z))}
-  const cx=(k0+k1)/2;gn(root,'fontana',{x:cx,z:cx,ol:true});
+  const cx=(k0+k1)/2;gn(root,'fontana',{x:cx,z:cx,ol:true});luci.fonte(root,'fontana',cx,1.3,cx+1.6);
   OLD=true;for(let i=0;i<260;i++){const x=k0+1.5+rnd()*(k1-k0-3),z=k0+1.5+rnd()*(k1-k0-3);if(Math.hypot(x-cx,z-cx)<5.6)continue;flower(x,z)}OLD=false}
  // sale di forma diversa: angoli tagliati (ottagonale), colonne (sala d'onore), tappeto tondo (salottino), passatoia (galleria)
  if(spec.lay&&!ext){spec.lay.rooms.forEach(r=>{const th=themes[r.key]||themes[Object.keys(themes)[0]],cx=(r.x0+r.x1)/2,cz=(r.z0+r.z1)/2;
@@ -189,7 +193,7 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
   [[1,X.c0+8,'z'],[X.c1-8,N-1,'z'],[1,X.c0+8,'x'],[X.c1-8,N-1,'x']].forEach(([a,b,ax])=>{const L=b-a,mm=(a+b)/2,g=(w,y,ll)=>ax=='x'?RB(ll,y,w,.03):RB(w,y,ll,.03),Xp=ax=='x'?mm:m,Zp=ax=='x'?m:mm;
    add(mesh(g(4,.06,L),cm,Xp,.03,Zp,false,true));[-1,1].forEach(sg=>add(mesh(g(.18,.07,L),gold,ax=='x'?Xp:Xp+sg*1.8,.03,ax=='x'?Zp+sg*1.8:Zp,false,true)))});
   add(mesh(new THREE.CylinderGeometry(11,11,.05,48),M('#b3222f'),m,.03,m,false,true));add(mesh(new THREE.CylinderGeometry(10.4,10.4,.06,48),M('#e2b53c'),m,.035,m,false,true));add(mesh(new THREE.CylinderGeometry(10.1,10.1,.07,48),M('#c43a3f'),m,.04,m,false,true));
-  gn(root,'fontana',{x:m,z:m,ol:true});
+  gn(root,'fontana',{x:m,z:m,ol:true});luci.fonte(root,'fontana',m,1.3,m+1.6);
   OLD=true;const inC=(x,z,g)=>(x>X.c0-g&&x<X.c1+g&&z>X.c0-g&&z<X.c1+g)||(x>X.a0-g&&x<X.a1+g)||(z>X.a0-g&&z<X.a1+g);
   for(let i=0;i<70;i++){const x=-3+rnd()*(N+6),z=-3+rnd()*(N+6);if(inC(x,z,5))continue;tree(x,z,.9+rnd()*.6,rnd()<.35?1:0)}
   for(let i=0;i<260;i++){const x=rnd()*N,z=rnd()*N;if(inC(x,z,2.2))continue;flower(x,z)}
@@ -244,8 +248,14 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
  const glass=new THREE.MeshPhysicalMaterial({color:0xcfeaff,transparent:true,opacity:.22,roughness:.05,clearcoat:1,depthWrite:false});
  const woodM=M('#8a5a2b'),capM=M('#e8d3a8');
  const wins=[],T=.5;
+ // fonti di luce a parete: modello, luce davanti al muro e alone sull'intonaco
+ const MURO={torcia:['torcia',2.0,.55,2.5,2.35,.02],applique:['applique',2.1,.55,2.45,2.4,.02],quadro:['lampada_quadro',3.02,.75,2.6,2.35,.17]};
+ function aMuro(tipo,axis,u,line,alt){const [nome,y,off,ly,hy,ho]=MURO[tipo],Z=axis=='z',at=o=>Z?[u,line+o]:[line+o,u];
+  {const[x,z]=at(0);gn(root,nome,{x,y:alt||y,z,ry:Z?0:Math.PI/2,cast:false})}
+  const[x,z]=at(off),[hx,hz]=at(ho);luci.fonte(root,tipo,x,ly,z,{muro:{x:hx,y:hy,z:hz,ry:Z?0:Math.PI/2}})}
  const wallSeg=seg=>{const {axis,line,a,b}=seg,Z=axis=='z',th=themes[seg.key]||themes[Object.keys(themes)[0]],wc=Z?th.wr:th.wl;
   const at=(u,off)=>Z?[u,line+off]:[line+off,u],box=(L,H,D,r)=>Z?RB(L,H,D,r):RB(D,H,L,r);
+  const torcia=u=>{if(u>a+.2&&u<b-.2)aMuro(/^hall/.test(seg.key)?'applique':'torcia',axis,u,line)};
   const ds=doors.filter(d=>d.wall==seg.wall&&Math.abs((d.line||0)-line)<.01&&d.p>a&&d.p<b),cuts=[];
   ds.forEach(d=>cuts.push({a:d.p-1.15,b:d.p+1.15,door:d}));seg.open.forEach(([p,q])=>cuts.push({a:p,b:q,open:1}));
   const busy=p=>cuts.some(c=>{const m=c.door&&c.door.per?2.4:1.4;return p>c.a-m&&p<c.b+m});
@@ -260,7 +270,9 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
    if(c.open){put(c.a,c.b,2.9,WALL);
     {const[x,z]=at(mid,-T/2+.05);gn(root,'stipiti',{x,z,ry:Z?0:Math.PI/2,sx:Lc/2.3,ol:true})}
     if(th.title){const lb=label(th.title.replace(/^[^·]*·\s*/,''),{size:22,sc:66,bg:'rgba(90,55,25,.88)'}),[x,z]=at(mid,.3);lb.position.set(x,3.7,z);add(lb)}}
+   if(c.open||(c.door&&!c.door.per)){torcia(c.a-.38);torcia(c.b+.38)}
    if(c.door){const d=c.door;put(c.a,c.b,2.75,WALL);OLD=true;
+    if(d.per)[-1.72,1.72].forEach(du=>aMuro('quadro',axis,mid+du,line,2.95));
     {const[x,z]=at(mid,-T/2+.1);gn(root,'portone',{x,z,ry:Z?0:Math.PI/2,pal:{porta:d.locked?'#7a7a80':'#4a2c14',porta2:d.locked?'#8a8a90':'#5e3a1e'},ol:true})}OLD=false;
     if(d.per){const P=d.per;{const lb=label(d.label,{size:30,sc:58,bg:P.bg}),[x,z]=at(mid,.4);lb.position.set(x,4.25,z);add(lb)}
      {const lb=label(P.era,{size:20,sc:66,bg:'rgba(30,25,20,.78)'}),[x,z]=at(mid,.4);lb.position.set(x,3.72,z);add(lb)}
@@ -271,6 +283,8 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
     {const[x,z]=at(mid,.55);add(mesh(box(2.6,.12,1.1,.05),M('#e6dcc6'),x,.06,z))}
     const pk=new THREE.Mesh(box(2.4,3,1.6,.01),new THREE.MeshBasicMaterial({visible:false}));const[x,z]=at(mid,.8);pk.position.set(x,1.5,z);pk.userData.pick={kind:'door',id:d.id};add(pk);pickables.push(pk);d.gx3=x;d.gy3=z}});
   put(cur,b,0,WALL);
+  // nei corridoi non ci sono finestre: torce a passo regolare
+  if(seg.cor)for(let u=a+3.6;u<b-1.5;u+=6.4)if(!busy(u))torcia(u);
   spans(a-(seg.wall=='R'&&!seg.cor?T:0),b,seg.open).forEach(([p,q])=>{const Lt=q-p;{const[x,z]=at(p+Lt/2,.1);add(mesh(box(Lt,.28,.2,.04),M('#6b4a24'),x,.14,z))}{const[x,z]=at(p+Lt/2,-T/2);add(mesh(box(Lt,.22,T+.25,.06),M('#9a7a4a'),x,WALL+.05,z))}for(let u=p+.5;u<q;u+=1){const[x,z]=at(u,.06);gn(root,'dentelli',{x,y:WALL-.14,z,ry:Z?0:Math.PI/2,cast:false,ol:false})}})};
  if(ext)buildExterior(spec,add,tree,doors,pickables);else segs.forEach(wallSeg);
  if(ext){}
@@ -283,7 +297,7 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
   gn(g,'cornice',{sx:w/1.5,sy:h/1.6,ol:false});g.add(mesh(new THREE.PlaneGeometry(w,h),M(bg),0,0,.07,false,true,false));
   const e=emojiSprite(emoji,Math.min(w,h)*.8);e.position.set(0,0,.2);g.add(e);OLD=true;
   if(axis=='p'){g.position.set(pos,1.2,po+.06)}else{const ln=po||0;g.position.set(axis=='z'?pos:ln+.06,2.0,axis=='z'?ln+.06:pos);if(axis=='x')g.rotation.y=Math.PI/2}
-  add(g);if(wo){const pk=new THREE.Mesh(new THREE.BoxGeometry(2,2.2,1.4),new THREE.MeshBasicMaterial({visible:false}));pk.position.copy(g.position);pk.userData.pick={kind:'obj',id:wo.id};add(pk);pickables.push(pk);dynObjs.push({id:wo.id,wall:true,x:g.position.x,y:g.position.y,z:g.position.z,axis})}}
+  add(g);if(!low&&(axis=='z'||axis=='x'))aMuro('quadro',axis,pos,po||0);if(wo){const pk=new THREE.Mesh(new THREE.BoxGeometry(2,2.2,1.4),new THREE.MeshBasicMaterial({visible:false}));pk.position.copy(g.position);pk.userData.pick={kind:'obj',id:wo.id};add(pk);pickables.push(pk);dynObjs.push({id:wo.id,wall:true,x:g.position.x,y:g.position.y,z:g.position.z,axis})}}
  const segObjs=seg=>objs.filter(o=>o.k=='wall'&&o.wall==seg.wall&&Math.abs((o.wl||0)-seg.line)<.01&&o.p>seg.a&&o.p<seg.b);
  if(!ext)segs.forEach(seg=>segObjs(seg).forEach(o=>picture(seg.axis,o.p,o.emoji,fam=='egitto'?'#e9d9a6':fam=='preistoria'?'#d8c7a3':fam=='sumeri'?'#dcc6a0':'#d9c27a',o,false,seg.line)));
  if(!ext)segs.forEach(seg=>{const {axis,line,a,b}=seg,Z=axis=='z';let i=0;
@@ -306,11 +320,13 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
  const BOOKC=fam=='cina'||fam=='han'||fam=='indo'||fam=='vedica'||fam=='maurya'||fam=='hindukush'?['#c9a86a','#b7925a','#d9bf88','#a8844e']:fam=='egitto'||fam=='sumeri'?['#d8c08a','#c9a86a','#e2cfa0','#b89a62']:['#b3222f','#2a6fd6','#3f9d3a','#d4a017','#7b2d8e','#c2410c'];
  const hid=t=>{let h=7;for(const c of String(t||''))h=(h*31+c.charCodeAt(0))>>>0;return h};
  const emo=(g,e,sz,y)=>{const sp=emojiSprite(e,sz);sp.position.set(0,y,0);g.add(sp);return sp};
+ const TECA={vetrina:[2.4,1.2],rotonda:[2.39,.9],cassettiera:[1.99,.9],bacheca:[1.3,1.4]};
  const VC={};const VAR=(kind,id,emoji)=>{if(!id||emoji=='🟠')return 0;VC[kind]=(VC[kind]||0)+1;const h=hid(fam)+VC[kind]*(kind=='case'?2:1)+(hid(id)%2);if(kind=='case')return h%5;if(kind=='plinth')return fam=='preistoria'?[0,1,2,3][h%4]:h%3;return h%4};
  const pedestal=(x,z,kind,emoji,name,id)=>{const g=new THREE.Group();g.position.set(x,0,z);const v=VAR(kind,id,emoji);
   const pal={legno:WOOD,fregio:TRIM};BOOKC.slice(0,4).forEach((c,i)=>pal['libro'+i]=c);
   const nome=kind=='case'?['vetrina','libreria','bacheca','rotonda','cassettiera'][v]:kind=='plinth'?['piedistallo','rocco','gradini','masso'][v]:['asta','cavalletto','stendardo','stele'][v];
   gn(g,nome,{pal,ol:true});
+  if(TECA[nome]){const[h,l]=TECA[nome];gn(g,'luce_teca',{y:h,sx:l,cast:false});luci.fonte(root,'teca',x,h-.2,z)}
   // il vetro resta trasparente, disegnato dal motore
   if(nome=='vetrina')g.add(mesh(RB(1.5,1.34,1.5,.1),glassM,0,1.76,0,false,false,false));
   if(nome=='bacheca')g.add(mesh(RB(1.7,.35,1.2,.04),glassM,0,1.15,0,false,false,false));
@@ -329,7 +345,7 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
    const alongZ=Math.abs(a.gx-b.gx)<.6&&ia.wallX,alongX=Math.abs(a.gy-b.gy)<.6&&ia.wallZ;if(!alongZ&&!alongX)continue;{const r=ia.r,mx=(a.gx+b.gx)/2,mz=(a.gy+b.gy)/2;if(alongX?Math.abs(mx-(r.x0+r.x1)/2)>(r.x1-r.x0)*.2:Math.abs(mz-(r.z0+r.z1)/2)>(r.z1-r.z0)*.2)continue}if(hid(a.id+b.id)%2)continue;
    MRG.set(a.id,{lead:1,a,b,alongX});MRG.set(b.id,{lead:0});break}})}
  const bigCase=(m)=>{const {a,b,alongX}=m,cx=(a.gx+b.gx)/2,cz=(a.gy+b.gy)/2,L=Math.hypot(a.gx-b.gx,a.gy-b.gy)+1.8,g=new THREE.Group();g.position.set(cx,0,cz);if(!alongX)g.rotation.y=Math.PI/2;
-  gn(g,'teca_grande',{sx:L/6,pal:{legno:WOOD,fregio:TRIM},ol:true});g.add(mesh(RB(L,1.34,1.5,.08),glassM,0,1.76,0,false,false,false));add(g)};
+  gn(g,'teca_grande',{sx:L/6,pal:{legno:WOOD,fregio:TRIM},ol:true});gn(g,'luce_teca',{y:2.4,sx:L-.5,cast:false});luci.fonte(root,'teca',cx,2.2,cz);g.add(mesh(RB(L,1.34,1.5,.08),glassM,0,1.76,0,false,false,false));add(g)};
  objs.filter(o=>o.k!='wall').forEach(o=>{const mg=MRG.get(o.id);let g;if(mg){if(mg.lead)bigCase(mg);g=new THREE.Group();g.position.set(o.gx,0,o.gy);const sp=emojiSprite(o.emoji,1.1);sp.position.set(0,1.7,0);g.add(sp);add(g)}else g=pedestal(o.gx,o.gy,o.k,o.emoji,o.name,o.id);const pk=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,3,10),new THREE.MeshBasicMaterial({visible:false}));pk.position.set(o.gx,1.5,o.gy);pk.userData.pick={kind:'obj',id:o.id};add(pk);pickables.push(pk);dynObjs.push({id:o.id,x:o.gx,y:0,z:o.gy})});
  // cartelli degli allestimenti: leggio con titolo, si può leggere avvicinandosi
  (spec.signs||[]).forEach(o=>{const g=new THREE.Group();g.position.set(o.gx,0,o.gy);gn(g,'leggio',{ol:true});
@@ -337,6 +353,14 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.room=spec.room;api.sp
   pt.position.set(0,1.25+.03,.05);pt.rotation.x=-.6;pt.translateZ(.05);g.add(pt);
   const pk=new THREE.Mesh(new THREE.CylinderGeometry(.8,.8,2,8),new THREE.MeshBasicMaterial({visible:false}));pk.position.y=1;pk.userData.pick={kind:'sign',id:o.id};g.add(pk);pickables.push(pk);
   add(g);dynObjs.push({id:o.id,x:o.gx,y:0,z:o.gy})});
+ // lampade a terra, solo dove non c'e' nient'altro
+ const occ=[...objs.filter(o=>o.k!='wall').map(o=>[o.gx,o.gy]),...decor.map(o=>[o.gx,o.gy,o.k=='plant'||o.k=='bench'?1.5:5]),...(spec.signs||[]).map(o=>[o.gx,o.gy]),...spec.npcs.map(o=>[o.gx,o.gy]),...doors.map(o=>[o.gx,o.gy,2.6])];
+ const libero=(x,z)=>!occ.some(([u,v,r])=>u!=null&&Math.hypot(x-u,z-v)<(r||1.7));
+ const aTerra=(tipo,nome,x,z,h)=>{if(!libero(x,z))return;gn(root,nome,{x,z});luci.fonte(root,tipo,x,h,z)};
+ if(!ext&&spec.lay)spec.lay.rooms.forEach(r=>{const d=r.c?r.c/2+.6:.85;[[r.x0,r.z0,1,1],[r.x1,r.z0,-1,1],[r.x0,r.z1,1,-1],[r.x1,r.z1,-1,-1]].forEach(([x,z,sx,sz])=>aTerra('braciere','braciere',x+sx*d,z+sz*d,1.9))});
+ if(!ext&&spec.cross){const X=spec.cross,N=X.N,m=(X.a0+X.a1)/2;
+  for(let k=4;k<X.c0-1;k+=7)[-2.8,2.8].forEach(o=>[[m+o,k],[m+o,N-k],[k,m+o],[N-k,m+o]].forEach(([x,z])=>aTerra('candelabro','candelabro',x,z,2.6)));
+  for(let i=0;i<8;i++){const a=(i+.5)*Math.PI/4;aTerra('candelabro','candelabro',m+Math.cos(a)*7.6,m+Math.sin(a)*7.6,2.6)}}
  OLD=false;mergeStatic();
  // persone: create al primo frame
  spec.npcs.forEach(n=>{const p=person(n.look,n.name,n.lv?[n.lv,n.tier]:null);add(p.g);p.id=n.id;p.hy=n.hy||0;people.set(n.id,p);const pk=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,3.2,8),new THREE.MeshBasicMaterial({visible:false}));pk.position.y=1.6;pk.userData.pick={kind:'npc',id:n.id};p.g.add(pk);pickables.push(pk)});
@@ -350,6 +374,11 @@ const PEZZI={trex:['trex','🦖 Tirannosauro',6.6,-Math.PI/2],mammoth:['mammut',
  giza:['giza','🔺 Le piramidi di Giza',3.6],anubis:['anubi','🐕 Anubi, guardiano delle tombe',3.6,Math.PI],chariot:['carro','🏹 Carro da guerra egizio',3.0],abusimbel:['abusimbel','👑 Ramses II ad Abu Simbel',5.2,Math.PI],faro:['faro','🔥 Il Faro di Alessandria',7.0]};
 function setPiece(kind,x,z,add){const g=new THREE.Group();g.position.set(x,0,z);const [nome,titolo,alto,giro=0]=PEZZI[kind];
  gn(g,nome,{ry:giro,ol:true});
+ if(kind!='camp'&&kind!='faro'){const bb=new THREE.Box3().setFromObject(g);
+  [bb.min.x+.5,bb.max.x-.5].forEach(fx=>{gn(root,'faretto',{x:fx,z:bb.max.z+.55,cast:false});luci.fonte(root,'faretto',fx,1.7,bb.max.z+.5,{terra:false})});
+  luci.fonte(root,'faretto',x,.4,z,{terra:true})}
+ if(kind=='faro')luci.fonte(root,'faro',x,6.2,z+.6);
+ if(kind=='camp')luci.fonte(root,'fuoco',x,1.7,z);
  if(kind=='camp'){const f1=mesh(new THREE.ConeGeometry(.5,1.2,10),new THREE.MeshBasicMaterial({color:0xff8a1f}),0,.9,0,false,false,false),f2=mesh(new THREE.ConeGeometry(.3,.8,10),new THREE.MeshBasicMaterial({color:0xffe066}),0,.8,0,false,false,false);f1.userData.dyn=f2.userData.dyn=1;g.add(f1,f2);flames.push(f1,f2)}
  const lb=label(titolo,{bg:'rgba(180,70,20,.9)',size:26});lb.position.set(0,alto,0);g.add(lb);add(g)}
 const flames=[];
@@ -380,6 +409,11 @@ function buildExterior(spec,add,tree,doors,pickablesRef){const {NX,NY}=spec;OLD=
  for(let j=0;j<11;j+=.8){gn(root,'muretto',{x:.1,z:j+.4,ry:Math.PI/2,ol:true});gn(root,'muretto',{x:NX-.1,z:j+.4,ry:Math.PI/2,ol:true})}
  for(let i=0;i<NX;i+=.8){if(i<5.0||i>8.4)gn(root,'muretto',{x:i+.4,z:11.1,ol:true})}
  [0,3.5,7,10.5].forEach(j=>{gn(root,'pilastro',{x:.1,z:j+.2,ol:true});gn(root,'pilastro',{x:NX-.1,z:j+.2,ol:true})});[2.8,5.0,9.0,11.2].forEach(i=>gn(root,'pilastro',{x:i,z:11.1,ol:true}));
+ // lampioni nel piazzale e lungo la strada, candelabri all'ingresso
+ const palo=(x,z)=>{gn(root,'lampione',{x,z});luci.fonte(root,'lampione',x,3.5,z)};
+ [[3.4,2.4],[NX-3.4,2.4],[3.4,10.2],[NX-3.4,10.2]].forEach(([x,z])=>palo(x,z));
+ for(let x=-12;x<NX+14;x+=9)palo(x,16.7);
+ if(d)[-2.4,2.4].forEach(o=>{gn(root,'candelabro',{x:d.p+o,z:1.5});luci.fonte(root,'candelabro',d.p+o,2.6,1.5)});
  // bus e taxi
  gn(root,'bus',{x:5,z:12.4,ol:true});gn(root,'taxi',{x:11,z:14.8,ol:true});
  // alberi decorativi
@@ -395,7 +429,9 @@ api.pick=function(cx,cy){const r=glc.getBoundingClientRect();pv.set((cx-r.left)/
 const sp=(e)=>{};
 const perf={acc:0,n:0,low:0};
 function setQ(q){api.q=q;const pr=Math.min(devicePixelRatio||1,q>=2?2:q==1?1.5:1);renderer.setPixelRatio(pr);api.resize();
- renderer.shadowMap.enabled=q>=1;sun.castShadow=q>=1;scene.traverse(o=>{if(o.material&&o.material.needsUpdate!==undefined)o.material.needsUpdate=true});
+ renderer.shadowMap.enabled=q>=1;sun.castShadow=q>=1;
+ // qualita' minima: niente luci puntiformi, sole di nuovo pieno
+ luci.accese(q>=1);atmosfera(q>=1?SERA:GIORNO);scene.traverse(o=>{if(o.material&&o.material.needsUpdate!==undefined)o.material.needsUpdate=true});
  mats.forEach(m=>{if(m.userData.nm)m.normalMap=q>=1?m.userData.nm:null})}
 api.setQ=setQ;
 api.frame=function(st,dt){if(!api.ok||!api.room)return;const t=st.t;
@@ -419,6 +455,7 @@ api.frame=function(st,dt){if(!api.ok||!api.room)return;const t=st.t;
  const asp=camera.aspect,k=cam.zoom*(asp<1?1.25/Math.max(.62,asp)*.78+.2:1);
  camera.position.set(cam.x+20*k,22*k,cam.z+20*k);camera.lookAt(cam.x,1.2,cam.z);
  sun.position.set(cam.x-14,26,cam.z-8);sun.target.position.set(cam.x,0,cam.z);
+ luci.frame(t,cam.x,cam.z);
  renderer.render(scene,camera)};
 api.snap=()=>{snapCam=true};api.where=id=>{const o=dynObjs.find(q=>q.id==id);return o?[o.x,o.y,o.z]:null};api.gl=()=>renderer&&renderer.info;
 api.zoom=d=>{cam.zoom=Math.max(.45,Math.min(1.6,cam.zoom*d));return cam.zoom};api.setZoom=z=>{cam.zoom=Math.max(.45,Math.min(1.6,+z||1))};

@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.81.0
+- Vestiti rifatti per tutti i personaggi: pieghe, orli ricamati e cuciture su tuniche e abiti, toga drappeggiata, armatura a lamine, collare egizio, camice con tasche, divisa e pelliccia. Volti e corpi restano quelli di prima.
+
 ## v1.80.0
 - Personaggi più definiti: texture dedicate a 512 pixel per tessuti (trama e pieghe), ricami sui bordi, pelle, capelli a ciocche, cuoio e metallo; ritratti delle lezioni al doppio della risoluzione.
 

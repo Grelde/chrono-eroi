@@ -1,13 +1,17 @@
 # Cambiamenti
 
-## v1.72.0
+## v1.74.0
 - Clearcoat: marmo, legno verniciato, pavimenti, ceramiche, metalli, veicoli e acqua hanno una finitura lucida che riflette lampade e sala. Alla qualità minima è spenta.
 
-## v1.71.0
+## v1.73.0
 - Il museo ha le sue luci vere (practical lighting): torce accanto alle porte, bracieri negli angoli, lampade sopra i quadri, vetrine illuminate, faretti sui grandi allestimenti, candelabri nell’atrio, lampioni nel piazzale. L’atmosfera è da sera al museo; alla qualità minima resta la luce del giorno.
 
-## v1.70.0
+## v1.72.0
 - Grafica 3D con superfici PBR (rilievo, ruvidezza, metallo): legno, pietra, marmo, stoffa, metallo, foglie, tegole e altro, generate dal gioco. Luce con riflessi; tolti i contorni neri.
+
+## v1.71.0
+- Nuova ala: Giappone antico (piano terra, braccio Asia). 5 sale: i Jōmon e la ceramica, villaggi e dogū, il riso degli Yayoi, fossati e campane di bronzo, la regina Himiko. 15 insegnanti.
+- Sala 1, i Jōmon: 45 lezioni nuove: una ragazza Jōmon (verde), una vasaia (giallo), Edward S. Morse e il cumulo di Ōmori (rosso). 6 giochi di sala e 3 visitatori con curiosità.
 
 ## v1.69.0
 - Grafica 3D rifatta con i Geometry Nodes di Blender (tools/blender/): 79 modelli tra piante, arredi, vetrine, allestimenti delle sale, porte, finestre, quadri, facciata, bus e taxi, personaggi.

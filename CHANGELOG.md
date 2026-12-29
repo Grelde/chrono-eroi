@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.72.0
+- Giappone antico, sala 2: villaggi, dogū e cerchi di pietre. 45 lezioni nuove: un ragazzo di Sannai-Maruyama (verde), la custode dei dogū (giallo), un'archeologa (rosso). 6 giochi di sala e 3 visitatori con curiosità.
+
 ## v1.71.0
 - Nuova ala: Giappone antico (piano terra, braccio Asia). 5 sale: i Jōmon e la ceramica, villaggi e dogū, il riso degli Yayoi, fossati e campane di bronzo, la regina Himiko. 15 insegnanti.
 - Sala 1, i Jōmon: 45 lezioni nuove: una ragazza Jōmon (verde), una vasaia (giallo), Edward S. Morse e il cumulo di Ōmori (rosso). 6 giochi di sala e 3 visitatori con curiosità.

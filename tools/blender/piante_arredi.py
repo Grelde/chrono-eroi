@@ -10,32 +10,59 @@ def modello(f):
 
 
 # ---------- giardino ----------
+def _foglia(k, lun, larg):
+    """Fogliolina: un doppio cono schiacciato, a punta (8 triangoli)."""
+    return k.muovi(k.palla(1, 1), s=(larg, larg * .22, lun))
+
+
+def _chioma(k, p, r, colori, seme, quante):
+    """Un ciuffo: nocciolo scuro morbido e tante foglie orientate seguendo la sua superficie."""
+    base = k.metti(k.gobbe(k.palla(r * .86, 2), r * .35, 1.7), colori[0], p)
+    dens = quante * .62 / (4 * PI * (r * .86) ** 2)
+    for i, col in enumerate(colori[1:]):
+        k.metti(k.sparsi(base, _foglia(k, .29, .14), dens * (1.0 if i == 0 else .5), .17 + .06 * i, seme + i * 13, .75, 1.3), col)
+
+
+def _tronco(k, h, r, col):
+    k.metti(k.gobbe(k.cono(r, r * .55, h, 12), r * .22, 4.0), col, (0, h / 2, 0))
+    for i in range(5):  # radici
+        a = i * 2 * PI / 5 + .4
+        k.metti(k.bezier((math.cos(a) * r * .5, .42, math.sin(a) * r * .5), (math.cos(a) * r, .2, math.sin(a) * r),
+                         (math.cos(a) * r * 1.3, .05, math.sin(a) * r * 1.3), (math.cos(a) * r * 2, .02, math.sin(a) * r * 2), r * .36, .03, 4, 3), col)
+
+
 @modello
 def quercia(k):
-    k.Y(.36, .2, 2.6, '#8a5a2b', (0, 1.3, 0), lati=8)
-    for x, y, z, rz in ((.45, 2.3, 0, -.6), (-.4, 2.1, -.15, .7)):
-        k.Y(.13, .07, 1.2, '#8a5a2b', (x, y, z), (0, 0, rz), lati=6)
-    ciuffo = k.muovi(k.palla(.2, 1), s=(1, .75, 1))
-    for p, r, col, seme in (((0, 3.55, 0), 1.55, '#4fae3f', 3), ((-1.15, 2.95, .3), 1.05, '#44a038', 7),
-                            ((1.15, 3.05, -.25), 1.1, '#5cc24a', 11), ((.15, 4.55, .1), 1.0, '#5cc24a', 19)):
-        base = k.metti(k.gobbe(k.palla(r, 2), r * .55, 1.3), col, p)
-        k.metti(k.sparsi(base, ciuffo, 6, .66, seme, .8, 1.45), '#6fd257' if seme % 2 else col)
+    _tronco(k, 2.5, .34, '#8a5a2b')
+    for x, y, z in ((1.0, 3.0, -.2), (-.95, 2.8, .25), (.1, 3.6, .1), (-.2, 2.9, -.8)):
+        k.metti(k.bezier((0, 1.9, 0), (x * .15, 2.5, z * .15), (x * .7, y - .3, z * .7), (x, y, z), .15, .05, 6, 8), '#8a5a2b')
+    for p, r, col, seme, n in (((0, 3.7, 0), 1.3, ('#3f9d3a', '#4fae3f', '#6fd257'), 3, 120), ((-1.15, 2.95, .35), .9, ('#3f9d3a', '#44a038', '#5cc24a'), 7, 60),
+                               ((1.2, 3.1, -.25), .95, ('#3f9d3a', '#4fae3f', '#5cc24a'), 11, 65), ((.25, 4.7, .15), .8, ('#44a038', '#5cc24a', '#6fd257'), 19, 50),
+                               ((-.25, 3.1, -1.0), .8, ('#3f9d3a', '#44a038', '#5cc24a'), 23, 45), ((.45, 2.85, .95), .7, ('#44a038', '#4fae3f', '#6fd257'), 29, 40)):
+        _chioma(k, p, r, col, seme, n)
 
 
 @modello
 def pino(k):
-    k.Y(.3, .18, 1.8, '#8a5a2b', (0, .9, 0), lati=8)
-    ago = k.muovi(k.cono(.17, 0, .42, 4), rot=(PI * 5 / 6, 0, 0))
+    _tronco(k, 1.7, .28, '#8a5a2b')
     for i in range(5):
-        base = k.Y(1.75 - i * .3, .06, 1.45, '#2f8f4a' if i % 2 else '#2a8043', (0, 1.9 + i * .82, 0))
-        k.metti(k.sparsi(base, ago, 3.2, .42, 5 + i, .8, 1.3), '#3aa556')
+        y, r = 1.75 + i * .78, 1.7 - i * .29
+        base = k.metti(k.gobbe(k.cono(r * .72, .05, 1.25, 14), .16, 3.0), '#2a8043', (0, y, 0))
+        ramo = k.muovi(k.cono(.11, 0, .52, 4), p=(0, 0, .2), rot=(PI * .62, 0, 0), s=(1, 1, .45))
+        k.metti(k.copie(ramo, [(math.cos(a * 2 * PI / 15 + i) * r * .66, y - .45 + (a % 2) * .12, math.sin(a * 2 * PI / 15 + i) * r * .66) for a in range(15)]), '#2f8f4a')
+        for a in range(13):  # frange di aghi verso l'esterno
+            t = a * 2 * PI / 13 + i * .7
+            k.metti(_foglia(k, .42, .13), '#3aa556' if a % 3 else '#2f8f4a', (math.cos(t) * r * .8, y - .52, math.sin(t) * r * .8), (.45, PI / 2 - t, 0))
+    k.metti(k.cono(.2, 0, .6, 10), '#3aa556', (0, 5.45, 0))
 
 
 @modello
 def cespuglio(k):
-    base = k.metti(k.gobbe(k.palla(.62, 3), .4, 2.2), '#3f9d3a', (0, .42, 0), s=(1.15, .85, 1.15))
-    k.metti(k.sparsi(base, k.muovi(k.palla(.11, 1), s=(1, .7, 1)), 10, .31, 4, .7, 1.3), '#55b84a')
-    k.metti(k.sparsi(base, k.palla(.065, 1), 3, .42, 9), '#ffd23f')
+    for p, r, seme in (((0, .48, 0), .52, 4), ((-.46, .34, .18), .36, 8), ((.44, .36, -.12), .38, 12), ((.12, .3, .42), .3, 16)):
+        _chioma(k, p, r, ('#2f7d32', '#3f9d3a', '#55b84a'), seme, int(r * 80))
+    for i in range(9):  # bacche e fiorellini
+        a = i * 2.4
+        k.S(.055, '#ffd23f' if i % 3 else '#ffffff', (math.cos(a) * (.2 + .05 * i), .82 - .045 * i, math.sin(a) * (.2 + .05 * i)), sub=1)
 
 
 @modello
@@ -63,8 +90,33 @@ def palma(k):
 
 @modello
 def siepe(k):
-    base = k.B(1.02, 1.04, 1.02, "#2f9a45", (0, .55, 0), r=.12)
-    k.metti(k.sparsi(base, k.muovi(k.palla(.12, 1), s=(1, .7, 1)), 7, .38, 2), "#3bae52")
+    base = k.B(.96, .98, .96, "#2f9a45", (0, .52, 0), r=.12)
+    k.metti(k.sparsi(base, _foglia(k, .17, .09), 17, .15, 2, .8, 1.25), "#3bae52")
+    k.metti(k.sparsi(base, _foglia(k, .15, .08), 7, .2, 9, .8, 1.2), "#55b84a")
+
+
+@modello
+def ciuffo(k):
+    """Erba alta: fili che si aprono a ventaglio."""
+    for i in range(8):
+        a = i * 2.4
+        x, z, h = math.cos(a), math.sin(a), .28 + (i * 7 % 5) * .05
+        k.metti(k.cono(.035, 0, h, 3), '#5cc24a' if i % 3 else '#3f9d3a', (x * .12, h * .46, z * .12), (z * .45, 0, -x * .45), (1, 1, .45))
+
+
+@modello
+def aiuola(k):
+    """Fioriera di pietra lunga 2 con cespi fioriti."""
+    k.B(2.0, .34, .7, '#cfc7b6', (0, .17, 0), r=.05)
+    k.B(2.12, .1, .82, '#d8d0c0', (0, .38, 0), r=.04)
+    k.B(1.86, .06, .56, '#5a3a22', (0, .42, 0))
+    for i in range(6):
+        x = -.76 + i * .3
+        base = k.metti(k.palla(.19, 1), '#3f9d3a', (x, .52, (i % 2) * .12 - .06), s=(1, .8, 1))
+        k.metti(k.sparsi(base, _foglia(k, .11, .06), 30, .09, i, .8, 1.2), '#55b84a')
+        for j in range(5):
+            a = j * 2.4 + i
+            k.S(.062, ('#ff6fa5', '#ffd23f', '#ffffff', '#c77dff')[(i + j // 3) % 4], (x + math.cos(a) * .12, .66 + .03 * (j % 2), (i % 2) * .12 - .06 + math.sin(a) * .12), (1, .6, 1), 1)
 
 
 @modello
@@ -83,6 +135,11 @@ def vaso(k):
     k.metti(k.anello(.43, .07, lati=6, ris=18), '#d86a3c', (0, .66, 0), (PI / 2, 0, 0))
     k.metti(k.anello(.35, .03, lati=5), '#e8b08a', (0, .3, 0), (PI / 2, 0, 0))
     k.Y(.39, .39, .05, '#5a3a22', (0, .62, 0), lati=16)
+    for q in (-1, 1):
+        k.metti(k.anello(.12, .03, PI * 1.3, 5, 12), '#d86a3c', (q * .42, .46, 0), (0, 0, -q * PI / 2 - .6))
+    for i in range(14):
+        a = i * 2 * PI / 14
+        k.S(.028, '#f1d9a8', (math.cos(a) * .37, .36, math.sin(a) * .37), sub=1)
     foglia = k.muovi(k.palla(.14, 1), s=(1, .35, .65))
     for p, r, s in (((0, 1.1, 0), .46, 2), ((-.33, .92, .15), .32, 5), ((.36, .95, -.1), .34, 8), ((0, 1.55, 0), .3, 12)):
         base = k.S(r, '#3f9d3a', p)
@@ -343,3 +400,100 @@ def stele(k):
         for j in range(4):
             if (i * 3 + j) % 5:
                 k.B(.13 + (i + j) % 3 * .04, .06, .03, '#8a8174', (-.36 + j * .24, .45 + i * .17, .18))
+
+
+# ---------- lesene agli estremi dei muri (dietro = z<0, sporgono di .22) ----------
+def _base(k, col):
+    k.B(.86, .3, .36, col, (0, .15, .1), r=.05)
+    k.B(.74, .12, .3, col, (0, .36, .09), r=.04)
+
+
+@modello
+def lesena_classica(k):
+    st, cp = '#efe6d2', '#cdbf9f'
+    _base(k, cp)
+    k.B(.56, 2.5, .2, st, (0, 1.67, .06), r=.03)
+    for x in (-.17, 0, .17):
+        k.B(.07, 2.2, .06, cp, (x, 1.65, .17), r=.02)
+    k.B(.66, .1, .3, cp, (0, 2.95, .09))
+    k.B(.78, .14, .34, st, (0, 3.2, .1), r=.04)
+    for q in (-1, 1):
+        k.metti(k.anello(.09, .035, lati=5, ris=12), st, (q * .24, 3.06, .2))
+    for x in (-.13, 0, .13):
+        k.metti(_foglia(k, .13, .06), st, (x, 3.02, .2), (PI / 2.3, 0, 0))
+
+
+@modello
+def lesena_egizia(k):
+    st = '#e0c088'
+    _base(k, '#c9a35c')
+    k.metti(k.onde(k.cono(.27, .22, 2.45, 48), 8, .1), st, (0, 1.62, .06))
+    for y, c in ((.6, '@tinta'), (.74, '#d4a017'), (2.55, '#d4a017'), (2.69, '@tinta')):
+        k.metti(k.anello(.25, .045, lati=5, ris=20), c, (0, y, .06), (PI / 2, 0, 0))
+    k.Y(.23, .42, .38, '@tinta', (0, 3.03, .06), lati=16)
+    for i in range(7):
+        a = -1.2 + i * .4
+        k.metti(_foglia(k, .24, .05), '#d4a017', (math.sin(a) * .3, 3.03, .06 + math.cos(a) * .3), (-1.15, a, 0))
+    k.B(.82, .12, .42, '#c9a35c', (0, 3.28, .08))
+
+
+@modello
+def lesena_legno(k):
+    l, s = '#8a5a2b', '#6b4423'
+    _base(k, '#8a8174')
+    k.metti(k.gobbe(k.cono(.2, .18, 2.75, 14), .035, 5.0), l, (0, 1.8, .08))
+    for y in (.6, .72, 2.72, 2.84):
+        k.metti(k.anello(.2, .04, lati=5, ris=16), '#d8b45a', (0, y, .08), (PI / 2, 0, 0))
+    k.B(.9, .16, .34, s, (0, 3.22, .09), r=.04)
+    for q in (-1, 1):
+        k.metti(k.segmento((q * .08, 2.75, .12), (q * .4, 3.16, .12), .065), s)
+
+
+@modello
+def lesena_mattoni(k):
+    _base(k, '@tinta')
+    for i in range(14):
+        y = .5 + i * .19
+        for x in ((-.17, .17) if i % 2 else (-.255, 0, .255)):
+            w = .31 if i % 2 else (.14 if x else .33)
+            k.B(w, .17, .24, '#c9a26a' if (i + int(x * 10)) % 3 else '#b48a55', (x, y, .05), r=.02)
+    k.B(.74, .2, .32, '@tinta', (0, 3.2, .08), r=.03)
+    for x in (-.27, -.09, .09, .27):
+        k.B(.11, .12, .34, '#d4a017', (x, 3.02, .08), r=.02)
+
+
+@modello
+def lesena_lacca(k):
+    r, o = '#9a2f24', '#d4a017'
+    k.metti(k.cono(.33, .26, .28, 20), '#9a958c', (0, .14, .08))
+    k.metti(k.cono(.2, .19, 2.6, 24), r, (0, 1.58, .08))
+    for y in (.34, .5, 2.62, 2.8):
+        k.metti(k.anello(.2, .03, lati=5, ris=20), o, (0, y, .08), (PI / 2, 0, 0))
+    for i, (w, y) in enumerate(((.5, 2.95), (.72, 3.1), (.94, 3.25))):  # mensole a gradini
+        k.B(w, .1, .3 + i * .02, '#3f2a1c' if i != 1 else r, (0, y, .09), r=.025)
+        for q in (-1, 1):
+            k.B(.1, .14, .32, o, (q * w / 2, y, .09), r=.02)
+
+
+@modello
+def lesena_minoica(k):
+    """Colonna di Cnosso: fusto rosso che si allarga verso l'alto, capitello nero a cuscino."""
+    _base(k, '#d8cfbb')
+    k.metti(k.cono(.18, .27, 2.45, 24), '@tinta', (0, 1.65, .08))
+    k.Y(.32, .32, .1, '#d4a017', (0, 2.93, .08), lati=24)
+    k.metti(k.palla(.36, 3), '#2b2b2b', (0, 3.07, .08), s=(1, .42, 1))
+    k.B(.86, .14, .42, '#2b2b2b', (0, 3.27, .1), r=.04)
+
+
+@modello
+def lesena_persiana(k):
+    """Colonna di Persepoli: base a campana, fusto scanalato, capitello con due teste."""
+    st = '#d5cab2'
+    k.metti(k.cono(.34, .2, .42, 24), '#b9ae97', (0, .21, .08))
+    k.metti(k.onde(k.cono(.2, .18, 2.25, 48), 12, .09), st, (0, 1.52, .08))
+    k.B(.34, .26, .3, st, (0, 2.78, .08), r=.05)
+    k.B(.3, .34, .28, '@tinta', (0, 3.08, .08), r=.05)
+    for q in (-1, 1):
+        k.S(.15, st, (q * .32, 3.14, .08), (1.25, 1, .9))
+        k.metti(k.bezier((q * .12, 3.0, .08), (q * .25, 2.95, .08), (q * .3, 3.0, .08), (q * .34, 3.12, .08), .09, .07, 6, 6), st)
+        k.metti(k.cono(.05, 0, .22, 6), '#d4a017', (q * .38, 3.32, .08), (0, 0, -q * .5))

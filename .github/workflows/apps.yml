@@ -4,13 +4,16 @@ on:
   push:
     branches: [main]
     paths: ['app/**', 'index.html', '.github/workflows/apps.yml']
+  pull_request: # solo per controllare che l'app Android si costruisca: non pubblica niente
+    paths: ['app/**', '.github/workflows/apps.yml']
 permissions:
   contents: write
 concurrency:
-  group: apps
+  group: apps-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   desktop:
+    if: ${{ github.event_name != 'pull_request' }}
     strategy:
       fail-fast: false
       matrix:
@@ -60,6 +63,7 @@ jobs:
           grep -n "chronoeroi" android/app/src/main/AndroidManifest.xml
           npx capacitor-assets generate --android --iconBackgroundColor '#fff8ec' --splashBackgroundColor '#fff8ec' || true
           npx cap sync android
+          python3 native/install.py
           # versione dell'app presa dal CHANGELOG (es. 1.35.0 -> versionCode 13500)
           VER=$(grep -m1 -oP '^## v\K[0-9.]+' ../../CHANGELOG.md)
           IFS=. read MA MI PA <<< "$VER"
@@ -90,6 +94,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: android, path: ChronoEroi-android.apk, if-no-files-found: error }
       - name: Pubblica subito l'APK (senza aspettare il Mac)
+        if: ${{ github.ref == 'refs/heads/main' }}
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           VER=$(grep -m1 -oE '^## v[0-9.]+' CHANGELOG.md | cut -c5-)
@@ -102,7 +107,7 @@ jobs:
           fi
   release:
     needs: [desktop, android]
-    if: ${{ always() && needs.android.result == 'success' }}
+    if: ${{ always() && needs.android.result == 'success' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

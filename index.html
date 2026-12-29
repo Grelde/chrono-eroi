@@ -4509,7 +4509,7 @@ three/build/three.module.js:
    *)
 */
 
-const VERSION="1.71.0";
+const VERSION="1.72.0";
 // (contenuti: vedi content.js)
 const CLOZE=[
  [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`],"r"],
@@ -104549,8 +104549,8 @@ function hud(){const e=$("#hud");if(!e)return;if(typeof achTick=="function"&&S.n
 function menu(){
  const iv=TTS.ok?speechSynthesis.getVoices().filter(v=>/^it/i.test((v.lang||"").replace("_","-"))):[];
  const sel=(id,cur)=>`<select id="${id}" style="width:100%;padding:10px;border-radius:10px;font-size:1rem"><option value="">Automatica</option>${iv.map(v=>`<option ${v.name==cur?"selected":""}>${v.name}</option>`).join("")}</select>`;
- openOv(`<h2>Menu</h2>${iv.length?`<div class="card"><b>🎙️ Voci</b><p style="font-size:.85rem;margin:4px 0">Scegli la voce più naturale tra quelle del tuo dispositivo (cerca nomi con "Natural", "Premium" o "Enhanced").</p>Voce maschile${sel("vm",S.vm)}<div style="height:8px"></div>Voce femminile${sel("vf",S.vf)}<button class="btn ghost" id="tv">▶️ Prova le voci</button></div>`:`<div class="card">Nessuna voce italiana trovata su questo dispositivo.</div>`}<div class="card"><b>🖥️ Grafica</b><select id="gfx" style="width:100%;padding:10px;border-radius:10px;font-size:1rem;margin-top:6px">${[["auto","Automatica (si adatta al dispositivo)"],["2","Alta"],["1","Media"],["0","Bassa (più veloce)"],["2d","Classica 2D"]].map(([v,t])=>`<option value="${v}" ${gfxPref()==v?"selected":""}>${t}</option>`).join("")}</select></div><button class="btn ghost" id="gl">🎯 Obiettivi e calendario</button><button class="btn ghost" id="ml">🏅 Medagliere</button><button class="btn ghost" id="fr">👥 Amici</button><button class="btn ghost" id="ac">👤 Account e salvataggio</button><button class="btn ghost" id="a">✏️ Modifica l'aspetto</button><button class="btn ghost" id="pg">👥 I miei personaggi</button>${appCardHtml()}<button class="btn" id="c">Chiudi</button><p class="center" style="color:var(--mut);font-size:.8rem">Chrono Eroi · versione ${VERSION}</p>`);
- appCardWire();
+ openOv(`<h2>Menu</h2>${iv.length?`<div class="card"><b>🎙️ Voci</b><p style="font-size:.85rem;margin:4px 0">Scegli la voce più naturale tra quelle del tuo dispositivo (cerca nomi con "Natural", "Premium" o "Enhanced").</p>Voce maschile${sel("vm",S.vm)}<div style="height:8px"></div>Voce femminile${sel("vf",S.vf)}<button class="btn ghost" id="tv">▶️ Prova le voci</button></div>`:`<div class="card">Nessuna voce italiana trovata su questo dispositivo.</div>`}<div class="card"><b>🖥️ Grafica</b><select id="gfx" style="width:100%;padding:10px;border-radius:10px;font-size:1rem;margin-top:6px">${[["auto","Automatica (si adatta al dispositivo)"],["2","Alta"],["1","Media"],["0","Bassa (più veloce)"],["2d","Classica 2D"]].map(([v,t])=>`<option value="${v}" ${gfxPref()==v?"selected":""}>${t}</option>`).join("")}</select></div><button class="btn ghost" id="gl">🎯 Obiettivi e calendario</button><button class="btn ghost" id="ml">🏅 Medagliere</button><button class="btn ghost" id="fr">👥 Amici</button><button class="btn ghost" id="ac">👤 Account e salvataggio</button><button class="btn ghost" id="a">✏️ Modifica l'aspetto</button><button class="btn ghost" id="pg">👥 I miei personaggi</button>${typeof widgetCardHtml=="function"?widgetCardHtml():""}${appCardHtml()}<button class="btn" id="c">Chiudi</button><p class="center" style="color:var(--mut);font-size:.8rem">Chrono Eroi · versione ${VERSION}</p>`);
+ appCardWire();if(typeof widgetCardWire=="function")widgetCardWire();
  if(iv.length){$("#vm").onchange=e=>{S.vm=e.target.value;save()};$("#vf").onchange=e=>{S.vf=e.target.value;save()};$("#tv").onclick=()=>{TTS.say("Salve, sono un legionario di Roma.",()=>TTS.say("E io sono una sacerdotessa d'Egitto.",null,true),false)}}
  $("#gfx").onchange=e=>{const was=gfxPref();try{localStorage.setItem("gfx",e.target.value)}catch(_){}if((was=="2d")!=(e.target.value=="2d")){closeOv();screenWorld()}else if(G3)g3quality()};
  $("#gl").onclick=()=>goalsScreen(menu);$("#ml").onclick=()=>medalScreen(menu);$("#fr").onclick=()=>friendsScreen(menu);
@@ -108702,6 +108702,28 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
  if(k=="x2"){run.x2=true;S.inv.x2--;save();b.outerHTML=`<span class="chip" style="background:#fff3c4">✖️2 attivo</span>`;toast("✖️2 attivo: punti doppi per questa lezione!")}
  else if(k=="life"){if(run.hearts>=5)return;run.hearts++;S.inv.life--;save();const h=$("#hh");if(h)h.textContent="❤️".repeat(run.hearts);if(S.inv.life<=0||run.hearts>=5)b.remove();toast("❤️ Vita recuperata!")}
  else if(k=="skip"){const nx=$("#nx");if(nx&&nx.style.display!="none"){toast("Puoi saltare solo prima di rispondere");return}S.inv.skip--;run.done++;run.skipped=(run.skipped||0)+1;save();toast("⏭️ Domanda saltata");nextItem()}});
+// ===== Widget sulla schermata Home e promemoria della serie (solo app Android) =====
+// La parte nativa è in app/mobile/native: riceve i giorni con lezioni e calcola la serie anche ad app chiusa.
+const REMK="remHour",REMASK="remAsked";
+const streakP=()=>capP("Streak");
+const remHour=()=>{const v=parseInt(localStorage.getItem(REMK));return isNaN(v)?19:v};
+let widgetSig="";
+function widgetSync(){const p=streakP();if(!p||!S.nome)return;const B=heroDays();
+ const data={name:S.nome,days:Object.keys(B).filter(k=>B[k]),hour:remHour()},sig=JSON.stringify(data);
+ if(sig!=widgetSig){widgetSig=sig;p.sync(data).catch(()=>{widgetSig=""})}
+ // il permesso per le notifiche si chiede una volta sola, quando c'è una serie da salvare
+ if(data.hour>=0&&!localStorage.getItem(REMASK)&&streak()>0){localStorage.setItem(REMASK,"1");setTimeout(()=>p.askNotifications().catch(()=>{}),2500)}}
+if(streakP()){setTimeout(widgetSync,1500);setInterval(widgetSync,3000);document.addEventListener("visibilitychange",widgetSync)}
+function widgetCardHtml(){if(!streakP())return"";const h=remHour();
+ return `<div class="card"><b>🔔 Promemoria della serie</b><p style="font-size:.85rem;margin:4px 0">Se hai una serie in corso e non hai ancora giocato, ti arriva una notifica.</p>
+ <select id="remh" style="width:100%;padding:10px;border-radius:10px;font-size:1rem">${[[-1,"Spento"]].concat([12,13,14,15,16,17,18,19,20,21,22].map(x=>[x,"Alle "+x+":00"])).map(([v,t])=>`<option value="${v}" ${h==v?"selected":""}>${t}</option>`).join("")}</select>
+ <p id="remmsg" style="color:#b91c1c;font-size:.8rem;margin:4px 0"></p><button class="btn ghost" id="wpin">➕ Aggiungi il widget alla Home</button></div>`}
+function widgetCardWire(){const p=streakP(),sel=document.getElementById("remh");if(!p||!sel)return;
+ const msg=document.getElementById("remmsg");
+ const warn=r=>{msg.textContent=remHour()>=0&&r&&!r.notifications?"Le notifiche sono bloccate: attivale nelle impostazioni del telefono, alla voce Chrono Eroi.":""};
+ p.status().then(warn).catch(()=>{});
+ sel.onchange=()=>{localStorage.setItem(REMK,sel.value);widgetSync();if(+sel.value>=0){localStorage.setItem(REMASK,"1");p.askNotifications().then(warn).catch(()=>{})}else msg.textContent=""};
+ document.getElementById("wpin").onclick=()=>p.pin().then(r=>{if(!r.ok)toast("Tieni premuto sulla Home, scegli «Widget» e poi «Chrono Eroi».")}).catch(()=>{})}
 // ===== Esame finale di ogni livello (persona) =====
 // Regole utente (11/12): dopo l'ultima lezione c'è un esame con domande prese da tutte le lezioni,
 // senza spiegazione all'inizio o a metà. Si può fare solo con almeno l'80% in tutte le lezioni.

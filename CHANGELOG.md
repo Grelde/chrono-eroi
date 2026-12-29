@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.72.0
+- App Android: widget per la schermata Home con la tua serie di giorni, i bonus 🛡️ e se oggi hai già giocato.
+- App Android: promemoria serale (di base alle 19:00, si cambia o si spegne dal menù) se hai una serie in corso e non hai ancora fatto una lezione.
+
 ## v1.71.0
 - Nuova ala: Giappone antico (piano terra, braccio Asia). 5 sale: i Jōmon e la ceramica, villaggi e dogū, il riso degli Yayoi, fossati e campane di bronzo, la regina Himiko. 15 insegnanti.
 - Sala 1, i Jōmon: 45 lezioni nuove: una ragazza Jōmon (verde), una vasaia (giallo), Edward S. Morse e il cumulo di Ōmori (rosso). 6 giochi di sala e 3 visitatori con curiosità.

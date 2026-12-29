@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.71.0
+- Nuova ala: Giappone antico (piano terra, braccio Asia). 5 sale: i Jōmon e la ceramica, villaggi e dogū, il riso degli Yayoi, fossati e campane di bronzo, la regina Himiko. 15 insegnanti.
+- Sala 1, i Jōmon: 45 lezioni nuove: una ragazza Jōmon (verde), una vasaia (giallo), Edward S. Morse e il cumulo di Ōmori (rosso). 6 giochi di sala e 3 visitatori con curiosità.
+
 ## v1.69.0
 - Grafica 3D rifatta con i Geometry Nodes di Blender (tools/blender/): 79 modelli tra piante, arredi, vetrine, allestimenti delle sale, porte, finestre, quadri, facciata, bus e taxi, personaggi.
 

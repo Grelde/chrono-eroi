@@ -1,5 +1,23 @@
 # Cambiamenti
 
+## v1.82.0
+- Vestiti rifatti per tutti i personaggi: pieghe, orli ricamati e cuciture su tuniche e abiti, toga drappeggiata, armatura a lamine, collare egizio, camice con tasche, divisa e pelliccia. Volti e corpi restano quelli di prima.
+
+## v1.81.0
+- Personaggi più definiti: texture dedicate a 512 pixel per tessuti (trama e pieghe), ricami sui bordi, pelle, capelli a ciocche, cuoio e metallo; ritratti delle lezioni al doppio della risoluzione.
+
+## v1.80.0
+- Museo più realistico: un faretto con cono di luce su ogni piedistallo (ombre sui più vicini), pulviscolo nell’aria, vetro fisico sulle teche, leggero bagliore attorno alle lampade, texture più nitide. Vetro fisico, ombre dei faretti e bagliore solo alla qualità alta.
+
+## v1.79.0
+- Clearcoat: marmo, legno verniciato, pavimenti, ceramiche, metalli, veicoli e acqua hanno una finitura lucida che riflette lampade e sala. Alla qualità minima è spenta.
+
+## v1.78.0
+- Il museo ha le sue luci vere (practical lighting): torce accanto alle porte, bracieri negli angoli, lampade sopra i quadri, vetrine illuminate, faretti sui grandi allestimenti, candelabri nell’atrio, lampioni nel piazzale. L’atmosfera è da sera al museo; alla qualità minima resta la luce del giorno.
+
+## v1.77.0
+- Grafica 3D con superfici PBR (rilievo, ruvidezza, metallo): legno, pietra, marmo, stoffa, metallo, foglie, tegole e altro, generate dal gioco. Luce con riflessi; tolti i contorni neri.
+
 ## v1.76.0
 - Giappone antico, sala 4: fossati, capi e campane. 45 lezioni nuove: il guardiano del villaggio (verde), la capovillaggio (giallo), l'archeologo di Yoshinogari (rosso). 6 giochi di sala e 3 visitatori con curiosità.
 

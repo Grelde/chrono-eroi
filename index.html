@@ -4716,7 +4716,7 @@ three/build/three.module.js:
    *)
 */
 
-const VERSION="1.85.0";
+const VERSION="1.86.0";
 // (contenuti: vedi content.js)
 const CLOZE=[
  [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`],"r"],
@@ -105773,7 +105773,7 @@ function makeItems(les,n,li){
  return items;
 }
 let run=null;
-function startLesson(n,i){if(typeof studyLast!="undefined")studyLast=Date.now();const les=n.lessons[i];run={n,i,les,hearts:5,queue:makeItems(les,n,i),total:15,done:0,right:0,rep:0};nextItem()}
+function startLesson(n,i){if(typeof studyLast!="undefined")studyLast=Date.now();const les=n.lessons[i];run={n,i,les,hearts:5,queue:makeItems(les,n,i),total:15,done:0,right:0,rep:0};run.gs=typeof goalsSnap=="function"?goalsSnap():null;nextItem()}
 function hdr(){return `<div class="top"><button class="chip" id="x">✕</button><div style="flex:1"><div class="bar"><i style="width:${run.done/run.total*100}%"></i></div></div><span class="chip" id="hh">${"❤️".repeat(Math.max(0,run.hearts))||"💔"}</span></div>`+pwHTML()}
 function bubbleHTML(it,body){const kind=it.lab?it.lab:it.sc?"🎭 Cosa avresti fatto?":it.t=="ord"?"🎮 Metti in ordine":it.t=="mc"?"Domanda":it.t=="vf"?"Vero o falso":it.t=="cloze"?"Completa la frase":"Abbina";
  return `<div class="npcrow">${portHTML(run.n.id)}<div class="bubble"><span class="tag">${DL[lesD(run.n,run.les)]}</span><span class="tag">${it.t=="match"||it.t=="cloze"?"🎮 ":""}${kind}</span>${it.oq?`<span class="tag" style="background:#fff3c4;color:#8a6200">🔎 Dall'oggetto</span>`:""}${it.rev?(it.rev.done?`<span class="tag rep">🧠 Ripasso</span>`:`<span class="tag" style="background:#fde8e8;color:#a3262a">🔒 Lezione precedente</span>`):""}${it.rep?`<span class="tag rep">🔁 Ripetizione</span>`:""}<br>${body}</div></div>`}
@@ -105850,8 +105850,9 @@ function winLesson(){
  if(typeof markDay=="function"){markDay();dBump("les");if(pct>=80)dBump("p80");if(pct>=90)dBump("p90");if(pct>=100)dBump("p100");if(first)dBump("new");else if(oldP!=null&&pct>oldP)dBump("imp")}
  const nextOpen=i+1<n.lessons.length;
  openOv(`<div class="npcrow">${portHTML(n.id)}<div class="bubble"><b>${n.name}</b><br>Bravissimo, ${S.nome}! Hai superato la lezione "${les.t}".</div></div>
- <div class="center big pop">${"⭐".repeat(stars)}</div>${typeof badgeCheck=="function"?badgeCheck(n):""}${typeof monthCheck=="function"?monthCheck():""}<div class="card center">🎯 Correttezza: <b>${pct}%</b><br><small>${run.ok1||0} risposte giuste al primo tentativo su ${run.tot||0}${run.skipped?` (${run.skipped} saltate)`:""}</small><div class="bar" style="margin:6px 0"><i style="width:${pct}%"></i></div>${pct>=90?"Ottimo lavoro! 🌟":pct>=70?"Bene! Con un ripasso puoi fare ancora meglio.":"Rileggi la lezione e riprova: la prossima volta andrà meglio!"}</div><div class="card center">Vite rimaste: ${"❤️".repeat(run.hearts)}<br>Bonus lezione: <b>+${bonus} XP</b></div>
+ <div class="center big pop">${"⭐".repeat(stars)}</div>${typeof badgeCheck=="function"?badgeCheck(n):""}${typeof monthCheck=="function"?monthCheck():""}<div class="card center">🎯 Correttezza: <b>${pct}%</b><br><small>${run.ok1||0} risposte giuste al primo tentativo su ${run.tot||0}${run.skipped?` (${run.skipped} saltate)`:""}</small><div class="bar" style="margin:6px 0"><i style="width:${pct}%"></i></div>${pct>=90?"Ottimo lavoro! 🌟":pct>=70?"Bene! Con un ripasso puoi fare ancora meglio.":"Rileggi la lezione e riprova: la prossima volta andrà meglio!"}</div>${typeof goalsRecap=="function"?goalsRecap(run.gs):""}<div class="card center">Vite rimaste: ${"❤️".repeat(run.hearts)}<br>Bonus lezione: <b>+${bonus} XP</b></div>
  ${nextOpen?`<button class="btn green" id="a">➡️ Lezione successiva</button>`:`<div class="card center">🏆 Hai finito tutte le lezioni di ${n.name}!</div>`}${typeof examOpen=="function"&&examOpen(n)&&!(S.exam&&S.exam[n.id]>=EX_PASS)?`<button class="btn green" id="ex">🎓 Fai l'esame finale</button>`:!nextOpen&&typeof examMissing=="function"&&examMissing(n).length?`<div class="card center">🔒 Esame finale: serve almeno l'${EX_PASS}% in tutte le lezioni. Ti mancano ${examMissing(n).length} ${examMissing(n).length==1?"lezione":"lezioni"}.</div>`:""}<button class="btn ghost" id="b">Elenco lezioni</button><button class="btn ghost" id="c">Torna al museo</button>`);
+ if(typeof goalsAnim=="function")goalsAnim();
  if(S.voice)TTS.say("Bravissimo "+S.nome+"! Lezione superata.",null,n.f);
  if($("#a"))$("#a").onclick=()=>lessonIntro(n,i+1);$("#b").onclick=()=>lessonList(n);$("#c").onclick=closeOv;if($("#ex"))$("#ex").onclick=()=>examStart(n);
 }
@@ -109263,6 +109264,15 @@ function checkVisit(){if(!S.nome)return;S.seen=S.seen||{};const t=todayKey();if(
  if(!todayOk())setTimeout(()=>toast(n>0?(lastChance()?"⚠️ "+S.nome+", "+(streakState().gap?"ieri non hai fatto lezioni":"non hai più bonus 🛡️")+": se salti oggi la serie di "+n+(n==1?" giorno":" giorni")+" finisce!":"🔥 "+S.nome+", hai una serie di "+n+(n==1?" giorno":" giorni")+": fai una lezione oggi per farla crescere!"):"🔥 Fai una lezione oggi per iniziare la tua serie di giorni!"),900);
  if(typeof hud=="function")hud()}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkVisit()});setInterval(checkVisit,60000);
+// Riepilogo a fine lezione: goalsSnap() fotografa le missioni all'inizio, goalsRecap() mostra le barre da lì al punto di adesso.
+const goalVal=(D,G)=>Math.min(D.p[G.k]||0,G.n);
+function goalsSnap(){if(!S.nome)return null;const D=daily();return{d:D.d,p:Object.assign({},D.p),done:D.g.filter(x=>x.done).map(x=>x.id)}}
+function goalsRecap(snap){if(!S.nome)return"";const D=daily(),old=snap&&snap.d==D.d?snap:{p:{},done:[]};
+ const rows=D.g.map(x=>{const G=GOALS.find(q=>q.id==x.id),p=goalVal(D,G),pc=v=>Math.floor(v/G.n*100),a=x.done&&old.done.includes(x.id)?100:pc(goalVal(old,G)),b=x.done?100:pc(p),now=x.done&&!old.done.includes(x.id);
+  return `<div class="grow" style="margin-top:10px;text-align:left"><b style="font-size:.95rem">${x.done?"✅ ":""}${G.t}</b><div class="bar" style="margin:5px 0"><i data-to="${b}" style="width:${a}%;transition:width .9s ease"></i></div><small>${x.done?G.n:p}/${G.n}${G.k=="min"?" minuti":""} · ${b}%${now?" · <b>+1 punto per il badge del mese 📆</b>":x.done?" · punto già preso":b>a?` · <b>+${b-a}%</b>`:""}</small></div>`}).join("");
+ const k=monKey(),wait=D.g.filter(x=>x.done&&!x.claimed).length;
+ return `<div class="card" id="grec"><b>🎯 Obiettivi di oggi</b>${rows}<small style="display:block;margin-top:10px">📆 Badge del mese: <b>${Math.min(monCount(k),MON_GOAL)}/${MON_GOAL}</b> punti</small>${wait?`<small style="display:block">🎁 ${wait==1?"Hai un premio":"Hai "+wait+" premi"} da ritirare in 🎯 Missioni</small>`:""}</div>`}
+function goalsAnim(){setTimeout(()=>document.querySelectorAll("#grec [data-to]").forEach(i=>i.style.width=i.dataset.to+"%"),500)}
 function goalsScreen(back,mon){
  const D=daily(),days=heroDays(),now=new Date(),m=mon||new Date(now.getFullYear(),now.getMonth(),1);
  const first=(m.getDay()+6)%7,len=new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),MN=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];

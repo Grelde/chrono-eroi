@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.86.0
+- A fine lezione compare il riepilogo degli obiettivi di oggi: ogni barra avanza di quanto fatto nella lezione (per esempio +33% su un obiettivo da 3). Il punto per il badge del mese arriva solo quando l’obiettivo è al 100%.
+
 ## v1.85.0
 - Giappone antico: controllate le domande delle cinque sale e corretti errori e frasi poco chiare (misure dei cerchi di Ōyu, distanza di Toro da Tokyo, date di Sannai-Maruyama, doni di Wei a Himiko, missioni del 245, il Libro degli Han posteriori e altro).
 

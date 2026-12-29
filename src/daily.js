@@ -80,6 +80,15 @@ function checkVisit(){if(!S.nome)return;S.seen=S.seen||{};const t=todayKey();if(
  if(!todayOk())setTimeout(()=>toast(n>0?(lastChance()?"⚠️ "+S.nome+", "+(streakState().gap?"ieri non hai fatto lezioni":"non hai più bonus 🛡️")+": se salti oggi la serie di "+n+(n==1?" giorno":" giorni")+" finisce!":"🔥 "+S.nome+", hai una serie di "+n+(n==1?" giorno":" giorni")+": fai una lezione oggi per farla crescere!"):"🔥 Fai una lezione oggi per iniziare la tua serie di giorni!"),900);
  if(typeof hud=="function")hud()}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkVisit()});setInterval(checkVisit,60000);
+// Riepilogo a fine lezione: goalsSnap() fotografa le missioni all'inizio, goalsRecap() mostra le barre da lì al punto di adesso.
+const goalVal=(D,G)=>Math.min(D.p[G.k]||0,G.n);
+function goalsSnap(){if(!S.nome)return null;const D=daily();return{d:D.d,p:Object.assign({},D.p),done:D.g.filter(x=>x.done).map(x=>x.id)}}
+function goalsRecap(snap){if(!S.nome)return"";const D=daily(),old=snap&&snap.d==D.d?snap:{p:{},done:[]};
+ const rows=D.g.map(x=>{const G=GOALS.find(q=>q.id==x.id),p=goalVal(D,G),pc=v=>Math.floor(v/G.n*100),a=x.done&&old.done.includes(x.id)?100:pc(goalVal(old,G)),b=x.done?100:pc(p),now=x.done&&!old.done.includes(x.id);
+  return `<div class="grow" style="margin-top:10px;text-align:left"><b style="font-size:.95rem">${x.done?"✅ ":""}${G.t}</b><div class="bar" style="margin:5px 0"><i data-to="${b}" style="width:${a}%;transition:width .9s ease"></i></div><small>${x.done?G.n:p}/${G.n}${G.k=="min"?" minuti":""} · ${b}%${now?" · <b>+1 punto per il badge del mese 📆</b>":x.done?" · punto già preso":b>a?` · <b>+${b-a}%</b>`:""}</small></div>`}).join("");
+ const k=monKey(),wait=D.g.filter(x=>x.done&&!x.claimed).length;
+ return `<div class="card" id="grec"><b>🎯 Obiettivi di oggi</b>${rows}<small style="display:block;margin-top:10px">📆 Badge del mese: <b>${Math.min(monCount(k),MON_GOAL)}/${MON_GOAL}</b> punti</small>${wait?`<small style="display:block">🎁 ${wait==1?"Hai un premio":"Hai "+wait+" premi"} da ritirare in 🎯 Missioni</small>`:""}</div>`}
+function goalsAnim(){setTimeout(()=>document.querySelectorAll("#grec [data-to]").forEach(i=>i.style.width=i.dataset.to+"%"),500)}
 function goalsScreen(back,mon){
  const D=daily(),days=heroDays(),now=new Date(),m=mon||new Date(now.getFullYear(),now.getMonth(),1);
  const first=(m.getDay()+6)%7,len=new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),MN=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];

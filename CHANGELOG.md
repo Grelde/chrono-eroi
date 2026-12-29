@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.68.2
+- Nell'app Android e desktop le voci delle lezioni vengono scaricate dal sito (prima l'app cercava i file audio dentro di sé e non li trovava). Serve la connessione; senza, resta la voce del dispositivo se c'è.
+
 ## v1.68.1
 - Il personaggio ora compare al centro del museo, davanti alla fontana, sia riaprendo il gioco sia entrando dall'ingresso.
 

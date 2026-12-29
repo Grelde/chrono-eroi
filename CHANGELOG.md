@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.67.0
+- Africa antica, sala 4: Meroe, piramidi e scrittura. 45 lezioni nuove: uno scriba (verde), la regina Shanakdakheto (giallo), lo studioso F. Ll. Griffith (rosso). 6 giochi di sala.
+
 ## v1.66.0
 - Africa antica, sala 3: il regno di Kush. 45 lezioni nuove: un arciere (verde), il re Arkamani (giallo), l'archeologo George Reisner (rosso). 6 giochi di sala.
 

@@ -52,7 +52,8 @@ const TTS={ok:typeof speechSynthesis!="undefined"&&typeof SpeechSynthesisUtteran
   return vs.sort((a,b)=>sc(b)-sc(a))[0]},
  key(t){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(a>>>0).toString(16).padStart(8,"0")+(b>>>0).toString(16).padStart(8,"0")},
  // voce pregenerata (Gemini): file voci/<f|m>/<chiave>.mp3, la chiave dipende dal testo; se manca si usa la voce del dispositivo
- url(txt,fem){return "voci/"+(fem?"f":"m")+"/"+this.key(this.prep(txt.join("\n")))+".mp3"},
+ base(){const h=location.hostname;return /github\.io$/.test(h)||(location.protocol=="http:"&&/^(localhost|127\.0\.0\.1)$/.test(h))?"":"https://grelde.github.io/chrono-eroi/"},
+ url(txt,fem){return this.base()+"voci/"+(fem?"f":"m")+"/"+this.key(this.prep(txt.join("\n")))+".mp3"},
  stop(){this.tok=(this.tok||0)+1;try{if(this.au){this.au.onerror=this.au.ontimeupdate=this.au.onended=null;this.au.pause()}}catch(e){}this.au=null;try{if(this.ok)speechSynthesis.cancel()}catch(e){}},
  say(txt,end,fem){if(!this.ok){end&&end();return false}try{this.stop();const tk=this.tok;
   const parts=this.prep(txt).split(/(?<=[.!?;:])\s+|(?<=,)\s+/).filter(Boolean),v=this.pick(!!fem);

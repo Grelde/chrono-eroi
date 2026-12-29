@@ -79,6 +79,7 @@ export const PER_NOME={legno:'legno',fregio:'metallo',porta:'legno',porta2:'legn
 export const tipoDi=c=>{const h=typeof c=='number'?c.toString(16).padStart(6,'0'):String(c).replace('#','').toLowerCase();return PER_COLORE[h]||'liscio'};
 
 const fatte={};let aniso=4;
+export const setAniso=a=>{aniso=a};
 function tela(dati,srgb,size){const c=document.createElement('canvas');c.width=c.height=N;c.getContext('2d',{willReadFrequently:true}).putImageData(dati,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=aniso;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.repeat.set(1/size,1/size);t.userData.keep=1;return t}
 // normal map da una griglia di altezze che si ripete
 function normali(h,w,hh,forza){const d=new ImageData(w,hh),p=(x,y)=>h[((y+hh)%hh)*w+(x+w)%w];

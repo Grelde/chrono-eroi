@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.75.0
+- Museo più realistico: un faretto con cono di luce su ogni piedistallo (ombre sui più vicini), pulviscolo nell’aria, vetro fisico sulle teche, leggero bagliore attorno alle lampade, texture più nitide. Vetro fisico, ombre dei faretti e bagliore solo alla qualità alta.
+
 ## v1.74.0
 - Clearcoat: marmo, legno verniciato, pavimenti, ceramiche, metalli, veicoli e acqua hanno una finitura lucida che riflette lampade e sala. Alla qualità minima è spenta.
 

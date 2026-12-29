@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/streak_root"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center" android:padding="8dp"
+    android:background="@drawable/streak_bg">
+    <TextView android:id="@+id/streak_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:textColor="#6B5B4B" android:textSize="12sp" android:textStyle="bold" android:text="Chrono Eroi" />
+    <TextView android:id="@+id/streak_count" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:textColor="#2B211A" android:textSize="34sp" android:textStyle="bold" android:text="🔥 0" />
+    <TextView android:id="@+id/streak_label" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:textColor="#2B211A" android:textSize="12sp" android:text="giorni di serie" />
+    <TextView android:id="@+id/streak_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:textColor="#2B211A" android:textSize="12sp" android:textStyle="bold" android:paddingTop="4dp" android:text="Inizia una serie!" />
+    <TextView android:id="@+id/streak_bonus" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:textSize="11sp" android:paddingTop="2dp" />
+</LinearLayout>

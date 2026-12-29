@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.74.0
+- App Android: widget per la schermata Home con la tua serie di giorni, i bonus 🛡️ e se oggi hai già giocato.
+- App Android: promemoria serale (di base alle 19:00, si cambia o si spegne dal menù) se hai una serie in corso e non hai ancora fatto una lezione.
+
 ## v1.73.0
 - Giappone antico, sala 2: villaggi, dogū e cerchi di pietre. 45 lezioni nuove: un ragazzo di Sannai-Maruyama (verde), la custode dei dogū (giallo), un'archeologa (rosso). 6 giochi di sala e 3 visitatori con curiosità.
 

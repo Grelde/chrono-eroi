@@ -1,7 +1,10 @@
 # Cambiamenti
 
-## v1.72.0
+## v1.73.0
 - Giappone antico, sala 2: villaggi, dogū e cerchi di pietre. 45 lezioni nuove: un ragazzo di Sannai-Maruyama (verde), la custode dei dogū (giallo), un'archeologa (rosso). 6 giochi di sala e 3 visitatori con curiosità.
+
+## v1.72.0
+- Suoni ambientali: il museo ora ha un sottofondo diverso in ogni zona (giardino, atrio con la fontana, e un paesaggio sonoro per ciascuna delle ali aperte). Si abbassa quando parla un insegnante. Si regola dal menù (normali, bassi, spenti); il pulsante 🔇 spegne tutto.
 
 ## v1.71.0
 - Nuova ala: Giappone antico (piano terra, braccio Asia). 5 sale: i Jōmon e la ceramica, villaggi e dogū, il riso degli Yayoi, fossati e campane di bronzo, la regina Himiko. 15 insegnanti.

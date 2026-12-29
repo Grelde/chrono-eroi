@@ -1,7 +1,7 @@
 # Cambiamenti
 
 ## v1.69.0
-- Giardino del museo: querce, pini e cespugli nuovi, modellati con i Geometry Nodes di Blender (tools/blender/).
+- Grafica 3D rifatta con i Geometry Nodes di Blender (tools/blender/): 79 modelli tra piante, arredi, vetrine, allestimenti delle sale, porte, finestre, quadri, facciata, bus e taxi, personaggi.
 
 ## v1.68.1
 - Il personaggio ora compare al centro del museo, davanti alla fontana, sia riaprendo il gioco sia entrando dall'ingresso.

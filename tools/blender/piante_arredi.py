@@ -1,0 +1,345 @@
+"""Giardino e arredi."""
+import math
+PI = math.pi
+M = {}
+
+
+def modello(f):
+    M[f.__name__] = f
+    return f
+
+
+# ---------- giardino ----------
+@modello
+def quercia(k):
+    k.Y(.36, .2, 2.6, '#8a5a2b', (0, 1.3, 0), lati=8)
+    for x, y, z, rz in ((.45, 2.3, 0, -.6), (-.4, 2.1, -.15, .7)):
+        k.Y(.13, .07, 1.2, '#8a5a2b', (x, y, z), (0, 0, rz), lati=6)
+    ciuffo = k.muovi(k.palla(.2, 1), s=(1, .75, 1))
+    for p, r, col, seme in (((0, 3.55, 0), 1.55, '#4fae3f', 3), ((-1.15, 2.95, .3), 1.05, '#44a038', 7),
+                            ((1.15, 3.05, -.25), 1.1, '#5cc24a', 11), ((.15, 4.55, .1), 1.0, '#5cc24a', 19)):
+        base = k.metti(k.gobbe(k.palla(r, 2), r * .55, 1.3), col, p)
+        k.metti(k.sparsi(base, ciuffo, 6, .66, seme, .8, 1.45), '#6fd257' if seme % 2 else col)
+
+
+@modello
+def pino(k):
+    k.Y(.3, .18, 1.8, '#8a5a2b', (0, .9, 0), lati=8)
+    ago = k.muovi(k.cono(.17, 0, .42, 4), rot=(PI * 5 / 6, 0, 0))
+    for i in range(5):
+        base = k.Y(1.75 - i * .3, .06, 1.45, '#2f8f4a' if i % 2 else '#2a8043', (0, 1.9 + i * .82, 0))
+        k.metti(k.sparsi(base, ago, 3.2, .42, 5 + i, .8, 1.3), '#3aa556')
+
+
+@modello
+def cespuglio(k):
+    base = k.metti(k.gobbe(k.palla(.62, 3), .4, 2.2), '#3f9d3a', (0, .42, 0), s=(1.15, .85, 1.15))
+    k.metti(k.sparsi(base, k.muovi(k.palla(.11, 1), s=(1, .7, 1)), 10, .31, 4, .7, 1.3), '#55b84a')
+    k.metti(k.sparsi(base, k.palla(.065, 1), 3, .42, 9), '#ffd23f')
+
+
+@modello
+def palma(k):
+    for i in range(9):  # tronco ad anelli, leggermente curvo
+        k.Y(.3 - i * .012, .2 - i * .008, .46, '#9a6a3a' if i % 2 else '#8a5a2e',
+            (.02 * i * i / 4, .22 + i * .4, 0), lati=8)
+    cima = (.33, 3.72, 0)
+    for i in range(7):
+        a = i * 2 * PI / 7
+        dx, dz = math.cos(a), math.sin(a)
+        fine = (cima[0] + dx * 2.1, 3.1, dz * 2.1)
+        k.metti(k.bezier(cima, (cima[0] + dx * .7, 4.5, dz * .7), (cima[0] + dx * 1.6, 4.3, dz * 1.6), fine, .08, .02, 5), '#2f7d32')
+        for j in range(1, 8):  # foglioline
+            t = j / 8
+            x = cima[0] + dx * 2.1 * t
+            y = 3.72 + math.sin(t * PI * .85) * .62 - t * t * .55
+            z = dz * 2.1 * t
+            for lato in (-1, 1):
+                k.S(.3 * (1 - t * .5), '#3f9d3a', (x - dz * .2 * lato, y - .08, z + dx * .2 * lato),
+                    (.42, .1, 1.15), 1, (0, -a + lato * .55, 0))
+    for d in ((.2, .1), (-.05, -.18), (-.1, .15)):
+        k.S(.16, '#c2862d', (cima[0] + d[0], 3.5, d[1]), sub=2)
+
+
+@modello
+def siepe(k):
+    base = k.B(1.02, 1.04, 1.02, "#2f9a45", (0, .55, 0), r=.12)
+    k.metti(k.sparsi(base, k.muovi(k.palla(.12, 1), s=(1, .7, 1)), 7, .38, 2), "#3bae52")
+
+
+@modello
+def fiore(k):
+    k.Y(.03, .025, .42, '#3a8a3a', (0, .21, 0), lati=5)
+    for x, rz in ((-.09, .9), (.09, -.9)):
+        k.S(.09, '#4aa845', (x, .13, 0), (1.3, .25, .7), 1, (0, 0, rz))
+    petalo = k.muovi(k.palla(.085, 1), s=(1, .45, 1))
+    k.metti(k.copie(petalo, [(math.cos(i * PI / 3) * .11, .44, math.sin(i * PI / 3) * .11) for i in range(6)]), '@petalo')
+    k.S(.075, '#ffb300', (0, .46, 0), (1, .7, 1), 1)
+
+
+@modello
+def vaso(k):
+    k.Y(.3, .42, .62, '#c4572f', (0, .31, 0), lati=16)
+    k.metti(k.anello(.43, .07, lati=6, ris=18), '#d86a3c', (0, .66, 0), (PI / 2, 0, 0))
+    k.metti(k.anello(.35, .03, lati=5), '#e8b08a', (0, .3, 0), (PI / 2, 0, 0))
+    k.Y(.39, .39, .05, '#5a3a22', (0, .62, 0), lati=16)
+    foglia = k.muovi(k.palla(.14, 1), s=(1, .35, .65))
+    for p, r, s in (((0, 1.1, 0), .46, 2), ((-.33, .92, .15), .32, 5), ((.36, .95, -.1), .34, 8), ((0, 1.55, 0), .3, 12)):
+        base = k.S(r, '#3f9d3a', p)
+        k.metti(k.sparsi(base, foglia, 14, .2, s, .8, 1.4), '#55b84a')
+
+
+@modello
+def fontana(k):
+    pietra, scura, acqua = '#cdbf9f', '#b3a380', '#58b8e8'
+    k.Y(4.55, 4.55, .18, scura, (0, .09, 0), lati=24)
+    k.metti(k.anello(3.95, .32, lati=8, ris=32), pietra, (0, .42, 0), (PI / 2, 0, 0))
+    k.Y(3.75, 3.75, .3, acqua, (0, .35, 0), lati=32)
+    k.metti(k.copie(k.scatola(.42, .72, .42, .08), [(math.cos(i * PI / 6) * 4.1, .42, math.sin(i * PI / 6) * 4.1) for i in range(12)]), pietra)
+    k.metti(k.onde(k.cono(.55, .4, 1.5, 32), 10, .1), pietra, (0, .3, 0))
+    k.Y(.75, 1.35, .3, pietra, (0, 1.68, 0), lati=24)
+    k.metti(k.anello(1.3, .1, ris=24), scura, (0, 1.84, 0), (PI / 2, 0, 0))
+    k.Y(1.2, 1.2, .08, acqua, (0, 1.82, 0), lati=24)
+    k.Y(.22, .16, .8, pietra, (0, 2.2, 0))
+    k.Y(.3, .62, .2, pietra, (0, 2.65, 0), lati=16)
+    k.S(.2, scura, (0, 2.9, 0))
+    for i in range(8):  # zampilli
+        a = i * PI / 4
+        x, z = math.cos(a), math.sin(a)
+        k.metti(k.bezier((x * .5, 2.72, z * .5), (x * .95, 3.2, z * .95), (x * 1.3, 2.7, z * 1.3), (x * 1.5, 1.85, z * 1.5), .045, .015, 4, 10), '#bfe8ff')
+
+
+@modello
+def colonna(k):
+    """Colonna scanalata della sala d'onore: alta 3.4."""
+    k.B(1.3, .24, 1.3, '#cdbf9f', (0, .12, 0))
+    k.metti(k.anello(.5, .11, ris=20), '#efe6d2', (0, .35, 0), (PI / 2, 0, 0))
+    k.metti(k.onde(k.cono(.48, .4, 2.6, 64), 16, .09), '#efe6d2', (0, .38, 0))
+    k.metti(k.anello(.43, .07, ris=20), '#efe6d2', (0, 3.0, 0), (PI / 2, 0, 0))
+    k.Y(.42, .56, .2, '#efe6d2', (0, 3.14, 0), lati=16)
+    k.B(1.2, .24, 1.2, '#cdbf9f', (0, 3.36, 0))
+
+
+@modello
+def panca(k):
+    for z in (-.26, 0, .26):
+        k.B(2.3, .12, .22, '#c28a4a', (0, .57, z), r=.05)
+    for y in (.86, 1.1):
+        k.B(2.3, .18, .1, '#a9733a', (0, y, -.4), (-.12, 0, 0), r=.04)
+    ferro = '#4a3a2a'
+    for x in (-.95, .95):
+        k.metti(k.bezier((x, 0, .34), (x, .3, .22), (x, .3, .4), (x, .52, .3), .065, lati=6), ferro)
+        k.metti(k.bezier((x, 0, -.38), (x, .5, -.3), (x, .7, -.42), (x, 1.2, -.48), .065, lati=6), ferro)
+        k.metti(k.bezier((x, .55, .34), (x, .95, .42), (x, .85, 0), (x, .85, -.4), .05, lati=6), ferro)
+        k.B(.14, .08, .7, ferro, (x, .48, -.02))
+
+
+@modello
+def reception(k):
+    k.B(1.4, 1.15, 1.5, '#a8672a', (0, .58, 0), r=.1)
+    k.B(1.55, .12, 1.65, '#6b4a24', (0, .06, 0))
+    for z in (.77,):
+        for x in (-.38, .38):
+            k.B(.58, .78, .04, '#8a5220', (x, .62, z))
+            k.B(.4, .58, .05, '#b97a36', (x, .62, z + .005))
+    k.B(1.6, .14, 1.8, '#f1d9a8', (0, 1.22, .03), r=.06)
+    k.B(1.45, .06, 1.6, '#d4a017', (0, 1.12, .03))
+    k.Y(.17, .17, .04, '#8a8a92', (-.5, 1.31, .4))
+    k.S(.13, '#e8c040', (-.5, 1.35, .4), (1, .7, 1))  # campanello
+    k.B(.36, .05, .5, '#2a6fd6', (.45, 1.32, .35), (0, .3, 0))
+    k.B(.32, .03, .46, '#fff8e8', (.45, 1.36, .35), (0, .3, 0))
+
+
+@modello
+def leggio(k):
+    l = '#5a3d24'
+    k.Y(.1, .07, 1.1, l, (0, .55, 0), lati=8)
+    k.B(.62, .08, .42, l, (0, .04, 0))
+    for y in (.16, .95):
+        k.metti(k.anello(.11, .035), '#c9a15a', (0, y, 0), (PI / 2, 0, 0))
+    k.B(1.14, .79, .08, '#6b4a24', (0, 1.25, 0), (-.6, 0, 0))
+
+
+# ---------- espositori ----------
+def _teca_montanti(k, hx, hz, y, h, col='#e2d6b8', r=.04):
+    k.metti(k.copie(k.scatola(r * 2, h, r * 2), [(a * hx, y, b * hz) for a in (-1, 1) for b in (-1, 1)]), col)
+
+
+@modello
+def vetrina(k):
+    k.B(1.6, .14, 1.6, '@legno', (0, .07, 0))
+    k.B(1.45, .86, 1.45, '#7a4a22', (0, .55, 0), r=.08)
+    for a in range(4):
+        rot = a * PI / 2
+        x, z = math.sin(rot), math.cos(rot)
+        k.B(1.06, .58, .04, '@legno', (x * .73, .55, z * .73), (0, rot, 0))
+        k.B(.86, .4, .05, '#8a5a2e', (x * .735, .55, z * .735), (0, rot, 0))
+    k.B(1.68, .14, 1.68, '#f1d9a8', (0, 1.02, 0), r=.05)
+    k.B(1.55, .05, 1.55, '@fregio', (0, .94, 0))
+    _teca_montanti(k, .74, .74, 1.76, 1.36)
+    k.B(1.62, .1, 1.62, '#e2d6b8', (0, 2.46, 0))
+    k.Y(.2, 0, .18, '@fregio', (0, 2.6, 0), (0, PI / 4, 0), lati=4)
+
+
+@modello
+def libreria(k):
+    k.B(1.66, 2.6, .08, '@legno', (0, 1.3, 0))
+    for q in (-1, 1):
+        k.B(.12, 2.7, .92, '@legno', (q * .85, 1.35, 0))
+        k.Y(.11, 0, .22, '@fregio', (q * .85, 2.98, 0), lati=8)
+        k.S(.09, '@fregio', (q * .85, 2.85, 0))
+    k.B(1.86, .16, 1.0, '@legno', (0, 2.72, 0))
+    k.B(1.78, .08, .96, '@fregio', (0, 2.62, 0))
+    k.B(1.86, .2, 1.0, '@legno', (0, .1, 0))
+    for r, y in enumerate((.45, 1.15, 1.85)):
+        x, i = -.72, 0
+        while x < .66:
+            w, h = .09 + (i * 7 + r) % 4 * .03, .42 + (i * 5 + r * 2) % 4 * .06
+            col = '@libro%d' % ((i + r) % 4)
+            k.B(w, h, .34, col, (x + w / 2, y + h / 2 + .04, .25), r=.015)
+            k.B(w + .005, .04, .35, '#f1d9a8', (x + w / 2, y + h - .05, .25))
+            x += w + .02
+            i += 1
+    for y in (.4, 1.1, 1.8, 2.52):
+        k.B(1.6, .07, .88, '@fregio', (0, y, 0))
+
+
+@modello
+def bacheca(k):
+    k.B(1.8, .18, 1.3, '@legno', (0, .85, 0))
+    for a in (-1, 1):
+        for b in (-1, 1):
+            k.metti(k.bezier((a * .74, 0, b * .5), (a * .9, .3, b * .62), (a * .64, .5, b * .42), (a * .76, .8, b * .5), .05, .085, 6), '@legno')
+    k.B(1.7, .06, 1.2, '#f1d9a8', (0, .97, 0))
+    for z in (-.66, .66):
+        k.metti(k.copie(k.palla(.035, 1), [(-.7 + i * .2, .85, z) for i in range(8)]), '@fregio')
+    _teca_montanti(k, .86, .61, 1.16, .34, '@fregio', .025)
+    for z in (-.63, .63):
+        k.B(1.78, .045, .05, '@fregio', (0, 1.34, z))
+    for x in (-.88, .88):
+        k.B(.05, .045, 1.3, '@fregio', (x, 1.34, 0))
+
+
+@modello
+def rotonda(k):
+    k.Y(.95, .95, .12, '@fregio', (0, .06, 0), lati=24)
+    k.metti(k.onde(k.cono(.84, .76, .84, 72), 18, .045), '@legno', (0, .1, 0))
+    k.Y(.88, .88, .12, '@fregio', (0, 1.0, 0), lati=24)
+    k.metti(k.copie(k.segmento((0, -.65, 0), (0, .65, 0), .025, 5), [(math.cos(i * PI / 3) * .75, 1.74, math.sin(i * PI / 3) * .75) for i in range(6)]), '@fregio')
+    k.Y(.84, .84, .1, '@legno', (0, 2.43, 0), lati=24)
+    k.metti(k.palla(.8, 3), '@legno', (0, 2.45, 0), s=(1, .22, 1))
+    k.S(.1, '@fregio', (0, 2.68, 0))
+
+
+@modello
+def cassettiera(k):
+    k.B(1.6, 1.0, 1.1, '@legno', (0, .6, 0))
+    for a in (-1, 1):
+        for b in (-1, 1):
+            k.S(.11, '@fregio', (a * .68, .09, b * .44), (1, .9, 1))
+    for y in (.3, .61, .92):
+        for q in (-1, 1):
+            k.B(1.42, .26, .05, '#8a5a2e', (0, y, q * .56))
+            k.B(1.3, .17, .06, '@legno', (0, y, q * .565))
+            for x in (-.3, .3):
+                k.metti(k.anello(.06, .016, PI, 5, 8), '@fregio', (x, y + .02, q * .61), (0, 0, PI))
+    k.B(1.72, .1, 1.22, '@fregio', (0, 1.14, 0))
+    _teca_montanti(k, .59, .44, 1.6, .84, '@fregio', .025)
+    k.B(1.3, .08, 1.0, '@fregio', (0, 2.04, 0))
+
+
+@modello
+def teca_grande(k):
+    """Vetrina doppia, lunga 6: il gioco la allunga sulla distanza dei due oggetti."""
+    k.B(6, .9, 1.5, '@legno', (0, .5, 0))
+    k.B(6.1, .14, 1.6, '#6b4a24', (0, .07, 0))
+    for q in (-1, 1):
+        for x in (-2.3, -1.15, 0, 1.15, 2.3):
+            k.B(.95, .6, .04, '#8a5a2e', (x, .52, q * .76))
+            k.B(.75, .42, .05, '@legno', (x, .52, q * .765))
+    k.B(6.15, .14, 1.65, '#f1d9a8', (0, 1.02, 0))
+    k.metti(k.copie(k.scatola(.08, 1.34, .08), [(x, 1.76, q * .74) for x in (-2.97, -1, 1, 2.97) for q in (-1, 1)]), '#e2d6b8')
+    k.B(6.1, .1, 1.6, '@fregio', (0, 2.48, 0))
+
+
+@modello
+def piedistallo(k):
+    k.B(1.5, .2, 1.5, '#b9ae97', (0, .1, 0))
+    k.B(1.24, 1.08, 1.24, '#cfc6b3', (0, .74, 0), r=.05)
+    for a in range(4):
+        rot = a * PI / 2
+        k.B(.82, .7, .05, '#e2dac8', (math.sin(rot) * .625, .72, math.cos(rot) * .625), (0, rot, 0))
+        k.S(.09, '@fregio', (math.sin(rot) * .66, .72, math.cos(rot) * .66), (1, 1, 1), 1)
+    k.B(1.38, .1, 1.38, '#cfc6b3', (0, 1.3, 0))
+    k.B(1.55, .14, 1.55, '#e2dac8', (0, 1.41, 0), r=.05)
+
+
+@modello
+def rocco(k):
+    k.B(1.2, .2, 1.2, '#cfc6b3', (0, .1, 0))
+    k.metti(k.anello(.45, .09), '#e2dac8', (0, .27, 0), (PI / 2, 0, 0))
+    k.metti(k.onde(k.cono(.44, .38, 1.05, 48), 12, .09), '#e2dac8', (0, .22, 0))
+    k.Y(.4, .52, .16, '#e2dac8', (0, 1.27, 0), lati=16)
+    k.B(1.12, .18, 1.12, '#cfc6b3', (0, 1.42, 0))
+
+
+@modello
+def gradini(k):
+    for w, y, col in ((1.6, 0, '#d8cfbb'), (1.25, .3, '@legno'), (.9, .6, '#d8cfbb')):
+        k.B(w, .3, w, col, (0, y + .15, 0))
+        k.B(w + .05, .05, w + .05, '#b9ae97', (0, y + .28, 0))
+    k.B(1.0, .08, 1.0, '@fregio', (0, .94, 0))
+
+
+@modello
+def masso(k):
+    k.metti(k.gobbe(k.palla(.85, 3), .55, 1.6), '#8a8174', (0, .6, 0), s=(1, .8, 1))
+    for p, r in (((.75, .15, .45), .24), ((-.7, .12, .55), .18), ((.3, .1, -.8), .2)):
+        k.metti(k.gobbe(k.palla(r, 2), r * .6, 3), '#7d7468', p)
+
+
+@modello
+def asta(k):
+    k.Y(.55, .46, .14, '#5a4a38', (0, .07, 0), lati=16)
+    k.Y(.34, .24, .14, '#6b5a45', (0, .2, 0), lati=16)
+    k.Y(.08, .06, 1.5, '#6b5a45', (0, .95, 0), lati=10)
+    for y in (.4, 1.5):
+        k.metti(k.anello(.09, .035), '@fregio', (0, y, 0), (PI / 2, 0, 0))
+    k.Y(.1, .3, .12, '@fregio', (0, 1.75, 0), lati=16)
+
+
+@modello
+def cavalletto(k):
+    for x, z in ((-.4, .25), (.4, .25), (0, -.45)):
+        k.metti(k.segmento((x, 0, z), (x * .12, 2.25, z * .1), .045), '@legno')
+    k.B(1.3, 1.0, .08, '#f6ecd2', (0, 1.55, .12), (-.12, 0, 0))
+    for q in (-1, 1):
+        k.B(.07, 1.08, .11, '@fregio', (q * .66, 1.55, .12), (-.12, 0, 0))
+        k.B(1.39, .07, .11, '@fregio', (0, 1.55 + q * .52, .12 - q * .062), (-.12, 0, 0))
+    k.B(1.4, .08, .2, '@legno', (0, 1.0, .2))
+
+
+@modello
+def stendardo(k):
+    k.B(.9, .2, .9, '#5a4a38', (0, .1, 0))
+    k.Y(.07, .05, 2.6, '@legno', (0, 1.4, 0), lati=8)
+    k.metti(k.segmento((-.68, 2.62, 0), (.68, 2.62, 0), .045), '@fregio')
+    for x in (-.7, .7):
+        k.S(.08, '@fregio', (x, 2.62, 0))
+    k.Y(.09, 0, .3, '@fregio', (0, 2.9, 0), lati=8)
+    k.B(1.2, 1.4, .05, '@fregio', (0, 1.9, .08))
+    for x in (-.4, 0, .4):  # frange a punta
+        k.metti(k.cono(.2, 0, .3, 4), '@fregio', (x, 1.2, .08), (PI, PI / 4, 0), (1, 1, .2))
+    k.B(1.0, 1.2, .06, '#f6ecd2', (0, 1.9, .08))
+
+
+@modello
+def stele(k):
+    k.B(1.4, .25, .8, '#8a8174', (0, .12, 0))
+    k.B(1.1, 1.75, .35, '#bdb3a2', (0, 1.1, 0))
+    k.Y(.55, .55, .35, '#bdb3a2', (0, 1.97, 0), (PI / 2, 0, 0), lati=24)
+    k.metti(k.anello(.45, .03, PI), '#8a8174', (0, 1.98, .18))
+    for i in range(6):
+        for j in range(4):
+            if (i * 3 + j) % 5:
+                k.B(.13 + (i + j) % 3 * .04, .06, .03, '#8a8174', (-.36 + j * .24, .45 + i * .17, .18))

@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.68.1
+- Il personaggio ora compare al centro del museo, davanti alla fontana, sia riaprendo il gioco sia entrando dall'ingresso.
+
 ## v1.68.0
 - Africa antica, sala 5: Kush contro Roma. 45 lezioni nuove: un soldato di Kush (verde), la candace Amanirenas (giallo), l'archeologo John Garstang (rosso). 6 giochi di sala. L'ala Nok e Meroe è completa: 225 lezioni.
 

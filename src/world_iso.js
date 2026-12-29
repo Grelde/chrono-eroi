@@ -2,7 +2,7 @@
 const LK=(skin,hair,style,outfit,c1,c2,head)=>({skin,hair,style,outfit,c1,c2,head});
 const L_PROF=LK("#e8b88a","#6b3a1e","long","dress","#3b82f6","#1d4ed8","none"),L_LUCA=LK("#f2c7a0","#3a2a1a","short","tunic","#22c55e","#fff8","none"),L_SOFIA=LK("#d9a273","#1a1a1a","long","tunic","#f59e0b","#fff8","none");
 // MUSEO A CROCE: una rotonda al centro (40-72) e quattro bracci larghi 16 (48-64), uno per ogni parte del mondo.
-const HALL_N=112,HC0=40,HC1=72,HA0=48,HA1=64,HALL_SPAWN=[50,64];
+const HALL_N=112,HC0=40,HC1=72,HA0=48,HA1=64,HALL_SPAWN=[59.8,59.8];
 // piani del museo: ogni piano è una croce uguale, con la scala nella rotonda
 const HALLS=["hall","hall1"],isHall=r=>HALLS.includes(r),FLOORS=[{id:"hall",name:"Piano terra",sub:"Antichità, fino al 500 d.C.",emoji:"🏛️"},{id:"hall1",name:"Primo piano",sub:"Medioevo, dal 500 al 1500",emoji:"🏰"}];
 const floorOf=id=>{const w=MWINGS.find(x=>x[0]==id);return w&&w[7]?"hall1":"hall"};

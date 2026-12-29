@@ -4,6 +4,9 @@ import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeomet
 import MODELLI from './modelli.js';
 import {creaLuci} from './luci.js';
 import {creaBagliore} from './effetti.js';
+import {personaHD} from './personaggio.js';
+// il personaggio di alta qualita' e' in prova: si vede solo aprendo il gioco con ?campione
+const CAMPIONE=/[?&]campione\b/.test(location.search);
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {setAniso,superficie,tipoDi,PER_NOME,rilievoDa,uvScatola} from './superfici.js';
 // Motore 3D del museo: riceve dal gioco la descrizione della stanza e lo stato (persone, eroe) e disegna.
@@ -74,7 +77,13 @@ api.attach=function(h){host=h;if(renderer){host.insertBefore(glc,host.firstChild
 api.resize=function(){if(!api.ok)return;const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();bagliore.misura()};
 api.detach=function(){if(glc&&glc.parentNode)glc.parentNode.removeChild(glc);api.room=null;if(renderer){renderer.dispose()}api.ok=false};
 // ---------- persone ----------
-function person(look,name,lv){const o={skin:look.skin,hair:look.hair,cloth:look.c1,sec:look.c2};const g=new THREE.Group(),up=new THREE.Group();g.add(up);
+// cartellino col nome e segnale sopra la testa
+function insegne(g,name,lv,alto){const lb=label(name,lv?{size:24,dot:['#22c55e','#eab308','#ef4444'][lv[1]||0],dn:lv[0]}:{size:24});lb.position.set(0,3.5+alto,0);g.add(lb);
+ const mk=new THREE.Sprite(new THREE.SpriteMaterial({transparent:true,depthTest:false}));mk.scale.set(1.1,1.1,1);mk.position.set(0,4.35+alto,0);mk.renderOrder=11;mk.visible=false;g.add(mk);return mk}
+function person(look,name,lv){
+ if(look.hd&&CAMPIONE){const h=personaHD(look),mk=insegne(h.g,name,lv,0);
+  if(look.staff){h.up.add(mesh(RB(.17,.21,.035,.02),M('#ffffff'),.19,1.30,.30,false,false,false));h.up.add(mesh(RB(.17,.055,.042,.012),M(look.staff=='guide'?'#d62839':'#2a6fd6'),.19,1.39,.305,false,false,false))}return{...h,mk,mkE:'',ph:Math.random()*6,hy:0}}
+ const o={skin:look.skin,hair:look.hair,cloth:look.c1,sec:look.c2};const g=new THREE.Group(),up=new THREE.Group();g.add(up);
  const out=look.outfit,sec=o.sec&&o.sec.length>5?o.sec:'#f5b800';
  const chiaro='#f7f7f2',blu='#1f3a6b';
  const pal={pelle:o.skin,veste:o.cloth,sec:out=='lorica'?o.sec||'#b8c0cc':out=='toga'?o.sec:sec,capelli:o.hair,metallo:sec=='#f5b800'&&!(o.sec&&o.sec.length>5)?'#b8c0cc':sec,
@@ -93,8 +102,7 @@ function person(look,name,lv){const o={skin:look.skin,hair:look.hair,cloth:look.
  if(h!='helmet'&&h!='nemes')gn(head,'capelli_'+(st=='long'||st=='bob'||st=='bald'?st:'short'),{pal,mat,ol:false});
  if(MODELLI['capo_'+h])gn(head,'capo_'+h,{pal,mat,ol:false});
  const sh=mesh(new THREE.CircleGeometry(.6,16),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.22}),0,.02,0,false,false,false);sh.rotation.x=-Math.PI/2;g.add(sh);
- const lb=label(name,lv?{size:24,dot:['#22c55e','#eab308','#ef4444'][lv[1]||0],dn:lv[0]}:{size:24});lb.position.set(0,3.5,0);g.add(lb);
- const mk=new THREE.Sprite(new THREE.SpriteMaterial({transparent:true,depthTest:false}));mk.scale.set(1.1,1.1,1);mk.position.set(0,4.35,0);mk.renderOrder=11;mk.visible=false;g.add(mk);
+ const mk=insegne(g,name,lv,0);
  [g,up,head,...legs,...arms].forEach(mergeKids);
  const p={g,up,legs,arms,head,mk,mkE:'',ph:Math.random()*6,hy:0};return p}
 // unisce le mesh figlie dirette di un gruppo (con i loro contorni) per materiale: meno chiamate di disegno per persona
@@ -454,8 +462,9 @@ api.frame=function(st,dt){if(!api.ok||!api.room)return;const t=st.t;
   const target=s.face!=null?s.face:p.g.rotation.y;let d=target-p.g.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));p.g.rotation.y+=d*Math.min(1,dt*10);
   const w=s.mv?Math.sin(t*10+p.ph)*.7:0,near=!!s.wave;
   p.legs[0].rotation.x=w;p.legs[1].rotation.x=-w;p.arms[0].rotation.x=-w*1.1;p.arms[0].rotation.z=.12+Math.sin(t*1.5+p.ph)*.03;p.arms[1].rotation.x=w*1.1;p.arms[1].rotation.z=-.12-Math.sin(t*1.5+p.ph)*.03;
-  if(near&&!s.mv){p.arms[1].rotation.x=0;p.arms[1].rotation.z=-2.5+Math.sin(t*9)*.35}
+  if(near&&!s.mv){p.arms[1].rotation.x=0;p.arms[1].rotation.z=(p.saluto||-2.5)+Math.sin(t*9)*.35}
   p.up.position.y=s.mv?Math.abs(Math.sin(t*10+p.ph))*.1:Math.sin(t*2+p.ph)*.02;p.up.rotation.z=s.mv?Math.sin(t*10+p.ph)*.05:0;p.head.rotation.y=near?Math.sin(t*2)*.15:Math.sin(t*.7+p.ph)*.12;
+  if(p.anima){p.anima(t,!s.mv&&!near);p.dettaglio(api.q<1||cam.zoom>(api.mobile?.75:1.15)?1:0)}
   if(!hero){if(s.marker!==p.mkE){p.mkE=s.marker;if(s.marker){p.mk.material.map=emojiTex(s.marker);p.mk.material.needsUpdate=true;p.mk.visible=true}else p.mk.visible=false}if(p.mk.visible)p.mk.position.y=4.3+Math.sin(t*3+p.ph)*.12}};
  st.npcs.forEach(s=>{const p=people.get(s.id);if(p)sync(p,s,false)});sync(hero,st.hero,true);
  // evidenziazione
@@ -483,6 +492,6 @@ api.portrait=(look,pose)=>{const key=JSON.stringify(look)+(pose||'');if(prCache.
    prS=new THREE.Scene();prS.add(new THREE.HemisphereLight(0xffffff,0xb9a58a,1.7));const d=new THREE.DirectionalLight(0xffffff,1.9);d.position.set(3,5,6);prS.add(d);const r=new THREE.DirectionalLight(0xfff0d8,.8);r.position.set(-4,3,-2);prS.add(r);
    prC=new THREE.PerspectiveCamera(30,360/420,.1,50)}
   const g=person(look,'',null).g;g.traverse(o=>{if(o.isSprite)o.visible=false;if(o.isMesh&&o.material&&o.material.transparent&&o.geometry.type=='CircleGeometry')o.visible=false});
-  g.rotation.y=pose=='r'?0.45:-0.45;prS.add(g);prC.position.set(0,1.7,6.6);prC.lookAt(0,1.28,0);prR.render(prS,prC);
+  g.rotation.y=pose=='r'?0.45:-0.45;prS.add(g);if(pose=='volto'){prC.position.set(0,2.3,2.7);prC.lookAt(0,2.18,0)}else{prC.position.set(0,1.7,6.6);prC.lookAt(0,1.28,0)}prR.render(prS,prC);
   const url=prR.domElement.toDataURL("image/png");prS.remove(g);prCache.set(key,url);return url}catch(e){console.warn("portrait",e);return null}};
 api.scene=()=>scene;window.W3D=api;

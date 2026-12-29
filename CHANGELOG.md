@@ -1,8 +1,11 @@
 # Cambiamenti
 
-## v1.72.0
+## v1.73.0
 - App Android: widget per la schermata Home con la tua serie di giorni, i bonus 🛡️ e se oggi hai già giocato.
 - App Android: promemoria serale (di base alle 19:00, si cambia o si spegne dal menù) se hai una serie in corso e non hai ancora fatto una lezione.
+
+## v1.72.0
+- Suoni ambientali: il museo ora ha un sottofondo diverso in ogni zona (giardino, atrio con la fontana, e un paesaggio sonoro per ciascuna delle ali aperte). Si abbassa quando parla un insegnante. Si regola dal menù (normali, bassi, spenti); il pulsante 🔇 spegne tutto.
 
 ## v1.71.0
 - Nuova ala: Giappone antico (piano terra, braccio Asia). 5 sale: i Jōmon e la ceramica, villaggi e dogū, il riso degli Yayoi, fossati e campane di bronzo, la regina Himiko. 15 insegnanti.

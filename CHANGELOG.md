@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.85.0
+- Giappone antico: controllate le domande delle cinque sale e corretti errori e frasi poco chiare (misure dei cerchi di Ōyu, distanza di Toro da Tokyo, date di Sannai-Maruyama, doni di Wei a Himiko, missioni del 245, il Libro degli Han posteriori e altro).
+
 ## v1.84.0
 - Giappone antico, sala 5: Himiko e il paese di Wa. 45 lezioni nuove: un inviato di Wa (verde), la regina Himiko (giallo), il cronista cinese (rosso). 6 giochi di sala e 3 visitatori. L'ala del Giappone è completa: 5 sale, 225 lezioni, 30 giochi.
 

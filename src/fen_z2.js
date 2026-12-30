@@ -111,7 +111,7 @@ MK("Da isola a penisola",3,6,[
 ["Che cos'è una penisola?","Una terra circondata dal mare quasi del tutto","Un'isola in mezzo al mare|Un lago|Un deserto"],
 ["Chi ha studiato i fondali?","Gli scienziati","Alessandro|Azemilco|I pescatori antichi"],
 ["Che cosa pensano ci fosse sotto il mare?","Una lingua di sabbia","Una città sommersa|Un vulcano|Un tunnel"],
-["Chi aiutò quella lingua di sabbia?","Alessandro e poi la natura","Solo i Tirii|I Romani|Nessuno"],
+["A chi fu d'aiuto quella lingua di sabbia?","Ad Alessandro e poi alla natura","Soltanto agli abitanti di Tiro|Soltanto ai soldati romani|A nessuno, fu solo un ostacolo"],
 ["Che cos'è un istmo?","Una striscia di terra che unisce due terre","Un tipo di nave|Un tempio|Una moneta"],
 ["Su che cosa cammina chi visita Tiro oggi?","Sull'istmo","Su un ponte di legno|Sull'acqua|Su una nave"],
 ["Di che cosa è il segno l'istmo di Tiro?","Dell'assedio del 332 a.C.","Di un terremoto|Della guerra di Troia|Di una festa"],

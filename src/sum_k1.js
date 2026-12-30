@@ -79,7 +79,7 @@ MK("Due quartieri sacri",3,6,[
 [["Sono un tempio.","Sto su una piattaforma alta.","I miei muri sono bianchi."],"Il Tempio Bianco di Uruk","Il Partenone|La piramide di Cheope|Il Colosseo",[["L'Eanna era dedicato a Inanna.","S"],["Il Tempio Bianco era fatto di marmo.","L"],["Le piattaforme proteggevano i templi dalle piene.","S"]],"Il Tempio Bianco era di mattoni coperti di intonaco bianco.",[["Eanna","Quartiere di Inanna"],["An","Dio del cielo"],["Piattaforma","Alza il tempio"],["Intonaco bianco","Fa brillare i muri"],["Ziggurat","Torre a gradoni"]]]),
 
 MK("Muri di coni colorati",3,6,[
-`Nell'Eanna alcuni muri e colonne sono decorati in un modo che non si trova da nessun'altra parte: con migliaia di piccoli coni di argilla cotta, lunghi come un dito, conficcati nell'intonaco fresco uno accanto all'altro.`,
+`Nell'Eanna alcuni muri e colonne sono decorati in modo spettacolare: con migliaia di piccoli coni di argilla cotta, lunghi come un dito, conficcati nell'intonaco fresco uno accanto all'altro.`,
 `Le teste dei coni sono dipinte di nero, rosso e bianco, e insieme formano disegni geometrici: rombi, zigzag, triangoli, come in un grande tappeto. Gli archeologi chiamano questa decorazione «mosaico di coni». A volte, al posto dei coni di argilla, si usavano coni di pietra colorata.`,
 `I coni non erano solo belli: coprivano i mattoni crudi e li proteggevano dalla pioggia e dall'usura. Per decorare una sola colonna ne servivano decine di migliaia, e tanti lavoratori dovevano prepararli, dipingerli e inserirli uno per uno. Anche questo mostra quante persone potesse organizzare il tempio.`],
 [["Con che cosa erano decorati alcuni muri dell'Eanna?","Con piccoli coni di argilla cotta","Con piastrelle di plastica|Con fogli d'oro|Con conchiglie del mare"],

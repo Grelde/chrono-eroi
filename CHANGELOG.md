@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.101.0
+
+- Quando rispondi giusto si sente un breve «sling» allegro. Si spegne con il tasto 🔊.
+
 ## v1.100.0
 
 - Ala degli Etruschi: verificati i fatti e corretti gli errori. Anche il porto di Spina aveva un tesoro a Delfi; le liste dei magistrati registrano cinque dittature di Camillo; la statua di Porsenna è ricordata da Plutarco; il rilievo con l'aruspice è al Louvre. Corretti anche la data del romanzo «Clélie», il momento dell'avvertimento di Spurinna e due notizie non confermate (Robert Graves, aruspici diventati àuguri).

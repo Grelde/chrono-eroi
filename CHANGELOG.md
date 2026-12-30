@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.114.0
+
+- Sale dell'Egitto: al posto delle emoji ci sono reperti in 3D (maschera d'oro, sarcofago, Stele di Rosetta, vasi canopi, barca solare, gatto, sfinge e gli altri) e pitture nello stile delle tombe egizie.
+
 ## v1.113.0
 
 - Ala dell'Hindu Kush: verificati i fatti. Corretti: chi sposò il re di Cirene (una nipote di Apama, non una figlia), l'anno della morte di Calano (324 a.C.), una domanda con greci e indiani scambiati (gli Yavana sono i greci) e l'origine di Eutidemo (Asia Minore, non Ionia).

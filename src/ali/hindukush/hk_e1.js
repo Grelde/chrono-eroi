@@ -40,7 +40,7 @@ MK("Da Magnesia all'Asia",3,6,[
 ["È sicuro che governò la Sogdiana?","No","Sì|Sì, lo dice un'iscrizione|Sì, era sogdiano"],
 ["Chi apriva la strada ai greci verso oriente?","Le conquiste di Alessandro","I Romani|I Cinesi|I Vichinghi"],
 ["Il Meandro è...","Un fiume dell'Asia Minore","Un monte indiano|Un mare|Un re"],
-["Eutidemo era greco di nascita?","Sì, un greco della Ionia","No, era cinese|No, era egizio|No, era romano"]],
+["Eutidemo era greco di nascita?","Sì, un greco dell'Asia Minore","No, un principe della Cina|No, un sacerdote dell'Egitto|No, un nobile venuto da Roma"]],
 [["Perché tanti greci si trasferirono in Asia dopo Alessandro?","Nei nuovi regni c'erano terre, cariche e ricchezze","Perché in Grecia non si parlava greco|Per il freddo|Per caso"],
 ["Che cosa significa che non sappiamo quale Magnesia?","Che le fonti antiche non sono abbastanza precise","Che Eutidemo non esisteva|Che tutto è inventato|Niente"],
 ["Perché essere governatore della Sogdiana poteva aiutarlo a prendere il potere?","Aveva già soldati e terre vicino alla Battriana","Perché era lontano|Perché era povero|Non poteva aiutare"],

@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.114.0
+
+- Ala di Nok e Meroe: verificati i fatti. Corretti: il confronto sulla durata della cultura Nok, la parola meroitica per uomo (abr), la distanza di Procopio dai fatti del 298 e l'anno da cui Bernard Fagg studiò i Nok. Tolta la mostra del 1947 al British Museum, che non risulta dalle fonti controllate, e una voce fuori posto nel gioco delle parole.
+
 ## v1.113.0
 
 - Ala dell'Hindu Kush: verificati i fatti. Corretti: chi sposò il re di Cirene (una nipote di Apama, non una figlia), l'anno della morte di Calano (324 a.C.), una domanda con greci e indiani scambiati (gli Yavana sono i greci) e l'origine di Eutidemo (Asia Minore, non Ionia).

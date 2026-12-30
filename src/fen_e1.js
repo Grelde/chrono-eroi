@@ -91,7 +91,7 @@ null,
 MK("Sacchi di sabbia",3,6,[
 `Per fuggire usai un trucco. Feci caricare sulle navi tanti sacchi, e tutti pensarono che contenessero l'oro di Acherbas. Una volta in mare, li feci gettare tra le onde come offerta all'anima di mio marito.`,
 `Ma dentro quei sacchi c'era solo sabbia! L'oro vero era nascosto altrove sulle navi. I servi del re, credendo che il tesoro fosse ormai in fondo al mare, ebbero paura della rabbia di Pigmalione e decisero di fuggire con me.`,
-`Così lasciai Tiro con le navi, i nobili amici e l'oro. Uno storico moderno racconta che con me c'erano anche due comandanti, chiamati Bitias e Barcas.`],
+`Così lasciai Tiro con le navi, i nobili amici e l'oro. Alcuni autori antichi raccontano che con me c'erano anche due comandanti, chiamati Bitias e Barcas.`],
 [["Che cosa fece caricare Elissa sulle navi?","Tanti sacchi","Cavalli|Statue|Alberi"],
 ["Che cosa pensavano tutti che contenessero i sacchi?","L'oro di Acherbas","Grano|Acqua|Porpora"],
 ["Che cosa fece dei sacchi in mare?","Li fece gettare tra le onde","Li vendette|Li aprì in porto|Li nascose a Tiro"],

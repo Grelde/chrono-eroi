@@ -17,13 +17,13 @@ PLACES.mappacolonie1={t:"Metti al posto giusto: navi e colonie",rounds:[
  {n:"Il viaggio di Annone",bg:["#ece6d6","#8e7a5a"],s:[["🏙️","Cartagine",80,12],["🏛️","Colonne d'Ercole",40,14],["🏝️","Kerne",18,70]],d:[["🗼",80,80]],
   f:[["⛵","La città da cui partì Annone",0],["🌊","Lo stretto dove finisce il Mediterraneo",1],["🧭","L'isoletta usata come base lungo la costa africana",2]],
   ex:"Annone partì da Cartagine, passò lo stretto di Gibilterra e scese lungo la costa atlantica fino a Kerne e oltre."},
- {n:"Le colonie d'Oriente",bg:["#efe6d8","#9a8460"],s:[["🪨","Tiro",86,50],["🟫","Kition",78,24],["🌴","Utica",22,48]],d:[["🎡",50,88]],
+ {n:"La città madre e le colonie vicine",bg:["#efe6d8","#9a8460"],s:[["🪨","Tiro",86,50],["🟫","Kition",78,24],["🌴","Utica",22,48]],d:[["🎡",50,88]],
   f:[["👑","La città madre di Cartagine",0],["⚒️","La città fenicia di Cipro, oggi Larnaca",1],["📜","Una delle colonie più antiche in Africa, vicino a Tunisi",2]],
   ex:"Tiro è sulla costa fenicia, Kition sull'isola di Cipro, Utica in Africa, vicino a Cartagine."}
 ]};
 MG.vetrinamozia=["intruso"];MG.madrioecolonie=["sort"];MG.viaggioannone=["order"];MG.giovanemozia=["dig"];MG.navefenicia=["diff"];MG.mappacolonie1=["place"];
 Object.assign(UQ,{
- vetrinamozia:[`Quale stella indicava il nord ai marinai fenici?`,`La stella polare`,[`Il Sole`,`Venere`,`Sirio`]],
+ vetrinamozia:[`Come chiamavano i Greci l'Orsa Minore, guida dei marinai fenici?`,`Phoinike`,[`Pleiades`,`Hyades`,`Arktos`]],
  madrioecolonie:[`Che cosa vuol dire Qart-hadasht, il nome fenicio di Cartagine?`,`Città nuova`,[`Città vecchia`,`Roccia`,`Porto d'oro`]],
  viaggioannone:[`Come si chiamava la montagna di fuoco vista da Annone?`,`Il Carro degli dèi`,[`L'Olimpo`,`Il Vesuvio`,`Il monte Atlante`]],
  giovanemozia:[`In quale anno fu trovato il Giovane di Mozia?`,`Nel 1979`,[`Nel 1906`,`Nel 1888`,`Nel 2012`]],

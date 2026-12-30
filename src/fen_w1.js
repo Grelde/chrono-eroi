@@ -51,7 +51,7 @@ MK("Un Egitto diviso",3,6,[
 ["Secondo te, che cosa succede a un Paese con più capi?","Una risposta pensata: ogni risposta va bene","Niente|Non lo so|Per caso"],
 [["Sono una città del delta del Nilo.","Smendes comandava qui.","Wenamun passò da me."],"Tanis","Tebe|Biblo|Menfi",[["Ramesse XI fu l'ultimo re della XX dinastia.","S"],["Al tempo di Wenamun l'Egitto era unito e fortissimo.","L"],["A Tebe comandava Herihor.","S"]],"Wenamun viaggiò in un Egitto diviso.",[["Ramesse XI","Faraone debole"],["Herihor","Tebe"],["Smendes","Tanis"],["Anno 5","Data"],["XX dinastia","Fine"]]]),
 MK("In viaggio verso nord",3,6,[
-`Partii da Tebe nel sedicesimo giorno del terzo mese della terza stagione dell'anno 5. Gli Egizi dividevano l'anno in tre stagioni, legate alla piena del Nilo.`,
+`Partii da Tebe nel sedicesimo giorno del quarto mese della terza stagione dell'anno 5. Gli Egizi dividevano l'anno in tre stagioni, legate alla piena del Nilo.`,
 `Scesi lungo il Nilo fino a Tanis, dove Smendes mi aiutò a trovare una nave e un capitano per attraversare il mare. Con me portavo un po' d'oro e d'argento per pagare il legno.`,
 `Portavo anche una piccola statua di Amon, chiamata «Amon della strada», che doveva proteggermi. Senza un esercito, contavo solo sul nome del dio.`],
 [["Da quale città partì Wenamun?","Da Tebe","Da Tanis|Da Biblo|Da Menfi"],
@@ -78,7 +78,7 @@ MK("In viaggio verso nord",3,6,[
 MK("Derubato a Dor",3,6,[
 `La nave fece tappa a Dor, una città della costa più a sud di Biblo, governata dal re Beder del popolo dei Tjeker. Lì uno degli uomini della mia nave fuggì con il mio oro e il mio argento.`,
 `Il racconto dice che mi furono rubati 5 deben d'oro e 31 deben d'argento. Andai dal re Beder a chiedere giustizia: il denaro era per Amon!`,
-`Beder rispose che il ladro era della mia nave, non della sua terra, e che quindi non toccava a lui ripagarmi. Mi chiese di aspettare qualche giorno: dopo circa una settimana ripartii a mani vuote.`],
+`Beder rispose che il ladro era della mia nave, non della sua terra, e che quindi non toccava a lui ripagarmi. Aspettai nove giorni nel porto, poi ripartii a mani vuote.`],
 [["In quale città fece tappa la nave?","Dor","Tiro|Atene|Roma"],
 ["Chi governava Dor?","Il re Beder","Zakar-Baal|Hiram|Smendes"],
 ["Di quale popolo era Beder?","Dei Tjeker","Degli Ittiti|Dei Romani|Dei Persiani"],
@@ -87,7 +87,7 @@ MK("Derubato a Dor",3,6,[
 ["Quanto argento?","31 deben","Mille deben|Un deben|Nessuno"],
 ["Che cosa fece Wenamun?","Andò dal re a chiedere giustizia","Fuggì in Egitto|Rubò a sua volta subito|Si mise a pescare"],
 ["Che cosa rispose Beder?","Che il ladro era della nave, non della sua terra","Che avrebbe pagato tutto|Che Wenamun era il ladro|Niente"],
-["Quanto aspettò Wenamun?","Circa una settimana","Dieci anni|Un'ora|Un mese esatto"],
+["Quanto aspettò Wenamun nel porto di Dor?","Nove giorni","Dieci anni|Un'ora|Un mese esatto"],
 ["Come ripartì?","A mani vuote","Con il denaro restituito|Con una nuova nave d'oro|Con un esercito"],
 ["Dove si trova Dor rispetto a Biblo?","Più a sud","Più a nord|In Egitto|In Grecia"],
 ["Chi pensano molti che fossero i Tjeker?","Un gruppo legato ai Popoli del mare","Un popolo cinese|Una tribù del deserto|I Romani"]],

@@ -46,7 +46,7 @@ MK("Il pagamento",3,6,[
 ["Perché lo scambio era vantaggioso per tutti e due?","Ognuno otteneva ciò che non poteva produrre da solo","Perché nessuno pagava|Non era vantaggioso|Perché lo decideva Amon"],
 ["Perché una lista di merci è una fonte storica importante?","Mostra che cosa produceva e scambiava davvero un Paese","Perché è lunga|Non è importante|Perché è scritta in versi"]],
 ["Lino e papiro per il cedro",`Wenamun chiese le merci a Smendes; dall'Egitto arrivarono oro, argento, lino, 500 rotoli di papiro, 500 pelli di bue, 500 rotoli di corda, lenticchie e pesce.`,`In cambio i Fenici diedero il cedro.`],
-[`Anche la moglie di Wenamun, secondo il racconto, aggiunse dei regali.`,`Il papiro passava così spesso da Biblo che i Greci chiamarono «biblos» il papiro e chiamarono Biblo la città.`],
+[`Anche Tentamun, la moglie di Smendes, secondo il racconto, mandò dei regali a Wenamun.`,`Il papiro passava così spesso da Biblo che i Greci chiamarono «biblos» il papiro e chiamarono Biblo la città.`],
 ["Wenamun scrive a Smendes","Zakar-Baal manda alcune travi","La nave egizia arriva carica","Il re accetta il pagamento"],
 ["Secondo te, quale merce egizia era la più utile per Biblo?","Una risposta pensata: ogni risposta va bene","Niente|Non lo so|Per caso"],
 [["Sono un materiale per scrivere.","Vengo da una pianta del Nilo.","Ne arrivarono 500 rotoli a Biblo."],"Il papiro","La pergamena|L'argilla|Il lino",[["Dall'Egitto arrivarono 500 rotoli di papiro.","S"],["L'Egitto pagò soltanto con soldati.","L"],["Zakar-Baal mandò subito alcune travi.","S"]],"Il pagamento mostra le ricchezze dell'Egitto e il valore del cedro.",[["Papiro","500 rotoli"],["Pelli di bue","500"],["Corda","500 rotoli"],["Lino","Tessuti"],["Lenticchie","Cibo"]]]),

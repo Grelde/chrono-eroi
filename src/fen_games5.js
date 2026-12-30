@@ -17,7 +17,7 @@ PLACES.mappaannibale1={t:"Metti al posto giusto: Tiro, Annibale e la fine",round
  {n:"Tiro e Alessandro",bg:["#e2ecf0","#5e7e8e"],s:[["🏝️","Tiro",70,50],["🚩","Sidone",74,20],["⚔️","Isso",86,8]],d:[["🎡",20,88]],
   f:[["🌉","La città-isola unita alla costa dalla diga",0],["⛵","La città dove Alessandro radunò la sua flotta",1],["👑","Il luogo della vittoria su Dario III nel 333 a.C.",2]],
   ex:"Da nord a sud: Isso, dove Alessandro vinse Dario, poi Sidone e infine Tiro, assediata nel 332 a.C."},
- {n:"L'ultima guerra",bg:["#efe6d8","#9a8460"],s:[["🏛️","Roma",46,14],["🐘","Zama",30,78],["🔥","Cartagine",52,70]],d:[["🗼",86,86]],
+ {n:"Roma e Cartagine",bg:["#efe6d8","#9a8460"],s:[["🏛️","Roma",46,14],["🐘","Zama",30,78],["🔥","Cartagine",52,70]],d:[["🗼",86,86]],
   f:[["🦅","La città di Catone e Scipione",0],["🛡️","Il luogo della sconfitta di Annibale nel 202 a.C.",1],["⚓","La città distrutta nel 146 a.C.",2]],
   ex:"Roma è in Italia; Zama e Cartagine sono in Africa, nell'attuale Tunisia."}
 ]};

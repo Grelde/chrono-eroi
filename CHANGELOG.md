@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.111.0
+
+- Ala degli Assiri: riscritte le risposte sbagliate di circa 1.800 domande, perché quella giusta non si riconosca più dalla lunghezza.
+
 ## v1.110.0
 
 - Sale di Roma: al posto delle emoji ci sono reperti in 3D (Lupa, busto di Augusto, armatura, aquila, Colosseo, acquedotto, elefante, monete e gli altri) e quadri nello stile della pittura romana, con i mosaici «Cave canem» e del pesce. La testa in stile moai è diventata un busto romano.

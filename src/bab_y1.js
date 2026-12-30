@@ -2,13 +2,13 @@
 // ===== Babilonesi · sala 4 · livello 3: Amytis (avanzato) · lezioni 1-8 =====
 const AMYTIS=[
 MK("Io sono Amytis",3,6,[
-`Sono Amytis, una principessa dei Medi, il popolo delle montagne a est della Mesopotamia. Secondo la tradizione ero figlia del re Ciassare, o forse sua nipote.`,
+`Sono Amytis, una principessa dei Medi, il popolo delle montagne a est della Mesopotamia. Per molti studiosi ero figlia del re Ciassare, anche se un testo antico mi dice figlia di suo figlio Astiage.`,
 `Sposai Nabucodonosor II e divenni regina di Babilonia. Nacqui forse verso il 630 a.C. a Ecbatana, la capitale dei Medi, ma le date della mia vita sono molto incerte.`,
 `Di me parla una sola fonte antica, lo storico babilonese Beroso, vissuto tre secoli dopo. Per questo la mia storia sta a metà tra storia e leggenda, soprattutto quella dei giardini.`],
 [["Di quale popolo era principessa Amytis?","Dei Medi","Degli Egizi|Dei Greci|Dei Fenici"],
 ["Dove vivevano i Medi?","Sulle montagne a est della Mesopotamia","Sulle isole greche|Nel deserto del Sahara|In Italia"],
-["Di quale re era figlia, secondo la tradizione?","Ciassare","Nabopolassar|Ciro|Necao II"],
-["La parentela con Ciassare è sicura?","No, forse era sua nipote","Sì, del tutto|Sì, lo dice una stele|Non c'è nessuna parentela"],
+["Di quale re era figlia, secondo molti studiosi?","Ciassare","Nabopolassar|Ciro|Necao II"],
+["La parentela con Ciassare è sicura?","No, un testo antico la dice figlia di Astiage","Sì, del tutto|Sì, lo dice una stele|Non c'è nessuna parentela"],
 ["Chi sposò Amytis?","Nabucodonosor II","Nabucodonosor I|Ciro|Ioiachin"],
 ["Che cosa divenne?","Regina di Babilonia","Faraona d'Egitto|Sacerdotessa di Ishtar|Regina di Tiro"],
 ["Qual era la capitale dei Medi?","Ecbatana","Babilonia|Susa|Ninive"],
@@ -81,7 +81,7 @@ MK("Un matrimonio per un'alleanza",3,6,[
 [`Hai già incontrato la caduta di Ninive nell'ala degli Assiri.`,`Anche i re cassiti mandavano figlie in sposa ai faraoni e ai re ittiti, come hai visto nella sala 2.`],
 ["Nemico comune: l'Assiria","Alleanza tra i due re","Ninive cade nel 612 a.C.","Amytis sposa Nabucodonosor"],
 ["Secondo te, è giusto decidere un matrimonio per motivi politici?","Una risposta pensata: ogni risposta va bene","Niente|Non lo so|Per caso"],
-[["Fui re dei Medi.","Mi alleai con Nabopolassar.","Secondo la tradizione fui padre di Amytis."],"Ciassare","Nabopolassar|Ciro|Astiage",[["Medi e Babilonesi si allearono contro l'Assiria.","S"],["Il matrimonio di Amytis è descritto in molte tavolette del tempo.","L"],["Ninive cadde nel 612 a.C.","S"]],"Il matrimonio di Amytis fu un patto politico.",[["Alleanza","Accordo"],["Ciassare","Medi"],["Nabopolassar","Babilonia"],["612 a.C.","Ninive"],["Matrimonio","Legame"]]]),
+[["Fui re dei Medi.","Mi alleai con Nabopolassar.","Per molti studiosi fui padre di Amytis."],"Ciassare","Nabopolassar|Ciro|Astiage",[["Medi e Babilonesi si allearono contro l'Assiria.","S"],["Il matrimonio di Amytis è descritto in molte tavolette del tempo.","L"],["Ninive cadde nel 612 a.C.","S"]],"Il matrimonio di Amytis fu un patto politico.",[["Alleanza","Accordo"],["Ciassare","Medi"],["Nabopolassar","Babilonia"],["612 a.C.","Ninive"],["Matrimonio","Legame"]]]),
 MK("Chi parla di me?",3,6,[
 `Chi racconta la mia storia? Un sacerdote babilonese di nome Beroso, che visse intorno al 290 a.C., quando Babilonia era governata da re di origine greca.`,
 `Beroso era un sacerdote di Bel, cioè di Marduk. Scrisse in greco una storia di Babilonia, la Babyloniaca, in tre libri, dedicata al re Antioco I.`,

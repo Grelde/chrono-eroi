@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.110.0
+
+- Ala degli Assiri: riscritte le risposte sbagliate di circa 1.800 domande, perché quella giusta non si riconosca più dalla lunghezza.
+
 ## v1.109.0
 
 - Ala dell'India dei Veda e del Buddha: verificati i fatti. Corretti le vesti delle monache (cinque, non tre), l'articolo 1 della Costituzione, lo studio genetico del 2013, la data delle catapulte greche, le «nove gemme» di Gargi, la traduzione di «neti neti», una domanda poco chiara sui Bharata e un doppio punto.

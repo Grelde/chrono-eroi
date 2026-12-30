@@ -12,7 +12,7 @@ Q(`Quanto dopo la comparsa della vita avvenne l'esplosione del Cambriano (540 mi
 Q(`Che cosa rende speciale il Burgess Shale?`,`Si sono conservati anche animali dal corpo molle`,`Ha solo trilobiti|Si trova in Australia|È più antico della vita`,`È famoso per i fossili dei corpi molli.`),
 Q(`Qual è l'ordine corretto dei periodi del Paleozoico?`,`Cambriano, Ordoviciano, Siluriano, Devoniano, Carbonifero, Permiano`,`Permiano, Carbonifero, Devoniano, Siluriano, Ordoviciano, Cambriano|Cambriano, Siluriano, Ordoviciano, Carbonifero, Devoniano, Permiano|Ordoviciano, Cambriano, Devoniano, Siluriano, Permiano, Carbonifero`,`Dal più antico al più recente.`),
 Q(`Come erano gli organismi dell'Ediacarano, prima del Cambriano?`,`Molli e strani`,`Con gusci duri|Pesci con mascelle|Piante con foglie`,`Fossili di Ediacara.`),
-Q(`Come era l'Anomalocaris?`,`Un predatore lungo circa un metro, con due grandi arti per afferrare`,`Una pianta marina|Un pesce senza mascelle|Un erbivoro con il guscio`,`Era un grande predatore del Cambriano.`)]);
+Q(`Come era l'Anomalocaris?`,`Un predatore lungo circa 40 centimetri, con due grandi arti per afferrare`,`Una pianta marina|Un pesce senza mascelle|Un erbivoro con il guscio`,`Era un grande predatore del Cambriano.`)]);
 HQ(NOOR,2,[
 Q(`Quale animale del Paleozoico sembra una pianta ma è parente delle stelle marine?`,`Il crinoide`,`Il nautiloide|Il graptolite|Il brachiopode`,`I crinoidi sono «gigli di mare».`),
 Q(`Perché i graptoliti sono ottimi fossili guida?`,`Perché cambiavano in fretta`,`Perché erano giganti|Perché vissero in un solo mare|Perché vissero per centinaia di milioni di anni`,`Cambiavano in fretta.`),
@@ -35,7 +35,7 @@ Q(`Perché uscire dall'acqua?`,`C'erano cibo, spazio e meno predatori`,`Per fugg
 Q(`Che cosa dovevano superare i primi animali terrestri?`,`Respirare aria, sostenere il corpo e non seccarsi`,`Il freddo e il buio|La mancanza di sale|Il troppo ossigeno`,`Senza l'aiuto dell'acqua.`),
 Q(`Quale fossile, trovato in Groenlandia, aveva vere zampe?`,`L'Ichthyostega`,`Il Tiktaalik|Il Dunkleosteus|La Cooksonia`,`Era vissuto pochi milioni di anni dopo il Tiktaalik.`)]);
 HQ(NOOR,5,[
-Q(`Perché il carbone è una fonte di energia che non si rinnova?`,`Si è formato in centinaia di milioni di anni`,`Perché è raro nel mondo|Perché si forma in un anno|Perché brucia in fretta`,`Nasce da piante di 300 milioni di anni fa.`),
+Q(`Perché il carbone è una fonte di energia che non si rinnova?`,`Per formarsi impiega milioni di anni`,`Perché è raro nel mondo|Perché si forma in un anno|Perché brucia in fretta`,`Nasce da piante di 300 milioni di anni fa.`),
 Q(`Come si forma il carbone?`,`Piante sepolte prima di decomporsi e trasformate da pressione e calore`,`Dalla lava|Dalle ossa dei pesci|Dalla sabbia del deserto`,`Così si formò il carbone del Carbonifero.`),
 Q(`Perché gli insetti del Carbonifero erano giganteschi?`,`L'aria conteneva più ossigeno`,`C'erano meno predatori|Faceva più freddo|C'erano più dinosauri`,`Circa il 30% contro il 21%.`),
 Q(`Di quanti punti percentuali l'ossigeno era più alto di oggi?`,`Circa 9`,`Circa 1|Circa 21|Circa 30`,`30 meno 21 fa 9.`),
@@ -47,7 +47,7 @@ Q(`Quale vantaggio dà l'uovo amniotico?`,`Permette di deporre le uova sulla ter
 Q(`Quali animali sono amnioti?`,`Rettili, uccelli e mammiferi`,`Rane e salamandre|Pesci e squali|Trilobiti e insetti`,`Gli anfibi non lo sono.`),
 Q(`Che cosa sappiamo dell'Hylonomus?`,`Era un piccolo rettile di circa 20 cm che viveva nei tronchi cavi`,`Era un anfibio gigante|Era un pesce|Era un grande predatore`,`Trovato in Nuova Scozia.`),
 Q(`Quanto passò tra il Tiktaalik (375 milioni) e l'uovo amniotico (315 milioni)?`,`Circa 60 milioni di anni`,`Circa 6 milioni di anni|Circa 690 milioni di anni|Circa 600 milioni di anni`,`375 meno 315 fa 60.`),
-Q(`Da quale linea nacquero, per vie diverse, dinosauri e mammiferi?`,`Dalla linea degli amnioti, come l'Hylonomus`,`Dagli anfibi giganti|Dai pesci lobati|Dai trilobiti`,`Da piccole creature simili a lucertole.`)]);
+Q(`Da quale linea nacquero, per vie diverse, dinosauri e mammiferi?`,`Dagli amnioti, il gruppo di cui fa parte l'Hylonomus`,`Dagli anfibi giganti|Dai pesci lobati|Dai trilobiti`,`Da piccole creature simili a lucertole.`)]);
 HQ(NOOR,7,[
 Q(`Perché il Dimetrodonte non era un rettile?`,`Era un sinapside, più vicino ai mammiferi`,`Era un pesce|Era un anfibio|Era un dinosauro`,`Sembra un rettile ma non lo era.`),
 Q(`Che cos'è la finestra temporale?`,`Un'apertura nel cranio dietro l'occhio, dove si attaccano i muscoli delle mascelle`,`Una finestra della grotta|Un buco nella conchiglia|Un organo di senso`,`Dà il nome ai sinapsidi.`),

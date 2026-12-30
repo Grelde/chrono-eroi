@@ -158,7 +158,8 @@ function blankIt(f){if(/^Risposta:/.test(f[3]))return null;const m=new RegExp("(
 function makeItems(les,n,li){
  const k=les.nOld||les.f.length;
  const H=les.h&&n&&n.tier?shuffle(les.h).slice(0,n.tier==1?4:6):[];
- const F=[...H,...shuffle(les.f.slice(0,k)),...shuffle(les.f.slice(k))];let c=0;
+ // la stessa domanda può stare tra le difficili e tra le normali: in una lezione va fatta una volta sola
+ const F=[...H,...shuffle(les.f.slice(0,k)),...shuffle(les.f.slice(k))].filter((f,i,a)=>a.findIndex(x=>x[0]==f[0])==i);let c=0;
  const used=new Set();
  const take=()=>{let f=F.find(x=>!used.has(x));if(!f){used.clear();f=F[0]}used.add(f);return f};
  const takeClz=()=>{const f=F.find(x=>!used.has(x)&&blankIt(x));if(f)used.add(f);return f||null};

@@ -178,7 +178,7 @@ xs:[{k:"tl",q:`Metti in ordine come si formarono le orme.`,items:[`Il vulcano er
 {t:"Selam, la bambina di Dikika",d:2,nOld:6,txt:[
 `Nel 2000, a Dikika, in Etiopia, fu trovato lo scheletro di una piccola Australopithecus afarensis di circa 3 anni, vissuta 3,3 milioni di anni fa. Fu chiamata Selam, che in lingua locale significa «pace». È il più antico scheletro di bambino conosciuto.`,
 `Ci vollero circa cinque anni di lavoro per liberare le ossa dalla roccia durissima, usando strumenti molto sottili. Selam ha ossa della gamba e del piede che indicano il cammino in piedi, ma anche scapole simili a quelle delle scimmie e dita che si piegavano per arrampicarsi.`,
-`Il cervello di Selam, stimato dalla TAC, cresceva lentamente, come nelle scimmie, e non in fretta come nell'uomo. Questo suggerisce che i piccoli di afarensis crescessero più in fretta di noi, e che l'infanzia fosse più breve della nostra. Ma i dati sono pochi e gli esperti ne discutono.`],
+`La TAC mostra che il cervello di Selam era organizzato come quello di una scimmia, ma cresceva lentamente, per un tempo lungo, come il nostro. Questo suggerisce un'infanzia lunga, in cui i piccoli avevano bisogno degli adulti. Ma i dati sono pochi e gli esperti ne discutono.`],
 f:[
 Q(`Dove fu trovata Selam?`,`A Dikika, in Etiopia`,`In Egitto|In Italia|In Cina`,`A Dikika, in Etiopia.`),
 Q(`Quando fu trovata?`,`Nel 2000`,`Nel 1900|Nel 1200|Nel 2100`,`Nel 2000.`),
@@ -190,7 +190,7 @@ Q(`Quanto tempo ci volle per liberare le ossa?`,`Circa cinque anni`,`Un giorno|U
 Q(`Che cosa indica il cammino in piedi di Selam?`,`Le ossa della gamba`,`Il colore|Le unghie|Le piume`,`Le ossa della gamba.`),
 Q(`Che cosa indicano le scapole e le dita?`,`Che si arrampicava sugli alberi`,`Che nuotava|Che scavava|Che volava`,`Si arrampicava ancora.`),
 Q(`Come si è stimato il suo cervello?`,`Con la TAC`,`Con un martello|Con una radio|Con una bilancia`,`Con la TAC.`),
-Q(`Come cresceva il cervello di Selam?`,`Lentamente, come nelle scimmie`,`In fretta, come nell'uomo|Non cresceva|Si rimpiccioliva`,`Cresceva lentamente.`),
+Q(`Come cresceva il cervello di Selam?`,`Lentamente, per un tempo lungo, come il nostro`,`In pochi giorni|Non cresceva|Si rimpiccioliva`,`Cresceva lentamente.`),
 Q(`I dati su Selam sono definitivi?`,`No, gli esperti ne discutono`,`Sì, assolutamente|Sono tutti inventati|Sono segreti`,`I dati sono pochi e se ne discute.`)],
 mid:{t:"La più antica infanzia",txt:[`Selam ci ricorda che anche gli ominini furono bambini. Le sue ossa ci raccontano come si cresceva 3 milioni di anni fa.`,`Ma una sola bambina non basta per generalizzare.`]},
 cur:[`Selam è stata scoperta quasi intatta, cosa molto rara.`,`Il suo scheletro era racchiuso in un blocco di arenaria.`],

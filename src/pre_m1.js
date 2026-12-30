@@ -133,7 +133,7 @@ f:[
 Q(`Da quale animale discende il pollo?`,`Dal gallo rosso della giungla`,`Dall'aquila|Dal pappagallo|Dal piccione`,`Dal gallo rosso della giungla.`),
 Q(`Dove vive il gallo rosso della giungla?`,`Nel Sud-est asiatico`,`In Europa|In Groenlandia|In Brasile`,`Nel Sud-est asiatico.`),
 Q(`La data dell'addomesticamento del pollo è certa?`,`No, è discussa`,`Sì, è sicura|Sì, 1000 d.C.|Sì, 66 milioni`,`È discussa.`),
-Q(`Quanto è più tarda la data certa?`,`Circa 3.500 anni fa`,`Circa 350 anni fa|Circa 350.000 anni fa|Circa 35 milioni di anni fa`,`Circa 3.500 anni fa.`),
+Q(`A quando risalgono le date certe?`,`Circa 3.500 anni fa`,`Circa 350 anni fa|Circa 350.000 anni fa|Circa 35 milioni di anni fa`,`Circa 3.500 anni fa.`),
 Q(`Che cosa dà il pollo?`,`Uova e carne`,`Lana|Latte|Miele`,`Uova e carne.`),
 Q(`Perché fu forse allevato all'inizio?`,`Per i combattimenti dei galli e per riti`,`Per la lana|Per il latte|Per trasportare`,`Per i combattimenti e i riti.`),
 Q(`Chi allevava polli in grande numero?`,`I Romani`,`I Neanderthal|I dinosauri|I cacciatori del Mesolitico`,`I Romani.`),

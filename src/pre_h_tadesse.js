@@ -38,7 +38,7 @@ HQ(TADESSE,7,[
 Q(`Perché lo scheletro di Selam è importante?`,`È il più antico scheletro di bambino conosciuto`,`È il più grande|È il più completo di un adulto|È il più recente`,`Aveva circa 3 anni.`),
 Q(`Quanto tempo ci volle per liberare le ossa di Selam dalla roccia?`,`Circa cinque anni`,`Circa cinque giorni|Circa cinque mesi|Circa cinquant'anni`,`La roccia era durissima.`),
 Q(`Che cosa indicano le scapole e le dita di Selam?`,`Che ci si arrampicava ancora`,`Che nuotava|Che volava|Che viveva solo in grotta`,`Come nelle scimmie.`),
-Q(`Che cosa indica la TAC sulla crescita del cervello di Selam?`,`Che cresceva lentamente, come nelle scimmie`,`Che cresceva in fretta come nell'uomo|Che non cresceva|Che era enorme`,`Ma i dati sono pochi.`)]);
+Q(`Che cosa indica la TAC sulla crescita del cervello di Selam?`,`Che cresceva lentamente e a lungo, come il nostro`,`Che smetteva di crescere alla nascita|Che non cresceva|Che era più grande del nostro`,`Ma i dati sono pochi.`)]);
 HQ(TADESSE,8,[
 Q(`Perché il radiocarbonio non serve per datare Lucy?`,`Funziona solo fino a circa 50.000 anni`,`Perché Lucy è troppo piccola|Perché non c'è carbonio|Perché è troppo recente`,`Servono altri metodi.`),
 Q(`Un fossile sta tra due strati di cenere datati 3,3 e 3,1 milioni di anni. Che età ha?`,`Tra 3,1 e 3,3 milioni di anni`,`Esattamente 3,2 milioni|Meno di 3,1 milioni|Più di 3,3 milioni`,`Sta tra le due datazioni.`),
@@ -61,7 +61,7 @@ Q(`A che cosa servivano gli oldowan?`,`A tagliare la carne e spezzare le ossa pe
 Q(`Quanto tempo visse Homo habilis?`,`Tra circa 2,4 e 1,4 milioni di anni fa`,`Tra 400.000 e 40.000 anni fa|Tra 7 e 5 milioni|Tra 66 e 60 milioni`,`«Uomo abile».`)]);
 HQ(TADESSE,12,[
 Q(`Per quanto tempo sopravvisse Homo erectus?`,`Per più di un milione di anni`,`Per 10.000 anni|Per pochi secoli|Per 100 anni`,`Più a lungo di noi.`),
-Q(`Che cosa mostra il ragazzo del Turkana?`,`Già a 8-12 anni era alto circa 1,6 metri`,`Che era basso|Che aveva le ali|Che era adulto`,`Un erectus alto e snello.`),
+Q(`Che cosa mostra il ragazzo del Turkana?`,`Già a 8-12 anni era alto circa 1,5 metri`,`Che era basso|Che aveva le ali|Che era adulto`,`Un erectus alto e snello.`),
 Q(`Dove, fuori dall'Africa, sono stati trovati i primi resti di Homo erectus?`,`A Dmanisi, in Georgia`,`In Egitto|A Roma|In Brasile`,`Circa 1,8 milioni di anni fa.`),
 Q(`Quali utensili più raffinati costruì Homo erectus?`,`I bifacciali`,`Le spade di bronzo|Gli aratri|Le reti`,`Forse imparò anche a usare il fuoco.`)]);
 HQ(TADESSE,13,[

@@ -2,7 +2,7 @@
 const PAOLO=[
 {t:"Come si dà il nome a un dinosauro",d:1,nOld:6,txt:[
 `Ogni specie ha un nome scientifico di due parole, in latino o in greco, come Tyrannosaurus rex. La prima parola è il genere, scritta con la maiuscola; la seconda è la specie, in minuscolo. Il sistema fu inventato nel Settecento dallo svedese Carl Linneo e vale per tutti gli esseri viventi: anche per noi, Homo sapiens.`,
-`I nomi hanno quasi sempre un significato. Triceratops è «faccia a tre corna»; Velociraptor, «ladro veloce»; Scipionyx samniticus, «artiglio di Scipione dei Sanniti». Chi descrive per primo una nuova specie può scegliere il nome: spesso ricorda l'aspetto, il luogo della scoperta o una persona.`,
+`I nomi hanno quasi sempre un significato. Triceratops è «faccia a tre corna»; Velociraptor, «ladro veloce»; Scipionyx samniticus, «artiglio di Scipione, del Sannio». Chi descrive per primo una nuova specie può scegliere il nome: spesso ricorda l'aspetto, il luogo della scoperta o una persona.`,
 `Il fossile su cui si basa la descrizione di una specie si chiama olotipo e viene conservato in un museo, a disposizione di tutti gli studiosi. Se due nomi vengono dati alla stessa specie, vale quello pubblicato per primo. È ciò che accadde con il Brontosaurus: per lungo tempo si credette che fosse lo stesso animale dell'Apatosaurus, che aveva il nome più antico.`],
 f:[
 Q(`Da quante parole è composto il nome scientifico di una specie?`,`Due`,`Una|Tre|Dieci`,`Il nome scientifico ha due parole: genere e specie.`),
@@ -77,7 +77,7 @@ xs:[{k:"who",q:`Sono lo scheletro di T. rex scoperto nel 1990, e dalle mie ossa 
 
 {t:"Le tecnologie moderne",d:2,nOld:6,txt:[
 `Oggi i paleontologi usano strumenti che i loro predecessori non potevano immaginare. La tomografia computerizzata, la TAC, è la stessa degli ospedali: invia raggi X da molte direzioni e un computer ricostruisce l'interno di un fossile, senza romperlo. Si possono così vedere i cervelli, le cavità del naso e l'orecchio interno.`,
-`Per i fossili più piccoli e delicati si usano apparecchi molto più potenti, i sincrotroni, che producono fasci di raggi X intensissimi. Con essi si sono visti dentro uova fossili gli embrioni di dinosauro, grandi quanto un chicco di riso. Con i dati si costruiscono modelli in 3D, che si possono stampare o far muovere al computer.`,
+`Per i fossili più piccoli e delicati si usano apparecchi molto più potenti, i sincrotroni, che producono fasci di raggi X intensissimi. Con essi si sono visti dentro uova fossili gli embrioni di dinosauro, con i loro denti minuscoli. Con i dati si costruiscono modelli in 3D, che si possono stampare o far muovere al computer.`,
 `Il computer permette anche di ricostruire come muoveva un dinosauro: si costruisce uno scheletro virtuale e si prova a farlo camminare, fino a trovare le andature possibili. Le scansioni 3D, poi, permettono di condividere i fossili con tutto il mondo senza spostarli: uno studente può scaricare un T. rex e stamparlo sulla propria scrivania.`],
 f:[
 Q(`Che cosa è la TAC?`,`Una tecnica con raggi X che ricostruisce l'interno di un oggetto`,`Un tipo di martello|Una carta geologica|Un microscopio`,`La TAC usa raggi X per ricostruire l'interno senza romperlo.`),
@@ -85,7 +85,7 @@ Q(`Dove si usa la TAC, oltre che in paleontologia?`,`Negli ospedali`,`Nei superm
 Q(`Che cosa si può vedere con la TAC in un fossile?`,`Il cervello, il naso e l'orecchio interno`,`Il colore|Il sapore|Il rumore`,`Si vedono cervello, cavità del naso e orecchio interno.`),
 Q(`Come si chiama l'apparecchio con fasci di raggi X potentissimi?`,`Sincrotrone`,`Telescopio|Barometro|Sismografo`,`Si chiama sincrotrone.`),
 Q(`Che cosa si è visto dentro uova fossili con i sincrotroni?`,`Gli embrioni di dinosauro`,`Monete|Perle|Ossa di pesci`,`Si sono visti gli embrioni.`),
-Q(`Quanto sono grandi gli embrioni visti?`,`Come un chicco di riso`,`Come un pallone|Come un cane|Come una casa`,`Sono grandi quanto un chicco di riso.`),
+Q(`Quale piccolo particolare si è visto negli embrioni?`,`I denti minuscoli`,`Il colore della pelle|L'ultimo pranzo|Le piume colorate`,`Si sono visti perfino i denti minuscoli.`),
 Q(`Che cosa si costruisce con i dati delle scansioni?`,`Modelli in 3D`,`Carte del cielo|Orologi|Libri`,`Si costruiscono modelli in 3D.`),
 Q(`Che cosa si può fare con i modelli in 3D?`,`Stamparli o farli muovere al computer`,`Mangiarli|Seppellirli|Scioglierli`,`Si possono stampare o far muovere.`),
 Q(`A che cosa serve lo scheletro virtuale?`,`A provare come camminava il dinosauro`,`A decorare il museo|A pesare le ossa|A datare le rocce`,`Serve a provare le andature possibili.`),
@@ -97,8 +97,8 @@ cur:[`Alcuni musei permettono di scaricare gratuitamente le scansioni 3D dei lor
 ord:{items:[`Si sceglie un fossile da studiare`,`Si fa la TAC o la scansione`,`Il computer ricostruisce il modello 3D`,`Gli scienziati studiano il modello senza toccare l'originale`],ex:`Dal fossile al modello 3D.`},
 sc:{q:`Hai un fossile fragile e unico. Come ne studi l'interno senza romperlo?`,ok:`Con una TAC o un sincrotrone`,bad:[`Lo tagli a metà`,`Lo bagni in acqua`,`Lo schiacci`],ex:`TAC e sincrotroni permettono di vedere dentro senza rompere.`},
 xs:[{k:"odd",q:`Quale di questi NON è una tecnologia moderna per studiare i fossili?`,ok:`La clessidra`,bad:[`La TAC`,`Il sincrotrone`,`La stampa 3D`],ex:`La clessidra non è usata per studiare i fossili.`},
- LEG([[`La TAC permette di vedere dentro un fossile senza romperlo.`,"S"],[`Gli embrioni di dinosauro sono grandi come un cane.`,"L"],[`Si possono stampare i fossili in 3D.`,"S"]],`La TAC non rompe il fossile, gli embrioni sono grandi come un chicco di riso e si possono stampare in 3D.`),
- MEM([[`TAC`,`Raggi X per l'interno`],[`Sincrotrone`,`Raggi X potentissimi`],[`Modello 3D`,`Si stampa o si muove`],[`Embrione`,`Grande come un chicco di riso`],[`Scheletro virtuale`,`Prova le andature`]])]},
+ LEG([[`La TAC permette di vedere dentro un fossile senza romperlo.`,"S"],[`Il sincrotrone rompe le uova per guardarci dentro.`,"L"],[`Si possono stampare i fossili in 3D.`,"S"]],`La TAC non rompe il fossile, il sincrotrone guarda dentro le uova senza romperle e i fossili si possono stampare in 3D.`),
+ MEM([[`TAC`,`Raggi X per l'interno`],[`Sincrotrone`,`Raggi X potentissimi`],[`Modello 3D`,`Si stampa o si muove`],[`Embrione`,`Visto dentro l'uovo`],[`Scheletro virtuale`,`Prova le andature`]])]},
 
 {t:"Come camminavano",d:2,nOld:6,txt:[
 `Le orme fossili, le piste, sono tra le prove migliori di come si muovevano i dinosauri. Se le orme sono vicine e senza segni di coda, l'animale camminava; se sono molto distanziate, correva. Dalla distanza tra le orme e dalla lunghezza della zampa si può stimare la velocità.`,
@@ -168,7 +168,7 @@ Q(`Che cos'è la revisione tra pari?`,`Il controllo di una ricerca da parte di a
 Q(`Che cosa accade a un risultato che altri non riescono a ripetere?`,`Non viene accettato`,`Viene premiato|Viene pubblicato lo stesso|Diventa legge`,`Non viene accettato.`),
 Q(`Che cosa accade, prima o poi, a un falso?`,`Si scopre`,`Diventa vero|Resta nascosto per sempre|Si trasforma in fossile`,`Un falso prima o poi si scopre.`)],
 mid:{t:"Sbagliare è parte del gioco",txt:[`Sbagliare non è una vergogna per uno scienziato: lo è non correggersi. Gli errori dell'Iguanodon e dell'Archaeoraptor, studiati e corretti, hanno insegnato molto a tutti.`,`È proprio la capacità di dire «mi sono sbagliato» che rende la scienza diversa da un'opinione: le idee sono messe alla prova, e quelle sbagliate vengono scartate.`]},
-cur:[`Il Piltdown, un falso cranio «umano» del 1912, ingannò gli scienziati per oltre quarant'anni.`,`Alcuni fossili falsi sono venduti ai turisti: meglio comprare solo da venditori affidabili.`,`Il celebre «Dinosauro di Cardiff» fu un gigante di gesso, creato nel 1869 come scherzo.`],
+cur:[`Il Piltdown, un falso cranio «umano» del 1912, ingannò gli scienziati per oltre quarant'anni.`,`Alcuni fossili falsi sono venduti ai turisti: meglio comprare solo da venditori affidabili.`,`Il celebre «Gigante di Cardiff» sembrava un uomo pietrificato: era una statua di gesso, sepolta apposta per beffa nel 1869.`],
 ord:{items:[`Un fossile sospetto viene comprato`,`Esperti lo esaminano con la TAC`,`Si scopre che sono pezzi diversi`,`La rivista ritira l'articolo`],ex:`Così fu smascherato l'Archaeoraptor.`},
 sc:{q:`Un compagno non accetta nuove prove perché «lo ha sempre pensato». Che cosa dici?`,ok:`Che un buon scienziato cambia idea quando ci sono nuove prove`,bad:[`Che ha ragione`,`Che le prove non servono`,`Che bisogna ignorarle`],ex:`Davanti a nuove prove un buon scienziato cambia idea.`},
 xs:[{k:"odd",q:`Quale di questi NON è una caratteristica del buon metodo scientifico?`,ok:`Non cambiare mai idea`,bad:[`Controllare le prove`,`Farsi correggere dagli altri`,`Ripetere gli esperimenti`],ex:`Un buon scienziato cambia idea di fronte alle prove.`},

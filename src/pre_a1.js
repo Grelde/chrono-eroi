@@ -68,7 +68,7 @@ Q(`Scheggiare è facile?`,`No, richiede molta pratica`,`Sì, per tutti|Solo per 
 Q(`Che cosa riconoscono gli archeologi su una scheggia?`,`Il punto del colpo e le onde concentriche`,`Il nome dell'autore|Il colore dei capelli|Il prezzo`,`Riconoscono il punto del colpo.`),
 Q(`Che cosa distingue una scheggia lavorata da un sasso rotto per caso?`,`I segni regolari del colpo`,`Il peso|Il colore|La temperatura`,`Dai segni regolari del colpo.`)],
 mid:{t:"Il primo mestiere",txt:[`Il lavoratore della pietra fu forse il primo vero artigiano: sapeva scegliere, colpire e controllare la rottura.`,`Per migliaia di generazioni questa abilità passò da genitori a figli.`]},
-cur:[`Alcuni archeologi imparano a scheggiare per capire cosa provavano i nostri antenati.`,`Le schegge di selce sono ancora affilatissime: più dei bisturi in acciaio, a livello microscopico.`],
+cur:[`Alcuni archeologi imparano a scheggiare per capire cosa provavano i nostri antenati.`,`Le schegge di selce sono affilatissime, e quelle di ossidiana possono avere un filo più sottile di un bisturi d'acciaio.`],
 ord:{items:[`Si sceglie un ciottolo di selce`,`Lo si colpisce con il percussore`,`Si staccano le schegge`,`Si usa quella tagliente`],ex:`I passi della scheggiatura.`},
 sc:{q:`Trovi un sasso con tanti colpi regolari e un bordo tagliente. Che cosa pensi?`,ok:`Che sia stato lavorato dall'uomo`,bad:[`Che sia un uovo`,`Che sia un dente`,`Che sia un dinosauro`],ex:`I colpi regolari indicano lavoro umano.`},
 xs:[{k:"ind",c:[`Sono una roccia che si rompe con bordi molto affilati.`,`Sono la pietra preferita per gli utensili.`,`Mi trovano spesso in noduli nel calcare.`],ok:`La selce`,bad:[`Il marmo`,`Il gesso`,`La sabbia`],ex:`Era la selce.`},
@@ -102,7 +102,7 @@ xs:[{k:"ind",c:[`Sono un utensile a forma di mandorla.`,`Sono lavorato su entram
 
 {t:"Il fuoco: le prime tracce",d:2,nOld:6,txt:[
 `Il fuoco fu una delle grandi conquiste dell'umanità. Ma quando cominciammo a controllarlo? Gli indizi sono pochi, perché la cenere si disperde. Nella grotta di Wonderwerk, in Sudafrica, ci sono ossa bruciate e cenere di piante vecchie di circa 1 milione di anni.`,
-`A Gesher Benot Ya'aqov, in Israele, ci sono segni di fuoco di circa 790.000 anni fa, ma non tutti sono d'accordo che fosse controllato. Dopo circa 400.000 anni fa le prove aumentano: focolari ben chiari, come in Israele nella grotta di Qesem e a Schöningen, in Germania.`,
+`A Gesher Benot Ya'aqov, in Israele, ci sono segni di fuoco di circa 790.000 anni fa, ma non tutti sono d'accordo che fosse controllato. Dopo circa 400.000 anni fa le prove aumentano: focolari ben chiari, come quelli della grotta di Qesem, in Israele.`,
 `Distinguere un fuoco acceso dall'uomo da uno naturale, per esempio da un fulmine, è difficile. Gli archeologi cercano focolari ripetuti nello stesso posto, pietre bruciate disposte in cerchio, ossa cotte e utensili di selce passati al fuoco. Prima si raccoglieva il fuoco naturale, poi si imparò ad accenderlo.`],
 f:[
 Q(`Perché le prove del fuoco sono poche?`,`Perché la cenere si disperde`,`Perché non c'era fuoco|Perché era sempre sott'acqua|Perché era sempre secco`,`La cenere si disperde.`),
@@ -121,7 +121,7 @@ mid:{t:"Una scintilla antichissima",txt:[`Quando cominciò l'uso del fuoco? Non 
 cur:[`Alcuni scienziati ritengono che il fuoco controllato sia più antico di 1 milione di anni.`,`Una grotta con focolari ripetuti fa pensare a un luogo abitato a lungo.`],
 ord:{items:[`Si usa il fuoco naturale`,`Si controlla il fuoco`,`Compaiono focolari chiari`,`Si impara ad accenderlo`],ex:`Una possibile successione.`},
 sc:{q:`Trovi ceneri e ossa bruciate in una grotta. Che cosa serve per dire che è un focolare umano?`,ok:`Altri indizi: focolari ripetuti, pietre in cerchio, utensili`,bad:[`Nulla, basta la cenere`,`Il colore del cielo`,`Un tuono`],ex:`Un solo indizio non basta.`},
-xs:[{k:"tl",q:`Metti in ordine dal più antico al più recente.`,items:[`1 milione di anni fa – Wonderwerk`,`790.000 anni fa – Gesher Benot Ya'aqov`,`400.000 anni fa – Qesem`,`300.000 anni fa – Schöningen`],ex:`Dal più antico al più recente.`},
+xs:[{k:"tl",q:`Metti in ordine dal più antico al più recente.`,items:[`1 milione di anni fa – Wonderwerk`,`790.000 anni fa – Gesher Benot Ya'aqov`,`400.000 anni fa – Qesem`],ex:`Dal più antico al più recente.`},
  LEG([[`Wonderwerk è in Sudafrica.`,"S"],[`Tutti sono d'accordo su quando iniziò il fuoco.`,"L"],[`Un fulmine può causare un fuoco naturale.`,"S"]],`Wonderwerk è in Sudafrica, sul fuoco si discute e un fulmine può accendere un fuoco naturale.`),
  MEM([[`Wonderwerk`,`Sudafrica, 1 milione di anni`],[`Gesher Benot Ya'aqov`,`Israele, 790.000 anni`],[`Qesem`,`Grotta, 400.000 anni`],[`Focolare`,`Segno del fuoco`],[`Fuoco naturale`,`Dovuto a un fulmine`]])]},
 

@@ -210,19 +210,19 @@ MK("Che cos'è il rame",3,6,[
 
 MK("Arco, frecce e pugnale",3,6,[
 `Ötzi portava anche un arco di tasso lungo circa 1,8 metri, ma non finito: senza corda e ancora da rifinire. Era alto più di lui. Aveva anche una faretra di pelle con 14 frecce: solo 2 erano finite, con punta di selce e piume; le altre erano ancora aste senza punta.`,
-`Aveva un pugnale con la lama di selce lunga circa 13 centimetri e il manico di legno di frassino, con un fodero di fibre intrecciate. La selce era scheggiata in modo preciso. Il pugnale era stato riaffilato più volte: lo usava, magari anche per sbucciare, scuoiare o tagliare.`,
-`Portava con sé anche un kit per riparare: pezzi di corda, un attrezzo per ritoccare la selce con punta d'osso e un portatondo con fibre. Ötzi era pronto: avevano con sé quasi tutto per fare, riparare e cacciare. L'arco non finito fa pensare che stesse preparando le armi, forse perché c'era un pericolo.`],
+`Aveva un pugnale lungo in tutto circa 13 centimetri, con una piccola lama di selce e il manico di legno di frassino, con un fodero di fibre intrecciate. La selce era scheggiata in modo preciso. Il pugnale era stato riaffilato più volte: lo usava, magari anche per sbucciare, scuoiare o tagliare.`,
+`Portava con sé anche un kit per riparare: pezzi di corda, un attrezzo per ritoccare la selce con punta di corno di cervo e alcune fibre. Ötzi era pronto: aveva con sé quasi tutto per fare, riparare e cacciare. L'arco non finito fa pensare che stesse preparando le armi, forse perché c'era un pericolo.`],
 [["Di che legno era l'arco?","Di tasso","Di plastica|Di ferro|Di cartone"],
 ["Quanto era lungo?","Circa 1,8 metri","Circa 18 centimetri|Circa 18 metri|Circa 1 centimetro"],
 ["L'arco era finito?","No, senza corda e da rifinire","Sì, perfetto|Sì, di bronzo|Sì, con la corda"],
 ["Quante frecce aveva nella faretra?","14","4|40|100"],
 ["Quante erano finite?","Solo 2","Tutte|Nessuna|10"],
 ["Di che cosa era la punta delle frecce finite?","Di selce","Di ferro|Di rame|Di vetro"],
-["Quanto era lunga la lama del pugnale?","Circa 13 centimetri","Circa 1 metro|Circa 1 chilometro|Circa 1 millimetro"],
+["Quanto era lungo in tutto il pugnale?","Circa 13 centimetri","Circa 1 metro|Circa 1 chilometro|Circa 1 millimetro"],
 ["Di che legno era il manico?","Di frassino","Di tasso|Di plastica|Di ferro"],
 ["Che cos'era il fodero?","Una custodia di fibre intrecciate","Una cintura|Una borsa|Una torcia"],
 ["Che cosa mostra la riaffilatura?","Che lo usava spesso","Che era nuovo|Che era finto|Che era rotto"],
-["Che cosa serviva per ritoccare la selce?","Un attrezzo con punta d'osso","Un martello d'acciaio|Un pennello|Una sega"],
+["Che cosa serviva per ritoccare la selce?","Un attrezzo con punta di corno","Un martello d'acciaio|Un pennello|Una sega"],
 ["Che cosa può suggerire l'arco non finito?","Che stava preparando le armi","Che era un bambino|Che andava a dormire|Che era ricco"]],
 [["Perché le frecce prive di punta sono significative?","Mostrano che stava preparando le armi","Mostrano che era povero|Mostrano che era vecchio|Mostrano che era ricco"],
 ["Perché la selce si usa ancora nell'Età del Rame?","Perché il rame era raro e la selce tagliente","Perché è più morbida|Perché è più rara|Perché è più cara"],
@@ -232,7 +232,7 @@ MK("Arco, frecce e pugnale",3,6,[
 [`Le frecce finite avevano piume per volare dritte.`,`Gli archeologi hanno ricostruito l'arco con i suoi dati e funziona bene.`],
 ["Scegliere il ramo di tasso","Sagomare l'arco","Fabbricare le frecce","Mettere la corda"],
 ["Un arco senza corda e frecce senza punta in una faretra. Che cosa sta facendo il proprietario?","Preparando le armi","Cacciando adesso|Pescando|Dormendo"],
-[["Ho una lama di selce di 13 cm.","Ho un manico di frassino.","Un fodero di fibre mi protegge."],"Il pugnale","L'ascia|L'arco|La faretra",[["Il pugnale aveva una lama di selce.","S"],["Tutte le frecce erano finite.","L"],["L'arco era di tasso.","S"]],"Ötzi aveva arco, frecce e pugnale di selce.",[["Arco","Tasso"],["Frecce","14"],["Pugnale","Selce"],["Fodero","Fibre"],["Faretra","Pelle"]]]),
+[["Sono lungo circa 13 cm, con lama di selce.","Ho un manico di frassino.","Un fodero di fibre mi protegge."],"Il pugnale","L'ascia|L'arco|La faretra",[["Il pugnale aveva una lama di selce.","S"],["Tutte le frecce erano finite.","L"],["L'arco era di tasso.","S"]],"Ötzi aveva arco, frecce e pugnale di selce.",[["Arco","Tasso"],["Frecce","14"],["Pugnale","Selce"],["Fodero","Fibre"],["Faretra","Pelle"]]]),
 
 MK("I funghi e la medicina di Ötzi",3,6,[
 `Ötzi portava con sé due pezzi di fungo, il fungo della betulla (Piptoporus betulinus), infilati su una cordicella di cuoio. Ha un sapore amaro, e contiene sostanze che combattono alcuni parassiti intestinali. Ötzi aveva nell'intestino uova di tricocefalo, un verme parassita.`,

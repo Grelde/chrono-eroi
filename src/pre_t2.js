@@ -43,7 +43,7 @@ Q(`Che cosa avevano gli australopitechi robusti?`,`Molari enormi e muscoli masti
 Q(`Come si chiamano oggi di solito?`,`Paranthropus`,`Homo|Tyrannosaurus|Ardipithecus`,`Di solito Paranthropus.`),
 Q(`Che soprannome ebbe Paranthropus boisei?`,`Schiaccianoci`,`Gigante|Piccolo|Velocista`,`Fu chiamato «Schiaccianoci».`)],
 mid:{t:"Gracili e robusti",txt:[`Gli australopitechi non erano tutti uguali: c'erano forme più leggere e forme con la mandibola da «schiaccianoci».`,`Ognuna si era adattata a un cibo diverso.`]},
-cur:[`Sul cranio di Taung ci sono segni che fanno pensare all'attacco di un'aquila.`,`Gli australopitechi non facevano utensili in pietra conosciuti: forse usavano solo bastoni e pietre.`],
+cur:[`Sul cranio di Taung ci sono segni che fanno pensare all'attacco di un'aquila.`,`Non sappiamo se gli australopitechi scheggiassero la pietra: i più antichi utensili noti, a Lomekwi, sono forse opera loro.`],
 ord:{items:[`Gli australopitechi gracili`,`I Paranthropus robusti`,`I primi Homo`,`Homo sapiens`],ex:`Dal più antico al più recente.`},
 sc:{q:`Trovi un cranio con molari enormi e muscoli masticatori potenti. Che cosa pensi?`,ok:`Che mangiasse cibi duri, come radici e semi`,bad:[`Che mangiasse solo carne tenera`,`Che bevesse soltanto`,`Che fosse un pesce`],ex:`Molari enormi indicano cibi duri.`},
 xs:[{k:"ind",c:[`Sono un cranio di bambino trovato in Sudafrica.`,`Mi descrisse Raymond Dart.`,`Fui scoperto nel 1924.`],ok:`Il bambino di Taung`,bad:[`Lucy`,`Ardi`,`Selam`],ex:`Era il bambino di Taung.`},

@@ -27,7 +27,7 @@ xs:[LEG([[`I primi esseri viventi erano microscopici.`,"S"],[`I cianobatteri lib
 
 {t:"L'esplosione del Cambriano",d:1,nOld:6,txt:[
 `Per miliardi di anni la vita fu soprattutto microscopica. Poi, circa 540 milioni di anni fa, all'inizio del Cambriano, in pochi milioni di anni, un attimo per la storia della Terra, comparvero quasi tutti i grandi gruppi di animali. È chiamata l'esplosione del Cambriano.`,
-`Con essa comparvero conchiglie, gusci e scheletri: parti dure che si fossilizzano bene. Per questo gli animali del Cambriano sono così ben conosciuti. Tra i più famosi ci sono i trilobiti, i primi grandi artropodi marini, e l'Anomalocaris, un predatore lungo circa un metro, con due grandi arti per afferrare le prede.`,
+`Con essa comparvero conchiglie, gusci e scheletri: parti dure che si fossilizzano bene. Per questo gli animali del Cambriano sono così ben conosciuti. Tra i più famosi ci sono i trilobiti, i primi grandi artropodi marini, e l'Anomalocaris, un predatore lungo circa 40 centimetri, un gigante per quel tempo, con due grandi arti per afferrare le prede.`,
 `Dei tesori del Cambriano ci parlano le argille del Burgess Shale, in Canada, scoperte nel 1909, dove si sono conservati anche animali dal corpo molle. Prima del Cambriano, nel periodo detto Ediacarano, c'erano organismi molli e strani, i fossili di Ediacara, in Australia. Dopo il Cambriano vennero Ordoviciano, Siluriano, Devoniano, Carbonifero e Permiano: insieme formano il Paleozoico.`],
 f:[
 Q(`Quanti anni fa iniziò il Cambriano?`,`Circa 540 milioni`,`Circa 66 milioni|Circa 5 milioni|Circa 5 miliardi`,`Il Cambriano iniziò circa 540 milioni di anni fa.`),
@@ -36,7 +36,7 @@ Q(`Quanto durò l'esplosione del Cambriano?`,`Pochi milioni di anni`,`Un anno|Mi
 Q(`Che cosa comparve nel Cambriano?`,`Conchiglie, gusci e scheletri`,`I dinosauri|I mammiferi|Gli uccelli`,`Comparvero conchiglie, gusci e scheletri.`),
 Q(`Perché i fossili del Cambriano sono ben conosciuti?`,`Perché le parti dure si fossilizzano bene`,`Perché sono giganteschi|Perché vivono ancora|Perché sono d'oro`,`Le parti dure si fossilizzano bene.`),
 Q(`Che cos'erano i trilobiti?`,`Artropodi marini`,`Dinosauri|Pesci|Mammiferi`,`I trilobiti erano artropodi marini.`),
-Q(`Quanto era lungo l'Anomalocaris?`,`Circa un metro`,`Circa un centimetro|Circa 20 metri|Circa 10 chilometri`,`L'Anomalocaris era lungo circa un metro.`),
+Q(`Quanto era lungo l'Anomalocaris?`,`Circa 40 centimetri`,`Circa un millimetro|Circa 20 metri|Circa 10 chilometri`,`L'Anomalocaris era lungo circa 40 centimetri.`),
 Q(`Che cos'era l'Anomalocaris?`,`Un predatore marino`,`Un erbivoro terrestre|Una pianta|Un uccello`,`Era un predatore con due grandi arti per afferrare le prede.`),
 Q(`Dove si trova il Burgess Shale?`,`In Canada`,`In Italia|In Egitto|In Cina`,`Il Burgess Shale è in Canada.`),
 Q(`Che cosa conserva il Burgess Shale?`,`Anche animali dal corpo molle`,`Solo ossa di dinosauro|Solo piante|Solo lave`,`Ha conservato anche animali dal corpo molle.`),
@@ -48,7 +48,7 @@ ord:{items:[`Ediacarano: organismi molli`,`Cambriano: esplosione di animali con 
 sc:{q:`Perché gli animali con il guscio sono così comuni tra i fossili?`,ok:`Le parti dure si conservano meglio`,bad:[`Sono più grandi`,`Sono più antichi dei dinosauri`,`Sono stati portati dall'uomo`],ex:`Le parti dure si fossilizzano bene.`},
 xs:[{k:"odd",q:`Quale di questi NON appartiene al Cambriano?`,ok:`Il T. rex`,bad:[`Il trilobite`,`L'Anomalocaris`,`Il Burgess Shale`],ex:`Il T. rex visse alla fine del Cretaceo, centinaia di milioni di anni dopo.`},
  LEG([[`L'esplosione del Cambriano durò pochi milioni di anni.`,"S"],[`Il Burgess Shale si trova in Italia.`,"L"],[`I trilobiti erano artropodi marini.`,"S"]],`L'esplosione durò pochi milioni di anni, il Burgess Shale è in Canada e i trilobiti erano artropodi marini.`),
- MEM([[`Cambriano`,`Esplosione di animali`],[`Trilobite`,`Artropode marino`],[`Anomalocaris`,`Predatore di un metro`],[`Burgess Shale`,`Fossili molli in Canada`],[`Ediacara`,`Organismi molli, prima del Cambriano`]])],
+ MEM([[`Cambriano`,`Esplosione di animali`],[`Trilobite`,`Artropode marino`],[`Anomalocaris`,`Predatore del Cambriano`],[`Burgess Shale`,`Fossili molli in Canada`],[`Ediacara`,`Organismi molli, prima del Cambriano`]])],
 oq:{obj:"trilobite",f:[`Quando comparvero i trilobiti?`,`Circa 520 milioni di anni fa, nel Cambriano`,[`Circa 66 milioni di anni fa`,`Circa 300.000 anni fa`,`Circa 5.000 anni fa`],`I trilobiti comparvero circa 520 milioni di anni fa.`]}},
 
 {t:"I mari del Paleozoico",d:1,nOld:6,txt:[
@@ -144,7 +144,7 @@ Q(`Quanto era la sua apertura alare?`,`Circa 70 centimetri`,`Circa 7 centimetri|
 Q(`Che cos'era l'Arthropleura?`,`Un millepiedi di oltre due metri`,`Un pesce|Un dinosauro|Un uccello`,`L'Arthropleura era un millepiedi lungo più di due metri.`),
 Q(`Il carbone è una fonte di energia...`,`Che non si rinnova`,`Infinita|Sempre nuova|Che si rinnova in un giorno`,`Il carbone è una fonte non rinnovabile.`)],
 mid:{t:"Una foresta senza uccelli",txt:[`Passeggiare in una foresta del Carbonifero sarebbe stato strano: niente fiori, niente uccelli che cantano, nessun mammifero. Solo un silenzio umido, il ronzio di insetti giganti e il fruscio degli anfibi tra le felci.`,`Quegli alberi sono ancora con noi: il carbone che brucia nelle centrali è quasi tutto fatto di loro. È come se bruciassimo la luce del Sole immagazzinata 300 milioni di anni fa.`]},
-cur:[`Nei giacimenti di carbone si trovano spesso fossili di felci, perfetti, con tutte le foglie.`,`La Meganeura fu descritta per la prima volta nel 1880 in Francia.`,`Un solo albero di licopodio gigante poteva avere un tronco largo oltre un metro alla base.`],
+cur:[`Nei giacimenti di carbone si trovano spesso fossili di felci, perfetti, con tutte le foglie.`,`I primi fossili di Meganeura furono scoperti nel 1880 in Francia.`,`Un solo albero di licopodio gigante poteva avere un tronco largo oltre un metro alla base.`],
 ord:{items:[`Gli alberi del Carbonifero muoiono nelle paludi`,`Vengono sepolti dal fango`,`La pressione e il calore li trasformano`,`Nasce il carbone`],ex:`Così si forma il carbone.`},
 sc:{q:`Perché nel Carbonifero potevano esistere insetti giganteschi?`,ok:`L'aria conteneva più ossigeno`,bad:[`Non c'erano predatori`,`Faceva più freddo`,`C'erano più dinosauri`],ex:`Con più ossigeno nell'aria, gli insetti diventarono giganteschi.`},
 xs:[{k:"odd",q:`Quale di questi NON c'era nelle foreste del Carbonifero?`,ok:`I fiori`,bad:[`I licopodi giganti`,`Le felci arboree`,`Gli insetti giganti`],ex:`I fiori non erano ancora comparsi.`},
@@ -154,7 +154,7 @@ xs:[{k:"odd",q:`Quale di questi NON c'era nelle foreste del Carbonifero?`,ok:`I 
 {t:"Anfibi e primi rettili",d:2,nOld:6,txt:[
 `Gli anfibi, come rane e salamandre di oggi, devono tornare all'acqua per deporre le uova, che non hanno il guscio e si seccherebbero. Nel Carbonifero c'erano anfibi giganti, lunghi anche due metri, come l'Eryops, che vivevano nelle paludi come i coccodrilli di oggi.`,
 `Circa 315 milioni di anni fa comparve un'invenzione importantissima: l'uovo amniotico, con un guscio e membrane che proteggono l'embrione e gli danno un piccolo «stagno» interno. Gli animali che lo hanno, rettili, uccelli e mammiferi, possono deporre le uova sulla terra, lontano dall'acqua. Si chiamano amnioti.`,
-`Il più antico rettile conosciuto è l'Hylonomus, trovato in Nuova Scozia, in Canada: una piccola creatura simile a una lucertola, lunga circa 20 centimetri, che viveva nei tronchi cavi degli alberi e mangiava insetti. Dalla sua linea, per vie diverse, nacquero più tardi sia i dinosauri sia i mammiferi.`],
+`Il più antico rettile conosciuto è l'Hylonomus, trovato in Nuova Scozia, in Canada: una piccola creatura simile a una lucertola, lunga circa 20 centimetri, che viveva nei tronchi cavi degli alberi e mangiava insetti. Fa parte degli amnioti, che presto si divisero in vie diverse: da una nacquero più tardi i dinosauri, da un'altra i mammiferi.`],
 f:[
 Q(`Perché gli anfibi devono tornare all'acqua?`,`Per deporre le uova, che non hanno il guscio`,`Per mangiare|Per dormire|Per respirare`,`Le uova degli anfibi non hanno il guscio e si seccherebbero.`),
 Q(`Quanto potevano essere lunghi gli anfibi giganti del Carbonifero?`,`Anche due metri`,`Pochi millimetri|Venti centimetri|Venti metri`,`Potevano arrivare a due metri.`),
@@ -167,7 +167,7 @@ Q(`Quali gruppi sono amnioti?`,`Rettili, uccelli e mammiferi`,`Rane e salamandre
 Q(`Qual è il più antico rettile conosciuto?`,`L'Hylonomus`,`Il Dimetrodonte|Il T. rex|Il Plesiosauro`,`Il più antico rettile conosciuto è l'Hylonomus.`),
 Q(`Dove fu trovato l'Hylonomus?`,`In Nuova Scozia, in Canada`,`In Italia|In Egitto|In Brasile`,`Fu trovato in Nuova Scozia, in Canada.`),
 Q(`Quanto era lungo l'Hylonomus?`,`Circa 20 centimetri`,`Circa 20 metri|Circa 2 chilometri|Circa 2 metri`,`Era lungo circa 20 centimetri.`),
-Q(`Che cosa nacque dalla linea dell'Hylonomus?`,`Dinosauri e mammiferi`,`Soltanto rane|Soltanto pesci|Soltanto piante`,`Dalla sua linea nacquero dinosauri e mammiferi.`)],
+Q(`Quali animali nacquero più tardi, per vie diverse, dagli amnioti?`,`Dinosauri e mammiferi`,`Soltanto rane|Soltanto pesci|Soltanto piante`,`Dagli amnioti nacquero, per vie diverse, dinosauri e mammiferi.`)],
 mid:{t:"Lo stagno nell'uovo",txt:[`L'uovo amniotico è come un piccolo stagno portatile: dentro il guscio, l'embrione cresce in un liquido, protetto, con una riserva di cibo. Per un animale che vuole vivere lontano dall'acqua, è l'invenzione perfetta.`,`Senza quell'uovo non ci sarebbero stati dinosauri, uccelli, mammiferi, né noi. Una piccola novità di 315 milioni di anni fa ha cambiato la storia.`]},
 cur:[`I tuoi stessi embrioni, da bambino, hanno un «amnios»: il sacco con il liquido che ti ha protetto prima di nascere.`,`I coccodrilli di oggi sono rettili, ma gli anfibi giganti del Carbonifero non lo erano.`,`Gli ittiosauri tornarono in mare, ma partorivano piccoli vivi: avevano perso il guscio dell'uovo.`],
 ord:{items:[`I pesci a pinne lobate escono dall'acqua`,`Gli anfibi devono tornare all'acqua per le uova`,`Compare l'uovo amniotico`,`Compaiono i primi rettili`],ex:`Dall'acqua alla conquista completa della terraferma.`},

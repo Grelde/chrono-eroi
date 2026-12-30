@@ -115,7 +115,7 @@ Q(`Che cosa indica lo stesso fossile guida in due strati?`,`La stessa età`,`Lo 
 Q(`Di quale era è un arenaria con un trilobite?`,`Paleozoico`,`Mesozoico|Cenozoico|Era glaciale`,`Il trilobite indica il Paleozoico.`),
 Q(`Che cosa dà una lava datata in anni, rispetto allo strato che taglia?`,`Un'età minima dello strato`,`L'età esatta del fossile più antico|L'età della Terra|Nessuna informazione`,`La lava è più giovane dello strato: dà un'età minima.`),
 Q(`La datazione assoluta ha un margine di errore?`,`Sì`,`No, è sempre esatta|Solo per i fossili|Solo per l'arenaria`,`La datazione assoluta ha un margine di errore.`),
-Q(`Quanti modi di datare si usano di solito per le rocce?`,`Entrambi, relativa e assoluta`,`Solo la relativa|Solo l'assoluta|Nessuno`,`Per le rocce si usano entrambi i metodi.`),
+Q(`Quanti modi di datare si usano di solito per le rocce?`,`Due: relativa e assoluta`,`Solo la relativa|Solo l'assoluta|Nessuno`,`Per le rocce si usano entrambi i metodi.`),
 Q(`Che cosa unisce l'esempio del filone di lava?`,`Datazione relativa e assoluta`,`Vulcani e terremoti|Fossili e uova|Strati e faglie`,`Unisce datazione relativa e assoluta.`),
 Q(`Una faglia taglia due strati. Quale è più recente?`,`La faglia`,`I due strati|Il più basso|Il più spesso`,`La faglia che taglia gli strati è più recente.`)],
 mid:{t:"Giallo geologico",txt:[`Un geologo è un po' detective. Davanti a una parete ricostruisce la sequenza degli eventi: prima si depositano gli strati, poi arriva la lava che li taglia, poi una faglia li sposta. Non serve conoscere gli anni per raccontare chi è arrivato per primo.`,`Gli anni arrivano dopo, con la datazione assoluta: è la conferma che trasforma una storia «prima e dopo» in una storia con le date.`]},

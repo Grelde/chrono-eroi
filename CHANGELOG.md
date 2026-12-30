@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.106.0
+
+- Ala della Valle dell'Indo: verificati i fatti e corretti cinque dati. Il dente di Villabruna fu studiato nel 2015; il cotone di Mehrgarh fu pubblicato nel 2002; Masson passò da Harappa nel 1829; Banerji lavorò a Mohenjo-daro tra il 1919 e il 1923; Chanhu-daro fu scavata la prima volta nel 1931 da Majumdar.
+
 ## v1.105.0
 
 - Ala dei Celti e Nord Europa: verificati i fatti e corretti gli errori. Uccidere il capo nemico dopo il trionfo non era una rarità a Roma; la biografia di Jullian è del 1901; gli oggetti di La Tène oggi contati sono più di 4.500; intorno alla Heuneburg ci sono oltre cinquanta tumuli; Housman fu maestro di Wheeler come latinista; chiarite le distanze di pietre e vasi di Maiden Castle, il lavoro di Vouga sugli strati e una frase sbagliata dell'uomo di Tollund.

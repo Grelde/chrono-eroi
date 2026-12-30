@@ -2,7 +2,7 @@
 // Fonti: Erodoto IV (Targitao 5-7, Anacarsi 76-77, Scile 78-80, giuramento 70, carri 46), Wikipedia (Scythian archers, Olbia). Gia trattato: canapa (sala 3), Dario (sala 1).
 SCI_ERODOTO.push(
 MK("Giuramenti e coppe",3,6,[
-"Erodoto descrive alcune usanze sciti sorprendenti. Per fare un giuramento, i Sciti mescolano sangue in una coppa di vino, vi immergono le armi e poi bevono insieme.",
+"Erodoto descrive alcune usanze scite sorprendenti. Per fare un giuramento, gli Sciti mescolano sangue in una coppa di vino, vi immergono le armi e poi bevono insieme.",
 "Dice anche che alcuni guerrieri bevevano da coppe ricavate dai crani dei nemici e che appendevano i trofei di guerra al loro cavallo. Sono notizie dure, che Erodoto riporta senza giudizio.",
 "Alcune di queste usanze sono state confermate dagli archeologi, che hanno trovato coppe ricavate da teschi. Ma gli studiosi sono prudenti nel generalizzare, perché il racconto riflette anche le paure dei Greci."],
 [["Che cosa descrive Erodoto?","Usanze sorprendenti","Soltanto guerre|Soltanto cibo|Soltanto commerci"],
@@ -22,7 +22,7 @@ null,
 ["Il giuramento sulle armi si ritrova anche in altre culture antiche.","Nel mondo antico il teschio del nemico era un trofeo in molte società."],
 ["Si mescola il sangue nel vino","Si immergono le armi","Si beve insieme","Si suggella il patto"],
 ["Secondo te, perché le usanze degli altri ci sembrano a volte strane o spaventose?","Una risposta pensata: ogni risposta va bene","Niente|Non lo so|Per caso"],
-[["Sangue","Coppa","Giuramento"],"Un'usanza scita","Una legge romana|Un contratto|Un trattato",[["I Sciti giuravano con sangue e vino.","S"],["Alcune coppe erano ricavate da teschi.","S"],["I Sciti non giuravano mai.","L"]],"Le usanze scite erano dure.",[["Giuramento","Patto"],["Sangue","Vino"],["Teschio","Coppa"],["Trofeo","Cavallo"],["Erodoto","Narratore"]]]),
+[["Sangue","Coppa","Giuramento"],"Un'usanza scita","Una legge romana|Un contratto|Un trattato",[["Gli Sciti giuravano con sangue e vino.","S"],["Alcune coppe erano ricavate da teschi.","S"],["Gli Sciti non giuravano mai.","L"]],"Le usanze scite erano dure.",[["Giuramento","Patto"],["Sangue","Vino"],["Teschio","Coppa"],["Trofeo","Cavallo"],["Erodoto","Narratore"]]]),
 MK("Carri e cavalli",3,6,[
 "Erodoto racconta che gli Sciti vivevano su carri a quattro o sei ruote, coperti di feltro. Le donne e i bambini vivevano sui carri, mentre gli uomini cavalcavano.",
 "I carri portavano la casa, i greggi seguivano. «Non hanno né città né mura», scrive. Per questo il re persiano Dario non riuscì mai a combattere contro di loro.",
@@ -47,7 +47,7 @@ null,
 [["Carri","Feltro","Nomadi"],"Una casa mobile","Un palazzo|Un tempio|Una nave",[["Gli Sciti vivevano su carri.","S"],["I carri erano coperti di feltro.","S"],["Gli Sciti vivevano in castelli.","L"]],"I carri sono la casa dei nomadi.",[["Carro","Casa"],["Feltro","Copertura"],["Dario","Sconfitto"],["Gregge","Seguito"],["Kurgan","Conferma"]]]),
 MK("Arimaspi e grifoni",3,6,[
 "Erodoto parla di popoli ancora più lontani: gli Argippei calvi, gli Issedoni e gli Arimaspi con un solo occhio. Secondo un poeta, gli Arimaspi combattevano contro i grifoni che custodivano l'oro.",
-"Erodoto dice di non crederci: «Non riesco a credere che esistano uomini con un occhio solo». Riferisce però la storia perché gli è stata raccontata dai Sciti.",
+"Erodoto dice di non crederci: «Non riesco a credere che esistano uomini con un occhio solo». Riferisce però la storia perché gli è stata raccontata dagli Sciti.",
 "Gli studiosi moderni pensano che queste storie nascondano un nucleo di verità: i nomadi che cercavano l'oro nei monti dell'Altai e dell'Asia centrale e le ossa di animali preistorici trovate nelle steppe."],
 [["Di quali popoli parla Erodoto?","Argippei, Issedoni, Arimaspi","Romani|Egizi|Cinesi"],
 ["Come erano gli Arimaspi?","Con un solo occhio","Giganti|Nani|Con tre braccia"],

@@ -196,7 +196,7 @@ MK("La nave speronata",3,6,[
 ["Perché la mossa è moralmente discutibile?","Sacrificò alleati per salvarsi","Per caso|Non lo è|Erano nemici"],
 ["Perché in battaglia era difficile capire chi fosse amico o nemico?","Le navi si somigliavano e c'era grande confusione","Per caso|Avevano bandiere chiare|Era facile"]],
 ["Un inganno in mare",`Inseguita dall'ateniese Aminia, Artemisia speronò la nave di Damasitimo di Calinda, della sua stessa flotta.`,`Aminia smise di inseguirla; Erodoto non sa se fu voluto.`],
-[`Nessuno della nave di Damasitimo sopravvisse, dice Erodoto: nessuno poté accusarla.`,`Aminia, dice Erodoto, era fratello del poeta Eschilo, ma molti studiosi ne dubitano.`],
+[`Nessuno della nave di Damasitimo sopravvisse, dice Erodoto: nessuno poté accusarla.`,`Aminia, secondo lo storico Diodoro, era fratello del poeta Eschilo, ma molti studiosi ne dubitano.`],
 ["Aminia insegue","Artemisia è in trappola","Sperona Damasitimo","Aminia si ferma"],
 ["Secondo te, è giusto salvarsi danneggiando un alleato?","Una risposta pensata: ogni risposta va bene","Niente|Non lo so|Per caso"],
 [["Sono re di Calinda.","Combatto per Serse.","Artemisia affonda la mia nave."],"Damasitimo","Aminia|Temistocle|Mardonio",[["Artemisia speronò una nave della sua flotta.","S"],["Aminia la catturò.","L"],["Erodoto non sa se fu voluto.","S"]],"Artemisia si salvò con una mossa audace.",[["Aminia","Insegue"],["Damasitimo","Affondato"],["Calinda","Città"],["Inganno","Salvezza"],["Erodoto","Dubbio"]]])

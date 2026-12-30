@@ -177,13 +177,22 @@ function makeItems(les,n,li){
  if(les.oq)items[5]={t:"mc",f:les.oq.f,obj:les.oq.obj,oq:true};
  const pool=n?prevLessons(n,li):[];
  if(pool.length)[3,9,14].forEach(pos=>{const L=pool[Math.random()*pool.length|0],f=L.les.f[Math.random()*L.les.f.length|0];items[pos]={t:"mc",f,rev:{key:L.key,title:L.les.t,who:L.who,done:!!S.les[L.key]}}});
- return items;
+ // mini giochi dentro le lezioni (regola utente 29/12): uno solo, e almeno 5 lezioni senza tra uno e l'altro; gli altri diventano domande
+ const tipo=it=>it.t=="xt"?it.k:it.t;
+ const tipi=[...new Set(items.filter(isGioco).map(tipo))];
+ const scelto=S.lgWait>0||!tipi.length?null:tipi[(S.lgN||0)%tipi.length];
+ const avanzi=items.filter(it=>it.t=="match"&&scelto!="match").flatMap(it=>it.fs);
+ let tenuto=false;
+ return items.map(it=>{if(!isGioco(it))return it;if(!tenuto&&tipo(it)==scelto){tenuto=true;return it}
+  if(it.t=="match"&&scelto=="match")return{t:"mc",f:take()};
+  return{t:"mc",f:avanzi.shift()||take()}});
 }
+const LG_PAUSA=5,isGioco=it=>it.t=="xt"||it.t=="ord"||it.t=="match";
 let run=null;
-function startLesson(n,i){if(typeof studyLast!="undefined")studyLast=Date.now();const les=n.lessons[i];run={n,i,les,hearts:5,queue:makeItems(les,n,i),total:15,done:0,right:0,rep:0};run.gs=typeof goalsSnap=="function"?goalsSnap():null;nextItem()}
+function startLesson(n,i){if(typeof studyLast!="undefined")studyLast=Date.now();const les=n.lessons[i];run={n,i,les,hearts:5,queue:makeItems(les,n,i),total:15,done:0,right:0,rep:0};run.gioco=run.queue.some(isGioco);run.gs=typeof goalsSnap=="function"?goalsSnap():null;nextItem()}
 function hdr(){return `<div class="top"><button class="chip" id="x">✕</button><div style="flex:1"><div class="bar"><i style="width:${run.done/run.total*100}%"></i></div></div><span class="chip" id="hh">${"❤️".repeat(Math.max(0,run.hearts))||"💔"}</span></div>`+pwHTML()}
 function bubbleHTML(it,body){const kind=it.lab?it.lab:it.t=="rif"?"💭 Pensaci un momento":it.sc?"🎭 Cosa avresti fatto?":it.t=="ord"?"🎮 Metti in ordine":it.t=="mc"?"Domanda":it.t=="vf"?"Vero o falso":it.t=="cloze"?"Completa la frase":"Abbina";
- return `<div class="npcrow">${portHTML(run.n.id)}<div class="bubble"><span class="tag">${DL[lesD(run.n,run.les)]}</span><span class="tag">${it.t=="match"||it.t=="cloze"?"🎮 ":""}${kind}</span>${it.oq?`<span class="tag" style="background:#fff3c4;color:#8a6200">🔎 Dall'oggetto</span>`:""}${it.rev?(it.rev.done?`<span class="tag rep">🧠 Ripasso</span>`:`<span class="tag" style="background:#fde8e8;color:#a3262a">🔒 Lezione precedente</span>`):""}${it.rep?`<span class="tag rep">🔁 Ripetizione</span>`:""}<br>${body}</div></div>`}
+ return `<div class="npcrow">${portHTML(run.n.id)}<div class="bubble"><span class="tag">${DL[lesD(run.n,run.les)]}</span><span class="tag">${it.t=="match"?"🎮 ":""}${kind}</span>${it.oq?`<span class="tag" style="background:#fff3c4;color:#8a6200">🔎 Dall'oggetto</span>`:""}${it.rev?(it.rev.done?`<span class="tag rep">🧠 Ripasso</span>`:`<span class="tag" style="background:#fde8e8;color:#a3262a">🔒 Lezione precedente</span>`):""}${it.rep?`<span class="tag rep">🔁 Ripetizione</span>`:""}<br>${body}</div></div>`}
 function finishItem(ok,msg,gain,it){
  const st=run;
  if(!it.rep){st.tot=(st.tot||0)+1;if(ok)st.ok1=(st.ok1||0)+1}
@@ -258,6 +267,7 @@ function winLesson(){
  const {n,i,les}=run,first=!S.les[n.id+i],stars=run.hearts>=5?3:run.hearts>=3?2:1;
  const bonus=first?20:5;addXP(bonus);S.les[n.id+i]=Math.max(S.les[n.id+i]||0,stars);
  const pct=run.tot?Math.round(run.ok1/run.tot*100):100;S.pct=S.pct||{};const oldP=S.pct[n.id+i];S.pct[n.id+i]=Math.max(S.pct[n.id+i]||0,pct);
+ if(run.gioco){S.lgWait=LG_PAUSA;S.lgN=(S.lgN||0)+1}else if(S.lgWait>0)S.lgWait--;
  if(S.mgWait>0&&!--S.mgWait)setTimeout(()=>toast("🎮 I mini giochi sono di nuovo disponibili!"),1200);save();
  if(typeof markDay=="function"){markDay();dBump("les");if(pct>=80)dBump("p80");if(pct>=90)dBump("p90");if(pct>=100)dBump("p100");if(first)dBump("new");else if(oldP!=null&&pct>oldP)dBump("imp")}
  const nextOpen=i+1<n.lessons.length;

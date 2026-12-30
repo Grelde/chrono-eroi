@@ -24,7 +24,7 @@ PLACES.mappaaltai={t:"Metti al posto giusto: l'Altai dei nomadi",rounds:[
 MG.vetrinapazyryk=["intruso"];MG.feltrovestiti=["sort"];MG.scavoghiaccio=["order"];MG.scavoukok=["dig"];MG.bottegafeltro=["diff"];MG.mappaaltai=["place"];
 Object.assign(UQ,{
  vetrinapazyryk:[`Quale animale è il simbolo più diffuso nell'arte dei nomadi dell'Altai?`,`Il cervo`,[`Il leone`,`L'elefante`,`Il gatto`]],
- feltrovestiti:[`Da dove veniva la seta trovata nelle tombe dell'Altai?`,`Dalla Cina`,[`Dall'Egitto`,`Da Roma`,`Dal Messico`]],
+ feltrovestiti:[`Da dove venivano le stoffe di seta ricamata trovate a Pazyryk?`,`Dalla Cina`,[`Dall'Egitto`,`Da Roma`,`Dal Messico`]],
  scavoghiaccio:[`Con che cosa si scioglieva il ghiaccio nei kurgan?`,`Con acqua calda e vapore`,[`Con il fuoco`,`Con il sale`,`Con le ruspe`]],
  scavoukok:[`In che anno fu trovata la Principessa di Ukok?`,`1993`,[`1949`,`1971`,`2012`]],
  bottegafeltro:[`Come si fa il feltro?`,`Si calpestano fibre di lana bagnate`,[`Si fondono metalli`,`Si cuoce l'argilla`,`Si taglia il legno`]],

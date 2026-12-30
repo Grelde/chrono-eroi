@@ -13,7 +13,7 @@ MK("Io sono il mercante di Olbia",3,6,[
 ["In quale secolo i coloni di Mileto fondarono Olbia?","VII secolo a.C.","III secolo d.C.|XV secolo|I secolo a.C."],
 ["Che cosa c'è da una parte?","Il mare","Una montagna|Un deserto|Una foresta"],
 ["Che cosa c'è dall'altra?","La steppa degli Sciti","Il Nilo|Roma|Un vulcano"],
-["Che cosa erano per i Greci i Sciti?","Vicini e clienti","Soltanto nemici|Dèi|Schiavi"],
+["Che cosa erano per i Greci gli Sciti?","Vicini e clienti","Soltanto nemici|Dèi|Schiavi"],
 ["In quale paese è Olbia oggi?","Ucraina","Grecia|Turchia|Egitto"],
 ["Che cosa erano i Greci di Olbia per gli Sciti?","Soci in affari","Padroni|Nemici soltanto|Estranei"],
 ["Che cosa vedrai in questa sala?","Il porto, il mercato e le monete","Le piramidi|Le battaglie romane|I templi cinesi"]],

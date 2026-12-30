@@ -2,9 +2,9 @@
 Object.assign(INTRUSI,{
  vetrinasarmati:{t:"Scova l'intruso: Sarmati e donne guerriere",rounds:[
   [["Roxolani","Iazigi","Alani","Fenici"],"Roxolani, Iazigi e Alani sono tribù sarmate; i Fenici sono un popolo del Mediterraneo."],
-  [["Contus","Arco composito","Armatura a squame","Galea romana"],"Contus, arco composito e armatura a squame erano armi dei Sarmati; la galea è un elmo romano."],
+  [["Contus","Arco composito","Armatura a squame","Elmo romano"],"Contus, arco composito e armatura a squame erano armi dei Sarmati; l'elmo era dei soldati di Roma."],
   [["Scilur","Palakos","Roxolani","Minns"],"Scilur, Palakos e i Roxolani vivono nella storia della Crimea antica; Minns è uno studioso moderno."],
-  [["Pokrovka","Neapoli Scitica","Olbia","Pazyryk"],"Pokrovka, Neapoli e Olbia sono siti delle steppe pontiche; Pazyryk è nell'Altai, molto più a est."]]}
+  [["Pokrovka","Neapoli Scitica","Olbia","Pazyryk"],"Pokrovka, Neapoli e Olbia sono in Europa; Pazyryk è nell'Altai, molto più a est."]]}
 });
 SORT.armisarmati={t:"Arma o ornamento?",bins:["🏹 Armi","💍 Ornamenti"],items:[["Arco composito",0],["Contus, la lancia lunga",0],["Pugnale",0],["Specchio di bronzo",1],["Collana di perline",1],["Braccialetto",1]]};
 ORDERS.fineSciti={t:"Metti in ordine: gli ultimi Sciti",items:["I Sarmati occupano le steppe","Gli Sciti si ritirano in Crimea","Scilur governa da Neapoli Scitica","Mitridate VI sconfigge Palakos","I Goti arrivano nelle steppe","Neapoli Scitica viene distrutta"]};
@@ -27,6 +27,6 @@ Object.assign(UQ,{
  armisarmati:[`Di quali materiali era fatto l'arco composito?`,`Legno, corno e tendini`,[`Ferro`,`Bronzo`,`Oro`]],
  fineSciti:[`Chi sconfisse Palakos, figlio di Scilur?`,`Il generale Diofanto, per Mitridate VI`,[`Roma`,`Alessandro Magno`,`Dario`]],
  scavopokrovka:[`Chi scavò Pokrovka con Leonid Jablonski?`,`Jeannine Davis-Kimball`,[`Sergej Rudenko`,`Ellis Minns`,`Natalia Polosmak`]],
- tendasarmati:[`Che cosa beveva il latte di giumenta fermentato?`,`Il kumys`,[`Il vino`,`La birra`,`Il tè`]],
+ tendasarmati:[`Come si chiama il latte di giumenta fermentato?`,`Il kumys`,[`Il vino`,`La birra`,`Il tè`]],
  mappasarmati:[`Chi sono i discendenti degli Alani?`,`Gli Osseti del Caucaso`,[`I Polacchi`,`I Greci`,`I Romani`]]
 });

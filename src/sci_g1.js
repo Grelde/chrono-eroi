@@ -107,7 +107,7 @@ MK("Maschere di cervo",3,6,[
 ["Che cosa significa una maschera sul cavallo?","Che è un animale speciale","Che è malato|Che è un asino|Che deve fuggire"]],
 null,
 ["Un cavallo-cervo","Le maschere trasformavano il cavallo in un animale fantastico, con corna di cervo. Il cervo era il simbolo preferito dei nomadi dell'Altai.","Lo ritroviamo su oggetti, tessuti e tatuaggi."],
-["Alcune maschere sono state trovate al museo dell'Ermitage, a San Pietroburgo.","Il cervo con le corna lunghe e il muso rivolto indietro è un tema tipico."],
+["Alcune maschere sono conservate al museo dell'Ermitage, a San Pietroburgo.","Il cervo con le corna lunghe e il muso rivolto indietro è un tema tipico."],
 ["Si prepara il cuoio","Si intagliano le corna","Si copre d'oro","Si pone la maschera sul cavallo"],
 ["Secondo te, perché trasformare un cavallo in un cervo?","Una risposta pensata: ogni risposta va bene","Niente|Non lo so|Per caso"],
 [["Corna","Cuoio o feltro","Cavallo"],"Una maschera di cervo","Una corazza|Una ghirlanda|Una bandiera",[["Alcuni cavalli portavano maschere di cervo.","S"],["Il cervo è un simbolo dell'arte delle steppe.","S"],["Le maschere erano di pietra.","L"]],"Le maschere di cervo erano ornamento e simbolo.",[["Cervo","Simbolo"],["Maschera","Cuoio"],["Oro","Rivestimento"],["Cavallo","Animale"],["Altai","Luogo"]]]),

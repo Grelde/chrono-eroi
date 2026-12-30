@@ -48,7 +48,7 @@ null,
 MK("Latte e carne",3,6,[
 "I nomadi vivevano soprattutto di latte, formaggio e carne di pecora, capra e cavallo. Il latte di giumenta si beveva anche fermentato.",
 "Mangiavano anche selvaggina e pesce, e dai vicini ottenevano grano e miglio. Nelle tombe si trovano pezzi di montone con un coltello, posti come cibo per l'aldilà.",
-"Il cibo si cuoceva in grandi calderoni di bronzo o di ceramica, appesi sul fuoco o posti su un treppiede. Il calderone era un oggetto prezioso per i Sciti."],
+"Il cibo si cuoceva in grandi calderoni di bronzo o di ceramica, appesi sul fuoco o posti su un treppiede. Il calderone era un oggetto prezioso per gli Sciti."],
 [["Di che cosa vivevano i nomadi?","Latte, formaggio e carne","Soltanto pesce|Soltanto frutta|Soltanto pane"],
 ["Da quali animali veniva la carne?","Pecore, capre e cavalli","Elefanti|Maiali tropicali|Gatti"],
 ["Che cosa si beveva fermentato?","Il latte di giumenta","L'acqua|Il vino greco|La birra di orzo"],

@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.104.0
+
+- Ala degli Sciti: verificati i fatti e corretti gli errori. Gli Iazigi erano la cavalleria del re Vannio, non suoi nemici; la Jászság prende il nome dagli Iasi medievali; gli uccelli sul copricapo della principessa di Ukok sono quattordici e la sua seta non risulta cinese; Filippo II fu ucciso a teatro, non a un banchetto; rivisti anche Scilur, gli scavi di Rudenko, il libro di Davis-Kimball, Strabone e alcuni dati non confermati. Corretta la grammatica «i Sciti» in «gli Sciti».
+
 ## v1.103.0
 
 - Ala dei Persiani: verificati i fatti e corretti gli errori. L'epigramma delle Termopili parla di tre milioni di nemici, non quattro; è Diodoro, non Erodoto, a dire che Aminia era fratello di Eschilo; Diogene Laerzio chiama Senofonte «Musa attica». Corretti anche l'anno del primo ritorno in Iran delle tavolette di Persepoli (1948) e una data non confermata sull'elmo di Olimpia.

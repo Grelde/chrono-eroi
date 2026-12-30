@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.109.0
+
+- Non si può più salire sui reperti: corretti gli ingombri di mammut, T-rex, toro alato e Anubi, e ora sono solide anche le vetrine doppie, le colonne, i bracieri e i candelabri.
+
 ## v1.107.0
 
 - Sumeri: riscritte le risposte sbagliate di circa 1.700 domande, perché quella giusta non si riconosca più dalla lunghezza.

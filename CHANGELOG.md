@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.105.0
+
+- Ala dei Celti e Nord Europa: verificati i fatti e corretti gli errori. Uccidere il capo nemico dopo il trionfo non era una rarità a Roma; la biografia di Jullian è del 1901; gli oggetti di La Tène oggi contati sono più di 4.500; intorno alla Heuneburg ci sono oltre cinquanta tumuli; Housman fu maestro di Wheeler come latinista; chiarite le distanze di pietre e vasi di Maiden Castle, il lavoro di Vouga sugli strati e una frase sbagliata dell'uomo di Tollund.
+
 ## v1.104.0
 
 - Ala degli Sciti: verificati i fatti e corretti gli errori. Gli Iazigi erano la cavalleria del re Vannio, non suoi nemici; la Jászság prende il nome dagli Iasi medievali; gli uccelli sul copricapo della principessa di Ukok sono quattordici e la sua seta non risulta cinese; Filippo II fu ucciso a teatro, non a un banchetto; rivisti anche Scilur, gli scavi di Rudenko, il libro di Davis-Kimball, Strabone e alcuni dati non confermati. Corretta la grammatica «i Sciti» in «gli Sciti».

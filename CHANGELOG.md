@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.93.0
+
+- Preistoria: riscritte le risposte sbagliate di circa 2.000 domande, perché quella giusta non si riconosca più dalla lunghezza.
+
 ## v1.91.0
 
 - Sumeri, verifica dei fatti: tolto un proverbio di cui non ho trovato la fonte e l'affermazione che il mosaico di coni di Uruk non si trovi altrove.

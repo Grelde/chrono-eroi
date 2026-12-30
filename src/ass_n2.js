@@ -69,7 +69,7 @@ null,
 MK("Al mare di nuovo",3,6,[
 `Come Tiglat-Pileser I due secoli prima, anch'io porto l'esercito fino al Mediterraneo. Attraverso la Siria e arrivo alla costa del Libano.`,
 `Lì lavo le mie armi nelle acque del «grande mare» e offro sacrifici agli dèi. Le città della costa, come Tiro, Sidone, Biblo e Arvad, mi mandano tributi: argento, oro, stoffe tinte di porpora, avorio.`,
-`Salgo anche sui monti a tagliare legno di cedro per i miei palazzi. Ormai l'Assiria va dal golfo dei monti Zagros fino al mare: una potenza che tutti devono rispettare.`],
+`Salgo anche sui monti a tagliare legno di cedro per i miei palazzi. Ormai l'Assiria va dai monti Zagros fino al mare Mediterraneo: una potenza che tutti devono rispettare.`],
 [["Fin dove porta l'esercito?","Fino al Mediterraneo","Fino all'India|Fino in Spagna|Fino al Polo"],
 ["Chi l'aveva fatto due secoli prima?","Tiglat-Pileser I","Pushu-ken|Hammurabi|Akhenaton"],
 ["Che cosa attraversa?","La Siria","L'Egitto|La Grecia|L'Italia"],

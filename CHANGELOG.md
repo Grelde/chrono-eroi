@@ -3,6 +3,7 @@
 ## v1.94.0
 
 - Preistoria: riscritte le risposte sbagliate di circa 2.000 domande, perché quella giusta non si riconosca più dalla lunghezza.
+- Roma: lo stesso per circa 1.650 domande, comprese quelle di Gaio.
 
 ## v1.93.0
 

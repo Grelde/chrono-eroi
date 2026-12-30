@@ -192,7 +192,7 @@ MK("Il principe giardiniere",3,6,[
 MK("Senofonte nei secoli",3,6,[
 `Morii verso il 354 a.C., forse a Corinto. Ma i miei libri continuarono a viaggiare. Nel II secolo d.C. lo storico greco Arriano mi prese come modello e scrisse un'Anabasi su Alessandro Magno.`,
 `Nel Rinascimento la Ciropedia fu letta come un manuale per principi. Niccolò Machiavelli, nel Principe, consiglia di leggerla e dice che Scipione l'Africano imitò il mio Ciro.`,
-`Diogene Laerzio, nel III secolo d.C., mi chiamò «l'ape attica» per la dolcezza del mio stile. Oggi l'Anabasi si legge ancora nelle scuole di greco: sono uno degli autori più tradotti dell'antichità.`],
+`Diogene Laerzio, nel III secolo d.C., mi chiamò «la Musa attica» per la dolcezza del mio stile. Oggi l'Anabasi si legge ancora nelle scuole di greco: sono uno degli autori più tradotti dell'antichità.`],
 [["Verso che anno morì Senofonte?","Verso il 354 a.C.","Verso il 430 a.C.|Verso il 530 a.C.|Verso il 100 d.C."],
 ["Dove forse morì?","A Corinto","A Babilonia|A Roma|A Susa"],
 ["Chi lo prese come modello nel II secolo d.C.?","Arriano","Erodoto|Ciro|Platone"],
@@ -201,8 +201,8 @@ MK("Senofonte nei secoli",3,6,[
 ["Quale scrittore italiano consiglia di leggerla?","Niccolò Machiavelli","Dante|Petrarca|Manzoni"],
 ["In quale opera?","Il Principe","La Divina Commedia|I Promessi Sposi|Il Decameron"],
 ["Chi imitò il Ciro di Senofonte, secondo Machiavelli?","Scipione l'Africano","Giulio Cesare|Annibale|Carlo Magno"],
-["Chi chiamò Senofonte «ape attica»?","Diogene Laerzio","Socrate|Ciro|Arriano"],
-["Perché «ape attica»?","Per la dolcezza del suo stile","Perché pungeva|Perché allevava api|Per caso"],
+["Chi chiamò Senofonte «Musa attica»?","Diogene Laerzio","Socrate|Ciro|Arriano"],
+["Perché «Musa attica»?","Per la dolcezza del suo stile","Perché pungeva|Perché allevava api|Per caso"],
 ["Dove si legge oggi l'Anabasi?","Nelle scuole di greco","Solo in Persia|In nessun luogo|Solo nei musei"],
 ["Che cosa significa «attica»?","Di Atene e della sua regione","Della Persia|Di Sparta|Del mare"]],
 [["Perché Arriano scelse Senofonte come modello?","Ammirava il suo stile chiaro e il racconto di spedizioni","Per caso|Era suo nipote|Per obbligo"],
@@ -211,9 +211,9 @@ MK("Senofonte nei secoli",3,6,[
 ["Perché un autore antico può influenzare la politica moderna?","Le sue idee sul potere restano attuali","Per caso|Non può|Perché è obbligatorio"],
 ["Perché le opere di Senofonte sono arrivate quasi tutte?","Furono sempre lette e copiate per il loro stile e contenuto","Per caso|Erano scolpite|Erano su metallo"],
 ["Perché bisogna distinguere il Ciro storico da quello letterario?","Quello letterario fu usato come modello ideale per secoli","Per caso|Sono uguali|Non serve"]],
-["Un autore che viaggia nel tempo",`Senofonte morì verso il 354 a.C.; Arriano lo imitò e Machiavelli, nel Principe, consigliò la Ciropedia.`,`Diogene Laerzio lo chiamò «ape attica»: l'Anabasi si legge ancora nelle scuole.`],
+["Un autore che viaggia nel tempo",`Senofonte morì verso il 354 a.C.; Arriano lo imitò e Machiavelli, nel Principe, consigliò la Ciropedia.`,`Diogene Laerzio lo chiamò «Musa attica»: l'Anabasi si legge ancora nelle scuole.`],
 [`Machiavelli cita la Ciropedia nel capitolo XIV del Principe.`,`Diogene Laerzio scrisse le «Vite dei filosofi», con una vita di Senofonte.`],
 ["Senofonte muore","Arriano lo imita","Machiavelli lo consiglia","Le scuole leggono l'Anabasi"],
 ["Secondo te, quale libro di oggi verrà letto tra duemila anni?","Una risposta pensata: ogni risposta va bene","Niente|Non lo so|Per caso"],
-[["Sono un pensatore fiorentino.","Scrissi il Principe.","Consiglio di leggere la Ciropedia."],"Niccolò Machiavelli","Arriano|Diogene Laerzio|Dante",[["Arriano scrisse un'Anabasi su Alessandro.","S"],["Machiavelli non conosceva Senofonte.","L"],["Diogene Laerzio chiamò Senofonte ape attica.","S"]],"Il Ciro di Senofonte ha attraversato i secoli.",[["Arriano","Anabasi di Alessandro"],["Machiavelli","Il Principe"],["Scipione","Imitatore di Ciro"],["Ape attica","Soprannome"],["354 a.C.","Morte"]]])
+[["Sono un pensatore fiorentino.","Scrissi il Principe.","Consiglio di leggere la Ciropedia."],"Niccolò Machiavelli","Arriano|Diogene Laerzio|Dante",[["Arriano scrisse un'Anabasi su Alessandro.","S"],["Machiavelli non conosceva Senofonte.","L"],["Diogene Laerzio chiamò Senofonte Musa attica.","S"]],"Il Ciro di Senofonte ha attraversato i secoli.",[["Arriano","Anabasi di Alessandro"],["Machiavelli","Il Principe"],["Scipione","Imitatore di Ciro"],["Musa attica","Soprannome"],["354 a.C.","Morte"]]])
 );

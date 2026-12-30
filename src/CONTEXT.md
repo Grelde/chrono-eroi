@@ -4,7 +4,7 @@
 
 ## Ali (il prefisso del file dice l'ala)
 
-Il nome dell'ala è quello da passare a `controlla.js`.
+Il nome dell'ala è quello da passare a `controlla.js`. Un'ala nuova va aggiunta anche a questa tabella.
 
 | Prefisso | Nome ala | Prefisso | Nome ala |
 |---|---|---|---|

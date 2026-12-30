@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.88.0
+- Nelle lezioni i mini giochi sono distribuiti: ce n’è uno solo in una lezione, poi almeno 5 lezioni senza. Il tipo cambia ogni volta; al posto degli altri ci sono domande.
+
 ## v1.87.0
 - La missione giornaliera del mini gioco compare solo se dall’ultimo gioco sono passate almeno 5 lezioni; vale qualsiasi mini gioco, vinto o perso.
 

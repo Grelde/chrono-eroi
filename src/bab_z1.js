@@ -173,7 +173,7 @@ MK("L'assedio di Tiro",3,6,[
 ["Che cos'è un'isola?","Una terra circondata dall'acqua","Una montagna|Un fiume|Un deserto"]],
 null,
 ["Tredici anni davanti al mare",`Nabucodonosor assediò Tiro, città fenicia su un'isola, per circa tredici anni.`,`Come finì è discusso: forse Tiro riconobbe il suo potere senza essere presa d'assalto.`],
-[`Più di 250 anni dopo, Alessandro Magno conquistò Tiro costruendo una diga di terra fino all'isola.`,`Delle tavolette di Babilonia nominano 126 uomini di Tiro che lavoravano per il re.`],
+[`Circa 240 anni dopo, Alessandro Magno conquistò Tiro costruendo una diga di terra fino all'isola.`,`Delle tavolette di Babilonia nominano 126 uomini di Tiro che lavoravano per il re.`],
 ["Tiro sull'isola","Comincia l'assedio","Passano tredici anni","Finale discusso"],
 ["Secondo te, perché una città sul mare era così difficile da conquistare?","Una risposta pensata: ogni risposta va bene","Niente|Non lo so|Per caso"],
 [["Sono una città dei Fenici.","Sto su un'isola.","Resistetti tredici anni."],"Tiro","Ascalona|Gerusalemme|Carchemish",[["L'assedio di Tiro durò circa tredici anni.","S"],["Tiro era una città nel deserto.","L"],["Come finì l'assedio è discusso.","S"]],"Tiro resistette a lungo grazie al mare.",[["Tiro","Fenici"],["Isola","Mare"],["Tredici","Anni"],["Discusso","Finale"],["Assedio","Lungo"]]])

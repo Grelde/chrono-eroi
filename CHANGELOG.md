@@ -1,9 +1,13 @@
 # Cambiamenti
 
-## v1.94.0
+## v1.96.0
 
 - Preistoria: riscritte le risposte sbagliate di circa 2.000 domande, perché quella giusta non si riconosca più dalla lunghezza.
 - Roma: lo stesso per circa 1.650 domande, comprese quelle di Gaio.
+
+## v1.95.0
+- Verifica dei fatti, ala dei Babilonesi: di chi era figlia Amytis (molti studiosi dicono di Ciassare, il testo antico di Astiage).
+- Alessandro Magno prese Tiro circa 240 anni dopo l'assedio di Nabucodonosor, non più di 250.
 
 ## v1.93.0
 

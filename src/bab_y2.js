@@ -165,13 +165,13 @@ MK("Esistettero davvero?",3,6,[
 [["Sono la risposta più onesta.","Dico che mancano le prove.","Non invento per completare la storia."],"Non lo sappiamo","Sì, sicuramente|No, mai|Lo dice Beroso",[["Gli studiosi hanno tre posizioni diverse sui giardini.","S"],["È stato provato che i giardini erano a Babilonia.","L"],["Il fiume Eufrate ha cambiato corso nei secoli.","S"]],"L'esistenza dei giardini pensili è ancora un mistero.",[["Babilonia","Prima ipotesi"],["Ninive","Seconda ipotesi"],["Poesia","Terza ipotesi"],["Fiume","Corso cambiato"],["Onestà","Non lo sappiamo"]]]),
 MK("Una regina tra storia e leggenda",3,6,[
 `Che cosa resta di me, Amytis? Un nome scritto da Beroso, tre secoli dopo, e una storia d'amore legata a una meraviglia forse mai trovata.`,
-`Le cose più probabili sono queste: Babilonia e Media furono davvero alleate, e un matrimonio tra le due famiglie reali è molto credibile. Secondo le tradizioni, mio fratello Astiage diventò re dei Medi dopo mio padre.`,
+`Le cose più probabili sono queste: Babilonia e Media furono davvero alleate, e un matrimonio tra le due famiglie reali è molto credibile. Dopo Ciassare diventò re dei Medi Astiage: per molti studiosi era mio fratello, ma un testo antico lo dice mio padre.`,
 `Il resto, i giardini, la nostalgia, le terrazze, appartiene alla leggenda. Ma le leggende sono anch'esse una parte della storia: ci dicono che cosa le persone sognavano e ricordavano.`],
 [["Che cosa resta di Amytis?","Un nome scritto da Beroso e una leggenda","Una statua e un diario|Una tomba intatta|Molte lettere"],
 ["Quanto dopo scrisse Beroso?","Tre secoli dopo","Lo stesso anno|Mille anni prima|Un mese dopo"],
 ["Che cosa è molto probabile?","Che Babilonia e Media fossero alleate","Che Amytis fosse egizia|Che i giardini siano a Berlino|Niente"],
 ["Il matrimonio tra le due famiglie è credibile?","Sì, molto","No, impossibile|È provato da una stele|È una favola moderna"],
-["Chi fu, secondo le tradizioni, fratello di Amytis?","Astiage","Ciro|Sedecia|Nabonido"],
+["Chi fu il fratello di Amytis, secondo molti studiosi?","Astiage","Ciro|Sedecia|Nabonido"],
 ["Che cosa divenne Astiage?","Re dei Medi","Re di Babilonia|Faraone|Sacerdote"],
 ["Dopo chi regnò Astiage?","Dopo suo padre Ciassare","Dopo Nabucodonosor|Dopo Ciro|Dopo Amytis"],
 ["Che cosa appartiene alla leggenda?","I giardini, la nostalgia e le terrazze","L'alleanza tra Medi e Babilonesi|L'esistenza di Babilonia|La caduta di Ninive"],
@@ -189,5 +189,5 @@ MK("Una regina tra storia e leggenda",3,6,[
 [`Secondo Erodoto, Astiage fu il nonno di Ciro il Grande, il re persiano che conquistò Babilonia nel 539 a.C.: un racconto anch'esso pieno di leggende.`,`Il prossimo e ultimo passo dell'ala è la sala 5, con Nabonido, l'ultimo re di Babilonia.`],
 ["Alleanza tra Medi e Babilonesi","Matrimonio di Amytis","Beroso scrive di lei","Nasce la leggenda dei giardini"],
 ["Secondo te, che cosa possiamo imparare da una leggenda anche se non è vera?","Una risposta pensata: ogni risposta va bene","Niente|Non lo so|Per caso"],
-[["Fui re dei Medi.","Secondo le tradizioni ero fratello di Amytis.","Secondo Erodoto fui nonno di Ciro."],"Astiage","Ciassare|Ciro|Nabopolassar",[["L'alleanza tra Media e Babilonia è probabile.","S"],["I giardini di Amytis sono provati da molti scavi.","L"],["Le leggende mostrano che cosa le persone sognavano.","S"]],"Amytis vive a metà tra storia e leggenda.",[["Probabile","Alleanza"],["Leggenda","Giardini"],["Astiage","Fratello"],["Beroso","Nome"],["Tradizione","Racconto"]]])
+[["Fui re dei Medi.","Per molti studiosi ero fratello di Amytis.","Secondo Erodoto fui nonno di Ciro."],"Astiage","Ciassare|Ciro|Nabopolassar",[["L'alleanza tra Media e Babilonia è probabile.","S"],["I giardini di Amytis sono provati da molti scavi.","L"],["Le leggende mostrano che cosa le persone sognavano.","S"]],"Amytis vive a metà tra storia e leggenda.",[["Probabile","Alleanza"],["Leggenda","Giardini"],["Astiage","Fratello"],["Beroso","Nome"],["Tradizione","Racconto"]]])
 );

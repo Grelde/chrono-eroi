@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.97.0
+- Verifica dei fatti, ala dei Minoici e Micenei: la necropoli di Tsepi è molto più antica dei Micenei; Schliemann scavò cinque delle sei tombe del Circolo A; sull'agata di Pilo i guerrieri sono tre in tutto; la cisterna di Micene scende di circa 18 metri.
+- Stessa ala: chiarite la domanda sul ferro e il bronzo e due frasi sulle persone del museo.
+
 ## v1.95.0
 - Verifica dei fatti, ala dei Babilonesi: di chi era figlia Amytis (molti studiosi dicono di Ciassare, il testo antico di Astiage).
 - Alessandro Magno prese Tiro circa 240 anni dopo l'assedio di Nabucodonosor, non più di 250.

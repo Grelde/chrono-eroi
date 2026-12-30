@@ -145,7 +145,7 @@ MK("Dal bronzo al ferro",3,6,[
 ["Per quanto tempo fu dimenticata?","Per secoli","Per un giorno|Per un anno|Per sempre"],
 ["Che cosa richiedeva il bronzo?","Stagno da terre lontane","Solo sabbia|Acqua di mare|Legno di cedro"],
 ["Dove si trovava il ferro?","In molti luoghi","Solo in Egitto|Solo sulla Luna|Da nessuna parte"],
-["Che cosa sostituì il ferro?","Il bronzo","La pietra|L'oro|Il legno"],
+["Quale metallo fu sostituito a poco a poco dal ferro?","Il bronzo","L'oro|L'argento|Il piombo"],
 ["Per che cosa si usava il ferro?","Per armi e attrezzi","Per gioielli soltanto|Per i vestiti|Per i libri"],
 ["Come si chiama anche il periodo dopo il crollo?","Prima età del ferro","Età del rame|Età dell'oro|Età moderna"],
 ["Con che cosa fu sepolto l'eroe?","Con una spada","Con un libro|Con una corona di ferro|Con un elmo romano"],

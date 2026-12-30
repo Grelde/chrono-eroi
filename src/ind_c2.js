@@ -2,13 +2,13 @@
 CONTADINA.push(
 MK("Il filo di cotone",3,6,[
 `In una tomba di Mehrgarh gli archeologi hanno trovato una perlina di rame. Dentro il suo buco c'erano ancora alcuni fili, conservati dal metallo per migliaia di anni.`,
-`Studiandoli al microscopio, nel 2003 gli scienziati hanno scoperto che erano fili di cotone, vecchi di circa ottomila anni. È una delle più antiche prove di cotone al mondo.`,
+`Studiandoli al microscopio, nel 2002 alcuni scienziati hanno pubblicato la scoperta: che erano fili di cotone, vecchi di circa ottomila anni. È una delle più antiche prove di cotone al mondo.`,
 `Il cotone diventerà una delle ricchezze dell'Asia del sud. Le città dell'Indo tesseranno stoffe di cotone, e l'India sarà famosa per i suoi tessuti fino ai nostri giorni.`],
 [["Che cosa hanno trovato in una tomba?","Una perlina di rame","Una spada di ferro|Un libro|Una moneta d'oro"],
 ["Che cosa c'era dentro il buco della perlina?","Alcuni fili","Acqua|Una pietra preziosa|Niente"],
 ["Che cosa ha conservato i fili?","Il metallo della perlina","Il ghiaccio|Il miele|La plastica"],
 ["Con che cosa sono stati studiati i fili?","Con il microscopio","Con il telescopio|Con una bilancia|Con un termometro"],
-["In che anno è stata fatta la scoperta?","Nel 2003","Nel 1492|Nel 1800|Nel 7000 a.C."],
+["In che anno è stata pubblicata la scoperta?","Nel 2002","Nel 1492|Nel 1800|Nel 7000 a.C."],
 ["Di che cosa erano i fili?","Di cotone","Di seta|Di lana|Di plastica"],
 ["Quanti anni avevano?","Circa ottomila","Circa cento|Circa dieci|Un milione"],
 ["Che cosa sono quei fili per la storia?","Una delle più antiche prove di cotone al mondo","I primi fili di nylon|Fili di un ragno|Un falso"],
@@ -19,9 +19,9 @@ MK("Il filo di cotone",3,6,[
 null,
 ["Il cotone più antico",`In una perlina di rame di Mehrgarh sono rimasti fili di cotone di circa ottomila anni fa.`,`Il cotone diventerà una grande ricchezza delle città dell'Indo e dell'India.`],
 [`La parola italiana «cotone» viene dall'arabo «qutn».`,`Il cotone è una pianta: le sue fibre bianche e morbide avvolgono i semi.`],
-["Si fila il cotone","Il filo passa in una perlina di rame","La perlina finisce in una tomba","Nel 2003 gli scienziati lo studiano al microscopio"],
+["Si fila il cotone","Il filo passa in una perlina di rame","La perlina finisce in una tomba","Nel 2002 gli scienziati pubblicano lo studio al microscopio"],
 ["Perché i tessuti antichi si trovano così raramente?","Le fibre si rovinano facilmente e si decompongono","Perché nessuno si vestiva|Perché erano di pietra|Si trovano ovunque"],
-[["Sono una pianta con fibre bianche.","Mi hanno trovato in una perlina di Mehrgarh.","Ho circa ottomila anni."],"Il cotone","La seta|Il lino|La lana",[["I fili erano dentro una perlina di rame.","S"],["I fili di Mehrgarh erano di seta cinese.","L"],["La scoperta fu fatta al microscopio.","S"]],"I fili erano di cotone, non di seta.",[["Perlina di rame","Conserva i fili"],["Cotone","Fibra antica"],["Microscopio","Strumento di studio"],["2003","Scoperta"],["Tessuti","Ricchezza dell'India"]]]),
+[["Sono una pianta con fibre bianche.","Mi hanno trovato in una perlina di Mehrgarh.","Ho circa ottomila anni."],"Il cotone","La seta|Il lino|La lana",[["I fili erano dentro una perlina di rame.","S"],["I fili di Mehrgarh erano di seta cinese.","L"],["La scoperta fu fatta al microscopio.","S"]],"I fili erano di cotone, non di seta.",[["Perlina di rame","Conserva i fili"],["Cotone","Fibra antica"],["Microscopio","Strumento di studio"],["2002","Scoperta"],["Tessuti","Ricchezza dell'India"]]]),
 
 MK("Il primo metallo",3,6,[
 `Per migliaia di anni gli strumenti sono fatti di pietra, osso e legno. Poi a Mehrgarh compare un materiale nuovo e lucente: il rame.`,

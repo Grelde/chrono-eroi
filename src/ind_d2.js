@@ -79,10 +79,10 @@ MK("Come si data un dente",3,6,[
 [["Diminuisco dopo la morte.","Lo faccio a un ritmo conosciuto.","Aiuto a datare semi, carbone e ossa."],"Il radiocarbonio","Lo smalto|Il bitume|L'oro",[["Gli strati più bassi sono di solito più antichi.","S"],["Il radiocarbonio si usa sulle pietre.","L"],["A Mehrgarh si sono datati semi e ossa.","S"]],"Il radiocarbonio si usa su resti di esseri viventi, non sulle pietre.",[["Strato","Ordine nel tempo"],["Radiocarbonio","Metodo di datazione"],["Libby","Inventore"],["Carbone","Resto datato"],["Cronologia","Ordine delle date"]]]),
 
 MK("Il dente di Villabruna",3,6,[
-`Mehrgarh non è l'unico luogo con antichissime cure ai denti. Nel 2017 alcuni studiosi italiani hanno studiato un dente trovato al Riparo Villabruna, nelle Dolomiti venete.`,
+`Mehrgarh non è l'unico luogo con antichissime cure ai denti. Nel 2015 alcuni studiosi italiani hanno studiato un dente trovato al Riparo Villabruna, nelle Dolomiti venete.`,
 `Il dente ha circa quattordicimila anni e apparteneva a un cacciatore. Al microscopio si vedono graffi fatti con strumenti di selce per raschiare via una carie.`,
 `Non è un buco col trapano come a Mehrgarh, ma una raschiatura. Mostra che già i cacciatori dell'età della pietra cercavano di liberarsi del mal di denti.`],
-[["In che anno fu studiato il dente di Villabruna?","Nel 2017","Nel 1492|Nel 1900|Nel 7000 a.C."],
+[["In che anno fu studiato il dente di Villabruna?","Nel 2015","Nel 1492|Nel 1900|Nel 7000 a.C."],
 ["Dove si trova il Riparo Villabruna?","Nelle Dolomiti venete","In Sicilia|In Pakistan|In Egitto"],
 ["Quanti anni ha il dente?","Circa quattordicimila","Circa cento|Circa mille|Un milione"],
 ["A chi apparteneva?","A un cacciatore","A un re|A un contadino di Mehrgarh|A un orso"],
@@ -100,9 +100,9 @@ MK("Il dente di Villabruna",3,6,[
 ["Perché gli studiosi distinguono raschiatura e trapano?","Sono tecniche diverse che mostrano livelli diversi di abilità e strumenti","Per complicare le cose|Perché sono la stessa cosa|Non li distinguono"]],
 ["Un cacciatore col mal di denti",`Un dente di circa 14.000 anni dal Riparo Villabruna mostra una carie raschiata con la selce.`,`È più antico di Mehrgarh, ma senza trapano: una tecnica diversa.`],
 [`Al Riparo Villabruna è stata trovata anche la sepoltura di un cacciatore di circa quattordicimila anni fa, con il suo corredo.`,`Il gruppo che studiò il dente di Villabruna era dell'Università di Bologna.`],
-["Il cacciatore ha mal di denti","Si raschia la carie con la selce","Il dente si conserva per 14.000 anni","Nel 2017 viene studiato al microscopio"],
+["Il cacciatore ha mal di denti","Si raschia la carie con la selce","Il dente si conserva per 14.000 anni","Nel 2015 viene studiato al microscopio"],
 ["Perché pensi che il mal di denti abbia accompagnato l'umanità per tutta la sua storia?","Perché è un dolore forte e comune, e le cure sono arrivate solo lentamente","Perché è contagioso|Non l'ha accompagnata|Perché è piacevole"],
-[["Ho circa quattordicimila anni.","Sono stato trovato nelle Dolomiti.","La mia carie fu raschiata con la selce."],"Il dente di Villabruna","Un dente di Mehrgarh|Un dente di Harappa|Il dente di un orso",[["Il dente di Villabruna è più antico di quelli di Mehrgarh.","S"],["A Villabruna si usò un trapano ad arco.","L"],["Il dente apparteneva a un cacciatore.","S"]],"A Villabruna la carie fu raschiata, non forata col trapano.",[["Villabruna","Dolomiti"],["14.000 anni","Età del dente"],["Raschiatura","Tecnica di Villabruna"],["Trapano","Tecnica di Mehrgarh"],["2017","Studio"]]]),
+[["Ho circa quattordicimila anni.","Sono stato trovato nelle Dolomiti.","La mia carie fu raschiata con la selce."],"Il dente di Villabruna","Un dente di Mehrgarh|Un dente di Harappa|Il dente di un orso",[["Il dente di Villabruna è più antico di quelli di Mehrgarh.","S"],["A Villabruna si usò un trapano ad arco.","L"],["Il dente apparteneva a un cacciatore.","S"]],"A Villabruna la carie fu raschiata, non forata col trapano.",[["Villabruna","Dolomiti"],["14.000 anni","Età del dente"],["Raschiatura","Tecnica di Villabruna"],["Trapano","Tecnica di Mehrgarh"],["2015","Studio"]]]),
 
 MK("Il primo dentista con un nome",3,6,[
 `Il nome di chi forava i denti a Mehrgarh non lo sapremo mai, perché non esisteva ancora la scrittura. Il primo dentista di cui conosciamo il nome è egiziano.`,

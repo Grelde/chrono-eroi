@@ -8,7 +8,7 @@ Object.assign(INTRUSI,{
 });
 SORT.ferrobronzo={t:"Bottega del fabbro o sacco di Roma?",bins:["🔨 Bottega","🏛️ Sacco di Roma"],items:[["Mantice che soffia",0],["Incudine",0],["Scorie di ferro",0],["Oche del Campidoglio",1],["Bilancia con l'oro",1],["Battaglia dell'Allia",1]]};
 ORDERS.saccoroma={t:"Metti in ordine: i Galli a Roma",items:["I Galli si presentano a Chiusi","Gli ambasciatori romani combattono","Battaglia dell'Allia","I Galli entrano a Roma","Le oche danno l'allarme","Si paga il riscatto in oro"]};
-DIGS.scavolatene=["🥇","Hai scavato sulla riva del lago di Neuchâtel! A La Tène, dal 1857 in poi, sono usciti circa 2.500 oggetti: spade nei loro foderi, punte di lancia, attrezzi, finimenti per cavalli, anelli, stoffe e monete. Lo scavo sistematico del 1907-1917, guidato dal 1909 da Paul Vouga, svuotò un antico ramo del fiume Thielle."];
+DIGS.scavolatene=["🥇","Hai scavato sulla riva del lago di Neuchâtel! A La Tène, dal 1857 in poi, sono usciti più di 4.500 oggetti: spade nei loro foderi, punte di lancia, attrezzi, finimenti per cavalli, anelli, stoffe e monete. Lo scavo sistematico del 1907-1917, guidato dal 1909 da Paul Vouga, svuotò un antico ramo del fiume Thielle."];
 DIFFS.bottegaferro={t:"Trova le differenze: la bottega del fabbro",a:["🔨","🔥","🪵","⚔️","🔨","🔥","🪵","⚔️","🔨","🔥","🪵","⚔️","🔨","🔥","🪵","⚔️"],d:[[3,"🔫"],[5,"💡"],[8,"🪛"],[14,"🛢️"]],ex:"Il fabbro di La Tène aveva martello, fuoco, carbone di legna e spade: niente pistole, lampadine, cacciaviti o barili di petrolio."};
 PLACES.mappalatene={t:"Metti al posto giusto: il mondo di La Tène",rounds:[
  {n:"Dalla Svizzera al mare",bg:["#dfe8e4","#4f7f86"],s:[["⛰️","Svizzera",44,40],["🌾","Pianura del Po",58,72],["🏛️","Roma",72,86]],d:[["🏜️",14,86]],

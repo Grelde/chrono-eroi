@@ -1,5 +1,10 @@
 # Cambiamenti
 
+## v1.92.0
+
+- Egitto, verifica dei fatti: corretti i tatuaggi dell'uomo di Gebelein, la dea che porge il segno della vita a Hatshepsut (Heqet), l'origine del vetro, le ruote dei primi carri, il percorso dell'Oronte, l'andamento del prezzo del grano e l'abito di Alessandro Elio (Media e Armenia).
+- Chiarite due domande (congiura contro Ramses III, errore di conferma).
+
 ## v1.91.0
 
 - Sumeri, verifica dei fatti: tolto un proverbio di cui non ho trovato la fonte e l'affermazione che il mosaico di coni di Uruk non si trovi altrove.

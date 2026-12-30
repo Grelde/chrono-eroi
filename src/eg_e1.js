@@ -59,7 +59,7 @@ MK("La battaglia di Qadesh",3,6,[
 ["Chi vinse davvero la battaglia?","Nessuno dei due","Gli Egizi conquistarono Qadesh|Gli Ittiti conquistarono l'Egitto|I Romani"],
 ["A chi restò Qadesh?","Agli Ittiti","Agli Egizi|Ai Greci|Ai Babilonesi"]],null,
 ["Trappola a Qadesh",`Nel 1274 a.C. Ramses marciò contro gli Ittiti di Muwatalli verso Qadesh, in Siria.`,`Ingannato da due spie cadde in una trappola; alla fine nessuno vinse davvero.`],
-[`A Qadesh gli Ittiti avevano forse più di 2.500 carri: su ogni carro ittita salivano tre uomini, su quelli egizi due.`,`Il fiume Oronte scorre dove oggi c'è il confine tra Libano e Siria.`],
+[`A Qadesh gli Ittiti avevano forse più di 2.500 carri: su ogni carro ittita salivano tre uomini, su quelli egizi due.`,`Il fiume Oronte, quello di Qadesh, nasce in Libano, attraversa la Siria e arriva al mare in Turchia.`],
 ["Ramses marcia verso nord","Le spie lo ingannano","I carri ittiti attaccano","Ramses torna in Egitto"],
 ["Due prigionieri dicono al re: «Il nemico è lontano, puoi avanzare tranquillo». Ma era una bugia. In quale battaglia accadde?","A Qadesh","A Megiddo|Ad Azio|Alle Termopili"],
 [["Sono un fiume della Siria.","Vicino a me c'è Qadesh.","Vidi la grande battaglia di carri del 1274 a.C."],"L'Oronte","Il Nilo|L'Eufrate|Il Tevere",[["Qadesh si trova in Siria.","S"],["Gli Egizi conquistarono Qadesh per sempre.","L"],["Le divisioni portavano nomi di dèi.","S"]],"Qadesh restò agli Ittiti.",[["Qadesh","Città della Siria"],["Muwatalli","Re ittita"],["Spie","Trappola"],["Ra","Divisione attaccata"],["1274 a.C.","Anno della battaglia"]]]),

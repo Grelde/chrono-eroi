@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.102.0
+
+- Egitto: riscritte le risposte sbagliate di circa 1.600 domande, perché quella giusta non si riconosca più dalla lunghezza.
+
 ## v1.101.0
 
 - Quando rispondi giusto si sente un breve «sling» allegro. Si spegne con il tasto 🔊.

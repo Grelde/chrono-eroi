@@ -171,7 +171,7 @@ MK("Armi nuove",3,6,[
 ["Perché le armi nuove davano vantaggio a un regno grande?","Servivano artigiani, metallo e ricchezze che un regno ricco poteva pagare","Perché erano gratis|Non davano vantaggio|Perché le facevano i greci"],
 ["Che cosa ci dice la guerra ai Vajji sulla forza di Magadha?","Univa inganno, ricchezza, eserciti e tecnica","Che era debole|Che vinceva per fortuna|Niente"]],
 ["Le armi di Magadha",`I testi giainisti ricordano due armi di Ajatashatru: una catapulta per pietre e un carro con mazze o lame.`,`I racconti forse esagerano, ma mostrano un regno che cercava nuove tecniche di guerra.`],
-[`Le catapulte comparvero in Grecia quasi negli stessi decenni, intorno al 400 a.C., a Siracusa.`,`I carri falcati esistevano anche nell'impero persiano: avevano lame attaccate alle ruote.`],
+[`In Grecia le prime catapulte di cui siamo sicuri comparvero più tardi, verso il 399 a.C., a Siracusa.`,`I carri falcati esistevano anche nell'impero persiano: avevano lame attaccate alle ruote.`],
 ["Si progetta la catapulta","Si costruisce il carro","Le armi vanno al fronte","Le mura vengono colpite"],
 ["Se potessi inventare un oggetto utile per la pace, che cosa sarebbe?","Un'invenzione con una ragione: ogni idea va bene","Niente|Un'arma|Non lo so"],
 [["Sono una macchina.","Lancio pietre.","Mi chiamano grande spina di pietra."],"Mahashilakantaka","Rathamusala|Vajra|Chakra",[["Le armi sono ricordate dai testi giainisti.","S"],["Il rathamusala era una nave.","L"],["La catapulta lanciava pietre.","S"]],"Con armi nuove, inganno ed eserciti, Magadha si preparò a vincere i Vajji.",[["Mahashilakantaka","Catapulta"],["Rathamusala","Carro con mazze"],["Testi giainisti","Fonte"],["Mura","Bersaglio"],["Siracusa","Catapulte greche"]]]),

@@ -64,7 +64,7 @@ MK("Le donne nell'età vedica tarda",3,6,[
 ["Che cosa mostrano queste donne?","Che la sapienza non era solo degli uomini","Che le donne erano tutte regine|Niente|Che gli uomini non pensavano"]],
 null,
 ["Donne sapienti",`Le donne avevano un ruolo nella famiglia e in alcuni riti, ma i grandi riti diventarono affare dei sacerdoti.`,`Gargi e Maitreyi erano brahmavadini, donne sapienti che parlavano della realtà più profonda.`],
-[`Gargi è ricordata come una delle «nove gemme» della corte di Janaka.`,`In India molte scuole e premi per le studentesse portano il nome di Gargi.`],
+[`Alcuni libri moderni chiamano Gargi una delle «nove gemme» della corte di Janaka, ma i testi antichi non usano questo titolo per lei.`,`In India molte scuole e premi per le studentesse portano il nome di Gargi.`],
 ["Le donne partecipano ai riti con il marito","I grandi riti passano ai sacerdoti","Gargi discute alla corte di Janaka","Maitreyi interroga Yajnavalkya"],
 ["Perché è importante ricordare le donne sapienti del passato?","Per dare esempi e rendere giustizia: ogni idea va bene","Non è importante|Perché erano poche|Per caso"],
 [["Discuto con i saggi.","Sono alla corte di Janaka.","Sono una brahmavadini."],"Gargi","Maitreyi|Ghosha|Sita",[["Gargi discuteva con i saggi.","S"],["Nell'età vedica tarda nessuna donna era sapiente.","L"],["Maitreyi era moglie di Yajnavalkya.","S"]],"Gargi e Maitreyi sono le grandi donne sapienti delle Upanishad.",[["Gargi","Discute a corte"],["Maitreyi","Moglie di Yajnavalkya"],["Brahmavadini","Donna sapiente"],["Brahman","Realtà profonda"],["Riti","Sempre più dei sacerdoti"]]]),

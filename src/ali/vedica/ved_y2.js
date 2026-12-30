@@ -173,7 +173,7 @@ MK("Il mondo di Yajnavalkya",3,6,[
 ["Che cosa riconobbe Gargi?","L'akshara, l'imperituro","Il re|Il soma|Il sale"],
 ["Che cosa è il brahman?","La realtà profonda","Una casta di guerrieri|Un fiume|Un tipo di carro"],
 ["Che cosa è l'atman?","Il sé","Il cielo|Il fuoco|Il re"],
-["Che cosa vuol dire neti neti?","Non così, non così","Sì, sì|Tu sei quello|Pace, pace"],
+["Che cosa vuol dire neti neti?","Non questo, non questo","Sì, sì|Tu sei quello|Pace, pace"],
 ["Che cosa dice Yajnavalkya del karma?","Come si agisce così si diventa","Che non esiste|Che è un dio|Che è una moneta"],
 ["Come si chiama la liberazione dal ciclo?","Moksha","Samsara|Rajasuya|Sabha"],
 ["Che cosa fa Yajnavalkya alla fine?","Lascia tutto e diventa rinunciante","Diventa re|Va in guerra|Apre una bottega"],
@@ -188,5 +188,5 @@ MK("Il mondo di Yajnavalkya",3,6,[
 [`La Brihadaranyaka è la più lunga delle Upanishad antiche: il suo nome vuol dire «grande insegnamento della foresta».`,`Nella sala successiva incontrerai il Buddha, che vivrà proprio nelle terre a est dove regnava Janaka.`],
 ["Janaka regna a Videha","Gargi sfida Yajnavalkya","Yajnavalkya insegna il sé","Arrivano gli shramana"],
 ["Quale idea di questa sala ti ha fatto pensare di più?","Un'idea scelta con una ragione: ogni risposta ragionata va bene","Nessuna|Tutte uguali|Non ricordo"],
-[["Sono un saggio della corte di Videha.","Ho detto neti neti.","Alla fine ho lasciato tutto."],"Yajnavalkya","Janaka|Uddalaka|Sudas",[["Janaka regnava a Videha.","S"],["Gargi riconobbe l'akshara.","S"],["Le Upanishad vietavano le domande sul sé.","L"]],"La sala del re e delle Upanishad mostra come dalle corti dell'est nacquero le grandi domande sul sé.",[["Janaka","Re di Videha"],["Gargi","Sfida sull'imperituro"],["Neti neti","Non così"],["Karma","Azione"],["Moksha","Liberazione"]]])
+[["Sono un saggio della corte di Videha.","Ho detto neti neti.","Alla fine ho lasciato tutto."],"Yajnavalkya","Janaka|Uddalaka|Sudas",[["Janaka regnava a Videha.","S"],["Gargi riconobbe l'akshara.","S"],["Le Upanishad vietavano le domande sul sé.","L"]],"La sala del re e delle Upanishad mostra come dalle corti dell'est nacquero le grandi domande sul sé.",[["Janaka","Re di Videha"],["Gargi","Sfida sull'imperituro"],["Neti neti","Non questo"],["Karma","Azione"],["Moksha","Liberazione"]]])
 );

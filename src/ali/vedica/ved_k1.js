@@ -47,7 +47,7 @@ null,
 MK("I ventiquattro maestri",3,6,[
 `I giainisti non dicono che io ho inventato il giainismo. Credono che sia una via eterna, insegnata di epoca in epoca da ventiquattro grandi maestri, chiamati tirthankara.`,
 `Tirthankara vuol dire «colui che costruisce il guado»: chi mostra come attraversare il fiume delle rinascite e arrivare all'altra riva. Il primo fu Rishabha; io sono il ventiquattresimo e ultimo di questa epoca.`,
-`Il ventitreesimo, Parshva, è il primo che molti storici considerano una persona reale: secondo la tradizione nacque 273 anni prima di me, forse nell'VIII secolo a.C.. I miei genitori seguivano già il suo insegnamento.`],
+`Il ventitreesimo, Parshva, è il primo che molti storici considerano una persona reale: secondo la tradizione nacque 273 anni prima di me, forse nell'VIII secolo a.C. I miei genitori seguivano già il suo insegnamento.`],
 [["Che cosa pensano i giainisti del giainismo?","Che sia una via eterna","Che lo abbia inventato Mahavira da solo|Che sia nato in Grecia|Che sia moderno"],
 ["Quanti grandi maestri?","Ventiquattro","Tre|Otto|Cento"],
 ["Come si chiamano i ventiquattro grandi maestri del giainismo?","Tirthankara","Rishi|Brahmana|Rajan"],

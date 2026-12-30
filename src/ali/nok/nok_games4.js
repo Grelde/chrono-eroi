@@ -6,7 +6,7 @@ Object.assign(INTRUSI,{
   [["Meroe","Naga","Musawwarat","Petra"],"Meroe, Naga e Musawwarat sono nel patrimonio UNESCO in Sudan; Petra è in Giordania."],
   [["Avorio","Ebano","Oro","Patata"],"Avorio, ebano e oro viaggiavano da Meroe; la patata viene dalle Americhe."]]}
 });
-SORT.scritturameroe={t:"Che cosa vuol dire la parola?",bins:["💧 Natura","👑 Persone"],items:[["ato: acqua",0],["masa: sole",0],["qore: re",1],["kandi: donna",1],["bar: uomo",1],["Il Nilo",0]]};
+SORT.scritturameroe={t:"Che cosa vuol dire la parola?",bins:["💧 Natura","👑 Persone"],items:[["ato: acqua",0],["masa: sole",0],["qore: re",1],["kandi: donna",1],["abr: uomo",1]]};
 ORDERS.leggeremeroe={t:"Metti in ordine: leggere il meroitico",items:["A Meroe nasce la scrittura meroitica","La lingua smette di essere parlata","I viaggiatori dell'Ottocento copiano le iscrizioni","Griffith assegna i suoni ai segni","I segni entrano nello standard Unicode"]};
 DIGS.scavomeroe=["⛏️","Hai scavato a Meroe! Tra i resti ci sono cumuli di scorie di ferro, cocci dipinti e pietre con iscrizioni. Dal 1910 John Garstang vi portò alla luce un palazzo e diversi templi. Ogni oggetto va annotato nel punto esatto in cui si trova."];
 DIFFS.bancoscriba={t:"Trova le differenze: il banco dello scriba",a:["📜","🏺","🪶","🪔","📜","🏺","🪶","🪔","📜","🏺","🪶","🪔","📜","🏺","🪶","🪔"],d:[[1,"💻"],[6,"🖊️"],[11,"💡"],[12,"📰"]],ex:"Uno scriba di Meroe non aveva computer, penne a sfera, lampadine o giornali."};

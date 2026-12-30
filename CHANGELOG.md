@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.115.0
+
+- Ala di Nok e Meroe: verificati i fatti. Corretti: il confronto sulla durata della cultura Nok, la parola meroitica per uomo (abr), la distanza di Procopio dai fatti del 298 e l'anno da cui Bernard Fagg studiò i Nok. Tolta la mostra del 1947 al British Museum, che non risulta dalle fonti controllate, e una voce fuori posto nel gioco delle parole.
+
 ## v1.114.0
 
 - Sale dell'Egitto: al posto delle emoji ci sono reperti in 3D (maschera d'oro, sarcofago, Stele di Rosetta, vasi canopi, barca solare, gatto, sfinge e gli altri) e pitture nello stile delle tombe egizie.

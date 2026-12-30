@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.114.0
+
+- Ala della Cina Shang e Zhou: riscritte le risposte sbagliate di circa 1.800 domande, perché quella giusta non si riconosca più dalla lunghezza.
+
 ## v1.113.0
 
 - Ala dell'Hindu Kush: verificati i fatti. Corretti: chi sposò il re di Cirene (una nipote di Apama, non una figlia), l'anno della morte di Calano (324 a.C.), una domanda con greci e indiani scambiati (gli Yavana sono i greci) e l'origine di Eutidemo (Asia Minore, non Ionia).

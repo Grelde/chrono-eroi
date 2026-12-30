@@ -1,8 +1,12 @@
 # Cambiamenti
 
-## v1.101.0
+## v1.103.0
 
 - Ala dei Persiani: verificati i fatti e corretti gli errori. L'epigramma delle Termopili parla di tre milioni di nemici, non quattro; è Diodoro, non Erodoto, a dire che Aminia era fratello di Eschilo; Diogene Laerzio chiama Senofonte «Musa attica». Corretti anche l'anno del primo ritorno in Iran delle tavolette di Persepoli (1948) e una data non confermata sull'elmo di Olimpia.
+
+## v1.101.0
+
+- Quando rispondi giusto si sente un breve «sling» allegro. Si spegne con il tasto 🔊.
 
 ## v1.100.0
 

@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.112.0
+
+- Ala dell'India Maurya: verificati i fatti. Corrette sei domande: il talento (era una misura di peso), il nome della carica di satrapo, due domande con greci e indiani scambiati (gli Yavana sono i greci), il luogo dello sbarco del ramo sacro e i cavalli donati nel rito dei Satavahana.
+
 ## v1.111.0
 
 - Ala degli Assiri: riscritte le risposte sbagliate di circa 1.800 domande, perché quella giusta non si riconosca più dalla lunghezza.

@@ -155,7 +155,7 @@ MK("Il viaggio per mare",3,6,[
 ["Perché Tamralipti era un porto importante?","Collegava il Gange e il Bengala con il mare e il sud-est asiatico","Perché era in montagna|Non lo era|Per caso"],
 ["Perché il re entrò nell'acqua?","Per mostrare il massimo onore al ramo sacro","Perché faceva caldo|Per nuotare|Per caso"],
 ["Perché portare il ramo sulla testa era un gesto importante?","La testa è la parte più onorata del corpo nelle culture dell'Asia meridionale","Perché era leggero|Per caso|Non lo era"],
-["Che cosa dice un'altra versione sul luogo dello sbarco?","Lo colloca nel porto di Jaffna, nel nord","Che sbarcarono in Grecia|Niente|Che non sbarcarono"],
+["Vicino a quale città di oggi si trova Jambukola?","Jaffna","Colombo|Kandy|Madurai"],
 ["Che cosa mostra questo viaggio sui rapporti tra India e Lanka?","Che c'erano rotte marittime regolari già nel III secolo a.C.","Che non c'erano contatti|Niente|Che si viaggiava solo in aereo"]],
 ["Dal Gange al mare",`Sanghamitta scese il Gange fino a Tamralipti, nel Bengala, e navigò verso sud lungo la costa.`,`Sbarcò a Jambukola, nel nord di Lanka, dove il re Tissa entrò in acqua per accogliere il ramo.`],
 [`A Jambukola, vicino a Jaffna, oggi c'è un tempio che ricorda lo sbarco del ramo sacro.`,`Il porto di Tamralipti corrisponde probabilmente all'attuale Tamluk, nel Bengala Occidentale.`],

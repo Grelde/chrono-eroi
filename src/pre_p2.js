@@ -16,7 +16,7 @@ Q(`Che cosa aveva sul capo il Parasaurolophus?`,`Una lunga cresta cava`,`Un corn
 Q(`A che cosa forse serviva la cresta del Parasaurolophus?`,`A produrre suoni bassi per comunicare`,`A nuotare|A scavare|A volare`,`Forse produceva suoni bassi.`),
 Q(`Come si studia il suono della cresta?`,`Con la TAC e modelli al computer`,`Con un microfono sul fossile|Chiedendo agli uccelli|Con la radio`,`Si usano la TAC e i modelli al computer.`),
 Q(`Conosciamo il colore di tutti i dinosauri?`,`No, solo di alcuni`,`Sì, di tutti|Di nessuno|Solo dei carnivori`,`Il colore è noto solo per alcune specie.`),
-Q(`Perché i colori sono noti solo per i fossili con piume?`,`Perché i melanosomi si conservano in quei fossili`,`Perché gli altri erano trasparenti|Perché non avevano colori|Perché erano troppo piccoli`,`Si conservano nelle piume fossili.`)],
+Q(`Perché conosciamo i colori di pochi dinosauri?`,`Perché servono fossili conservati in modo eccezionale`,`Perché gli altri erano trasparenti|Perché non avevano colori|Perché erano troppo piccoli`,`I melanosomi si conservano solo di rado.`)],
 mid:{t:"Dare un colore al passato",txt:[`Fino a pochi anni fa i dinosauri nei libri erano grigi e verdi per abitudine, non per prova. Oggi alcuni hanno un colore scoperto con il microscopio.`,`Il metodo scientifico funziona così: si trova un indizio, si fa un'ipotesi e si controlla.`]},
 cur:[`Alcuni dinosauri piumati erano scuri e lucenti come i corvi: lo dicono i melanosomi.`,`Un modello al computer del Parasaurolophus ha prodotto suoni bassi, simili a un corno profondo.`],
 ord:{items:[`Si trova un fossile di piuma`,`Lo si guarda al microscopio`,`Si riconoscono i melanosomi`,`Si ipotizza il colore`],ex:`Così si ricostruisce il colore di una piuma.`},

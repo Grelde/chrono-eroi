@@ -31,7 +31,7 @@ HQ(AMINA,4,[
 Q(`Perché le prove del fuoco antico sono poche?`,`Perché la cenere si disperde`,`Perché non c'era legno|Perché non faceva freddo|Perché il fuoco non esisteva`,`Le tracce si perdono.`),
 Q(`Che cosa si trova nella grotta di Wonderwerk?`,`Ossa bruciate e cenere di piante di circa 1 milione di anni fa`,`Pitture di cavalli|Bronzo|Lance di legno`,`In Sudafrica.`),
 Q(`Che cosa cercano gli archeologi per capire se un fuoco fu acceso dall'uomo?`,`Focolari ripetuti, pietre bruciate in cerchio, ossa cotte`,`Fulmini|Statue|Ceramiche`,`Per distinguerlo da un fuoco naturale.`),
-Q(`Quando le prove del fuoco controllato aumentano?`,`Dopo circa 400.000 anni fa`,`Prima di 3 milioni di anni fa|Dopo il 1000 d.C.|Dopo 40.000 anni fa`,`Focolari chiari a Qesem e Schöningen.`),
+Q(`Quando le prove del fuoco controllato aumentano?`,`Dopo circa 400.000 anni fa`,`Prima di 3 milioni di anni fa|Dopo il 1000 d.C.|Dopo 40.000 anni fa`,`Per esempio i focolari della grotta di Qesem.`),
 Q(`Perché non tutti sono d'accordo sul fuoco di Gesher Benot Ya'aqov?`,`Non è sicuro che fosse un fuoco controllato`,`Perché non ci sono tracce|Perché è troppo recente|Perché è moderno`,`Circa 790.000 anni fa.`),
 Q(`Che differenza c'è tra raccogliere e accendere il fuoco?`,`Prima si raccoglieva il fuoco naturale, poi si imparò ad accenderlo`,`Non c'è differenza|Prima si accendeva, poi si raccoglieva|Si accendeva solo con fulmini`,`Due fasi successive.`)]);
 HQ(AMINA,5,[

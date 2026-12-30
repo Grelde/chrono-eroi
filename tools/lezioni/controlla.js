@@ -24,12 +24,13 @@ const r=await p.evaluate(wings=>{const E={},W={},add=(o,k,v)=>(o[k]=o[k]||[]).pu
    const qs=[...(l.f||[]),...(l.h||[])];if(l.sc)qs.push([l.sc.q,l.sc.ok,l.sc.bad,l.sc.ex]);
    if((l.f||[]).length<6)add(E,'meno di 6 domande',at);
    const here=new Set();
+   // una domanda presente sia tra le normali (f) sia tra le difficili (h) non è un errore: il gioco la fa una volta sola
    for(const q of qs){const [t,ok,bad]=q;nq++;const w=`${at} «${t}»`;
     if(!t||!ok||!Array.isArray(bad)||!bad.length||bad.some(x=>!x||!x.trim())){add(E,'domanda incompleta',w);continue}
     const opts=[ok,...bad].map(norm);
     if(new Set(opts).size!=opts.length)add(E,'risposte uguali tra loro',`${w}: ${[ok,...bad].join(' | ')}`);
     if(bad.length<3)add(W,'meno di 3 risposte errate',w);
-    if(here.has(norm(t)))add(E,'domanda ripetuta nella lezione',w);here.add(norm(t));
+    const k=((l.h||[]).includes(q)?'h:':'f:')+norm(t);if(here.has(k))add(E,'domanda ripetuta nella lezione',w);here.add(k);
     const no=norm(ok);if(no.length>3&&(' '+norm(t)+' ').includes(' '+no+' '))add(W,'risposta scritta nella domanda',`${w} → ${ok}`);
     const max=Math.max(...bad.map(x=>x.length));if(ok.length>=25&&ok.length>max*1.8)add(W,'la risposta giusta è molto più lunga delle altre',`${w} → ${ok} / ${bad.join(' | ')}`);}
    if(l.ord&&(l.ord.items.length<3||new Set(l.ord.items.map(norm)).size!=l.ord.items.length))add(E,'ordine con voci mancanti o doppie',at);

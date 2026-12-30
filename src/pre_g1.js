@@ -301,7 +301,7 @@ MK("Come si studiano e si datano i megaliti",3,6,[
 ["Che cosa sono i droni?","Mezzi volanti per osservare dall'alto","Pietre|Tombe|Vasi"],
 ["Che cos'è il lidar?","Un laser per vedere il terreno","Un vaso|Una vernice|Una sega"],
 ["Che cosa hanno scoperto di recente a Stonehenge?","Decine di grandi buche intorno","Una città di vetro|Un tesoro d'oro|Un tunnel moderno"],
-["Perché i droni sono utili?","Si vede sotto terra senza scavare","Perché scavano|Perché pesano|Perché portano pietre"]],
+["Quale strumento fa vedere sotto terra senza scavare?","Il radar","La pala|Il righello|La bussola"]],
 null,["Detective del passato",`Archeologi, chimici, astronomi e informatici lavorano insieme. Ogni nuova tecnica può cambiare quello che pensiamo di sapere.`,`Ora l'ultima lezione: la grande sfida di Bran.`],
 [`Il carbonio 14 si forma nell'atmosfera e viene assorbito dagli esseri viventi.`,`Quando un essere vivente muore, smette di assorbirlo e il carbonio 14 diminuisce.`],
 ["Scavare con cura","Raccogliere carbone e ossa","Datare con il radiocarbonio","Confrontare con altri siti"],

@@ -390,7 +390,7 @@ MK("Le ultime terre: Hawaii, Rapa Nui, Nuova Zelanda",3,6,[
 [`Le statue moai di Rapa Nui sono state scolpite dopo l'arrivo dei polinesiani.`,`In maori Nuova Zelanda si dice «terra della lunga nuvola bianca».`],
 ["Africa","Asia","Australia e Americhe","Pacifico e Nuova Zelanda"],
 ["Un popolo con canoe a bilanciere arriva su un'isola vulcanica a migliaia di chilometri da ogni altra terra. Dove?","Hawaii o Rapa Nui","In Italia|In Egitto|In Cina"],
-[["Sono un triangolo.","Ho per vertici tre arcipelaghi.","Racchiudo l'Oceano Pacifico."],"Il triangolo polinesiano","Il triangolo delle Bermuda|Il triangolo d'oro|Il triangolo di Roma",[["Rapa Nui è l'isola di Pasqua.","S"],["Aotearoa è un'isola italiana.","L"],["I Māori discendono dai navigatori polinesiani.","S"]],"I polinesiani raggiunsero Hawaii, Rapa Nui e Nuova Zelanda.",[["Hawaii","Vertice"],["Rapa Nui","Isola di Pasqua"],["Aotearoa","Nuova Zelanda"],["700","Anni fa"],["Maori","Popolo"]]]),
+[["Sono un triangolo.","Ho per vertici tre terre lontane.","Racchiudo l'Oceano Pacifico."],"Il triangolo polinesiano","Il triangolo delle Bermuda|Il triangolo d'oro|Il triangolo di Roma",[["Rapa Nui è l'isola di Pasqua.","S"],["Aotearoa è un'isola italiana.","L"],["I Māori discendono dai navigatori polinesiani.","S"]],"I polinesiani raggiunsero Hawaii, Rapa Nui e Nuova Zelanda.",[["Hawaii","Vertice"],["Rapa Nui","Isola di Pasqua"],["Aotearoa","Nuova Zelanda"],["700","Anni fa"],["Maori","Popolo"]]]),
 
 MK("La grande sfida di Kemal",3,12,[
 `Hai attraversato continenti e oceani: dall'Africa all'Asia, dall'Australia alle Americhe, dal Pacifico alla Nuova Zelanda. È la sfida finale: il grande viaggio dell'umanità.`,

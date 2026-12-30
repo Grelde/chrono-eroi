@@ -124,7 +124,7 @@ mid:{t:"Case con i morti dentro",txt:[`Sembra strano, ma per gli abitanti di Ça
 cur:[`Alcuni tori dipinti a Çatalhöyük erano enormi, più grandi delle figure umane.`,`Çatalhöyük significa «collina a forcella» in turco.`],
 ord:{items:[`Si intonaca la parete`,`Si dipinge un toro`,`Si seppellisce sotto il pavimento`,`Si ricostruisce sopra la casa`],ex:`La vita in casa.`},
 sc:{q:`In una casa neolitica ci sono scheletri sotto il pavimento. Che cosa suggerisce?`,ok:`Che i morti erano seppelliti in casa`,bad:[`Che c'era un cimitero fuori`,`Che era una battaglia`,`Che era un'alluvione`],ex:`Sepolture sotto i pavimenti.`},
-xs:[{k:"ind",c:[`Ho pareti dipinte con tori e mani.`,`Sotto i miei pavimenti ci sono i morti.`,`Ian Hodder mi scava da trent'anni.`],ok:`Çatalhöyük`,bad:[`Gerico`,`Lascaux`,`Star Carr`],ex:`Era Çatalhöyük.`},
+xs:[{k:"ind",c:[`Ho pareti dipinte con tori e mani.`,`Sotto i miei pavimenti ci sono i morti.`,`Ian Hodder mi ha scavato per 25 anni.`],ok:`Çatalhöyük`,bad:[`Gerico`,`Lascaux`,`Star Carr`],ex:`Era Çatalhöyük.`},
  LEG([[`A Çatalhöyük i morti erano sepolti sotto i pavimenti.`,"S"],[`A Çatalhöyük c'era un palazzo reale.`,"L"],[`I bucrani sono teste di toro con le corna.`,"S"]],`I morti erano sepolti sotto i pavimenti, non c'era un palazzo e i bucrani sono teste di toro.`),
  MEM([[`Bucrani`,`Teste di toro`],[`Hodder`,`Scavi dal 1993`],[`Sepolture`,`Sotto i pavimenti`],[`Pitture`,`Tori e mani`],[`Intonaco`,`Bianco`]])]},
 

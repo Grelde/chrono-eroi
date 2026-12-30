@@ -1,5 +1,11 @@
 # Cambiamenti
 
+## v1.90.0
+
+- Preistoria, verifica dei fatti: corretti errori su Hylonomus e mammiferi, carbone, Anomalocaris, Meganeura, embrioni di dinosauro, «Gigante di Cardiff», Scipionyx, cervello di Selam, fuoco a Schöningen, selce e ossidiana, pugnale di Ötzi e il suo corredo, altezza del ragazzo del Turkana, utensili di Lomekwi.
+- Riscritte alcune domande poco chiare.
+- La stessa domanda non compare più due volte nella stessa lezione.
+
 ## v1.89.0
 Controllo delle domande in tutte le sale.
 - «Completa la frase» in quasi tutte le lezioni mostrava solo «Risposta: ___», senza domanda: ora al suo posto c'è la domanda normale.

@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.100.0
+
+- Ala degli Etruschi: verificati i fatti e corretti gli errori. Anche il porto di Spina aveva un tesoro a Delfi; le liste dei magistrati registrano cinque dittature di Camillo; la statua di Porsenna è ricordata da Plutarco; il rilievo con l'aruspice è al Louvre. Corretti anche la data del romanzo «Clélie», il momento dell'avvertimento di Spurinna e due notizie non confermate (Robert Graves, aruspici diventati àuguri).
+
 ## v1.99.0
 
 - Ala dei Fenici: verificati i fatti e corretti gli errori. I marinai fenici si guidavano con l'Orsa Minore (la stella polare di oggi allora era lontana dal polo). Corretti anche: esercito di Annibale, traduzione di Magone, origine della brahmi, racconto di Wenamun, mestiere citato dalla Mishnah, prezzi della porpora e alcune frasi di lezioni e giochi.

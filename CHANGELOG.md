@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.113.0
+
+- Ala dell'Hindu Kush: verificati i fatti. Corretti: chi sposò il re di Cirene (una nipote di Apama, non una figlia), l'anno della morte di Calano (324 a.C.), una domanda con greci e indiani scambiati (gli Yavana sono i greci) e l'origine di Eutidemo (Asia Minore, non Ionia).
+
 ## v1.112.0
 
 - Ala dell'India Maurya: verificati i fatti. Corrette sei domande: il talento (era una misura di peso), il nome della carica di satrapo, due domande con greci e indiani scambiati (gli Yavana sono i greci), il luogo dello sbarco del ramo sacro e i cavalli donati nel rito dei Satavahana.

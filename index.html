@@ -4716,7 +4716,7 @@ three/build/three.module.js:
    *)
 */
 
-const VERSION="1.99.0";
+const VERSION="1.100.0";
 // (contenuti: vedi content.js)
 const CLOZE=[
  [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`],"r"],
@@ -109613,8 +109613,22 @@ function celParticelle(x,y,n,tema,raggio){
   const an=p.animate([{transform:"translate(-50%,-50%) scale(.3)",opacity:1},{transform:`translate(${dx}px,${dy}px) rotate(${r/2}deg) scale(1)`,opacity:1,offset:.55},{transform:`translate(${dx*1.15}px,${dy+raggio*.9}px) rotate(${r}deg) scale(.8)`,opacity:0}],{duration:900+Math.random()*600,easing:"cubic-bezier(.2,.7,.4,1)",fill:"forwards"});
   an.onfinish=()=>p.remove()}
 }
+// ---- suono della risposta giusta: una scivolata in su e un tintinnio (Web Audio, nessun file). Si spegne col tasto 🔊.
+let celAudio=null;
+function celCtx(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;
+ if(!celAudio)celAudio=new A();if(celAudio.state!="running")celAudio.resume().catch(()=>{});return celAudio}
+["pointerup","keydown"].forEach(e=>addEventListener(e,()=>{if(S.voice)celCtx()},true)); // il browser lascia partire l'audio solo dopo un tocco
+function celNota(c,t,f,{to,d,g,type="sine"}){const o=c.createOscillator(),v=c.createGain();o.type=type;
+ o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+.09);
+ v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.005);v.gain.exponentialRampToValueAtTime(.0001,t+.005+d);
+ o.connect(v).connect(c.destination);o.start(t);o.stop(t+d+.03)}
+function celSuono(){
+ const c=S.voice&&celCtx();if(!c)return;const t=c.currentTime+.01;
+ celNota(c,t,620,{to:1568,d:.13,g:.16,type:"triangle"});
+ [[1568,.42,.2],[2349,.3,.09],[4327,.14,.035]].forEach(([f,d,g])=>celNota(c,t+.085,f,{d,g}))
+}
 function celebra(){
- const t=Date.now();if(t-celUltima<400)return;celUltima=t;celSerie++;
+ const t=Date.now();if(t-celUltima<400)return;celUltima=t;celSerie++;celSuono();
  const layer=celLayer();layer.querySelectorAll(".celtxt").forEach(e=>e.remove());
  const b=document.createElement("div");b.className="celtxt";
  b.innerHTML=`<div class="${TIC_MOSSE[celN%TIC_MOSSE.length]}">${TIC_SVG}</div><span>${CEL_PAROLE[celN%CEL_PAROLE.length]}</span>${celSerie>=3?`<small>🔥 ${celSerie} di fila!</small>`:""}`;

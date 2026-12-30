@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.100.0
+
+- Quando rispondi giusto si sente un breve «sling» allegro. Si spegne con il tasto 🔊.
+
 ## v1.99.0
 
 - Ala dei Fenici: verificati i fatti e corretti gli errori. I marinai fenici si guidavano con l'Orsa Minore (la stella polare di oggi allora era lontana dal polo). Corretti anche: esercito di Annibale, traduzione di Magone, origine della brahmi, racconto di Wenamun, mestiere citato dalla Mishnah, prezzi della porpora e alcune frasi di lezioni e giochi.

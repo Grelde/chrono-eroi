@@ -2,9 +2,9 @@
 
 `build.py` incolla i file in un ordine fisso e scrive `../index.html`. Un file nuovo va aggiunto lì, altrimenti non entra nel gioco.
 
-## Ali (il prefisso del file dice l'ala)
+## Ali: `ali/<ala>/` (il prefisso del file dice l'ala)
 
-Il nome dell'ala è quello da passare a `controlla.js`. Un'ala nuova va aggiunta anche a questa tabella.
+Il nome dell'ala è quello da passare a `controlla.js`. Un'ala nuova va aggiunta a questa tabella e ad `ALI` in `build.py` e `tools/lezioni/mk.py`. In `build.py` i file si citano solo col nome.
 
 | Prefisso | Nome ala | Prefisso | Nome ala |
 |---|---|---|---|
@@ -19,7 +19,7 @@ Il nome dell'ala è quello da passare a `controlla.js`. Un'ala nuova va aggiunta
 | `han_` | han | `ved_` | vedica |
 | `hk_` | hindukush | `mau_` | maurya |
 
-In un'ala: `<prefisso>_<lettera>*.js` lezioni, `<prefisso>_games*.js` giochi di sala, `<prefisso>_world.js` persone e oggetti (dove manca, stanno in `world_iso.js`). Roma ha anche lezioni in `content.js`, `gaio_plus.js`, `gaio_xs.js`.
+In `ali/<ala>/`: `<prefisso>_<lettera>*.js` lezioni, `<prefisso>_games*.js` giochi di sala, `<prefisso>_world.js` persone e oggetti (dove manca, stanno in `world_iso.js`). Fuori da `ali/` restano il motore e le prime lezioni di Roma (`content.js`, `gaio_plus.js`, `gaio_xs.js`).
 
 ## Motore e interfaccia
 

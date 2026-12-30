@@ -21,7 +21,7 @@ Estrarre con uno script solo le domande dell'ala con: date, numeri, misure, "pri
 Controllare sulle fonti (WebSearch, Wikipedia) solo quelle incerte o discordi. Se le fonti discordano, scegliere una e scrivere "circa" o "secondo molti studiosi".
 
 ## 3. Correggere
-Modificare `src/<ala>_*.js` (mai `index.html` a mano). Stessa correzione in testo della lezione, domanda, abbinamenti e giochi di sala.
+Modificare i file in `src/ali/<ala>/` (mai `index.html` a mano). Stessa correzione in testo della lezione, domanda, abbinamenti e giochi di sala.
 
 ## 4. Chiudere
 Ricostruire, rilanciare lo script, nuova voce in `CHANGELOG.md`, PR.

@@ -131,10 +131,10 @@ MK("La regina di bronzo",3,6,[
 [["Sono una placca di bronzo.","Mostro una regina dietro a un re.","Mi trovi al Louvre."],"Il ritratto di Naqia","La stele di Zincirli|L'Obelisco nero|Il rilievo della festa in giardino",[["Il ritratto di Naqia è su una placca di bronzo.","S"],["Naqia vi è rappresentata da sola su un carro.","L"],["La placca è al Louvre di Parigi.","S"]],"È in piedi dietro a un re, quasi certamente Esarhaddon.",[["Bronzo","Materiale"],["Louvre","Museo"],["Esarhaddon","Re davanti"],["Veste","Nome di Naqia"],["Preghiera","Gesto della mano"]]]),
 
 MK("Le madri dei re",3,6,[
-`Io non fui l'unica donna potente d'Assiria. Un secolo e mezzo prima di me, Sammuramat era stata ricordata accanto al figlio Adad-nirari III sulle steli dei confini.`,
+`Io non fui l'unica donna potente d'Assiria. Più di un secolo prima di me, Sammuramat era stata ricordata accanto al figlio Adad-nirari III sulle steli dei confini.`,
 `E dopo di me, la regina Libbali-sharrat compare nel rilievo del giardino con mio nipote. Ma nessuna di noi governò da sola: il potere di una donna passava attraverso il marito o, soprattutto, attraverso il figlio.`,
 `Dopo il mio trattato del 669 a.C. le fonti su di me tacciono. Forse morii poco dopo, già anziana. Non sappiamo dove fui sepolta.`],
-[["Chi era stata potente un secolo e mezzo prima di Naqia?","Sammuramat","Libbali-sharrat|Tashmetu-sharrat|Puabi"],
+[["Chi era stata potente più di un secolo prima di Naqia?","Sammuramat","Libbali-sharrat|Tashmetu-sharrat|Puabi"],
 ["Accanto a chi era ricordata Sammuramat?","Al figlio Adad-nirari III","A Esarhaddon|A Sargon II|A Teumman"],
 ["Su che cosa Sammuramat era ricordata accanto al figlio Adad-nirari III?","Sulle steli dei confini","Su monete|Su un vaso greco|Su un papiro"],
 ["Chi compare dopo nel rilievo del giardino?","Libbali-sharrat","Naqia|Sammuramat|Esharra-hammat"],
@@ -154,7 +154,7 @@ MK("Le madri dei re",3,6,[
 [`Ancora oggi gli storici discutono se considerare Sammuramat e Naqia delle «reggenti» oppure solo madri molto influenti.`,`A Nimrud, nel 1989, sono state trovate le tombe di alcune regine assire con gioielli d'oro: quella di Naqia, però, non è mai stata scoperta.`],
 ["Sammuramat accanto ad Adad-nirari III","Naqia madre di Esarhaddon","Libbali-sharrat accanto ad Assurbanipal","Le fonti su Naqia tacciono"],
 ["Se di una persona non trovi più notizie dopo una certa data, che cosa puoi concludere con sicurezza?","Niente di sicuro: forse è morta, forse mancano solo i documenti","Che è morta quel giorno|Che non è mai esistita|Che è partita"],
-[["Fui ricordata accanto a mio figlio Adad-nirari III.","Vissi un secolo e mezzo prima di Naqia.","I Greci mi trasformarono in Semiramide."],"Sammuramat","Libbali-sharrat|Naqia|Tashmetu-sharrat",[["Sammuramat visse prima di Naqia.","S"],["Naqia governò l'Assiria da sola per vent'anni.","L"],["Non sappiamo dove fu sepolta Naqia.","S"]],"Nessuna regina assira governò da sola: il potere passava da marito e figlio.",[["Sammuramat","Madre di Adad-nirari III"],["Naqia","Madre di Esarhaddon"],["Libbali-sharrat","Moglie di Assurbanipal"],["669 a.C.","Trattato di Zakutu"],["Tomba","Mai trovata"]]]),
+[["Fui ricordata accanto a mio figlio Adad-nirari III.","Vissi più di un secolo prima di Naqia.","I Greci mi trasformarono in Semiramide."],"Sammuramat","Libbali-sharrat|Naqia|Tashmetu-sharrat",[["Sammuramat visse prima di Naqia.","S"],["Naqia governò l'Assiria da sola per vent'anni.","L"],["Non sappiamo dove fu sepolta Naqia.","S"]],"Nessuna regina assira governò da sola: il potere passava da marito e figlio.",[["Sammuramat","Madre di Adad-nirari III"],["Naqia","Madre di Esarhaddon"],["Libbali-sharrat","Moglie di Assurbanipal"],["669 a.C.","Trattato di Zakutu"],["Tomba","Mai trovata"]]]),
 
 MK("Naqia nella memoria",3,6,[
 `Dopo la caduta dell'Assiria il mio nome fu dimenticato. Lo storico greco Erodoto, però, racconta di una saggia regina di Babilonia chiamata Nitocris, che fece grandi lavori sull'Eufrate.`,

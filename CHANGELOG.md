@@ -1,8 +1,14 @@
 # Cambiamenti
 
-## v1.93.0
+## v1.94.0
 
 - Preistoria: riscritte le risposte sbagliate di circa 2.000 domande, perché quella giusta non si riconosca più dalla lunghezza.
+
+## v1.93.0
+
+- Verifica dei fatti, ala degli Assiri: corretta la lettera di Ugarit su Nihriya (la scrisse un re assiro, non il re ittita) e il padre di Tiglat-Pileser III secondo le due fonti (erano invertite).
+- Stele di Pazarcık: tolto l'anno del ritrovamento, non confermato. Tell al-Rimah: il nome antico è incerto.
+- Sammuramat visse «più di un secolo» prima di Naqia; sistemata una frase sui monti Zagros.
 
 ## v1.92.0
 

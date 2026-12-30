@@ -71,7 +71,7 @@ MK("La battaglia di Nihriya",3,6,[
 ["Perché l'alta Mesopotamia era contesa tra Assiri e Ittiti?","Era una regione ricca di campi e di strade verso la Siria e l'Anatolia","Perché aveva il mare|Perché c'erano le piramidi|Non era contesa"],
 ["Come si collega Nihriya al crollo dell'età del bronzo?","Indebolì gli Ittiti pochi decenni prima della grande crisi","Non c'entra|Causò l'eruzione di un vulcano|Fece nascere Roma"]],
 ["Contro gli Ittiti",`A Nihriya Tukulti-Ninurta sconfigge Tudhaliya IV degli Ittiti.`,`Gli Ittiti non minacciano più l'Assiria; pochi decenni dopo il loro regno crolla.`],
-[`Una lettera del re ittita, trovata a Ugarit sulla costa siriana, parla della sconfitta di Nihriya.`,`Gli Ittiti avevano combattuto anche contro l'Egitto, a Qadesh, alcuni decenni prima.`],
+[`Una lettera di un re assiro al re di Ugarit, trovata sulla costa siriana, parla della sconfitta di Nihriya.`,`Gli Ittiti avevano combattuto anche contro l'Egitto, a Qadesh, alcuni decenni prima.`],
 ["Assiri e Ittiti si contendono il nord","Battaglia di Nihriya","Vittoria assira","Crollo del regno ittita"],
 ["In una battaglia gli alleati di un re lo abbandonano: che cosa succede di solito?","Il re resta più debole e rischia la sconfitta","Vince facilmente|Non cambia nulla|Diventa più forte"],
 [["Sono un luogo del nord.","Lì gli Assiri vinsero gli Ittiti.","Ho un nome che inizia con N."],"Nihriya","Nimrud|Ninive|Nippur",[["A Nihriya vinsero gli Assiri.","S"],["A Nihriya vinsero gli Egizi.","L"],["Il re ittita era Tudhaliya IV.","S"]],"A Nihriya Tukulti-Ninurta sconfisse gli Ittiti.",[["Nihriya","Battaglia"],["Tudhaliya IV","Re ittita"],["Ugarit","Lettera ritrovata"],["Alleati","Abbandonano il re"],["Crisi","Fine del regno ittita"]]]),

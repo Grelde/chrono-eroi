@@ -1,8 +1,12 @@
 # Cambiamenti
 
-## v1.114.0
+## v1.115.0
 
 - Ala della Cina Shang e Zhou: riscritte le risposte sbagliate di circa 1.800 domande, perché quella giusta non si riconosca più dalla lunghezza.
+
+## v1.114.0
+
+- Sale dell'Egitto: al posto delle emoji ci sono reperti in 3D (maschera d'oro, sarcofago, Stele di Rosetta, vasi canopi, barca solare, gatto, sfinge e gli altri) e pitture nello stile delle tombe egizie.
 
 ## v1.113.0
 

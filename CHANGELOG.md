@@ -1,5 +1,10 @@
 # Cambiamenti
 
+## v1.93.0
+- Verifica dei fatti, ala degli Assiri: corretta la lettera di Ugarit su Nihriya (la scrisse un re assiro, non il re ittita) e il padre di Tiglat-Pileser III secondo le due fonti (erano invertite).
+- Stele di Pazarcık: tolto l'anno del ritrovamento, non confermato. Tell al-Rimah: il nome antico è incerto.
+- Sammuramat visse «più di un secolo» prima di Naqia; sistemata una frase sui monti Zagros.
+
 ## v1.92.0
 
 - Egitto, verifica dei fatti: corretti i tatuaggi dell'uomo di Gebelein, la dea che porge il segno della vita a Hatshepsut (Heqet), l'origine del vetro, le ruote dei primi carri, il percorso dell'Oronte, l'andamento del prezzo del grano e l'abito di Alessandro Elio (Media e Armenia).

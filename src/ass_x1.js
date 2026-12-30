@@ -18,7 +18,7 @@ MK("Io sono Tiglat-Pileser III",3,6,[
 ["Che cosa diventa l'Assiria con lui?","Un vero impero organizzato","Un villaggio|Una provincia egizia|Un deserto"]],
 null,
 ["Il re che riorganizza",`Tiglat-Pileser III prende il trono nel 745 a.C., forse da usurpatore, e regna fino al 727.`,`In Babilonia lo chiamano Pulu; trasforma un regno debole in un impero organizzato.`],
-[`Nella lista dei re assiri Tiglat-Pileser III dichiara come padre Adad-nirari III, mentre un'altra versione cita Assur-nirari V.`,`Molti storici considerano il 745 a.C. l'inizio del vero impero neo-assiro.`],
+[`La lista dei re assiri dice che il padre di Tiglat-Pileser III era Assur-nirari V, ma in una sua iscrizione il re si dice figlio di Adad-nirari III.`,`Molti storici considerano il 745 a.C. l'inizio del vero impero neo-assiro.`],
 ["Rivolta a Kalhu","Tiglat-Pileser prende il trono","Riorganizza il regno","Muore nel 727 a.C."],
 ["Un nuovo allenatore prende una squadra in crisi e la riorganizza da capo: a chi assomiglia?","A Tiglat-Pileser III","A Sammuramat|A Ieu|A Gindibu"],
 [["Prendo il trono nel 745 a.C.","In Babilonia mi chiamano Pulu.","Riorganizzo il regno in un impero."],"Tiglat-Pileser III","Tiglat-Pileser I|Salmanassar III|Sargon II",[["Tiglat-Pileser III regnò dal 745 al 727 a.C.","S"],["In Babilonia lo chiamavano Nino.","L"],["Trovò un regno debole.","S"]],"In Babilonia lo chiamavano Pulu.",[["745 a.C.","Inizio del regno"],["Pulu","Nome babilonese"],["Kalhu","Rivolta"],["Urartu","Rivale"],["Usurpatore","Prende il trono senza diritto"]]]),

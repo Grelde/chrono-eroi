@@ -16,7 +16,7 @@ PLACES.mappacaduta={t:"Metti al posto giusto: Assurbanipal e la caduta",rounds:[
   ex:"A Ninive Assurbanipal raccolse la sua biblioteca; a Til-Tuba, sull'Ulai, fu sconfitto Teumman; da Tebe, saccheggiata nel 663 a.C., partirono due obelischi."},
  {n:"Al tempo di Naqia ed Esarhaddon",bg:["#ece4ee","#b9a3c0"],s:[["🌟","Babilonia",22,72],["📜","Kalhu",50,48],["🐊","Menfi",78,24]],d:[["⛵",14,20]],
   f:[["🔄","Il numero capovolto: da 70 a 11",0],["✋","Il grande giuramento del 672 a.C.",1],["🏃","Taharqa fugge nel 671 a.C.",2]],
-  ex:"Esarhaddon ricostruì Babilonia spiegando che Marduk aveva capovolto il 70 in 11; a Kalhu fece giurare i grandi nel 672 a.C.; a Menfi vinse Taharqa nel 671 a.C."},
+  ex:"Esarhaddon ricostruì Babilonia spiegando che Marduk aveva capovolto il 70 in 11; a Kalhu fece giurare i grandi nel 672 a.C.; a Menfi sconfisse Taharqa nel 671 a.C."},
  {n:"La caduta",bg:["#e8e2dc","#a99c90"],s:[["🔥","Ninive",22,72],["🌙","Harran",50,48],["⚔️","Carchemish",78,24]],d:[["🏹",86,70]],
   f:[["🚪","I difensori della porta di Halzi",0],["👑","L'ultimo re viene proclamato",1],["🐎","Nabucodonosor batte gli Egizi",2]],
   ex:"Alla porta di Halzi, a Ninive, caddero i difensori nel 612 a.C.; a Harran, città del dio Sin, fu proclamato Assur-uballit II; a Carchemish nel 605 a.C. Nabucodonosor sconfisse gli Egizi."}

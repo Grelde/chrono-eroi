@@ -32,7 +32,7 @@ MK("Il nome Villanova",3,6,[
 ["Chi scavò a Villanova?","Il conte Giovanni Gozzadini","Giulio Cesare|Napoleone|Un faraone"],
 ["In quali anni scavò?","Tra il 1853 e il 1855","Nel 500 a.C.|Nel 2010|Nel 1200"],
 ["Dove scavò Gozzadini?","Nei suoi terreni","In un deserto|Sotto il Colosseo|In mare"],
-["Che cosa trovò?","Un cimitero antico","Una piramide|Un castello|Una nave"],
+["Che cosa trovò Gozzadini scavando nei suoi terreni?","Un cimitero antico","Una piramide|Un castello|Una nave"],
 ["Quante tombe trovò?","193","3|10.000|19"],
 ["Come erano quasi tutte le tombe?","Tombe di persone cremate","Tombe di faraoni|Tombe vuote|Tombe di animali"],
 ["Che cosa vuol dire «cremato»?","Bruciato","Sepolto in mare|Mummificato|Dipinto"],

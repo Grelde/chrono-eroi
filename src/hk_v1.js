@@ -204,7 +204,7 @@ MK("Eracle guardiano",3,6,[
 ["Dove si trovava un famoso Vajrapani-Eracle?","A Hadda, in Afghanistan","A Roma|Ad Atene|A Pechino"],
 ["Come si chiama quel monastero?","Tapa Shotor","Takht-i-Bahi|Sanchi|Sirkap"],
 ["In che materiale era?","Argilla","Oro|Bronzo|Legno"],
-["Che cosa gli successe?","Fu distrutto durante la guerra degli anni Novanta","È in un museo intatto|Fu venduto a Roma|Non è mai esistito"]],
+["Che cosa successe alla statua d'argilla di Eracle guardiano?","Fu distrutto durante la guerra degli anni Novanta","È in un museo intatto|Fu venduto a Roma|Non è mai esistito"]],
 [["Perché lo scultore scelse Eracle per il protettore del Buddha?","Eracle era l'immagine nota di forza e protezione","Perché Eracle era buddhista|Per caso|Non lo scelse"],
 ["Perché anche Zeus poteva essere un modello?","Il vajra è un fulmine, come l'arma di Zeus","Perché Zeus era indiano|Per caso|Non poteva"],
 ["Che cosa ci dice Vajrapani sul modo di lavorare degli scultori?","Prendevano figure greche e davano loro un nuovo ruolo","Che copiavano senza capire|Niente|Che erano greci"],

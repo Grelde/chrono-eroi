@@ -5,7 +5,7 @@ MK("Il ritrovamento sul ghiacciaio",3,6,[
 `All'inizio pensarono a un alpinista morto di recente. Arrivarono i soccorritori, poi gli esperti: gli oggetti accanto al corpo, un'ascia, uno strano arco e un mantello, erano troppo antichi. Si capì che il corpo era una mummia di migliaia di anni. Fu chiamato Ötzi dalla valle vicina, la Ötztal, in Austria.`,
 `Il luogo del ritrovamento era vicino al confine tra Austria e Italia. Le misure mostrarono che il corpo giaceva poco più di 90 metri dentro il territorio italiano. Oggi Ötzi è conservato nel Museo Archeologico dell'Alto Adige, a Bolzano, in una cella fredda e umida che imita il ghiaccio.`],
 [["Quando fu trovato Ötzi?","Il 19 settembre 1991","Nel 1891|Nel 1791|Nel 2091"],
-["Chi lo trovò?","Due escursionisti tedeschi","Due archeologi|Due soldati|Due pastori"],
+["Chi trovò Ötzi?","Due escursionisti tedeschi","Due archeologi|Due soldati|Due pastori"],
 ["A che quota circa fu trovato?","Circa 3.200 metri","Circa 32 metri|Circa 320 metri|Circa 32.000"],
 ["Perché il ghiaccio lo lasciò scoperto?","Per una stagione molto calda","Per un terremoto|Per un incendio|Per un vulcano"],
 ["Che cosa pensarono all'inizio?","Che fosse un alpinista recente","Che fosse un dinosauro|Che fosse una statua|Che fosse un orso"],

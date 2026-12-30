@@ -40,7 +40,7 @@ MK("Dall'Arachosia all'India",3,6,[
 ["Che ruolo poteva avere Megastene?","Fare da ponte tra i due re","Fare la guerra|Fare il cuoco|Nessuno"],
 ["Sappiamo con certezza quando andò a Pataliputra?","No","Sì, il giorno esatto|Sì, c'è un'iscrizione|Non ci andò mai"],
 ["Che cosa pensano alcuni studiosi?","Prima del trattato","Nel Medioevo|Mai|Mille anni dopo"],
-["E altri?","Dopo, verso il 303 a.C.","Nel 1000 a.C.|Nel 44 a.C.|Nel 476 d.C."],
+["Sul passaggio di Megastene in India, alcuni studiosi pensano a prima del trattato: e altri?","Dopo, verso il 303 a.C.","Nel 1000 a.C.|Nel 44 a.C.|Nel 476 d.C."],
 ["Che cosa è sicuro?","Che vide la corte di Chandragupta","Che non vide mai l'India|Che fu re|Che era indiano"],
 ["Chi erano i due re tra cui faceva da ponte?","Seleuco e Chandragupta","Poro e Ambhi|Alessandro e Dario|Ashoka e Bindusara"]],
 [["Perché vivere in Arachosia preparava Megastene all'India?","Era una terra di confine dove greci e indiani si incontravano","Perché era in Grecia|Non lo preparava|Perché era deserta"],

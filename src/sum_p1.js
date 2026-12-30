@@ -175,7 +175,7 @@ MK("La capra nel cespuglio",3,6,[
 ["Come le chiamò Woolley?","Il montone impigliato nel cespuglio","La capra danzante|Il leone d'oro|Il toro di Ur"],
 ["Da dove prese il nome Woolley?","Da un racconto della Bibbia","Da un poema greco|Da un re di Ur|Da un film"],
 ["A che cosa servivano forse?","A sostenere un vassoio o un tavolo per le offerte","A spaventare i ladri|A fare luce|A suonare"],
-["Dove si trovano oggi?","Una a Londra e una a Filadelfia","Entrambe a Baghdad|Entrambe a Roma|Sono perdute"],
+["Dove si trovano oggi le due statuette della «capra nel cespuglio» di Ur?","Una a Londra e una a Filadelfia","Entrambe a Baghdad|Entrambe a Roma|Sono perdute"],
 ["Quanto sono alte?","Circa 45 centimetri","Circa 4 metri|Circa 4 centimetri|Circa 10 metri"]],
 null,
 ["La capra d'oro",`Due statuette gemelle mostrano una capra d'oro, lapislazzuli e argento appoggiata a un cespuglio d'oro.`,`Woolley le chiamò «montone nel cespuglio» per un racconto biblico, ma è una capra.`],

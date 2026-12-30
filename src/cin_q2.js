@@ -123,7 +123,7 @@ MK("Li Si e la lettera sugli stranieri",3,6,[
 ["Che cosa ne concluse?","Che un uomo vale secondo il posto in cui si trova","Che i topi sono pericolosi|Che bisogna mangiare poco|Niente"],
 ["Con chi studiò?","Con Xunzi","Con Laozi|Con Sunzi|Con Shang Yang"],
 ["Quale scandalo spinse Qin a cacciare gli stranieri?","Quello della spia Zheng Guo","Quello di Zhang Yi|La morte del re Huai|La caduta di Ying"],
-["In che anno?","Nel 237 a.C.","Nel 221 a.C.|Nel 260 a.C.|Nel 313 a.C."],
+["In che anno lo scandalo della spia Zheng Guo spinse Qin a cacciare gli stranieri?","Nel 237 a.C.","Nel 221 a.C.|Nel 260 a.C.|Nel 313 a.C."],
 ["Chi voleva cacciare gli stranieri?","I nobili di Qin","I contadini di Chu|Il re di Zhao|Li Si"],
 ["Che cosa non rifiuta il monte Tai secondo la lettera?","Nessuna zolla di terra","Nessun turista|Nessun drago|Nessuna nuvola"],
 ["Quale straniero famoso ricordò Li Si?","Shang Yang","Qu Yuan|Confucio|Sun Bin"],

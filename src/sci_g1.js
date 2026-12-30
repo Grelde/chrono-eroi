@@ -126,7 +126,7 @@ MK("Sella e coperte di feltro",3,6,[
 ["Come sono i colori?","Vivi","Spenti|Soltanto neri|Soltanto bianchi"],
 ["Come venivano cucite le figure?","Con cura","A caso|Con colla|Con chiodi"],
 ["Che cosa si usa al posto della staffa?","Le gambe","Una scala|Un secondo cavallo|Nulla"],
-["Dove si trovano oggi?","Nei musei","Nelle case|Al mercato|Nelle chiese"]],
+["Dove si trovano oggi le selle e le coperte di Pazyryk?","Nei musei","Nelle case|Al mercato|Nelle chiese"]],
 null,
 ["Selle morbide e feltri colorati","I nomadi montavano con selle imbottite coperte da grandi coperte di feltro. Sulle coperte erano applicate figure di animali e grifoni.","Le coperte indicavano il rango del cavaliere."],
 ["La staffa fu inventata molti secoli dopo, probabilmente in Asia, e si diffuse nel Medioevo.","Le coperte erano lavorate con la tecnica dell'applicazione, cioè ritagli cuciti sopra."],

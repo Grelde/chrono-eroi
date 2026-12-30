@@ -56,7 +56,7 @@ MK("Il mio nome sulle monete",3,6,[
 ["Sappiamo con certezza chi fece queste monete?","No","Sì, Antioco|Sì, Alessandro|Sì, i Romani"],
 ["Come si chiamava il figlio di Diodoto?","Anche lui Diodoto","Antioco|Arsace|Eutidemo"],
 ["Che cosa pensano alcuni studiosi?","Che siano nate dopo la morte di Diodoto I","Che siano false|Che siano romane|Che siano moderne"],
-["Che cosa vuol dire ΔΙΟΔΟΤΟΥ?","Di Diodoto","Viva Zeus|Re dei re|Pace a tutti"],
+["Che cosa vuol dire ΔΙΟΔΟΤΟΥ sulle monete?","Di Diodoto","Viva Zeus|Re dei re|Pace a tutti"],
 ["Una moneta con il nome del re mostrava...","Chi comandava","Il prezzo del pane|La data di nascita|Il meteo"],
 ["Per distinguere padre e figlio, gli storici li chiamano...","Diodoto I e Diodoto II","Diodoto grande e piccolo|Diodoto A e B|Diodoto vecchio"],
 ["Quale dio restò sulle monete?","Zeus col fulmine","Apollo|Buddha|Osiride"]],

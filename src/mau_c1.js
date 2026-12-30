@@ -14,7 +14,7 @@ MK("Io sono Chandragupta",3,6,[
 ["Le date esatte sono sicure?","No, sono discusse","Sì, certissime|Non ci sono date|Sono di oggi"],
 ["Qual era la sua capitale?","Pataliputra","Taxila|Babilonia|Roma"],
 ["Su quale fiume era la capitale?","Il Gange","L'Indo|Il Nilo|Il Tevere"],
-["Come si chiama oggi?","Patna","Delhi|Mumbai|Calcutta"],
+["Come si chiama oggi la città sul Gange capitale di Chandragupta?","Patna","Delhi|Mumbai|Calcutta"],
 ["Chi era il suo consigliere più famoso?","Chanakya","Nearco|Megastene|Ambhi"]],
 null,
 ["Il primo imperatore",`Chandragupta Maurya, chiamato Sandrocotto dai greci, prese il trono di Magadha verso il 321 a.C.`,`Regnò da Pataliputra per poco più di vent'anni, aiutato dal consigliere Chanakya.`],

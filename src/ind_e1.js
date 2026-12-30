@@ -123,7 +123,7 @@ MK("Daya Ram Sahni a Harappa",3,6,[
 ["Di che nazionalità era Sahni?","Indiano","Inglese|Francese|Americano"],
 ["Dove scavò?","A Harappa","A Mohenjo-daro|A Lothal|A Ur"],
 ["In quale regione?","Nel Punjab","Nel Sindh|Nel Bengala|In Oman"],
-["Che cosa trovò?","Sigilli quadrati con animali e segni","Piramidi|Monete d'oro|Navi"],
+["Che cosa trovò Daya Ram Sahni a Harappa?","Sigilli quadrati con animali e segni","Piramidi|Monete d'oro|Navi"],
 ["A che cosa somigliavano i suoi oggetti?","A quelli di Mohenjo-daro","A quelli di Roma|A quelli cinesi|A niente"],
 ["Quanto sono lontane Harappa e Mohenjo-daro?","Circa seicento chilometri","Dieci metri|Diecimila chilometri|Un chilometro"],
 ["Che cosa è considerato lo scavo del 1921?","L'inizio dello studio scientifico della civiltà","La fine della civiltà|Un errore|Una festa"],

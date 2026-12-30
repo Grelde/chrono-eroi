@@ -9,7 +9,7 @@ MK("La stele nera",3,6,[
 ["Quanto è alta più o meno?","Più di due metri","Dieci centimetri|Cento metri|Un chilometro"],
 ["Dove si trova oggi la stele più famosa?","A Parigi, al Louvre","A Roma, al Colosseo|A Londra, sul Tamigi|In un tempio di Babilonia"],
 ["Dove fu trovata?","A Susa, in Iran","A Babilonia|In Egitto|In Grecia"],
-["Chi la trovò?","Una missione di archeologi francesi","Un pescatore|Un esercito romano|Un bambino"],
+["Chi trovò a Susa la stele nera di Hammurabi?","Una missione di archeologi francesi","Un pescatore|Un esercito romano|Un bambino"],
 ["Quando fu trovata?","Tra il 1901 e il 1902","Nel 1492|Nel 1066|Nel 2020"],
 ["Di quale regno era capitale Susa?","Dell'Elam","Dell'Egitto|Di Roma|Della Grecia"],
 ["Quando la fece scrivere Hammurabi?","Verso la fine del regno","Da bambino|Prima di nascere|Mai"],

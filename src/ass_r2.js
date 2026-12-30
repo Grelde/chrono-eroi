@@ -58,7 +58,7 @@ MK("Il naufragio del Tigri",3,6,[
 `Più di duecento casse affondano nel fiume con statue, rilievi e oggetti di Khorsabad e di altri scavi. Quasi nulla è mai stato recuperato: un tesoro è ancora sul fondo del Tigri.`],
 [["Chi scava a Khorsabad dopo Botta?","Victor Place","Layard|Mallowan|Andrae"],
 ["Da dove viene Place?","Dalla Francia","Dall'Inghilterra|Dall'Iraq|Dalla Germania"],
-["Che cosa trova?","Porte, magazzini e statue","Solo sabbia|Una nave|Monete moderne"],
+["Che cosa trova il francese Place a Dur-Sharrukin?","Porte, magazzini e statue","Solo sabbia|Una nave|Monete moderne"],
 ["Dove vuole mandare tutto?","A Parigi","A Londra|A Roma|A Baghdad"],
 ["In che anno si caricano le casse?","Nel 1855","Nel 1843|Nel 1952|Nel 1700"],
 ["Su che cosa vengono caricate?","Su zattere e barche","Su treni|Su aerei|Su cammelli soltanto"],

@@ -36,7 +36,7 @@ Q(`Che cosa hanno le spighe del teosinte?`,`Pochi chicchi con un guscio durissim
 Q(`Chi sostenne che il mais discende dal teosinte?`,`Il genetista George Beadle`,`Howard Carter|Klaus Schmidt|Louis Leakey`,`George Beadle.`),
 Q(`Che cosa confermò questa idea?`,`Le analisi del DNA`,`Una moneta|Un libro|Un testo scritto`,`Le analisi del DNA.`),
 Q(`In quale valle fu probabilmente addomesticato?`,`Del fiume Balsas`,`Del Nilo|Del Danubio|Del Rodano`,`La valle del Balsas.`),
-Q(`Quanti anni fa circa?`,`9.000`,`900|90.000|900 milioni`,`Circa 9.000 anni fa.`),
+Q(`Quanti anni fa circa fu addomesticato il mais nella valle del Balsas?`,`9.000`,`900|90.000|900 milioni`,`Circa 9.000 anni fa.`),
 Q(`Come cambiò la pianta con la selezione?`,`Le spighe si ingrandirono e i chicchi si liberarono dal guscio`,`Diventò più piccola|Perse le foglie|Diventò un albero`,`Spighe più grandi, chicchi liberi.`),
 Q(`Come erano le prime pannocchie trovate nelle grotte?`,`Piccole, di pochi centimetri`,`Lunghe un metro|Grandi come zucche|Di metallo`,`Di pochi centimetri.`),
 Q(`Che cos'è la nixtamalizzazione?`,`Trattare il mais con acqua e calce`,`Seccarlo al sole|Congelarlo|Bruciarlo`,`Si tratta con acqua e calce.`),

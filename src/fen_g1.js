@@ -84,7 +84,7 @@ MK("Le versioni greche",3,6,[
 ["Che cos'era Utica?","Una città fenicia vicino a Cartagine","Un'isola greca|Una città egizia|Una città romana in Gallia"],
 ["In quanti libri era l'opera di Cassio Dionisio?","20","2|200|28"],
 ["A chi la dedicò?","Al pretore romano Sestilio","Al re di Numidia|A Magone|Ad Annibale"],
-["In quale anno?","Nell'89 o nell'88 a.C.","Nel 814 a.C.|Nel 146 d.C.|Nel 1500"],
+["In quale anno fu dedicata a Sestilio la versione greca di Magone?","Nell'89 o nell'88 a.C.","Nel 814 a.C.|Nel 146 d.C.|Nel 1500"],
 ["Quanti libri, secondo Columella, erano tradotti da Magone?","Circa otto","Tutti e venti|Uno|Nessuno"],
 ["Chi fece un riassunto dell'opera di Cassio Dionisio?","Diofane di Nicea","Plinio|Varrone|Silano"],
 ["In quanti libri era il riassunto?","Sei","Sessanta|Uno|Venti"],

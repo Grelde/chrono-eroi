@@ -173,7 +173,7 @@ MK("L'accusa di Paser",3,6,[
 ["Di che cosa accusava Pauraa?","Di non sorvegliare le tombe","Di aver ucciso il re|Di essere straniero|Di aver rubato il grano"],
 ["Che cosa mandò il visir?","Una commissione a controllare","Un esercito in Nubia|Una lettera agli Ittiti|Niente"],
 ["Quale papiro racconta l'inchiesta?","Il Papiro Abbott","Il Papiro Harris I|Il Papiro Salt 124|Il libro dei sogni"],
-["Dove si trova oggi?","Al British Museum","Al Museo Egizio di Torino|Al Cairo|A Berlino"],
+["Dove si trova oggi il Papiro Abbott, che racconta l'inchiesta sulle tombe?","Al British Museum","Al Museo Egizio di Torino|Al Cairo|A Berlino"],
 ["Quante tombe di re ispezionò la commissione?","Dieci","Una|Cento|Nessuna"],
 ["Quante tombe reali erano state violate?","Solo una","Tutte|Nessuna|Cinque"],
 ["Di quale re era la tomba violata?","Sobekemsaf","Ramses II|Tutankhamon|Seti I"],

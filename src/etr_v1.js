@@ -82,7 +82,7 @@ MK("La famiglia Spurinna",3,6,[
 [["A quale famiglia era legata Velia?","Agli Spurinna","Ai Tarquini|Ai Claudi|Agli Scipioni"],
 ["Di quale città erano gli Spurinna?","Tarquinia","Roma|Vulci|Caere"],
 ["Che cosa diedero alla città?","Magistrati e capi","Navi da guerra soltanto|Pittori|Niente"],
-["Per quanto tempo?","Per molte generazioni","Per un giorno|Per un anno|Mai"],
+["Per quanto tempo gli Spurinna diedero magistrati e capi alla città?","Per molte generazioni","Per un giorno|Per un anno|Mai"],
 ["In quale tomba del VI secolo a.C. c'è un nome simile?","Tomba dei Tori","Tomba dell'Orco II|Tomba dei Leopardi|Tomba François"],
 ["Quale nome c'è nella Tomba dei Tori?","Aranth Spurianas","Velia Velcha|Larth Hulchnie|Thefarie Velianas"],
 ["Chi avvertì Giulio Cesare?","Un aruspice di nome Spurinna","Un senatore etrusco|Claudio|Il re di Tarquinia"],

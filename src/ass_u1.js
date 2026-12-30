@@ -182,7 +182,7 @@ MK("Le tracce della battaglia",3,6,[
 ["Bastò a salvare la città?","No","Sì|Solo per un anno|Ninive non fu attaccata"],
 ["Dove finì la battaglia?","Proprio alla porta","Nel deserto|In Egitto|Sul mare"],
 ["Che cosa fecero i vincitori ai rilievi dei palazzi?","Scalpellarono i volti del re e dei soldati","Li dipinsero d'oro|Li portarono a Roma|Niente"],
-["Perché lo fecero?","Per togliere loro il potere anche nelle immagini","Per pulirli|Per errore|Per venderli"],
+["Perché i vincitori scalpellarono i volti del re e dei soldati assiri?","Per togliere loro il potere anche nelle immagini","Per pulirli|Per errore|Per venderli"],
 ["Che tipo di prova è uno scheletro con una freccia?","Una prova archeologica di una battaglia","Una leggenda|Una cronaca scritta|Un'ipotesi senza prove"]],
 [["Che cosa ci dice una porta ristretta in fretta con mattoni?","Che i difensori si aspettavano l'attacco e cercavano di rendere la porta più facile da tenere","Che la porta era rotta|Che volevano chiudere la città per sempre|Niente"],
 ["Perché le prove archeologiche e la cronaca babilonese insieme sono più forti di una sola fonte?","Due tipi di prove indipendenti che raccontano la stessa cosa si confermano","Perché sono più vecchie|Non sono più forti|Perché sono uguali"],

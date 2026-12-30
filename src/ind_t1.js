@@ -7,7 +7,7 @@ MK("Io sono la tessitrice",3,6,[
 [["Dove comincia il lavoro della tessitrice?","Nei campi","Al mercato del porto|In una miniera|Su una nave"],
 ["Dove finisce?","In casa","In un tempio|In fondo al mare|In un magazzino reale"],
 ["Quale fibra lavora?","Il cotone","La seta cinese|La lana di lama|Il nylon"],
-["Che cosa ne fa?","Stoffa per vestiti, coperte e sacchi","Mattoni|Sigilli|Monete"],
+["Che cosa fa la tessitrice con il cotone?","Stoffa per vestiti, coperte e sacchi","Mattoni|Sigilli|Monete"],
 ["Dove si trovarono fibre di cotone molto antiche?","A Mehrgarh","A Ur|In Egitto|A Roma"],
 ["Quando rispetto alle città?","Molto prima","Molto dopo|Nello stesso anno|Mai"],
 ["Che primato ha la gente dell'Indo?","È tra i primi al mondo a vestirsi di cotone","Inventò la seta|Inventò la lana|Nessuno"],

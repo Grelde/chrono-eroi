@@ -35,7 +35,7 @@ MK("Tiro, la roccia",3,6,[
 ["Quanti porti aveva Tiro?","Due","Nessuno|Uno|Dieci"],
 ["Dove si trovavano i porti?","Uno a nord e uno a sud","Tutti e due a est|Sulla montagna|Nel deserto"],
 ["Chi costruì una diga per raggiungere Tiro?","Alessandro Magno","Hiram|Salomone|Giulio Cesare"],
-["In che anno?","Nel 332 a.C.","Nel 980 a.C.|Nel 1922|Nel 3000 a.C."],
+["In che anno Alessandro Magno costruì la diga per raggiungere Tiro?","Nel 332 a.C.","Nel 980 a.C.|Nel 1922|Nel 3000 a.C."],
 ["Tiro è ancora un'isola oggi?","No, è unita alla terraferma","Sì|È sparita|È diventata una montagna"],
 ["Che cos'è un porto?","Un luogo riparato dove si fermano le navi","Una strada di montagna|Un mercato di cavalli|Un tempio"]],
 null,

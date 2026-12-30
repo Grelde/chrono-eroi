@@ -59,7 +59,7 @@ MK("La resa",3,6,[
 ["Chi arrivò a guidare l'assedio?","Nabucodonosor stesso","Necao II|Ciro|Sedecia"],
 ["Da quanto tempo era re Ioiachin?","Da pochissimo","Da trent'anni|Da dieci anni|Non era re"],
 ["Che cosa capì Ioiachin?","Che resistere voleva dire distruzione","Che poteva vincere facilmente|Che l'Egitto lo avrebbe salvato|Niente"],
-["Che cosa fece?","Si consegnò al re di Babilonia","Fuggì di notte|Combatté fino alla fine|Si nascose nel Tempio"],
+["Che cosa fece Ioiachin quando capì che resistere voleva dire distruzione?","Si consegnò al re di Babilonia","Fuggì di notte|Combatté fino alla fine|Si nascose nel Tempio"],
 ["Con chi si consegnò, secondo la Bibbia?","Con sua madre, i servitori e i capi","Da solo|Con l'esercito egizio|Con Nabucodonosor"],
 ["Quale fonte babilonese ricorda la presa della città?","Le Cronache babilonesi","Il Codice di Hammurabi|L'Enuma elish|Il Sakikku"],
 ["In quale mese babilonese fu presa la città?","Addaru","Nisannu|Tishritu|Gennaio"],

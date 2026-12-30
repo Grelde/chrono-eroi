@@ -93,7 +93,7 @@ MK("Un libro di filosofia sepolto",3,6,[
 ["Di quale teoria parla?","Della teoria delle idee di Platone","Della teoria dei numeri|Della teoria della guerra|Della teoria del commercio"],
 ["Che cosa dice quella teoria?","Che esistono forme perfette ed eterne oltre le cose","Che tutto è acqua|Che il sole gira intorno alla Terra|Che i numeri non esistono"],
 ["Chi potrebbe esserne l'autore, secondo alcuni?","Aristotele, in un'opera perduta","Omero|Cesare|Confucio"],
-["E secondo altri?","Un filosofo locale","Un re persiano|Un monaco cinese|Un soldato"],
+["Sull'autore del testo di filosofia sepolto, alcuni pensano ad Aristotele: e altri?","Un filosofo locale","Un re persiano|Un monaco cinese|Un soldato"],
 ["Sappiamo chi l'ha scritto?","No","Sì, Clearco|Sì, Platone|Sì, Diodoto"],
 ["Che cosa dimostra il papiro?","Che in Battriana si discuteva filosofia","Che non si sapeva leggere|Che c'erano i Romani|Niente"],
 ["Chi era Platone?","Il maestro di Aristotele","Un re|Un generale|Un mercante"]],

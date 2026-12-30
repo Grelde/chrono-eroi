@@ -208,7 +208,7 @@ MK("La carta prima di Cai Lun",3,6,[
 ["In che anno fu trovato il frammento di Fangmatan?","Nel 1986","Nel 1957|Nel 1900|Nel 105"],
 ["In quale regione è Fangmatan?","Nel Gansu","Nello Hunan|In Mongolia|In Corea"],
 ["Che cosa era disegnato sul frammento?","Una mappa","Un drago|Un ritratto|Una moneta"],
-["Di quale secolo è?","Del II secolo a.C.","Del V secolo d.C.|Del X secolo|Dell'anno 0"],
+["Di quale secolo è il frammento di carta con una mappa?","Del II secolo a.C.","Del V secolo d.C.|Del X secolo|Dell'anno 0"],
 ["Che cosa è stato trovato a Xuanquan, vicino a Dunhuang?","Frammenti di carta con scritte","Statue di terracotta|Navi|Un palazzo"],
 ["Com'era la carta antica?","Spessa e ruvida","Sottile e liscia|Trasparente|Dorata"],
 ["Per che cosa si usava spesso?","Per avvolgere oggetti o medicine","Per scrivere poesie d'amore|Per fare vestiti|Per pagare le tasse"]],

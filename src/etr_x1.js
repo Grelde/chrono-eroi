@@ -10,7 +10,7 @@ MK("Io sono Aule Metele",3,6,[
 ["Che cosa resta di lui?","Una statua di bronzo","Un libro|Una tomba dipinta|Una nave"],
 ["Com'è grande la statua?","A grandezza naturale","Piccola come una mano|Alta dieci metri|Grande come un dito"],
 ["Con quale nome è famosa?","Arringatore","Apollo di Veio|Chimera|Lupa"],
-["Dove si trova oggi?","Al Museo archeologico nazionale di Firenze","Al Louvre|A Chiusi|Al British Museum"],
+["Dove si trova oggi l'Arringatore?","Al Museo archeologico nazionale di Firenze","Al Louvre|A Chiusi|Al British Museum"],
 ["Che vestiti porta?","Romani","Egizi|Gallici|Greci di Atene"],
 ["Dove si trova l'iscrizione?","Sull'orlo della toga","Sulla testa|Sulla base di marmo|Sulle scarpe"],
 ["In che lingua è l'iscrizione?","Etrusca","Latina|Greca|Fenicia"],

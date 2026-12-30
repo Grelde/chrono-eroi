@@ -174,7 +174,7 @@ MK("La fine e la memoria",3,6,[
 ["Verso dove navigavano?","Verso Oriente e verso l'Italia","Verso l'America|Verso la Cina|Verso il Polo Nord"],
 ["Quale popolo incontrarono?","I Fenici","I Romani|I Vichinghi|Gli Aztechi"],
 ["Che cosa presero i Greci dai Fenici?","L'alfabeto","La Lineare B|Il ferro|Il cavallo"],
-["In quale secolo?","Nell'VIII secolo a.C.","Nel XV secolo a.C.|Nel I secolo d.C.|Nel XX secolo"],
+["In quale secolo i Greci presero l'alfabeto dai Fenici?","Nell'VIII secolo a.C.","Nel XV secolo a.C.|Nel I secolo d.C.|Nel XX secolo"],
 ["Che cosa poterono fare i canti su Troia grazie all'alfabeto?","Essere scritti","Essere dimenticati|Essere cantati in latino|Niente"],
 ["Quale percorso ha fatto quest'ala?","Da Creta a Micene, Pilo, il crollo e la memoria","Da Roma a Parigi|Dalla Cina all'India|Dall'Egitto alla Luna"],
 ["Qual è la prossima tappa?","I Fenici","Gli Aztechi|I Vichinghi|L'Impero romano"]],

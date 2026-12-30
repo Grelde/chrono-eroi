@@ -160,7 +160,7 @@ MK("Arrivo a Biblo",3,6,[
 ["Che cosa gli fece dire Zakar-Baal?","Di andarsene dal suo porto","Di entrare nel palazzo|Di prendere tutto il cedro|Di diventare re"],
 ["Quante volte glielo ripeté?","Più volte, per settimane","Mai|Una sola volta|Mille volte in un giorno"],
 ["Che cosa nascose Wenamun?","La statuetta di Amon e il poco denaro","La sua nave|Il papiro|Un esercito"],
-["Che cosa fece poi?","Aspettò","Tornò subito in Egitto|Attaccò Biblo|Si arrese ai Tjeker"],
+["Che cosa fece Wenamun dopo aver nascosto la statuetta di Amon?","Aspettò","Tornò subito in Egitto|Attaccò Biblo|Si arrese ai Tjeker"],
 ["Che cosa mancava a Wenamun?","Lettere ufficiali e ricchezze","La voce|Le scarpe|La statuetta"],
 ["Che cosa era Wenamun per un re fenicio?","Nessuno","Un re|Un dio|Un vecchio amico"],
 ["Come erano stati i rapporti un tempo?","I faraoni comandavano su quelle città","Biblo comandava l'Egitto|Erano sconosciuti|Erano uguali a oggi"],

@@ -32,7 +32,7 @@ MK("Tre nomi per una città",3,6,[
 [["Come chiamavano gli Etruschi la città?","Cisra o Caisra","Caere|Agylla|Roma"],
 ["Come la chiamavano i Greci?","Agylla","Cisra|Velzna|Felsina"],
 ["Come la chiamavano i Romani?","Caere","Veii|Clusium|Tarquinii"],
-["Come si chiama oggi?","Cerveteri","Civitavecchia|Tarquinia|Viterbo"],
+["Come si chiama oggi la città che i Romani chiamavano Caere?","Cerveteri","Civitavecchia|Tarquinia|Viterbo"],
 ["Su che cosa sorge la città?","Su un altopiano","In una palude|Su un'isola|In una valle profonda"],
 ["Quanto dista da Roma, più o meno?","Circa 50 chilometri","5 chilometri|500 chilometri|1.000 chilometri"],
 ["In quale direzione rispetto a Roma?","A nord","A sud|A est, sull'Adriatico|In Africa"],

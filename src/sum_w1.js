@@ -59,7 +59,7 @@ MK("La grande ziggurat",3,6,[
 ["Quante grandi scale salivano alla prima terrazza?","Tre","Una|Dieci|Nessuna"],
 ["Chi completò la ziggurat?","Shulgi, figlio di Ur-Nammu","Sargon|Gudea|Ibbi-Sin"],
 ["Che cosa resta oggi?","La base e la prima terrazza","Niente|Solo il tempio in cima|Tutta intatta con il tempio"],
-["Dove si trova?","Nel sud dell'Iraq","In Egitto|In Siria|In Turchia"]],
+["Dove si trova la grande ziggurat di Ur-Nammu?","Nel sud dell'Iraq","In Egitto|In Siria|In Turchia"]],
 null,
 ["La torre della luna",`La ziggurat di Ur, dedicata a Nanna, fu costruita da Ur-Nammu e completata da Shulgi.`,`Ha un nucleo di mattoni crudi e un rivestimento di mattoni cotti con il bitume.`],
 [`Le pareti della ziggurat hanno piccoli fori: servivano a far uscire l'umidità dall'interno di mattoni crudi.`,`Le linee della ziggurat sono leggermente curve, per sembrare più dritte e solide viste da lontano.`],

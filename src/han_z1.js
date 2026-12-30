@@ -164,7 +164,7 @@ MK("Il ritorno",3,6,[
 [["Quale strada scelse Zhang Qian per tornare?","Una strada più a sud, lungo il Kunlun","La stessa dell'andata|Per mare|Attraverso la Corea"],
 ["Perché scelse quella strada?","Per evitare gli Xiongnu","Perché era più corta|Per vedere il mare|Per caso"],
 ["Per le terre di quale popolo passò?","Dei Qiang","Dei Romani|Dei Yue|Dei Coreani"],
-["Che cosa successe?","Fu catturato di nuovo","Trovò un tesoro|Fu accolto da re|Si perse"],
+["Che cosa successe a Zhang Qian nelle terre dei Qiang, tornando?","Fu catturato di nuovo","Trovò un tesoro|Fu accolto da re|Si perse"],
 ["Per quanto tempo restò prigioniero questa volta?","Più di un anno","Dieci anni|Un giorno|Una settimana"],
 ["In che anno morì il capo degli Xiongnu?","Nel 126 a.C.","Nel 200 a.C.|Nel 87 a.C.|Nel 141 a.C."],
 ["Che cosa scoppiò tra gli Xiongnu?","Una lotta per il potere","Una festa|Un'epidemia|Un terremoto"],

@@ -86,7 +86,7 @@ MK("Il grande tripode di Yu",3,6,[
 ["Come si chiamava il nobile del tripode?","Yu","Bin|Dan|Guanshu"],
 ["Che cosa ricevette in dono?","Terre, carri e persone","Una nave|Una piramide|Un libro di carta"],
 ["Che cosa fece fondere?","Un grande tripode","Una spada|Una moneta|Una campana sola"],
-["Come si chiama oggi?","Da Yu ding","Houmuwu ding|Mao Gong ding|Li gui"],
+["Come si chiama oggi il grande tripode fatto fondere da Yu?","Da Yu ding","Houmuwu ding|Mao Gong ding|Li gui"],
 ["Quanto è alto?","Più di un metro","Dieci centimetri|Cinque metri|Come una moneta"],
 ["Quanto pesa?","Più di 150 chili","Un chilo|Una tonnellata e mezza|Mezzo chilo"],
 ["Dove si trova l'iscrizione?","All'interno del vaso","Sul fondo esterno|Sulle zampe soltanto|Non c'è"],

@@ -166,7 +166,7 @@ MK("Il re del mare",3,6,[
 ["Chi scacciò con le navi?","I pirati","I Romani|Gli elefanti|I faraoni"],
 ["Che cosa raccolse dalle isole?","Tributi","Solo pesci|Neve|Statue d'oro di Zeus"],
 ["Quanto tempo dopo i palazzi visse Tucidide?","Più di mille anni dopo","Un anno dopo|Prima dei palazzi|Nello stesso tempo"],
-["Allora che cosa raccontava Tucidide?","Quello che i Greci credevano","Quello che aveva visto lui|Un documento di Minosse|Una lettera di Teseo"],
+["Tucidide, più di mille anni dopo i palazzi, che cosa raccontava su Minosse?","Quello che i Greci credevano","Quello che aveva visto lui|Un documento di Minosse|Una lettera di Teseo"],
 ["Dove cercano le prove gli archeologi?","In navi dipinte, porti e oggetti","Solo nei miti|Nei sogni|Nei film"],
 ["Che cos'è un pirata?","Chi assale le navi per rubare","Un pescatore onesto|Un re del mare buono|Un costruttore di porti"],
 ["Che cosa ci serve per sapere se un racconto è vero?","Prove trovate dagli studiosi","Solo la fama del racconto|Il parere di un amico|Nulla"]],

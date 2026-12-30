@@ -96,7 +96,7 @@ MK("La voce dei vincitori",3,6,[
 [["Chi scrisse testi contro Nabonido?","Ciro e i sacerdoti di Marduk","Nabonido stesso|Gli Egizi|I Greci"],
 ["Qual è il testo più famoso?","Il Cilindro di Ciro","La stele di Hammurabi|Il Gilgamesh|Il Sakikku"],
 ["Di che cosa è fatto il Cilindro di Ciro?","D'argilla","D'oro|Di legno|Di marmo"],
-["Dove si trova oggi?","Al British Museum","A Babilonia|A Berlino|A Roma"],
+["Dove si trova oggi il Cilindro di Ciro?","Al British Museum","A Babilonia|A Berlino|A Roma"],
 ["Che cosa dice Ciro di Marduk?","Che Marduk lo scelse per liberare Babilonia","Che Marduk non esisteva|Che Marduk era persiano|Niente"],
 ["Perché Marduk sarebbe stato arrabbiato con Nabonido?","Aveva trascurato il suo culto","Aveva perso a carte|Era troppo buono|Non era arrabbiato"],
 ["Come si chiama l'altro testo contro Nabonido?","Racconto in versi","Enuma elish|Codice|Cronaca dei re"],

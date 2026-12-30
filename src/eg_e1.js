@@ -32,7 +32,7 @@ MK("Re per sessantasei anni",3,6,[
 ["A che età morì, circa?","A circa novant'anni","A diciannove anni|A quarant'anni|A centocinquant'anni"],
 ["Che cosa era accaduto a molti suoi figli?","Erano morti prima di lui","Erano diventati re di Roma|Erano andati in Grecia|Non erano mai nati"],
 ["Come i Greci ricordavano uno dei suoi nomi?","Ozymandias","Memnone|Faraone d'oro|Alessandro"],
-["Come lo chiamano anche oggi?","Ramses il Grande","Ramses il Piccolo|Ramses il Muto|Ramses il Romano"],
+["Come chiamano anche oggi il faraone noto ai Greci come Ozymandias?","Ramses il Grande","Ramses il Piccolo|Ramses il Muto|Ramses il Romano"],
 ["Perché è chiamato il Grande?","Costruì più monumenti di qualsiasi altro faraone","Era altissimo|Conquistò Roma|Inventò la scrittura"],
 ["Dove faceva scolpire il suo nome?","In molti posti, anche su statue più antiche","Solo nella sua tomba|Mai da nessuna parte|Solo sulla sabbia"],
 ["Da dove a dove si trova il suo nome?","Dalla Nubia al Delta","Da Roma a Parigi|Dalla Cina all'India|Solo ad Amarna"],

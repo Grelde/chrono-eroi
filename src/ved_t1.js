@@ -60,7 +60,7 @@ MK("Guerra con Kosala per Kashi",3,6,[
 ["Come era arrivata Kashi a Magadha?","Come dote","Con una conquista|Comprata dai greci|Con un terremoto"],
 ["Che cosa fece Ajatashatru?","Gli fece guerra","Ringraziò|Partì per mare|Si fece monaco"],
 ["Come andò la guerra?","A volte vinceva l'uno, a volte l'altro","Vinse subito Magadha|Non ci fu battaglia|Vinsero i greci"],
-["Che cosa accadde una volta?","Pasenadi catturò Ajatashatru","Ajatashatru catturò il Buddha|Arrivò Alessandro|Fu firmata la pace subito"],
+["Nella guerra con Kosala, che cosa accadde una volta ad Ajatashatru?","Pasenadi catturò Ajatashatru","Ajatashatru catturò il Buddha|Arrivò Alessandro|Fu firmata la pace subito"],
 ["Che cosa fece Pasenadi con il prigioniero?","Lo liberò","Lo uccise|Lo vendette|Lo tenne per sempre"],
 ["Chi sposò Ajatashatru per la pace?","Vajira","Khema|Chellana|Amrapali"],
 ["Di chi era figlia Vajira?","Di Pasenadi","Di Chetaka|Di Pradyota|Di Bimbisara"],

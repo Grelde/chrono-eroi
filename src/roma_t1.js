@@ -109,7 +109,7 @@ MK("Il Sarcofago degli Sposi",3,6,[
 `Non è di pietra ma di terracotta, cioè argilla cotta. Rappresenta un uomo e una donna sdraiati insieme su un letto da banchetto, come facevano gli Etruschi durante le feste. Sorridono e gesticolano, come se stessero parlando con gli invitati.`,
 `Ha una particolarità: nonostante il nome, probabilmente era un'urna per le ceneri. La cosa più sorprendente, per i Greci e i Romani dell'epoca, era vedere moglie e marito sdraiati allo stesso banchetto, alla pari. Il sarcofago fu realizzato in più pezzi, perché un'opera così grande era difficile da cuocere tutta insieme.`],
 [["Dove fu trovato il Sarcofago degli Sposi?","A Cerveteri","A Pompei|Ad Atene|A Tarquinia"],
-["Dove si trova oggi?","Al Museo di Villa Giulia a Roma","Al Louvre|Al British Museum|Al Cairo"],
+["Dove si trova oggi il Sarcofago degli Sposi?","Al Museo di Villa Giulia a Roma","Al Louvre|Al British Museum|Al Cairo"],
 ["Quando fu realizzato circa?","Intorno al 520 a.C.","Intorno al 1000 d.C.|Nel 44 a.C.|Nel 2000 a.C."],
 ["Di che materiale è?","Terracotta","Marmo|Bronzo|Oro"],
 ["Che cos'è la terracotta?","Argilla cotta","Pietra vulcanica|Metallo fuso|Legno dipinto"],

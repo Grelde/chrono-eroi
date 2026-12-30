@@ -38,7 +38,7 @@ Q(`Quanta parte della storia umana occupa?`,`Oltre il 95%`,`Circa il 5%|Circa il
 Q(`In quante parti si divide?`,`Tre`,`Due|Cinque|Dieci`,`In inferiore, medio e superiore.`),
 Q(`Che cosa caratterizza il Paleolitico inferiore?`,`Utensili semplici e bifacciali`,`Le pitture rupestri|L'agricoltura|I metalli`,`Utensili semplici e bifacciali.`),
 Q(`Di chi è il tempo del Paleolitico medio?`,`Dei Neanderthal`,`Dei dinosauri|Dei Romani|Degli Egizi`,`È il tempo dei Neanderthal.`),
-Q(`E il superiore?`,`Di Homo sapiens in tutto il mondo`,`Dei dinosauri|Di Lucy|Dei Romani`,`È il tempo di Homo sapiens.`),
+Q(`Di chi è il tempo del Paleolitico superiore?`,`Di Homo sapiens in tutto il mondo`,`Dei dinosauri|Di Lucy|Dei Romani`,`È il tempo di Homo sapiens.`),
 Q(`Che cosa facevano gli uomini del Paleolitico?`,`Cacciavano e raccoglievano`,`Coltivavano|Allevavano|Costruivano città`,`Erano cacciatori-raccoglitori.`),
 Q(`Perché si chiama età della pietra?`,`Perché la pietra si è conservata`,`Perché usavano solo pietra|Perché era di pietra tutto|Perché viveva nelle rocce`,`La pietra si è conservata.`),
 Q(`Usavano solo la pietra?`,`No, anche legno, osso e pelle`,`Sì, solo pietra|Solo il metallo|Solo il vetro`,`Usavano anche altri materiali.`)],
@@ -81,7 +81,7 @@ xs:[{k:"ind",c:[`Sono una roccia che si rompe con bordi molto affilati.`,`Sono l
 `Perché tanta cura? Un bifacciale ha un lungo bordo tagliente e una punta, quindi poteva servire per macellare animali, tagliare legno o scavare. Alcuni sono così simmetrici e rifiniti che fanno pensare a una forma di senso estetico: forse erano anche un segno di abilità.`],
 f:[
 Q(`Che cos'è un bifacciale?`,`Un utensile lavorato su entrambe le facce`,`Una moneta|Un gioiello|Un'arma da fuoco`,`È lavorato su entrambe le facce.`),
-Q(`Come si chiama anche?`,`Amigdala`,`Coprolite|Olotipo|Endocast`,`Si chiama anche amigdala.`),
+Q(`Con quale altro nome si chiama il bifacciale?`,`Amigdala`,`Coprolite|Olotipo|Endocast`,`Si chiama anche amigdala.`),
 Q(`Che forma ha?`,`Di goccia o di mandorla`,`Di cubo|Di stella|Di anello`,`Ha forma di goccia o di mandorla.`),
 Q(`Da dove viene il nome acheuleano?`,`Da Saint-Acheul, in Francia`,`Dall'Egitto|Da Roma|Dalla Grecia`,`Da Saint-Acheul.`),
 Q(`Quando comparvero i primi bifacciali?`,`Circa 1,7 milioni di anni fa`,`Circa 17.000 anni fa|Circa 170 milioni di anni fa|Circa 170 anni fa`,`Circa 1,7 milioni di anni fa.`),

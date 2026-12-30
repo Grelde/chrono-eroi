@@ -9,7 +9,7 @@ MK("Sale e ferro",3,6,[
 ["Chi era Sang Hongyang?","Un consigliere, figlio di un mercante","Un generale|Un poeta|Un capo Xiongnu"],
 ["In che cosa era bravissimo?","Con i numeri","Con la spada|Con la musica|Con i cavalli"],
 ["Di che cosa doveva prendere il controllo lo Stato?","Del sale e del ferro","Della seta e del tè|Dell'oro e dell'argento|Del riso e del grano"],
-["Da che anno?","Dal 119 a.C.","Dal 221 a.C.|Dal 1912|Dal 87 a.C."],
+["Da che anno lo Stato Han prese il controllo di sale e ferro?","Dal 119 a.C.","Dal 221 a.C.|Dal 1912|Dal 87 a.C."],
 ["Chi poteva vendere sale e ferro?","Solo lo Stato","Tutti i mercanti|Solo i nobili|Gli Xiongnu"],
 ["Quali attrezzi di ferro si vendevano?","Aratri e zappe","Computer|Biciclette|Telefoni"],
 ["Perché i guadagni erano grandi?","Tutti avevano bisogno di sale e ferro","Perché erano rari|Perché li compravano solo i re|Non erano grandi"],

@@ -35,7 +35,7 @@ MK("Il giovane dei bastoni colorati",3,6,[
 [["Che cosa amava Cao Cao da ragazzo?","La caccia, i cani e i cavalli","Lo studio sopra ogni cosa|La pittura|La pesca"],
 ["Chi era Xu Shao?","Un critico famoso per giudicare le persone","Un generale|Un eunuco|Un medico"],
 ["Come sarebbe stato in tempi di pace, secondo Xu Shao?","Un ministro capace","Un ribelle|Un monaco|Un contadino"],
-["E in tempi di caos?","Un eroe senza scrupoli","Un santo|Un vigliacco|Un poeta triste"],
+["Secondo Xu Shao, che cosa sarebbe stato Cao Cao in tempi di caos?","Un eroe senza scrupoli","Un santo|Un vigliacco|Un poeta triste"],
 ["In che anno fu scelto come pio e onesto?","Nel 174 d.C.","Nel 155 d.C.|Nel 189 d.C.|Nel 220 d.C."],
 ["Che incarico ebbe?","Capo della polizia del quartiere nord di Luoyang","Generale dell'ovest|Gran astronomo|Medico di corte"],
 ["Che cosa fece appendere alle porte?","Bastoni dipinti di cinque colori","Lanterne rosse|Bandiere|Campane"],

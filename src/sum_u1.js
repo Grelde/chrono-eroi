@@ -178,7 +178,7 @@ MK("Proverbi e dispute",3,6,[
 ["Che cosa sono le «dispute»?","Dialoghi in cui due cose litigano su chi è più utile","Guerre tra città|Gare di corsa|Giochi da tavolo"],
 ["Quale coppia litiga in una disputa?","La Zappa e l'Aratro","Il Sole e la Luna di Roma|Il Treno e l'Aereo|Il Libro e il Computer"],
 ["Quale altra disputa esiste?","L'Estate contro l'Inverno","La Primavera contro l'Autunno|Il Giorno contro la Notte|La Pioggia contro la Neve"],
-["E un'altra ancora?","L'Uccello contro il Pesce","Il Leone contro il Lupo|Il Gatto contro il Topo|Il Drago contro il Cavaliere"],
+["Oltre all'Estate contro l'Inverno, quale altra disputa sumera esiste?","L'Uccello contro il Pesce","Il Leone contro il Lupo|Il Gatto contro il Topo|Il Drago contro il Cavaliere"],
 ["Che cosa elenca ogni contendente?","I propri meriti","I propri difetti|I nomi dei re|I numeri da 1 a 60"],
 ["Che cosa fa ognuno all'avversario?","Lo prende in giro","Lo abbraccia|Lo ignora|Lo aiuta"],
 ["Chi decide alla fine chi ha vinto?","Un dio","Il pubblico|Un bambino|Nessuno"],

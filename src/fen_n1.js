@@ -5,7 +5,7 @@ MK("Io sono Annone",3,6,[
 `Il testo greco che racconta il mio viaggio mi chiama basileus, cioè «re». Ma Cartagine non aveva re come gli altri: forse quella parola indicava un magistrato con un incarico speciale.`,
 `Cartagine mi affidò una missione grandiosa: passare le Colonne d'Ercole, navigare lungo la costa atlantica dell'Africa e fondare nuove città. Il racconto di quel viaggio si chiama «Periplo di Annone».`],
 [["Di quale città era Annone?","Di Cartagine","Di Tiro|Di Atene|Di Roma"],
-["Come lo chiamano?","Il navigatore","Il conquistatore|Il saggio|Il tintore"],
+["Come chiamano Annone di Cartagine?","Il navigatore","Il conquistatore|Il saggio|Il tintore"],
 ["In quale secolo visse secondo molti studiosi?","Nel V secolo a.C.","Nel X secolo a.C.|Nel I secolo d.C.|Nel XV secolo"],
 ["La sua data è certa?","No, è discussa","Sì, certissima|È scritta su una moneta|Non ha date"],
 ["A quale famiglia forse apparteneva?","Ai Magonidi","Ai Medici|Ai Tolomei|Ai Giulio-Claudi"],

@@ -113,7 +113,7 @@ MK("La legge scritta nel bronzo",3,6,[
 ["In che anno Zichan fece fondere le leggi?","Nel 536 a.C.","Nel 1046 a.C.|Nel 221 a.C.|Nel 651 a.C."],
 ["Su che cosa furono scritte le leggi?","Su un grande tripode di bronzo","Su carta|Su seta dipinta|Su un muro di fango"],
 ["Quali leggi erano?","Le leggi sulle pene","Le regole di un gioco|Le ricette|Le poesie"],
-["Perché lo fece?","Perché tutti potessero conoscerle","Per nasconderle|Per venderle|Per decorare"],
+["Perché le leggi sulle pene furono scritte nel bronzo?","Perché tutti potessero conoscerle","Per nasconderle|Per venderle|Per decorare"],
 ["Chi conosceva le leggi prima?","Solo i nobili","Tutti|Nessuno|Solo i mercanti"],
 ["Come giudicavano i nobili prima?","Come volevano","Con le leggi scritte|Lanciando dadi|Non giudicavano"],
 ["Chi protestò con una lettera?","Shuxiang, ministro di Jin","Confucio|Guan Zhong|Goujian"],

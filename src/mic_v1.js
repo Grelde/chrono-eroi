@@ -175,7 +175,7 @@ MK("La griglia",3,6,[
 ["Dove scriveva i suoi passi?","Nelle «Note di lavoro»","In un diario segreto|Su tavolette d'argilla|Su un muro"],
 ["A chi mandava le Note di lavoro?","Agli altri studiosi","Al re|A nessuno|Ai giornali"],
 ["In quale Nota la griglia era ben costruita?","Nella Nota 17","Nella Nota 1|Nella Nota 100|Nella Nota 3"],
-["Quando?","Nel febbraio 1952","Nel 1936|Nel 1940|Nel 1956"],
+["Quando Ventris scrisse la Nota 17 con la griglia ben costruita?","Nel febbraio 1952","Nel 1936|Nel 1940|Nel 1956"],
 ["Che cosa mancava ancora?","Dare dei suoni ai segni","Trovare le tavolette|Imparare a scrivere|Niente"],
 ["Su quali idee si basava la griglia?","Su quelle di Alice Kober","Su quelle di Schliemann|Su quelle di Omero|Su quelle di Evans"]],
 [["Perché la griglia permetteva di procedere senza conoscere la lingua?","Si basava sui rapporti tra i segni osservati nei testi","Perché indovinava a caso|Non lo permetteva|Perché era greca"],

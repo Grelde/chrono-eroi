@@ -167,7 +167,7 @@ MK("Salvare gli aruspici",3,6,[
 `Ricordai ai senatori, come racconta lo storico Tacito, che quella era la più antica arte d'Italia e che non doveva sparire per trascuratezza. Chiesi di riorganizzare il collegio degli aruspici.`,
 `Il Senato approvò. Così la «disciplina etrusca» sopravvisse ancora per secoli dentro la religione romana, anche quando la lingua etrusca non si parlava quasi più.`],
 [["In che anno Claudio fece la proposta?","Nel 47 d.C.","Nel 474 a.C.|Nel 10 a.C.|Nel 1964"],
-["A chi la fece?","Al Senato","All'esercito|Ai Galli|Al popolo di Cartagine"],
+["A chi l'imperatore Claudio fece la proposta del 47 d.C. sugli aruspici?","Al Senato","All'esercito|Ai Galli|Al popolo di Cartagine"],
 ["Chi erano gli aruspici?","Indovini etruschi","Soldati romani|Mercanti fenici|Pittori greci"],
 ["Dove leggevano il volere degli dèi?","Nel fegato degli animali","Nelle carte|Nei fondi del caffè|Nelle nuvole soltanto"],
 ["Che cosa stava succedendo agli aruspici?","Diventavano sempre più rari","Aumentavano|Diventavano re|Erano vietati da secoli"],

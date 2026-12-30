@@ -117,7 +117,7 @@ MK("I saggi dell'India",3,6,[
 ["Chi era Calano?","Un saggio indiano che seguì Alessandro","Un re persiano|Un generale greco|Un mercante cinese"],
 ["Con chi viaggiò Calano?","Con l'esercito macedone","Con i Romani|Con i Parti|Da solo in Cina"],
 ["Come scelse di morire?","Salendo su un rogo","In battaglia|Annegando|Avvelenato"],
-["In che anno?","Nel 323 a.C.","Nel 500 a.C.|Nel 44 a.C.|Nel 1000 d.C."],
+["In che anno il saggio indiano Calano scelse di morire sul rogo?","Nel 323 a.C.","Nel 500 a.C.|Nel 44 a.C.|Nel 1000 d.C."],
 ["Come reagirono i soldati?","Rimasero stupiti","Risero|Non c'erano|Fuggirono"],
 ["Che cosa vuol dire gimnosofisti?","Sapienti nudi","Sapienti ricchi|Atleti|Guerrieri"],
 ["Perché erano chiamati così?","Molti vivevano senza vestiti","Facevano ginnastica|Erano poveri|Erano re"],

@@ -108,7 +108,7 @@ MK("Paneb il furfante",3,6,[
 ["Chi scrisse le accuse?","Amennakht, fratello di Neferhotep","Ramses II|Il visir|Nefertari"],
 ["A chi furono mandate le accuse?","Al visir","Al re ittita|Ai Romani|A Meretseger"],
 ["Come si chiama oggi il documento?","Papiro Salt 124","Papiro Abbott|Papiro di Rhind|Stele di Merenptah"],
-["Dove si trova?","Al British Museum","Al Museo Egizio di Torino|A Berlino|A Parigi"],
+["Dove si trova il Papiro Salt 124, che accusa Paneb?","Al British Museum","Al Museo Egizio di Torino|A Berlino|A Parigi"],
 ["Come avrebbe ottenuto il posto Paneb, secondo Amennakht?","Regalando servitori al visir","Vincendo una gara|Sposando una regina|Per sorteggio"],
 ["Da quale tomba avrebbe rubato?","Da quella di Seti II","Da quella di Cheope|Da quella di Tutankhamon|Da quella di Kha"],
 ["Per chi avrebbe fatto lavorare gli operai?","Per la propria tomba","Per il tempio di Amon|Per i Romani|Per il visir"],

@@ -112,7 +112,7 @@ Q(`Come era il morso del T. rex tra gli animali terrestri conosciuti?`,`Il più 
 Q(`Che cosa mostrano i coproliti con frammenti di osso?`,`Che schiacciava e inghiottiva ossa`,`Che mangiava piante|Che era vegetariano|Che era un pesce`,`Schiacciava le ossa.`),
 Q(`Che cosa contava oltre ai denti?`,`La forma del cranio e i muscoli`,`Il colore|Il numero di piume|La coda`,`Contavano cranio e muscoli.`),
 Q(`Se la lunghezza raddoppia, il peso diventa...`,`Otto volte maggiore`,`Il doppio|Uguale|La metà`,`Il peso diventa otto volte maggiore.`),
-Q(`E la sezione dell'osso?`,`Quattro volte maggiore`,`Otto volte|Uguale|Dimezzata`,`La sezione cresce di quattro volte.`),
+Q(`Se la lunghezza di un animale raddoppia, come cresce la sezione dell'osso?`,`Quattro volte maggiore`,`Otto volte|Uguale|Dimezzata`,`La sezione cresce di quattro volte.`),
 Q(`Come si chiama questa regola?`,`Legge del quadrato-cubo`,`Legge di Linneo|Legge dell'olotipo|Legge del callo`,`Si chiama legge del quadrato-cubo.`),
 Q(`Perché i giganti avevano zampe robuste?`,`Per sostenere un peso molto grande`,`Per nuotare|Per volare|Per scavare`,`Per sostenere il peso.`),
 Q(`Sulla velocità del T. rex gli scienziati...`,`Discutono ancora`,`Sono tutti d'accordo|Sanno tutto|Non se ne sono mai occupati`,`Le stime sono molto discusse.`),

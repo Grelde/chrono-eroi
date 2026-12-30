@@ -51,7 +51,7 @@ MK("Niente palazzi",3,6,[
 `Non ci sono nemmeno grandi statue di re o scene di battaglie vinte. Eppure le città sono ordinate, con regole comuni per mattoni, pesi e strade.`,
 `Chi guidava? Forse famiglie importanti, sacerdoti o mercanti, forse consigli di più persone. Gli studiosi non sono d'accordo, ed è uno dei grandi misteri dell'Indo.`],
 [["Che cosa c'è in Egitto?","Piramidi e palazzi dei faraoni","Niente|Solo capanne|Grattacieli"],
-["E in Mesopotamia?","Palazzi di re e grandi templi","Solo pozzi|Solo fognature|Solo navi"],
+["Che cosa c'è in Mesopotamia che invece non si trova nell'Indo?","Palazzi di re e grandi templi","Solo pozzi|Solo fognature|Solo navi"],
 ["Che cosa NON si è trovato a Mohenjo-daro e Harappa?","Palazzi reali e tombe piene d'oro","Case|Strade|Pozzi"],
 ["Ci sono grandi statue di re?","No","Sì, enormi|Sì, d'oro|Sì, a cavallo"],
 ["Ci sono scene di battaglie vinte?","No","Sì, ovunque|Sì, sulle mura|Sì, nei templi"],

@@ -88,7 +88,7 @@ MK("Fuori dalla prigione",3,6,[
 ["Che seggio ricevette?","Più alto di quello degli altri re a Babilonia","Il trono di Babilonia|Uno sgabello rotto|Nessuno"],
 ["Che cosa cambiò?","Le vesti da prigioniero","Il nome|La lingua|La religione"],
 ["Dove mangiava da allora?","Alla tavola del re","In prigione|Nei campi|In Egitto"],
-["Per quanto tempo?","Per tutti i giorni della sua vita","Per un giorno|Per un mese|Per un anno"],
+["Per quanto tempo Ioiachin liberato mangiò alla tavola del re?","Per tutti i giorni della sua vita","Per un giorno|Per un mese|Per un anno"],
 ["Che cosa riceveva ogni giorno?","Quanto gli serviva","Niente|Solo acqua|Un regno"],
 ["Con quali parole finisce il secondo libro dei Re?","Con la liberazione di Ioiachin","Con la creazione|Con il diluvio|Con la nascita di Davide"],
 ["Che cosa vuol dire riabilitare qualcuno?","Ridargli onore e diritti","Punirlo|Dimenticarlo|Esiliarlo"]],

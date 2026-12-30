@@ -130,7 +130,7 @@ MK("Il falso Gudea",3,6,[
 `Come si riconosce un falso? Gli esperti guardano gli errori nei segni cuneiformi, gli attrezzi moderni lasciati sulla pietra, la patina finta, e confrontano lo stile con le statue trovate in scavi documentati. A volte un'iscrizione copia esattamente il testo di un'altra statua famosa: un indizio sospetto.`,
 `Ancora oggi alcune statue nei musei sono discusse: originali o no? Per questo gli oggetti con una provenienza chiara, trovati in uno scavo regolare, valgono molto di più per la scienza di quelli comprati sul mercato.`],
 [["Che cosa cominciò ad apparire sul mercato?","Statue false di Gudea","Statue di Gudea in plastica ufficiali|Monete d'oro|Libri"],
-["Da quando circa?","Dall'inizio del Novecento","Dal 3000 a.C.|Dal Medioevo|Da ieri"],
+["Da quando circa apparvero sul mercato statue false di Gudea?","Dall'inizio del Novecento","Dal 3000 a.C.|Dal Medioevo|Da ieri"],
 ["Che cosa imitavano i falsari?","Lo stile e le iscrizioni","Solo il colore|Solo il peso|Niente"],
 ["Che cosa guardano gli esperti nei segni cuneiformi?","Gli errori","La bellezza|Il colore|La grandezza"],
 ["Che cosa lasciano a volte i falsari sulla pietra?","Segni di attrezzi moderni","Impronte di dinosauro|Firme|Niente"],

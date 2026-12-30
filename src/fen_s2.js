@@ -7,7 +7,7 @@ MK("Il tofet di Salammbô",3,6,[
 [["Quando fu scoperto il tofet di Cartagine?","Nel 1921","Nell'814 a.C.|Nel 1845|Nel 1985"],
 ["In quale quartiere si trova?","Salammbô","Byrsa|Megara|Kerkouane"],
 ["Vicino a che cosa si trova?","Ai porti di Cartagine","Al deserto|Alle montagne|A Roma"],
-["Che cosa fu trovato?","Migliaia di urne e di stele","Navi intere|Monete d'oro soltanto|Armi"],
+["Che cosa fu trovato nel tofet di Salammbô?","Migliaia di urne e di stele","Navi intere|Monete d'oro soltanto|Armi"],
 ["Che tipo di luogo era?","Un'area sacra all'aperto","Un mercato coperto|Un porto|Un palazzo"],
 ["La parola «tofet» è punica?","No, viene dalla Bibbia","Sì|È latina|È greca"],
 ["Dove si trovava il tofet della Bibbia?","Vicino a Gerusalemme","A Cartagine|A Roma|A Babilonia"],

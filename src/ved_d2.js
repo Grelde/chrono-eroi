@@ -34,7 +34,7 @@ MK("Alessandro al fiume Beas",3,6,[
 [["In quale anno Alessandro arrivò al fiume?","326 a.C.","1000 a.C.|44 a.C.|476 d.C."],
 ["Quale re aveva vinto prima?","Poro","Dario|Ajatashatru|Mahapadma"],
 ["Come si chiamava il fiume per i greci?","Hyphasis","Nilo|Tigri|Danubio"],
-["Come si chiama oggi?","Beas","Gange|Indo|Son"],
+["Come si chiama oggi il fiume Hyphasis?","Beas","Gange|Indo|Son"],
 ["In quale regione era?","Punjab","Bengala|Kerala|Odisha"],
 ["Dove portava la strada oltre il fiume?","Verso il Gange e i Nanda","Verso Roma|Verso la Cina|Verso il mare del nord"],
 ["Da quanti anni marciavano i soldati?","Da otto anni","Da un giorno|Da cento anni|Da un mese"],

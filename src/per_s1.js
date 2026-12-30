@@ -6,7 +6,7 @@ MK("Io sono Senofonte",3,6,[
 `Ma attenzione: io raccontai un Ciro ideale, un modello di re. Con me imparerai a leggere le fonti greche sui Persiani con occhio critico.`],
 [["Di quale città era Senofonte?","Atene","Sparta|Sardi|Babilonia"],
 ["Verso che anno nacque?","Verso il 430 a.C.","Verso il 600 a.C.|Verso il 330 a.C.|Verso il 100 d.C."],
-["Che cosa fu tra l'altro?","Soldato e scrittore","Faraone|Pastore medo|Mago"],
+["Che cosa fu Senofonte, tra l'altro?","Soldato e scrittore","Faraone|Pastore medo|Mago"],
 ["Che tipo di soldati comandò?","Mercenari","Immortali|Legionari|Samurai"],
 ["Dove combatté?","Nel cuore dell'impero persiano","In Italia|In Cina|In Spagna"],
 ["Come si chiama il suo libro su Ciro?","Ciropedia","Anabasi|Storie|Iliade"],

@@ -189,7 +189,7 @@ MK("L'imperatrice Deng",3,6,[
 [["In che anno morì l'imperatore He?","Nel 105 d.C.","Nel 92 d.C.|Nel 121 d.C.|Nel 57 d.C."],
 ["Come governò l'imperatrice Deng?","Come reggente","Come generale|Come sacerdotessa|Non governò"],
 ["Per chi governava?","Per i nuovi imperatori bambini","Per Wang Mang|Per i ribelli|Per il re di Na"],
-["Per quanti anni circa?","Circa quindici","Due|Cinquanta|Cento"],
+["Per quanti anni circa governò l'imperatrice Deng?","Circa quindici","Due|Cinquanta|Cento"],
 ["In che anno morì l'imperatrice Deng?","Nel 121","Nel 102|Nel 92|Nel 220"],
 ["Che ruolo ebbe Ban Zhao?","Fu sua consigliera","Fu sua rivale|Fu sua serva|Nessuno"],
 ["Chi era Deng Zhi?","Il fratello generale dell'imperatrice","Il figlio di Ban Zhao|Un poeta|Un mercante"],

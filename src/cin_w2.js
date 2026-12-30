@@ -52,7 +52,7 @@ MK("Il paese di mezzo",3,6,[
 `«Paese di mezzo» in cinese si dice Zhongguo. È la scritta più antica conosciuta di questa parola, che oggi è il nome della Cina.`],
 [["In che anno fu trovato il He zun?","Nel 1963","Nel 1046|Nel 1899|Nel 2002"],
 ["Vicino a quale città?","Baoji","Anyang|Pechino|Hangzhou"],
-["Chi lo trovò?","Un contadino","Un re|Un archeologo famoso|Un turista"],
+["Chi trovò il vaso trovato vicino a Baoji con le parole «paese di mezzo»?","Un contadino","Un re|Un archeologo famoso|Un turista"],
 ["Che cosa ne fece all'inizio?","Lo vendette come metallo vecchio","Lo nascose per sempre|Lo fuse subito|Lo regalò al re"],
 ["Chi lo salvò?","Un museo","Un mercante romano|Un drago|Nessuno"],
 ["In che anno fu scoperta l'iscrizione?","Nel 1975","Nel 1963|Nel 1046 a.C.|Nel 2020"],

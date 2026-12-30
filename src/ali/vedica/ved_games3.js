@@ -1,12 +1,12 @@
 // ===== Oggetti della sala 3 dell'ala India dei Veda (Il Buddha) =====
 Object.assign(INTRUSI,{
  oggettimonaco:{t:"Scova l'intruso: il mondo del Buddha",rounds:[
-  [["Ciotola","Tre vesti","Filtro per l'acqua","Corona d'oro"],"Ciotola, tre vesti e filtro erano tra i pochi oggetti di un monaco o una monaca; la corona d'oro era del palazzo che Siddhartha lasciò."],
+  [["Ciotola","Tre vesti","Filtro per l'acqua","Corona d'oro"],"Ciotola, tre vesti e filtro erano tra i pochi oggetti di un monaco; la corona d'oro era del palazzo che Siddhartha lasciò."],
   [["Lumbini","Bodh Gaya","Sarnath","Babilonia"],"Lumbini, Bodh Gaya e Sarnath sono luoghi della vita del Buddha; Babilonia è in Mesopotamia."],
   [["Ananda","Sariputta","Mahapajapati","Yajnavalkya"],"Ananda, Sariputta e Mahapajapati furono discepoli del Buddha; Yajnavalkya era il saggio delle Upanishad, più antico."],
   [["Anicca","Dukkha","Anatta","Atman"],"Anicca, dukkha e anatta sono le tre caratteristiche insegnate dal Buddha; l'atman, il sé eterno, è l'idea delle Upanishad che il Buddha rifiutava."]]}
 });
-SORT.buddhaoupanishad={t:"Upanishad o Buddha?",bins:["🧘 Upanishad","☸️ Buddha"],items:[["Il sé eterno, l'atman",0],["Tu sei quello",0],["Neti neti, non così",0],["Non c'è un sé fisso",1],["Le quattro nobili verità",1],["La via di mezzo",1]]};
+SORT.buddhaoupanishad={t:"Upanishad o Buddha?",bins:["🧘 Upanishad","☸️ Buddha"],items:[["Il sé eterno, l'atman",0],["Tu sei quello",0],["Neti neti, non questo",0],["Non c'è un sé fisso",1],["Le quattro nobili verità",1],["La via di mezzo",1]]};
 ORDERS.vitadelbuddha={t:"Metti in ordine: la vita del Buddha",items:["Nasce nel giardino di Lumbini","Vede i quattro incontri","Lascia il palazzo a ventinove anni","Si risveglia a Bodh Gaya","Fa il primo discorso a Sarnath","Muore a Kushinagar"]};
 DIGS.ciotolamonaco=["🥣","Hai liberato una ciotola per l'elemosina! Ogni mattina monaci e monache la portavano di casa in casa e mangiavano ciò che ricevevano, una volta al giorno, prima di mezzogiorno. Era uno dei pochissimi oggetti che possedevano."];
 DIFFS.stupareliquie={t:"Trova le differenze: lo stupa delle reliquie",a:["🛕","🪷","☸️","🕯️","🌳","🙏","🛕","🪷","☸️","🕯️","🌳","🙏","🛕","🪷","☸️","🕯️"],d:[[1,"🏰"],[7,"⚔️"],[10,"💰"],[15,"🎮"]],ex:"Intorno a uno stupa si trovano fiori di loto, la ruota del Dharma, lampade, alberi e pellegrini che pregano: niente castelli, spade, sacchi di monete o videogiochi."};

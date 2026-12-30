@@ -21,7 +21,7 @@ MK("Io sono un Keftiu",3,6,[
 ["Perché l'identificazione con Creta è oggi quasi certa?","Concordano immagini, oggetti egei e liste di luoghi cretesi","Perché lo dice un mito|Per tradizione soltanto|Non è certa"],
 ["Perché è importante ricordare anche le ipotesi rifiutate?","Mostrano come gli studiosi arrivano a una conclusione","Per confondere|Perché sono vere|Non è importante"]],
 ["Il nome egizio di Creta",`Gli Egizi chiamavano Keftiu Creta e i suoi abitanti, mercanti del mare; oggi quasi tutti identificano Keftiu con Creta.`,`Il nome compare soprattutto nella XVIII dinastia, tra il 1550 e il 1300 a.C. circa.`],
-[`Lo studioso G. A. Wainwright, nel 1931, propose che Keftiu fosse in Cilicia, nell'attuale Turchia: l'idea non ebbe seguito.`,`Ricordi la guida Ester nella sala? Ti ha già parlato dei Keftiu che portano doni al faraone.`],
+[`Lo studioso G. A. Wainwright, nel 1931, propose che Keftiu fosse in Cilicia, nell'attuale Turchia: l'idea non ebbe seguito.`,`In questa sala c'è anche Ester, egittologa: chiedile dei Keftiu che portano doni al faraone.`],
 ["I Keftiu salpano da Creta","Arrivano in Egitto","Gli Egizi li chiamano Keftiu","Il nome viene scritto nelle tombe"],
 ["Secondo te, come ci chiamerebbero oggi i popoli di altri paesi, e perché?","Una risposta pensata: ogni risposta va bene","Niente|Non lo so|Per caso"],
 [["Sono un nome egizio.","Indico Creta.","Compaio nella XVIII dinastia."],"Keftiu","Kemet|Kush|Retenu",[["Keftiu era il nome egizio di Creta.","S"],["Keftiu era il nome egizio di Roma.","L"],["Il nome compare soprattutto nella XVIII dinastia.","S"]],"Keftiu è Creta vista con gli occhi degli Egizi.",[["Keftiu","Creta"],["Egizi","Chi lo usava"],["XVIII dinastia","Epoca"],["Navi","Commercio"],["Cilicia","Ipotesi scartata"]]]),

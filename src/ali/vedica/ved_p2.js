@@ -1,10 +1,10 @@
 // ===== India dei Veda e del Buddha · sala 3 · livello 2: Mahapajapati (medio) · lezioni 9-15 =====
 MAHAPAJAPATI.push(
 MK("La vita delle monache",3,6,[
-`Noi monache possedevamo pochissimo: tre vesti, una ciotola, un ago, un filtro per l'acqua. Ogni mattina andavamo a chiedere il cibo nei villaggi e mangiavamo una volta sola, prima di mezzogiorno.`,
+`Noi monache possedevamo pochissimo: cinque vesti, una ciotola, un ago, un filtro per l'acqua. Ogni mattina andavamo a chiedere il cibo nei villaggi e mangiavamo una volta sola, prima di mezzogiorno.`,
 `Vivevamo in gruppi, non da sole, e passavamo i mesi delle piogge in un luogo vicino a una comunità di monaci. Ogni due settimane ci riunivamo per ripetere le regole e confessare gli errori.`,
 `Le regole per le monache erano più numerose di quelle dei monaci: nel Vinaya pali sono più di trecento, contro duecentoventisette per i monaci.`],
-[["Quante vesti aveva una monaca?","Tre","Dieci|Nessuna|Cento"],
+[["Quante vesti riceveva una monaca?","Cinque","Dieci|Nessuna|Cento"],
 ["Che cosa usavano per chiedere il cibo?","Una ciotola","Una borsa di monete|Un carro|Un cesto d'oro"],
 ["A che cosa serviva il filtro?","A filtrare l'acqua","A fare il vino|A pescare|A colorare le vesti"],
 ["Quante volte mangiavano al giorno?","Una sola, prima di mezzogiorno","Cinque|Solo di notte|Mai"],
@@ -20,11 +20,11 @@ MK("La vita delle monache",3,6,[
 ["Perché vivere in gruppo era importante per le monache?","Le proteggeva dai pericoli e permetteva di aiutarsi nella pratica","Perché non sapevano orientarsi|Non era importante|Per fare commerci"],
 ["Perché ripetere le regole ogni due settimane era utile?","In un mondo senza libri scritti, la ripetizione teneva vive le regole nella memoria","Perché le dimenticavano subito per malattia|Non era utile|Per divertimento"],
 ["Perché le monache avevano più regole dei monaci?","Molte regole servivano a proteggerle, altre riflettono la società di allora","Perché erano più giovani|Non ne avevano di più|Perché lo chiedevano loro"]],
-["Una vita semplice",`Le monache avevano tre vesti, una ciotola, un ago e un filtro; mangiavano una volta al giorno.`,`Vivevano in gruppo, si riunivano ogni due settimane e seguivano più regole dei monaci.`],
+["Una vita semplice",`Le monache avevano cinque vesti, una ciotola, un ago e un filtro; mangiavano una volta al giorno.`,`Vivevano in gruppo, si riunivano ogni due settimane e seguivano più regole dei monaci.`],
 [`La riunione di ogni due settimane si chiama uposatha e si fa ancora oggi nei monasteri.`,`Il filtro per l'acqua serviva anche a non uccidere per errore i piccoli animali.`],
 ["Al mattino chiedono il cibo","Mangiano prima di mezzogiorno","Studiano e meditano","Ogni due settimane ripetono le regole"],
 ["Se dovessi vivere con pochissimi oggetti, quali sceglieresti?","Una scelta con le sue ragioni: ogni risposta va bene","Tutto ciò che ho|Niente|Non lo so"],
-[["Sono un libro di regole.","Valgo per monaci e monache.","Per le monache ho più di trecento regole."],"Il Vinaya","Il Rigveda|La Brihadaranyaka|Il Ramayana",[["Le monache mangiavano una volta al giorno.","S"],["Le monache vivevano sempre da sole.","L"],["Il Vinaya contiene le regole.","S"]],"La vita delle monache era semplice, comunitaria e regolata dal Vinaya.",[["Tre vesti","Abiti"],["Ciotola","Elemosina"],["Filtro","Acqua"],["Uposatha","Riunione ogni due settimane"],["Vinaya","Regole"]]]),
+[["Sono un libro di regole.","Valgo per monaci e monache.","Per le monache ho più di trecento regole."],"Il Vinaya","Il Rigveda|La Brihadaranyaka|Il Ramayana",[["Le monache mangiavano una volta al giorno.","S"],["Le monache vivevano sempre da sole.","L"],["Il Vinaya contiene le regole.","S"]],"La vita delle monache era semplice, comunitaria e regolata dal Vinaya.",[["Cinque vesti","Abiti"],["Ciotola","Elemosina"],["Filtro","Acqua"],["Uposatha","Riunione ogni due settimane"],["Vinaya","Regole"]]]),
 MK("I canti delle anziane",3,6,[
 `Alcune monache composero poesie sulla loro vita e sul loro risveglio. Furono raccolte in un libro chiamato Therigatha, «i versi delle anziane». La tradizione attribuisce alcuni versi anche a me.`,
 `È una delle più antiche raccolte di poesie scritte da donne al mondo: circa settanta poesie, più di cinquecento versi, in lingua pali.`,

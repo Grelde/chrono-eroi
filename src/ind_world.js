@@ -134,7 +134,7 @@ const IND_OBJS=(OBJ,OBJW)=>[
  OBJ("mappaindo4","indo4","🗺️","Plastico della vita di ogni giorno",`Chanhu-daro, Rakhigarhi e Dholavira; i campi di Kalibangan, Banawali e Rojdi; e i laboratori dove oggi si studiano fibre, DNA e pentole.`),
  OBJ("studiosiindo","indo5","🧑‍🔬","Gli scopritori dell'Indo",`Una parete di ritratti e quaderni: chi scavò, chi annunciò e chi studiò i segni della civiltà dell'Indo, e qualche intruso da scovare.`),
  OBJ("fattoipotesi","indo5","❓","Fatti e ipotesi",`Due cassetti: in uno ciò che sappiamo con certezza sull'Indo, nell'altro le idee affascinanti che restano da dimostrare.`),
- OBJ("scopertaindo","indo5","📰","Cento anni di scoperte",`Una lunga bacheca con le tappe della riscoperta, dalle rovine viste da Masson nel 1826 agli studi con il computer.`),
+ OBJ("scopertaindo","indo5","📰","Cento anni di scoperte",`Una lunga bacheca con le tappe della riscoperta, dalle rovine viste da Masson nel 1829 agli studi con il computer.`),
  OBJ("urnacimiteroh","indo5","⚱️","L'urna del cimitero H",`Copia di un'urna dipinta del cimitero H di Harappa, con pavoni, stelle e piante, ancora coperta di terra da liberare.`),
  OBJ("scavoindo","indo5","⛏️","Uno scavo di cento anni fa",`Ricostruzione di uno scavo degli anni Venti con picconi, ceste, metri e quaderni: ma qualcuno ci ha lasciato oggetti moderni.`),
  OBJ("mappaindo5","indo5","🗺️","Plastico della fine e della riscoperta",`Harappa, Mohenjo-daro e Londra; i fiumi, il clima e i commerci; e gli studiosi che hanno provato a leggere i segni.`),

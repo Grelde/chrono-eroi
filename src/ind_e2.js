@@ -139,13 +139,13 @@ null,
 [["Salgo dal terreno con l'umidità.","Mi cristallizzo nei mattoni.","Rovino Mohenjo-daro."],"Il sale","Il sole|Il vento|La sabbia",[["Il sale rovina i mattoni di Mohenjo-daro.","S"],["I turisti non possono fare nessun danno.","L"],["Mohenjo-daro è patrimonio UNESCO dal 1980.","S"]],"Anche i turisti che camminano sui muri possono rovinare le rovine.",[["Sale","Rovina i mattoni"],["UNESCO","Dal 1980"],["Umidità","Porta il sale"],["Scavo","Espone i mattoni"],["Patrimonio","Di tutti"]]]),
 
 MK("Il mondo di Banerji",3,6,[
-`Ora conosci la storia della riscoperta. Prima di me, Masson vide Harappa nel 1826 senza capirla, e Cunningham pubblicò nel 1875 il primo sigillo, pensando che venisse da fuori.`,
-`Io scavai sotto lo stupa di Mohenjo-daro tra il 1919 e il 1922 e trovai sigilli misteriosi; Sahni scavò Harappa nel 1921. Marshall unì i risultati e nel 1924 annunciò al mondo una nuova civiltà, datata grazie ai sigilli della Mesopotamia.`,
+`Ora conosci la storia della riscoperta. Prima di me, Masson vide Harappa nel 1829 senza capirla, e Cunningham pubblicò nel 1875 il primo sigillo, pensando che venisse da fuori.`,
+`Io scavai sotto lo stupa di Mohenjo-daro tra il 1919 e il 1923 e trovai sigilli misteriosi; Sahni scavò Harappa nel 1921. Marshall unì i risultati e nel 1924 annunciò al mondo una nuova civiltà, datata grazie ai sigilli della Mesopotamia.`,
 `Oggi si scava con più attenzione, leggendo gli strati e proteggendo le rovine. E si riconosce che la scoperta fu il lavoro di una squadra.`],
-[["Chi vide Harappa nel 1826?","Charles Masson","Banerji|Marshall|Sahni"],
+[["Chi vide Harappa nel 1829?","Charles Masson","Banerji|Marshall|Sahni"],
 ["Chi pubblicò il primo sigillo nel 1875?","Alexander Cunningham","Masson|Banerji|Mackay"],
 ["Sotto che cosa scavò Banerji?","Sotto lo stupa di Mohenjo-daro","Sotto una piramide|Sotto il mare|Sotto un ponte"],
-["In che anni Banerji scavò sotto lo stupa di Mohenjo-daro?","Tra il 1919 e il 1922","Tra il 1850 e il 1860|Nel 1980|Nel 2010"],
+["In che anni Banerji scavò sotto lo stupa di Mohenjo-daro?","Tra il 1919 e il 1923","Tra il 1850 e il 1860|Nel 1980|Nel 2010"],
 ["Chi scavò Harappa nel 1921?","Daya Ram Sahni","Banerji|Masson|Wheeler"],
 ["Chi annunciò la civiltà nel 1924?","John Marshall","Banerji|Sahni|Cunningham"],
 ["Grazie a che cosa fu datata?","Ai sigilli trovati in Mesopotamia","Al radiocarbonio|Ai libri indiani|Alle stelle"],
@@ -159,5 +159,5 @@ null,
 [`Tra la visita di Masson e l'annuncio di Marshall passò quasi un secolo.`,`Molti dei protagonisti della riscoperta erano studiosi indiani, spesso poco ricordati fuori dall'India.`],
 ["Masson vede Harappa","Cunningham pubblica un sigillo","Banerji e Sahni scavano","Marshall annuncia la civiltà"],
 ["Quale personaggio della riscoperta ti sembra più interessante, e perché?","Ogni risposta va bene se la spieghi: Masson, Cunningham, Banerji, Sahni o Marshall","Nessuno|Non lo so|Solo i giornalisti"],
-[["Scavai sotto lo stupa.","Trovai sigilli misteriosi.","Scrissi anche romanzi in bengalese."],"R. D. Banerji","John Marshall|Daya Ram Sahni|Charles Masson",[["Banerji scavò a Mohenjo-daro.","S"],["Masson capì che Harappa era una civiltà sconosciuta.","L"],["Marshall annunciò la scoperta nel 1924.","S"]],"Masson pensò a una città dei tempi di Alessandro Magno.",[["Masson","1826"],["Cunningham","1875"],["Sahni","1921"],["Banerji","1919-1922"],["Marshall","1924"]]])
+[["Scavai sotto lo stupa.","Trovai sigilli misteriosi.","Scrissi anche romanzi in bengalese."],"R. D. Banerji","John Marshall|Daya Ram Sahni|Charles Masson",[["Banerji scavò a Mohenjo-daro.","S"],["Masson capì che Harappa era una civiltà sconosciuta.","L"],["Marshall annunciò la scoperta nel 1924.","S"]],"Masson pensò a una città dei tempi di Alessandro Magno.",[["Masson","1829"],["Cunningham","1875"],["Sahni","1921"],["Banerji","1919-1923"],["Marshall","1924"]]])
 );

@@ -18,7 +18,7 @@ MK("Io sono il perlaio di Chanhu-daro",3,6,[
 ["Che cosa manca a Chanhu-daro?","Una grande cittadella","Le botteghe|Le case|Le strade"]],
 null,
 ["La città delle botteghe",`Chanhu-daro, nel Sindh, era una piccola città piena di botteghe.`,`Il perlaio faceva perline per collane, braccialetti e cinture.`],
-[`Chanhu-daro fu scavata in parte nel 1930 e poi nel 1935-36 dall'archeologo Ernest Mackay, lo stesso che trovò la ragazza che danza.`,`Il nome Chanhu-daro, come Mohenjo-daro, è moderno e viene dalla lingua sindhi.`],
+[`Chanhu-daro fu scavata nel 1931 da N. G. Majumdar e poi nel 1935-36 da Ernest Mackay, l'archeologo che trovò la ragazza che danza.`,`Il nome Chanhu-daro, come Mohenjo-daro, è moderno e viene dalla lingua sindhi.`],
 ["Il perlaio sceglie la pietra","La lavora nella bottega","Fora la perlina","La infila in una collana"],
 ["Che cosa ti piacerebbe fare con delle perline colorate?","Una collana, un braccialetto o un regalo: ogni idea va bene","Niente|Buttarle|Mangiarle"],
 [["Sono piccola e forata.","Mi infilano in un filo.","Divento una collana."],"La perlina","Il sigillo|Il peso|La moneta",[["Chanhu-daro era piena di botteghe.","S"],["Chanhu-daro era la capitale dell'Indo.","L"],["Le perline si infilano in un filo.","S"]],"Chanhu-daro era una piccola città di botteghe, non una capitale.",[["Chanhu-daro","Città delle botteghe"],["Sindh","Regione"],["Perlina","Oggetto forato"],["Collana","Si fa con le perline"],["Bottega","Luogo di lavoro"]]]),

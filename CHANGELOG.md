@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.107.0
+
+- Sumeri: riscritte le risposte sbagliate di circa 1.700 domande, perché quella giusta non si riconosca più dalla lunghezza.
+
 ## v1.106.0
 
 - Ala della Valle dell'Indo: verificati i fatti e corretti cinque dati. Il dente di Villabruna fu studiato nel 2015; il cotone di Mehrgarh fu pubblicato nel 2002; Masson passò da Harappa nel 1829; Banerji lavorò a Mohenjo-daro tra il 1919 e il 1923; Chanhu-daro fu scavata la prima volta nel 1931 da Majumdar.

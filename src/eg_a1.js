@@ -84,7 +84,7 @@ MK("Il carro da guerra",3,6,[
 ["Come viene raffigurato il faraone?","Sul carro, con le redini legate alla vita, mentre tende l'arco","A piedi con una lancia|Seduto in barca|Su un elefante"]],
 null,
 ["Veloce come il vento",`Il carro egizio era leggero, con due ruote a sei raggi e due cavalli.`,`Un auriga guidava e un arciere tirava frecce; il faraone veniva ritratto sul carro.`],
-[`Nella tomba di Tutankhamon furono trovati sei carri smontati.`,`Le ruote a sei raggi erano più resistenti di quelle a quattro raggi usate dagli Hyksos all'inizio.`],
+[`Nella tomba di Tutankhamon furono trovati sei carri smontati.`,`I primi carri egizi avevano ruote a quattro raggi; quelle a sei raggi, più robuste, vennero dopo.`],
 ["Si attaccano i cavalli","Il carro corre verso il fianco nemico","L'arciere tira le frecce","Il carro gira e si allontana"],
 ["Sul carro tu guidi i cavalli e il tuo compagno tira con l'arco. Che ruolo hai?","L'auriga","L'arciere|Lo scriba|Il faraone"],
 [["Sono leggero.","Ho due ruote a sei raggi.","Mi tirano due cavalli."],"Il carro da guerra","La barca sacra|La slitta|La nave di Punt",[["Il carro era tirato da due cavalli.","S"],["Il carro egizio era di pietra.","L"],["Sul carro c'erano l'auriga e l'arciere.","S"]],"Il carro egizio era leggerissimo, di legno, cuoio e poco metallo.",[["Carro","Arma del Nuovo Regno"],["Auriga","Guida i cavalli"],["Arciere","Combattente"],["Sei raggi","Ruote"],["Hyksos","Lo portarono in Egitto"]]]),

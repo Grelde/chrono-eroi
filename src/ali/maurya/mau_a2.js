@@ -81,7 +81,7 @@ MK("Il satrapo Filippo",3,6,[
 `Nel 325 a.C., quando Alessandro era già lontano, Filippo fu ucciso dai suoi mercenari. Alessandro scrisse allora che io e un ufficiale macedone, Eudemo, dovevamo governare insieme fino all'arrivo di un nuovo satrapo.`],
 [["Alessandro si fidava del tutto dei re indiani?","No","Sì, completamente|Non li conosceva|Li odiava tutti"],
 ["Chi mise accanto ad Ambhi?","Un governatore macedone","Un monaco|Un re persiano|Un saggio indiano"],
-["Come si chiamava il governatore?","Satrapo","Faraone|Console|Rajan"],
+["Come si chiamava la carica del governatore?","Satrapo","Faraone|Console|Rajan"],
 ["Qual era il suo nome?","Filippo","Nearco|Eudemo|Meleagro"],
 ["Che cosa controllava?","Le terre intorno all'Indo","La Grecia|Il Gange|L'Egitto"],
 ["Chi restò a Taxila?","Una guarnigione macedone e mercenari greci","Solo monaci|Nessuno|Gli elefanti di Poro"],

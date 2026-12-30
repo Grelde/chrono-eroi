@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.111.0
+
+- Ala dell'India Maurya: verificati i fatti. Corrette sei domande: il talento (era una misura di peso), il nome della carica di satrapo, due domande con greci e indiani scambiati (gli Yavana sono i greci), il luogo dello sbarco del ramo sacro e i cavalli donati nel rito dei Satavahana.
+
 ## v1.109.0
 
 - Ala dell'India dei Veda e del Buddha: verificati i fatti. Corretti le vesti delle monache (cinque, non tre), l'articolo 1 della Costituzione, lo studio genetico del 2013, la data delle catapulte greche, le «nove gemme» di Gargi, la traduzione di «neti neti», una domanda poco chiara sui Bharata e un doppio punto.

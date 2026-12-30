@@ -90,7 +90,7 @@ MK("L'ambasciata ad Alessandro",3,6,[
 ["Contro chi soprattutto?","Contro Poro","Contro Dario|Contro i Nanda|Contro Nearco"],
 ["Che cosa voleva usare?","La forza dei Macedoni","La magia|Il mare|La neve"],
 ["Che cosa voleva diventare?","Più forte nel Punjab","Re di Grecia|Monaco|Mercante"],
-["Che cosa era un talento?","Una grande quantità di metallo prezioso","Una moneta di rame piccola|Un animale|Una nave"]],
+["Che cosa era un talento?","Una misura di peso","Una moneta di rame piccola|Un animale|Una nave"]],
 [["Perché Ambhi mandò l'ambasciata prima che Alessandro arrivasse?","Voleva presentarsi come amico prima di essere visto come nemico","Per caso|Per prenderlo in giro|Non la mandò"],
 ["Perché doni così ricchi erano un messaggio politico?","Mostravano ricchezza, rispetto e volontà di alleanza","Erano solo regali di compleanno|Non dicevano nulla|Perché erano obbligatori"],
 ["Perché i cavalieri e gli elefanti erano doni utili?","Alessandro aveva bisogno di truppe e di conoscere la guerra indiana","Perché erano decorativi|Non erano utili|Per mangiarli"],

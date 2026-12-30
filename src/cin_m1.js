@@ -64,7 +64,7 @@ MK("Il chicco del nord: il miglio",3,6,[
 ["Perché il miglio è adatto al nord della Cina?","Resiste bene alla poca pioggia","Ama il mare|Cresce solo al caldo umido|Non è adatto"]],
 null,
 ["Il miglio",`Il miglio, cereale dai chicchi piccoli, è il cibo principale del nord della Cina.`,`Si coltiva da più di 8.000 anni e si conserva in buche nel terreno.`],
-[`Nel 2005, a Lajia, sono stati trovati spaghetti di miglio di circa 4.000 anni fa, conservati sotto una ciotola rovesciata.`,`Ancora oggi in molte zone della Cina del nord si mangia la pappa di miglio a colazione.`],
+[`Nel 2005 gli studiosi annunciarono che a Lajia c'erano spaghetti di miglio di circa 4.000 anni fa, conservati sotto una ciotola rovesciata.`,`Ancora oggi in molte zone della Cina del nord si mangia la pappa di miglio a colazione.`],
 ["Si semina il miglio","Si raccoglie","Si conserva nelle buche","Si cuoce nei vasi"],
 ["Se in una regione piove poco, che pianta conviene coltivare?","Una che resiste alla siccità, come il miglio","Il riso, che vuole tanta acqua|Nessuna|Alberi tropicali"],
 [["Sono un cereale dai chicchi piccoli.","Cresco anche con poca pioggia.","Sono il cibo principale di Banpo."],"Il miglio","Il riso|Il frumento|Il mais",[["Il miglio resiste alla poca pioggia.","S"],["Il miglio arrivò in Cina solo nel Medioevo.","L"],["A Banpo il miglio si conservava in buche.","S"]],"Nel nord della Cina si coltivava già più di 8.000 anni fa.",[["Miglio","Cereale del nord"],["Buche","Magazzini"],["Pappa","Cibo"],["Vapore","Modo di cuocere"],["8.000 anni","Prime coltivazioni"]]]),

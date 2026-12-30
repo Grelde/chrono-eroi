@@ -92,7 +92,7 @@ MK("Il re prigioniero",3,6,[
 ["Quale re di Qin lo invitò?","Il re Zhaoxiang","Il duca Xiao|Il re Zheng|Il re Huiwen"],
 ["Dove doveva avvenire l'incontro?","Al passo di Wu, al confine","A Ying|A Linzi|Sul monte Tai"],
 ["Con quale scusa?","Fare la pace","Una festa di nozze|Una gara di carri|Una caccia"],
-["Come chiamò Qin Qu Yuan?","Uno Stato di tigri e lupi","Un amico fedele|Uno Stato di poeti|Un regno di pace"],
+["Come definì Qu Yuan lo Stato di Qin?","Uno Stato di tigri e lupi","Un amico fedele|Uno Stato di poeti|Un regno di pace"],
 ["Chi spinse il re ad andare?","Suo figlio minore","Qu Yuan|Il re di Qi|Zhang Yi in persona"],
 ["Che cosa accadde al re passato il confine?","Fu circondato e portato a Xianyang","Fu accolto con una festa|Fece la pace|Tornò subito"],
 ["Che cosa pretese Qin per liberarlo?","Altre terre","Oro soltanto|Le poesie di Qu Yuan|Niente"],

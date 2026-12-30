@@ -118,7 +118,7 @@ MK("La legge scritta nel bronzo",3,6,[
 ["Come giudicavano i nobili prima?","Come volevano","Con le leggi scritte|Lanciando dadi|Non giudicavano"],
 ["Chi protestò con una lettera?","Shuxiang, ministro di Jin","Confucio|Guan Zhong|Goujian"],
 ["Di che cosa aveva paura Shuxiang?","Che la gente discutesse su ogni parola e non rispettasse i capi","Che il bronzo finisse|Che piovesse|Che Zheng diventasse ricca"],
-["Per chi diceva di lavorare Zichan?","Per salvare il suo tempo","Per i nipoti lontani|Per il re di Chu|Per sé stesso"],
+["Perché Zichan diceva di aver fatto quella scelta?","Per salvare il suo tempo","Per i nipoti lontani|Per il re di Chu|Per sé stesso"],
 ["Che cosa fece poi anche Jin?","Fuse le sue leggi in un tripode","Bruciò le leggi|Vietò la scrittura|Attaccò Zheng"]],
 [["Perché scrivere le leggi in pubblico era una grande novità?","Limitava l'arbitrio dei potenti: chiunque poteva sapere quali pene esistevano","Perché il bronzo era nuovo|Perché nessuno sapeva leggere|Non era una novità"],
 ["Perché Shuxiang pensava che le leggi scritte fossero un pericolo?","Credeva che l'ordine si reggesse sui riti e sull'autorità dei nobili, non su regole discusse da tutti","Perché erano scritte male|Perché erano troppo corte|Non lo pensava"],

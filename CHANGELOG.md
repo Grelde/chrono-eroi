@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.108.0
+
+- Ala della Cina Shang e Zhou: verificati i fatti. Corretti la frase di Ovidio sulla goccia, la notizia sugli spaghetti di Lajia (annunciati nel 2005), il luogo delle strisce di Guodian, due domande poco chiare (Zichan e Qu Yuan) e «nell'Hubei».
+
 ## v1.107.0
 
 - Sumeri: riscritte le risposte sbagliate di circa 1.700 domande, perché quella giusta non si riconosca più dalla lunghezza.

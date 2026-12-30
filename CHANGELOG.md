@@ -1,5 +1,10 @@
 # Cambiamenti
 
+## v1.98.0
+
+- Preistoria: riscritte le risposte sbagliate di circa 2.000 domande, perché quella giusta non si riconosca più dalla lunghezza.
+- Roma: lo stesso per circa 1.650 domande, comprese quelle di Gaio.
+
 ## v1.97.0
 - Verifica dei fatti, ala dei Minoici e Micenei: la necropoli di Tsepi è molto più antica dei Micenei; Schliemann scavò cinque delle sei tombe del Circolo A; sull'agata di Pilo i guerrieri sono tre in tutto; la cisterna di Micene scende di circa 18 metri.
 - Stessa ala: chiarite la domanda sul ferro e il bronzo e due frasi sulle persone del museo.
@@ -9,6 +14,7 @@
 - Alessandro Magno prese Tiro circa 240 anni dopo l'assedio di Nabucodonosor, non più di 250.
 
 ## v1.93.0
+
 - Verifica dei fatti, ala degli Assiri: corretta la lettera di Ugarit su Nihriya (la scrisse un re assiro, non il re ittita) e il padre di Tiglat-Pileser III secondo le due fonti (erano invertite).
 - Stele di Pazarcık: tolto l'anno del ritrovamento, non confermato. Tell al-Rimah: il nome antico è incerto.
 - Sammuramat visse «più di un secolo» prima di Naqia; sistemata una frase sui monti Zagros.

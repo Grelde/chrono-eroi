@@ -18,7 +18,7 @@ PLACES.mappababilonia4={t:"Metti al posto giusto: l'impero di Nabucodonosor",rou
   f:[["⛰️","La capitale di Giuda, presa nel 597 a.C.",0],["🦁","La città della Porta di Ishtar",1],["🏡","Il villaggio degli esuli, la città di Giuda",2]],
   ex:"Ioiachin si arrese a Gerusalemme, visse a Babilonia; molti esuli vivevano in villaggi come Al-Yahudu."},
  {n:"I giardini cercati",bg:["#e4e4d6","#8e9a78"],s:[["🏔️","Ecbatana",88,34],["🌳","Babilonia",60,60],["🦅","Ninive",50,12]],d:[["🎡",10,90]],
-  f:[["👸","La capitale dei Medi dove nacque Amytis",0],["🏛️","Dove li colloca Beroso",1],["💧","Dove li colloca l'ipotesi di Dalley",2]],
+  f:[["👸","La capitale dei Medi dove forse nacque Amytis",0],["🏛️","Dove li colloca Beroso",1],["💧","Dove li colloca l'ipotesi di Dalley",2]],
   ex:"Amytis veniva da Ecbatana; Beroso mette i giardini a Babilonia; Stephanie Dalley pensa a Ninive e a Sennacherib."}
 ]};
 MG.vetrinaishtar=["intruso"];MG.storiaoleggenda=["sort"];MG.reggiodinabucodonosor=["order"];MG.tavolettarazioni=["dig"];MG.portaishtar=["diff"];MG.mappababilonia4=["place"];

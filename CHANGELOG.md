@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.95.0
+- Verifica dei fatti, ala dei Babilonesi: di chi era figlia Amytis (molti studiosi dicono di Ciassare, il testo antico di Astiage).
+- Alessandro Magno prese Tiro circa 240 anni dopo l'assedio di Nabucodonosor, non più di 250.
+
 ## v1.93.0
 - Verifica dei fatti, ala degli Assiri: corretta la lettera di Ugarit su Nihriya (la scrisse un re assiro, non il re ittita) e il padre di Tiglat-Pileser III secondo le due fonti (erano invertite).
 - Stele di Pazarcık: tolto l'anno del ritrovamento, non confermato. Tell al-Rimah: il nome antico è incerto.

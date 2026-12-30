@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lezioni compatte -> src/<nome>.js.  Uso: python3 tools/lezioni/mk.py lezioni.txt [...] [-o src]
+"""Lezioni compatte -> src/ali/<ala>/<nome>.js.  Uso: python3 tools/lezioni/mk.py lezioni.txt [...] [-o src]
 
 Formato (un file = un insegnante = 15 lezioni; campi separati da ::):
   FILE gia_x.js            nome del file da creare
@@ -21,6 +21,8 @@ Formato (un file = un insegnante = 15 lezioni; campi separati da ::):
   N a=b :: c=d :: e=f :: g=h :: i=l                      abbinamenti
 """
 import argparse, json, os, sys
+
+ALI = {'pre': 'preistoria', 'sum': 'sumeri', 'bab': 'babilonesi', 'ass': 'assiri', 'eg': 'egitto', 'mic': 'micenei', 'roma': 'roma', 'cin': 'cina', 'han': 'han', 'hk': 'hindukush', 'fen': 'fenici', 'etr': 'etruschi', 'per': 'persia', 'sci': 'sciti', 'celt': 'celti', 'gia': 'giappone', 'nok': 'nok', 'ind': 'indo', 'ved': 'vedica', 'mau': 'maurya'}
 
 J = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
 
@@ -83,6 +85,10 @@ def convert(path, outdir):
     if len(lessons) != 15:
         die(path, f"{len(lessons)} lezioni invece di 15")
     body = [lesson(l, int(meta["LIV"]), f"{path}:{l['line']} «{l['title']}»") for l in lessons]
+    ala = ALI.get(meta["FILE"].split("_")[0])
+    if ala and os.path.isdir(os.path.join(outdir, "ali")):
+        outdir = os.path.join(outdir, "ali", ala)
+        os.makedirs(outdir, exist_ok=True)
     out = os.path.join(outdir, meta["FILE"])
     with open(out, "w", encoding="utf-8") as fh:
         fh.write("\n".join(head + [f"const {meta['CONST']}=["]) + "\n" + ",\n".join(body) + "\n];\n")

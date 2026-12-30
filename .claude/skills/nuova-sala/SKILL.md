@@ -12,12 +12,12 @@ description: Usare per scrivere una nuova sala o aprire una nuova ala del museo 
 - Repository pubblico: niente dati personali o nomi di progetto in commit e PR.
 
 ## Non rileggere tutto
-Partire da `main` aggiornato. Modello da copiare: l'ultima ala completa (`src/gia_*.js`). Cercare con grep il nome dell'ala modello; non aprire `index.html`, `game.js`, `world3d.bundle.js`.
+Partire da `main` aggiornato. Modello da copiare: l'ultima ala completa (`src/ali/giappone/`). Cercare con grep il nome dell'ala modello; non aprire `index.html`, `game.js`, `world3d.bundle.js`.
 
 ## Lezioni
 1. Argomenti: 15 titoli per insegnante, senza ripetere le altre sale. Controllare sulle fonti date, numeri e nomi mentre si scrive.
 2. Scrivere un testo per insegnante nel formato di `python3 tools/lezioni/mk.py --help`, fuori dal repo.
-3. `python3 tools/lezioni/mk.py *.txt` crea `src/<ala>_<x>.js`.
+3. `python3 tools/lezioni/mk.py *.txt` crea `src/ali/<ala>/<prefisso>_<x>.js`.
 - Domande comprensibili da sole (escono in ordine casuale): niente "Perché?" o "Dove?" senza soggetto.
 - Le 3 risposte errate plausibili e lunghe quanto quella giusta.
 - La risposta giusta non sta nella domanda; nessuna domanda ripetuta nella lezione.
@@ -25,11 +25,12 @@ Partire da `main` aggiornato. Modello da copiare: l'ultima ala completa (`src/gi
 
 ## Agganci
 Sala in un'ala esistente:
-- `src/build.py`: aggiungere i file (lezioni prima di `<ala>_world.js`, giochi dopo quelli esistenti).
-- `src/<ala>_world.js`: `<ALA>_LES`, `_IDS`, `_NPCS` (insegnanti e visitatori), `_OBJS`, `_KIND`.
-- `src/<ala>_games<n>.js`: INTRUSI, SORT, ORDERS, DIGS, DIFFS, PLACES, MG, UQ.
+- `src/build.py`: aggiungere i file, solo col nome (lezioni prima di `<ala>_world.js`, giochi dopo quelli esistenti).
+- `src/ali/<ala>/<prefisso>_world.js`: `<ALA>_LES`, `_IDS`, `_NPCS` (insegnanti e visitatori), `_OBJS`, `_KIND`.
+- `src/ali/<ala>/<prefisso>_games<n>.js`: INTRUSI, SORT, ORDERS, DIGS, DIFFS, PLACES, MG, UQ.
 
 Ala nuova, in più:
+- cartella `src/ali/<ala>/`; prefisso e nome in `ALI` (`src/build.py`, `tools/lezioni/mk.py`) e nella tabella di `src/CONTEXT.md`.
 - `src/world_iso.js`: elenco ali, OPEN_W, push di NPCS/OBJS, porta di ritorno, temi sale, BANNER, LAYDEF, ROOMSEQ, KIND, POOL, DECOR, SEQ.
 - `src/levels.js` (LV_ORDER), `src/badges.js`, `src/world_fx.js` (GARD, WCOL), `src/ui_skin.js` (BGS, BGTINT).
 - `src/ambient.js` (paesaggio sonoro in `Z`, volume in `TRIM`), `src3d/ambienti.js` (`STILI`, vedi `docs/grafica-ambienti.md`), `src3d/world3d.js` (colori ed emoji).

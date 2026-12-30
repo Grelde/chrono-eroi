@@ -20,7 +20,7 @@ Gioco per imparare la storia (museo, lezioni, esercizi, mini giochi). Un solo `i
 - `index.html`, `game.js`, `src3d/world3d.bundle.js`, `src3d/modelli.js`: generati. Mai modificarli a mano.
 - `src3d/abiti.js`, `tools/blender/museo.blend`, `prototype3d.html`, `voci/`.
 - `CHANGELOG.md`: bastano le prime righe (`head -20`).
-- File delle lezioni in `src/`: cercare con grep, aprire solo quello che serve.
+- File delle lezioni in `src/ali/<ala>/`: cercare con grep, aprire solo quello che serve.
 
 ## Costruire e provare
 

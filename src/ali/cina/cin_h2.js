@@ -150,7 +150,7 @@ MK("Le leggi di Shuihudi",3,6,[
 ["Perché le domande e risposte mostrano uno Stato organizzato?","I funzionari dovevano applicare le leggi tutti allo stesso modo","Per divertire i funzionari|Non lo mostrano|Perché erano esami di poesia"],
 ["Perché controllare perfino i buoi?","I buoi servivano per arare e appartenevano allo Stato","Perché erano sacri|Per gioco|Non si controllavano"],
 ["Perché bisogna fare attenzione alle fonti scritte dai nemici?","Possono esagerare i difetti di chi descrivono","Non serve attenzione|Sono sempre false|Sono sempre perfette"]],
-["La voce di Qin",`Nel 1975 a Shuihudi, nello Hubei, la tomba del funzionario Xi restituì più di mille strisce di bambù.`,`Contenevano le leggi di Qin: dure, ma precise e ordinate.`],
+["La voce di Qin",`Nel 1975 a Shuihudi, nell'Hubei, la tomba del funzionario Xi restituì più di mille strisce di bambù.`,`Contenevano le leggi di Qin: dure, ma precise e ordinate.`],
 [`Una legge di Shuihudi stabiliva controlli sui buoi dello Stato: se un bue dimagriva troppo, il responsabile poteva essere frustato.`,`Il funzionario Xi teneva anche una specie di diario degli anni, dove annotava le guerre di Qin e la nascita dei suoi figli.`],
 ["Qin scrive le sue leggi","Il funzionario Xi le usa nel suo lavoro","Le strisce finiscono nella sua tomba","Nel 1975 vengono ritrovate a Shuihudi"],
 ["Perché è utile leggere un fatto raccontato da più persone diverse?","Per capire meglio come sono andate davvero le cose","Non è utile|Per confondersi|Per perdere tempo"],

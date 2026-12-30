@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.113.0
+
+- Sale dell'Egitto: al posto delle emoji ci sono reperti in 3D (maschera d'oro, sarcofago, Stele di Rosetta, vasi canopi, barca solare, gatto, sfinge e gli altri) e pitture nello stile delle tombe egizie.
+
 ## v1.112.0
 
 - Ala dell'India Maurya: verificati i fatti. Corrette sei domande: il talento (era una misura di peso), il nome della carica di satrapo, due domande con greci e indiani scambiati (gli Yavana sono i greci), il luogo dello sbarco del ramo sacro e i cavalli donati nel rito dei Satavahana.

@@ -1,5 +1,5 @@
-// Quadri, affreschi e mosaici disegnati su canvas nello stile dell'epoca (per ora: Roma).
-// Sono disegni nostri ispirati alla pittura romana, non copie di opere esistenti.
+// Quadri, affreschi e mosaici disegnati su canvas nello stile dell'epoca (per ora: Roma ed Egitto).
+// Sono disegni nostri ispirati alla pittura romana ed egizia, non copie di opere esistenti.
 const W=384,H=412;
 const caso=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 const disco=(c,x,y,r,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()};
@@ -86,6 +86,61 @@ function mosaico(c,r,base,disegna){const s=document.createElement('canvas');s.wi
  for(let y=0;y<H;y+=T)for(let x=0;x<W;x+=T){const i=((Math.min(H-1,y+4))*W+Math.min(W-1,x+4))*4,k=(r()-.5)*22;c.fillStyle=`rgb(${d[i]+k},${d[i+1]+k},${d[i+2]+k})`;c.fillRect(x+.6+r(),y+.6+r(),T-2,T-2)}
  c.strokeStyle='#1c1410';c.lineWidth=16;c.strokeRect(8,8,W-16,H-16);c.strokeStyle='#b5432c';c.lineWidth=7;c.strokeRect(22,22,W-44,H-44)}
 
-export const QUADRI=['tempio','giardino','natura','ritratto','marina','vesuvio','lupa','aquila','biga','vasi'];
-export function dipingi(c,nome){const r=caso(1+[...nome].reduce((a,x)=>a*31+x.charCodeAt(0)&0xffffff,7));scene[nome](c,r);if(nome!='cane'&&nome!='pesce')crepe(c,r)}
+// ---------- Egitto: pittura delle tombe (figure di profilo, fondo chiaro, fasce colorate) ----------
+function tomba(c,r,col='#e6cf9a'){fondo(c,col,r,'#1f3a6b');for(let x=30,i=0;x<354;x+=18,i++){c.fillStyle=['#b5432c','#1f3a6b','#2a9d8f','#d9a441'][i%4];c.fillRect(x,30,16,14);c.fillRect(x,368,16,14)}}
+// persona in piedi: testa di profilo, spalle di fronte, gambe di lato. v = verso (1 destra, -1 sinistra)
+function figura(c,x,y,s,v,{pelle='#b9653a',veste='#fff8e8',testa='parrucca',braccio=1}={}){c.save();c.translate(x,y);c.scale(v*s,s);
+ linea(c,pelle,11,[-6,-70,-14,0,0,0]);linea(c,pelle,11,[8,-70,18,0,32,0]);poli(c,veste,[-20,-74,22,-74,30,-34,-18,-40]);
+ poli(c,pelle,[-28,-132,28,-132,12,-72,-12,-72]);poli(c,veste,[-13,-110,13,-110,14,-74,-14,-74]);linea(c,'#d9a441',8,[-18,-128,0,-119,18,-128]);
+ linea(c,pelle,9,braccio?[22,-128,44,-108,64,-124]:[22,-128,30,-94,28,-66]);linea(c,pelle,9,[-24,-128,-30,-94,-22,-66]);
+ c.fillStyle=pelle;c.fillRect(-6,-145,12,16);disco(c,3,-158,17,pelle);poli(c,pelle,[16,-166,27,-154,16,-148]);
+ if(testa=='parrucca'){poli(c,'#1c1410',[-18,-134,-19,-166,-4,-178,16,-172,19,-164,2,-162,-2,-134])}
+ else if(testa=='nemes'){poli(c,'#d9a441',[-22,-126,-18,-170,0,-180,18,-170,16,-162,0,-160,-2,-128]);for(let i=0;i<4;i++)linea(c,'#1f3a6b',4,[-18,-164+i*10,-3,-164+i*10])}
+ else if(testa=='corona'){poli(c,'#b5432c',[-16,-166,-18,-204,-10,-204,-6,-176,18,-168]);poli(c,'#fff8e8',[-8,-170,-2,-212,6,-216,10,-170])}
+ else if(testa=='sciacallo'){disco(c,3,-158,19,'#1c1410');poli(c,'#1c1410',[12,-170,44,-154,14,-146]);poli(c,'#1c1410',[-10,-168,-12,-200,2,-172]);poli(c,'#1c1410',[0,-172,6,-202,12,-170])}
+ disco(c,8,-160,4,'#fff8e8');disco(c,9,-160,2.2,'#111');linea(c,'#111',2,[3,-165,17,-164]);c.restore()}
+const onde=(c,y0,y1,col,chiaro)=>{c.fillStyle=col;c.fillRect(28,y0,328,y1-y0);for(let y=y0+12;y<y1-4;y+=17){const p=[30,y];for(let x=44;x<356;x+=14)p.push(x,y+((x/14|0)%2?-6:5));linea(c,chiaro,3,p)}};
+const piramide=(c,x,y,w,h)=>{poli(c,'#d9a441',[x-w,y,x,y-h,x+w,y]);poli(c,'#b8801f',[x,y-h,x+w,y,x+w*.25,y])};
+const palma=(c,x,y,h)=>{linea(c,'#8a5a2b',9,[x,y,x+4,y-h]);for(const a of[-2.9,-2.3,-1.6,-.9,-.3])linea(c,'#3f7d3a',7,[x+4,y-h,x+4+Math.cos(a)*38,y-h+Math.sin(a)*26,x+4+Math.cos(a)*62,y-h+Math.sin(a)*26+22])};
+function geroglifico(c,x,y,i,col){c.save();c.translate(x,y);const g=[()=>uccello(c,0,0,.55,col,col),()=>{c.strokeStyle=col;c.lineWidth=4;c.beginPath();c.ellipse(0,0,13,7,0,0,7);c.stroke();disco(c,0,0,4,col)},()=>{linea(c,col,4,[-12,4,-6,-4,0,4,6,-4,12,4])},()=>{c.strokeStyle=col;c.lineWidth=4;c.beginPath();c.ellipse(0,-8,6,8,0,0,7);c.stroke();linea(c,col,4,[0,0,0,13]);linea(c,col,4,[-9,2,9,2])},
+ ()=>disco(c,0,0,10,col),()=>{c.fillStyle=col;c.fillRect(-4,-13,8,26)},()=>poli(c,col,[-12,9,0,-11,12,9]),()=>{ovale(c,0,2,8,11,col);linea(c,col,3,[-10,-6,10,-6]);disco(c,0,-11,5,col)},()=>linea(c,col,4,[-11,10,-11,-6,2,-12,12,-2,0,4,10,10])][i%9];g();c.restore()}
+Object.assign(scene,{
+ papiri(c,r){tomba(c,r);onde(c,300,364,'#2a6f9e','#8fd0e0');for(let i=0;i<7;i++){const x=56+i*46,h=150+r()*80;linea(c,'#3f7d3a',7,[x,320,x+(r()-.5)*18,320-h]);const y=320-h;for(let j=0;j<9;j++){const a=-2.6+j*.26;linea(c,j%2?'#4f9a48':'#6f9a48',3,[x,y,x+Math.cos(a)*30,y+Math.sin(a)*30])}}
+  uccello(c,104,96,1.1,'#1f3a6b','#fff8e8');uccello(c,262,128,.9,'#b5432c','#d9a441');uccello(c,190,74,.8,'#5a3d24','#e9ddc2')},
+ offerta(c,r){tomba(c,r);c.fillStyle='#5a3415';c.fillRect(28,344,328,8);figura(c,92,342,1.15,1,{testa:'parrucca'});c.fillStyle='#8a5a2b';c.fillRect(214,262,104,10);linea(c,'#8a5a2b',9,[266,272,266,344]);
+  for(let i=0;i<4;i++)ovale(c,228+i*26,250,14,9,'#c4883a');ovale(c,250,230,16,10,'#e8c060');ovale(c,290,232,11,18,'#7c3a6e');poli(c,'#b5502e',[318,344,310,296,322,284,334,296,326,344]);for(let i=0;i<6;i++)geroglifico(c,70+i*50,78,i*2,'#3a2a10')},
+ barca(c,r){tomba(c,r);onde(c,286,364,'#2a6f9e','#8fd0e0');c.fillStyle='#a9733a';c.beginPath();c.moveTo(48,236);c.quadraticCurveTo(70,300,192,300);c.quadraticCurveTo(316,300,340,228);c.quadraticCurveTo(300,276,192,274);c.quadraticCurveTo(86,276,48,236);c.fill();
+  c.fillStyle='#fff8e8';c.beginPath();c.moveTo(128,78);c.quadraticCurveTo(212,110,128,190);c.fill();linea(c,'#5a3415',7,[128,272,128,66]);figura(c,218,274,.62,1,{braccio:1});figura(c,276,272,.55,1);for(const x of[92,128,164])linea(c,'#5a3415',5,[x,270,x-34,336]);disco(c,296,92,30,'#d94a2b')},
+ caccia(c,r){tomba(c,r,'#ecdcae');onde(c,306,364,'#2a6f9e','#8fd0e0');figura(c,112,306,1.05,1,{veste:'#fff8e8'});c.strokeStyle='#5a3415';c.lineWidth=6;c.beginPath();c.arc(176,176,46,-1.2,1.2);c.stroke();linea(c,'#111',2,[193,133,193,219]);linea(c,'#5a3415',4,[150,176,240,176]);
+  for(const[x,y,a]of[[270,120,'#1f3a6b'],[312,176,'#b5432c'],[258,214,'#5a3d24']])uccello(c,x,y,.95,a,'#e9ddc2');for(let x=230;x<356;x+=16){linea(c,'#3f7d3a',5,[x,330,x+4,262+r()*20]);disco(c,x+4,262+r()*20,8,'#4f9a48')}},
+ orto(c,r){tomba(c,r,'#e9d9a6');c.fillStyle='#2a6f9e';c.fillRect(112,150,160,124);onde(c,150,150,'#2a6f9e','#8fd0e0');for(let y=166;y<270;y+=17){const p=[114,y];for(let x=128;x<272;x+=14)p.push(x,y+((x/14|0)%2?-5:4));linea(c,'#8fd0e0',3,p)}
+  for(const[x,y]of[[150,188],[230,212],[178,246]]){ovale(c,x,y,17,7,'#d9a441');poli(c,'#d9a441',[x-13,y,x-28,y-9,x-28,y+9]);disco(c,x+9,y-2,2,'#111')}for(const x of[62,322]){palma(c,x,190,92);palma(c,x,350,92)}for(const x of[140,192,244]){palma(c,x,128,44);palma(c,x,358,44)}},
+ anubi(c,r){tomba(c,r);c.fillStyle='#5a3415';c.fillRect(28,348,328,8);c.fillStyle='#d9a441';c.fillRect(150,256,170,18);for(const x of[160,306])linea(c,'#d9a441',10,[x,272,x,348]);disco(c,160,248,17,'#1f3a6b');ovale(c,240,240,74,17,'#fff8e8');for(let i=0;i<7;i++)linea(c,'#c9b48a',3,[190+i*18,226,184+i*18,254]);
+  figura(c,98,348,1.12,1,{testa:'sciacallo'});for(let i=0;i<5;i++)geroglifico(c,170+i*36,96,i+3,'#3a2a10');disco(c,238,156,24,'#d94a2b');for(const q of[-1,1])linea(c,'#2a9d8f',10,[238+q*24,160,238+q*74,142,238+q*100,160])},
+ mietitura(c,r){tomba(c,r);c.fillStyle='#b98a4a';c.fillRect(28,326,328,38);for(let x=178;x<356;x+=13){linea(c,'#b8801f',3,[x,328,x+3,222]);ovale(c,x+4,214,5,14,'#d9a441',.15)}figura(c,108,330,1.1,1,{braccio:1});c.strokeStyle='#8a8f99';c.lineWidth=6;c.beginPath();c.arc(186,210,22,-1.6,1.4);c.stroke();
+  for(let i=0;i<6;i++)geroglifico(c,66+i*52,80,i+1,'#3a2a10')},
+ musica(c,r){tomba(c,r,'#e4c488');c.fillStyle='#5a3415';c.fillRect(28,344,328,8);figura(c,104,344,1.05,1,{veste:'#fff8e8'});c.strokeStyle='#8a5a2b';c.lineWidth=9;c.beginPath();c.moveTo(196,344);c.quadraticCurveTo(212,210,160,176);c.stroke();for(let i=0;i<6;i++)linea(c,'#fff8e8',1.5,[166+i*6,182+i*5,196,330]);
+  figura(c,274,344,1.05,-1,{pelle:'#d79a74'});linea(c,'#5a3415',5,[206,212,236,240]);for(const x of[104,274])ovale(c,x,150,8,13,'#fff8e8')},
+ // --- i quattro dipinti della sala ---
+ nilo(c,r){tomba(c,r,'#ecdcae');for(const x of[92,150])piramide(c,x,164,42,56);disco(c,290,96,28,'#d94a2b');c.fillStyle='#6f9a48';c.fillRect(28,164,328,200);onde(c,204,316,'#2a6f9e','#8fd0e0');for(const x of[58,104,316,344])palma(c,x,204,58);
+  c.fillStyle='#a9733a';c.beginPath();c.moveTo(118,240);c.quadraticCurveTo(190,288,268,232);c.quadraticCurveTo(190,258,118,240);c.fill();c.fillStyle='#fff8e8';c.beginPath();c.moveTo(192,176);c.quadraticCurveTo(236,206,192,244);c.fill();linea(c,'#5a3415',4,[192,254,192,172]);ovale(c,120,298,34,9,'#3f7d3a');disco(c,148,292,9,'#3f7d3a');for(let x=40;x<350;x+=22){linea(c,'#d9a441',3,[x,364,x+2,332]);ovale(c,x+3,330,4,9,'#d9a441')}},
+ geroglifici(c,r){tomba(c,r,'#e6cf9a');for(let k=0;k<6;k++){const x=62+k*52;linea(c,'#8a5a2b',2,[x+26,56,x+26,356]);for(let i=0;i<8;i++)geroglifico(c,x,76+i*38,(k*4+i*7+(r()*3|0)),['#1c1410','#b5432c','#1f3a6b','#2f7d32'][(i+k)%4])}
+  c.strokeStyle='#d9a441';c.lineWidth=5;c.beginPath();c.roundRect(94,60,42,148,21);c.stroke()},
+ akhenaton(c,r){tomba(c,r,'#d9c08a');disco(c,192,92,36,'#e8c040');for(let i=0;i<9;i++){const x=70+i*31;linea(c,'#b8801f',2.5,[192,116,x,208]);disco(c,x,208,4.5,'#b8801f')}c.fillStyle='#8a6a3a';c.fillRect(28,344,328,8);
+  figura(c,92,344,1.05,1,{testa:'corona'});figura(c,292,344,1,-1,{pelle:'#d79a74',testa:'nemes'});figura(c,166,344,.55,1,{pelle:'#d79a74',braccio:0});figura(c,222,344,.45,-1,{pelle:'#d79a74',braccio:0})},
+ djoser(c,r){tomba(c,r,'#bcd9e0');c.fillStyle='#e0bf7a';c.fillRect(28,286,328,78);for(let i=0;i<6;i++){const w=148-i*21,y=286-i*32;c.fillStyle='#d9b27a';c.fillRect(192-w,y-32,w*2,32);c.fillStyle='#b98f55';c.fillRect(192,y-32,w,32);linea(c,'#8a6a3a',2,[192-w,y-32,192+w,y-32])}disco(c,312,86,24,'#f5c542');for(const x of[56,330])palma(c,x,340,66);figura(c,120,358,.4,1,{braccio:1})},
+ // --- papiri e rilievi (per le lastre sugli espositori) ---
+ pianta(c,r){tomba(c,r,'#e9d9a6');const p=(x,y,w,h)=>{c.strokeStyle='#7a1f16';c.lineWidth=5;c.strokeRect(x,y,w,h)};p(92,62,200,290);p(116,86,152,82);p(116,190,152,138);for(let i=0;i<3;i++){p(124+i*50,98,36,44)}for(let y=210;y<320;y+=28)for(let x=138;x<260;x+=36)disco(c,x,y,7,'#1c1410');for(const y of[168,330]){c.fillStyle='#e9d9a6';c.fillRect(174,y-5,36,30)}for(let i=0;i<5;i++)geroglifico(c,60,100+i*56,i*2+1,'#1c1410')},
+ punt(c,r){tomba(c,r,'#d9c08a');onde(c,306,364,'#2a6f9e','#8fd0e0');c.fillStyle='#8a5a2b';c.beginPath();c.moveTo(44,262);c.quadraticCurveTo(120,330,270,288);c.quadraticCurveTo(150,290,44,262);c.fill();linea(c,'#5a3415',6,[156,290,156,90]);c.fillStyle='#fff8e8';c.fillRect(96,104,120,62);
+  for(const[x,h]of[[290,150],[336,110]]){palma(c,x,300,h)}poli(c,'#c9a06a',[278,300,296,252,314,300]);linea(c,'#c9a06a',6,[282,300,282,326]);for(const x of[84,122,200])ovale(c,x,268,17,13,'#7a4a22');disco(c,158,86,13,'#8b5e2e');disco(c,163,82,3,'#111');linea(c,'#8b5e2e',5,[150,96,134,118,146,128])},
+ qadesh(c,r){tomba(c,r,'#e0c088');c.fillStyle='#8a6a3a';c.fillRect(28,330,328,8);for(const x of[250,310]){figura(c,x,330,.62,-1,{veste:'#7b2d8e',braccio:1})}
+  for(const[a,b]of[[150,176],[172,210],[222,212],[238,256]])linea(c,'#6b3a22',8,[a,268,b,326]);ovale(c,196,262,52,25,'#6b3a22');linea(c,'#6b3a22',22,[228,250,254,206]);ovale(c,266,204,23,12,'#6b3a22',.5);linea(c,'#d9a441',7,[232,240,250,196]);disco(c,268,200,3,'#111');
+  poli(c,'#b5432c',[60,252,120,240,126,310,72,310]);c.strokeStyle='#d9a441';c.lineWidth=7;c.beginPath();c.arc(98,308,30,0,7);c.stroke();for(let i=0;i<3;i++){const a=i*1.05;linea(c,'#d9a441',4,[98-Math.cos(a)*28,308-Math.sin(a)*28,98+Math.cos(a)*28,308+Math.sin(a)*28])}
+  figura(c,96,262,.78,1,{testa:'corona',braccio:1});c.strokeStyle='#5a3415';c.lineWidth=5;c.beginPath();c.arc(146,166,38,-1.2,1.2);c.stroke();linea(c,'#5a3415',3,[132,166,232,166]);for(let i=0;i<6;i++)linea(c,'#5a3415',2.5,[200+i*24,70+(i%3)*18,230+i*24,96+(i%3)*18])},
+ abbott(c,r){fondo(c,'#d9bf88',r,'#5a3415');for(let i=0;i<13;i++){let x=330;const y=62+i*23;while(x>60){const w=8+r()*24;linea(c,i==0||i==7?'#a8382c':'#2a1a0a',3,[x,y+(r()-.5)*8,x-w*.5,y+(r()-.5)*12,x-w,y+(r()-.5)*8]);x-=w+7}}},
+ ostrakon(c,r){fondo(c,'#3a2a1a',r,'#1c1410');poli(c,'#e2cfa0',[60,96,150,52,290,74,338,170,318,300,224,362,98,336,48,226]);c.save();figura(c,160,300,1.15,1,{pelle:'#c9785a',braccio:1});c.restore();for(let x=80;x<320;x+=30)linea(c,'rgba(168,56,44,.45)',1.5,[x,96,x,316]);for(let y=120;y<320;y+=30)linea(c,'rgba(168,56,44,.45)',1.5,[80,y,310,y])},
+});
+export const QUADRI={roma:['tempio','giardino','natura','ritratto','marina','vesuvio','lupa','aquila','biga','vasi'],
+ egitto:['papiri','offerta','barca','caccia','orto','anubi','mietitura','musica']};
+export function dipingi(c,nome){const r=caso(1+[...nome].reduce((a,x)=>a*31+x.charCodeAt(0)&0xffffff,7));scene[nome](c,r);if(!['cane','pesce','ostrakon'].includes(nome))crepe(c,r)}
 export const DIPINTO_W=W,DIPINTO_H=H;

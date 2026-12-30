@@ -14,7 +14,7 @@ PLACES.mappastaticombattenti={t:"Metti al posto giusto: gli Stati combattenti",r
  {n:"Le battaglie",bg:["#ece6d6","#b9a684"],s:[["🌳","Maling",22,72],["🏹","Guiling",50,48],["⚔️","Changping",78,24]],d:[["🐉",86,74]],
   f:[["🔥","I fuochi che diminuivano ogni giorno",0],["🏃","Pang Juan torna di corsa a salvare la sua capitale",1],["📚","Zhao Kuo che conosceva solo i libri",2]],
   ex:"A Maling Pang Juan cadde nell'agguato dopo l'inganno dei fuochi; a Guiling fu sconfitto mentre tornava a difendere la capitale di Wei; a Changping Zhao Kuo fu circondato da Bai Qi."},
- {n:"Le scoperte",bg:["#e6e0ee","#a092b8"],s:[["🎋","Yinqueshan, nello Shandong",22,72],["⚖️","Shuihudi, nello Hubei",50,48],["🧣","Changsha, nell'Hunan",78,24]],d:[["⛵",14,20]],
+ {n:"Le scoperte",bg:["#e6e0ee","#a092b8"],s:[["🎋","Yinqueshan, nello Shandong",22,72],["⚖️","Shuihudi, nell'Hubei",50,48],["🧣","Changsha, nell'Hunan",78,24]],d:[["⛵",14,20]],
   f:[["📜","L'Arte della guerra su bambù",0],["🐂","Le leggi di Qin del funzionario Xi",1],["🌙","Il manoscritto di seta con i dodici mesi",2]],
   ex:"A Yinqueshan, nel 1972, i libri di Sunzi e di Sun Bin; a Shuihudi, nel 1975, le leggi di Qin; a Changsha, nel 1942, il manoscritto di seta di Zidanku."},
  {n:"Le capitali",bg:["#e2ece4","#88a890"],s:[["🏛️","Xianyang, capitale di Qin",22,72],["🚣","Ying, capitale di Chu",50,48],["👶","Handan, capitale di Zhao",78,24]],d:[["🐢",86,70]],

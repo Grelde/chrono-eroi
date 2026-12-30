@@ -1,4 +1,16 @@
 import os;os.chdir(os.path.dirname(os.path.abspath(__file__)))
+# Le ali stanno in ali/<ala>/ e il prefisso del file dice l'ala: qui sotto basta open('<prefisso>_x.js').
+# Un file nuovo lasciato in src/ vale lo stesso; con lo stesso nome nei due posti la build si ferma.
+import builtins
+ALI={'pre':'preistoria','sum':'sumeri','bab':'babilonesi','ass':'assiri','eg':'egitto','mic':'micenei','roma':'roma','cin':'cina','han':'han','hk':'hindukush','fen':'fenici','etr':'etruschi','per':'persia','sci':'sciti','celt':'celti','gia':'giappone','nok':'nok','ind':'indo','ved':'vedica','mau':'maurya'}
+def open(f,*a,**k):
+    d=ALI.get(f.split('_')[0])
+    if d and f.endswith('.js'):
+        p=f'ali/{d}/{f}'
+        if os.path.exists(p):
+            if os.path.exists(f):raise SystemExit(f'{f} esiste sia in src/ sia in src/{p}: tenerne uno solo')
+            f=p
+    return builtins.open(f,*a,**k)
 e2=open('engine2.js').read()
 head=e2[:e2.index('function screenWorld')]
 head=head.replace('const W=900,H=520;\nconst hero={x:450,y:440,tx:null,ty:null,flip:false,mv:false};\nconst keys=new Set();let pending=null,near=null,raf=0,last=0,cv,cx;\n','')

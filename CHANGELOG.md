@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.91.0
+
+- Sumeri, verifica dei fatti: tolto un proverbio di cui non ho trovato la fonte e l'affermazione che il mosaico di coni di Uruk non si trovi altrove.
+
 ## v1.90.0
 
 - Preistoria, verifica dei fatti: corretti errori su Hylonomus e mammiferi, carbone, Anomalocaris, Meganeura, embrioni di dinosauro, «Gigante di Cardiff», Scipionyx, cervello di Selam, fuoco a Schöningen, selce e ossidiana, pugnale di Ötzi e il suo corredo, altezza del ragazzo del Turkana, utensili di Lomekwi.

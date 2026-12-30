@@ -87,7 +87,7 @@ MK("Che cosa si scriveva",3,6,[
 ["Che cosa raccontano le tavolette di conti?","La vita di ogni giorno","Le guerre spaziali|Il futuro|I sogni"]],
 null,
 ["Dalla contabilità alla poesia",`Dalla contabilità la scrittura passò a contratti, iscrizioni dei re, leggi, preghiere e incantesimi.`,`Poi nacque la letteratura, ma conti e contratti restarono la maggioranza.`],
-[`Esistono incantesimi sumerici contro il mal di denti e contro i morsi degli scorpioni.`,`I proverbi sumerici erano copiati a scuola: alcuni assomigliano ai nostri, come «chi parla troppo non costruisce niente».`],
+[`Esistono incantesimi sumerici contro il mal di denti e contro i morsi degli scorpioni.`,`I proverbi sumerici erano copiati a scuola, come esercizio di scrittura e di saggezza.`],
 ["Conti","Contratti","Iscrizioni dei re e leggi","Poemi e favole"],
 ["Un mercante vende un campo e vuole una prova: quale testo fa scrivere?","Un contratto con i testimoni","Una poesia|Una preghiera|Una favola"],
 [["Sono un tipo di testo.","Parlo di eroi.","Il più famoso racconta di Gilgamesh."],"Il poema","Il contratto|Il conto|L'etichetta",[["All'inizio si scrivevano soprattutto conti.","S"],["La maggior parte delle tavolette sono poesie.","L"],["I re scrivevano iscrizioni sui mattoni.","S"]],"La maggior parte delle tavolette sono conti e contratti.",[["Conto","Orzo e pecore"],["Contratto","Testimoni"],["Iscrizione","Imprese del re"],["Incantesimo","Contro le malattie"],["Poema","Gilgamesh"]]]),

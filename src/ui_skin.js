@@ -12,18 +12,6 @@ const BGS=(()=>{
  const palm=(x,y,h)=>`<path d="M${x} ${y} q6 -${h/2} 2 -${h}" stroke="#7a5a32" stroke-width="5" fill="none"/>`+[-60,-20,20,60,100,-100].map(a=>`<ellipse cx="${x+2}" cy="${y-h}" rx="26" ry="6" fill="#3f8a3a" transform="rotate(${a} ${x+2} ${y-h}) translate(18 0)"/>`).join("");
  const sv=b=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" preserveAspectRatio="xMidYMax slice">${b}</svg>`;
  return{
-  preistoria:sv(sky("#ffcf8a","#ffe9c4")+`<circle cx="480" cy="70" r="34" fill="#fff3c9"/>`+
-   `<path d="M60 200 L160 70 L190 80 L290 200Z" fill="#6d4c41"/><path d="M160 70 L190 80 L182 92 L168 90Z" fill="#ff7043"/>`+[0,1,2].map(i=>`<circle cx="${175+i*14}" cy="${52-i*16}" r="${12+i*5}" fill="#9e9e9e" opacity=".55"/>`).join("")+
-   hills("#8bc34a",205,26)+`<g fill="#4e6b3a"><ellipse cx="410" cy="182" rx="48" ry="20"/><path d="M440 176 q30 -20 34 -70 q2 -10 10 -8 q6 4 0 14 q-6 40 -32 72z"/><path d="M366 185 q-40 4 -66 -6 q30 0 64 -8z"/><rect x="380" y="190" width="9" height="26"/><rect x="430" y="190" width="9" height="26"/></g>`+
-   palm(90,240,80)+palm(540,245,95)+hills("#689f38",238,14)),
-  preistoria2:sv(sky("#ffd08a","#fff0cf")+`<circle cx="300" cy="150" r="70" fill="#ffb74d" opacity=".8"/>`+hills("#e0b46a",200,10)+
-   [[90,200],[470,195],[300,205]].map(([x,y])=>`<path d="M${x} ${y} q2 -30 -8 -55 M${x} ${y} q2 -30 12 -55" stroke="#5d4030" stroke-width="5" fill="none"/><ellipse cx="${x}" cy="${y-58}" rx="44" ry="11" fill="#5f7d3a"/>`).join("")+hills("#cfa057",236,10)),
-  preistoria3:sv(sky("#bfe1ff","#eef7ff")+`<path d="M0 190 L110 70 L190 150 L270 60 L380 170 L470 90 L600 190 V260 H0Z" fill="#90a4ae"/><path d="M110 70 L135 98 L118 96 L96 86Z M270 60 L298 92 L276 90 L250 84Z M470 90 L495 116 L474 112 L452 108Z" fill="#fff"/>`+
-   `<g fill="#6d4c41"><ellipse cx="400" cy="196" rx="44" ry="28"/><circle cx="445" cy="180" r="20"/><path d="M455 190 q14 22 4 40" stroke="#6d4c41" stroke-width="9" fill="none"/><rect x="372" y="208" width="12" height="26"/><rect x="412" y="208" width="12" height="26"/></g><path d="M448 196 q26 6 30 -14" stroke="#fffde7" stroke-width="5" fill="none"/>`+hills("#eceff1",232,10)),
-  preistoria4:sv(sky("#a7d8ff","#e9f6ff")+hills("#9ccc65",190,22)+`<g stroke="#c5a03f" stroke-width="3">${[0,1,2,3,4].map(i=>`<line x1="${330+i*14}" y1="${200+i*2}" x2="${430+i*14}" y2="${200+i*2}"/>`).join("")}</g>`+
-   [[110,210],[190,215]].map(([x,y])=>`<rect x="${x-24}" y="${y-30}" width="48" height="30" fill="#bc8f5f"/><path d="M${x-32} ${y-28} L${x} ${y-62} L${x+32} ${y-28}Z" fill="#a1887f"/><circle cx="${x+4}" cy="${y-78}" r="7" fill="#bdbdbd" opacity=".6"/>`).join("")+hills("#7cb342",240,10)),
-  preistoria5:sv(sky("#5b4b8a","#ffb27a")+`<circle cx="300" cy="200" r="46" fill="#ffd27a"/>`+hills("#5d7a45",208,8)+
-   [[140,1],[240,0],[360,1],[460,0]].map(([x,t])=>`<rect x="${x-26}" y="${150+t*10}" width="16" height="${58-t*10}" fill="#546e7a"/><rect x="${x+10}" y="${150+t*10}" width="16" height="${58-t*10}" fill="#546e7a"/>${t?"":`<rect x="${x-30}" y="140" width="60" height="12" fill="#607d8b"/>`}`).join("")+hills("#4a6a38",238,6)),
   roma:sv(sky("#9fd3ff","#fff1d6")+hills("#a5c46a",190,30)+`<g fill="#f3e9d6"><path d="M240 110 L300 84 L360 110Z"/><rect x="236" y="110" width="128" height="8"/>${cols(242,178,6,10,60,"#f3e9d6")}<rect x="232" y="178" width="136" height="8"/></g>`+cyp(170,200,70)+cyp(190,205,55)+cyp(420,200,64)+pine(520,215)+hills("#7fa650",236,10)),
   roma2:sv(sky("#8fd0ff","#e8f7ff")+`<rect y="170" width="600" height="90" fill="#2f7fbf"/><path d="M0 182 q30 -6 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke="#9fd6ff" stroke-width="3" fill="none"/>`+
    `<g transform="translate(240 120)"><path d="M0 60 L130 60 L118 80 L14 80Z" fill="#7b4b2a"/><line x1="64" y1="60" x2="64" y2="0" stroke="#5a3a1a" stroke-width="4"/><path d="M66 6 L110 14 L110 50 L66 54Z" fill="#f4e3c1"/><path d="M130 60 l18 -6 l-10 12z" fill="#7b4b2a"/>${[0,1,2,3,4,5,6].map(i=>`<line x1="${20+i*14}" y1="78" x2="${12+i*14}" y2="96" stroke="#5a3a1a" stroke-width="2"/>`).join("")}</g>`+`<path d="M470 172 l40 -26 l40 26z" fill="#c8b48a"/><rect x="480" y="160" width="10" height="12" fill="#e0d2b0"/>`),
@@ -49,9 +37,23 @@ const BGS=(()=>{
   hall:sv(sky("#cfe7ff","#fff6e8")+`<g fill="#f2eadb"><path d="M150 100 L300 50 L450 100Z"/><rect x="146" y="100" width="308" height="12"/>${cols(160,215,9,14,100,"#f2eadb")}<rect x="140" y="215" width="320" height="12"/></g>`+
    `<rect x="200" y="125" width="20" height="60" fill="#d6334a" opacity=".85"/><rect x="290" y="125" width="20" height="60" fill="#c8743a" opacity=".85"/><rect x="380" y="125" width="20" height="60" fill="#d9a21b" opacity=".85"/>`+pine(80,240)+pine(530,240))
  }})();
-BGS.giappone2=BGS.giappone3=BGS.giappone4=BGS.giappone5=BGS.giappone;BGS.nok2=BGS.nok3=BGS.nok4=BGS.nok5=BGS.nok;BGS.egitto2=BGS.egitto3=BGS.egitto4=BGS.egitto5=BGS.egitto;BGS.sumeri2=BGS.sumeri3=BGS.sumeri4=BGS.sumeri5=BGS.sumeri;BGS.assiri2=BGS.assiri3=BGS.assiri4=BGS.assiri5=BGS.assiri;BGS.cina2=BGS.cina3=BGS.cina4=BGS.cina5=BGS.cina;BGS.han=BGS.han2=BGS.han3=BGS.han4=BGS.han5=BGS.cina;BGS.indo=BGS.indo2=BGS.indo3=BGS.indo4=BGS.indo5=BGS.egitto;BGS.vedica=BGS.vedica2=BGS.vedica3=BGS.vedica4=BGS.vedica5=BGS.egitto;BGS.maurya=BGS.maurya2=BGS.maurya3=BGS.maurya4=BGS.maurya5=BGS.egitto;BGS.hindukush=BGS.hindukush2=BGS.hindukush3=BGS.hindukush4=BGS.hindukush5=BGS.egitto;BGS.babilonesi=BGS.babilonesi2=BGS.babilonesi3=BGS.babilonesi4=BGS.babilonesi5=BGS.sumeri;BGS.micenei=BGS.micenei2=BGS.micenei3=BGS.micenei4=BGS.micenei5=BGS.egitto;BGS.fenici=BGS.fenici2=BGS.fenici3=BGS.fenici4=BGS.fenici5=BGS.egitto;BGS.etruschi=BGS.etruschi2=BGS.etruschi3=BGS.etruschi4=BGS.etruschi5=BGS.egitto;BGS.persia=BGS.persia2=BGS.persia3=BGS.persia4=BGS.persia5=BGS.egitto;BGS.sciti=BGS.sciti2=BGS.sciti3=BGS.sciti4=BGS.sciti5=BGS.egitto;BGS.celti2=BGS.celti3=BGS.celti4=BGS.celti5=BGS.celti;BGS.ext=BGS.hall;
+BGS.giappone2=BGS.giappone3=BGS.giappone4=BGS.giappone5=BGS.giappone;BGS.nok2=BGS.nok3=BGS.nok4=BGS.nok5=BGS.nok;BGS.egitto2=BGS.egitto3=BGS.egitto4=BGS.egitto5=BGS.egitto;BGS.sumeri2=BGS.sumeri3=BGS.sumeri4=BGS.sumeri5=BGS.sumeri;BGS.assiri2=BGS.assiri3=BGS.assiri4=BGS.assiri5=BGS.assiri;BGS.cina2=BGS.cina3=BGS.cina4=BGS.cina5=BGS.cina;BGS.han=BGS.han2=BGS.han3=BGS.han4=BGS.han5=BGS.cina;BGS.celti2=BGS.celti3=BGS.celti4=BGS.celti5=BGS.celti;BGS.ext=BGS.hall;
 const BGTINT={giappone:"#fceef2",cina:"#fbf1e6",han:"#eef2f8",indo:"#fbf0dc",vedica:"#fff2e2",maurya:"#eef2fb",hindukush:"#eef3f6",babilonesi:"#eef1fb",micenei:"#fbeff0",fenici:"#f6eefb",etruschi:"#fbf0e8",persia:"#fbf4e4",sciti:"#f6f3dc",celti:"#eef5e6",nok:"#fbeee2",assiri:"#eef5f1",sumeri:"#fbf0dc",preistoria:"#fff1dc",roma:"#fdf1e4",egitto:"#fff6dd",hall:"#f6f2ff"};
 function curReg(){try{return lastReg||room||"hall"}catch(e){return "hall"}}
 function skinBox(key){key=String(key||"hall");const pf=(key.match(/^[a-z]+/)||["hall"])[0],k=BGS[key]?key:BGS[pf]?pf:"hall";
  if(box.dataset.bg==k)return;box.dataset.bg=k;box.style.setProperty("--bgimg",`url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(BGS[k])}")`);
  box.style.setProperty("--tint",BGTINT[k.replace(/\d+$/,"")]||"#fdf6e9")}
+
+// l'insegnante della schermata si muove: al posto del ritratto fermo si mette la tela animata del 3D
+(()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ let cur=null,raf=0,ultimo=0;
+ const parla=()=>{try{return !!(TTS.au&&!TTS.au.paused&&!TTS.au.ended)||(typeof speechSynthesis!="undefined"&&speechSynthesis.speaking)}catch(e){return false}};
+ const giro=t=>{if(!cur||!cur.v.cv.isConnected||ov.style.display=="none"){raf=0;cur=null;return}raf=requestAnimationFrame(giro);
+  if(t-ultimo<30)return;ultimo=t;try{cur.v.disegna(t,parla())}catch(e){console.warn("vivo",e);raf&&cancelAnimationFrame(raf);raf=0;cur=null}};
+ new MutationObserver(ms=>{for(const m of ms)for(const e of m.addedNodes){if(e.nodeType!=1)continue;
+  const img=e.matches("img.port.p3")?e:e.querySelector("img.port.p3");
+  if(img&&img.dataset.p){const id=img.dataset.p,look=id=="hero"?heroLook():staffLook(NPCS.find(n=>n.id==id)),v=W3D.vivo&&W3D.vivo(look,id=="hero"?"r":"");
+   if(v){v.cv.className=img.className+" vivo";v.disegna(performance.now(),false);img.replaceWith(v.cv);cur={v};if(!raf)raf=requestAnimationFrame(giro)}}
+  if(cur){if(e.matches(".fb.ok")||e.querySelector(".fb.ok"))cur.v.reagisci("si");else if(e.matches(".fb.bad.pop")||e.querySelector(".fb.bad.pop"))cur.v.reagisci("no")}
+ }}).observe(box,{childList:true,subtree:true});
+})();

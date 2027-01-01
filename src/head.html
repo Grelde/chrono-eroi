@@ -94,8 +94,8 @@ div.port,canvas.port{flex:0 0 auto;background:linear-gradient(#cfe8ff,#f3e6c8);b
 #ov .top .bar{height:14px;background:#ffffffb3;box-shadow:inset 0 1px 3px #0002}
 #ov .top .bar>i{background:linear-gradient(90deg,#34d399,#10b981);border-radius:8px;box-shadow:0 0 10px #10b98199}
 #ov .npcrow{flex-direction:column;align-items:flex-start;gap:0;margin-top:0}
-#ov img.port.p3{flex:0 0 auto;width:140px;height:163px;margin:-8px 0 -4px 6px;background:none;border:0;filter:drop-shadow(0 10px 8px #0005);animation:pin .45s ease-out;position:relative;z-index:1}
-#ov canvas.port{width:112px;height:131px;border-radius:24px;background:radial-gradient(circle at 50% 35%,#ffffffd9,#ffffff59 70%);border:3px solid #fff;box-shadow:0 8px 22px #0003}
+#ov .port.p3{flex:0 0 auto;width:140px;height:163px;margin:-8px 0 -4px 6px;background:none;border:0;filter:drop-shadow(0 10px 8px #0005);animation:pin .45s ease-out;position:relative;z-index:1}
+#ov canvas.port:not(.p3){width:112px;height:131px;border-radius:24px;background:radial-gradient(circle at 50% 35%,#ffffffd9,#ffffff59 70%);border:3px solid #fff;box-shadow:0 8px 22px #0003}
 @keyframes pin{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
 #ov .bubble{background:#fffffff2;backdrop-filter:blur(8px);border-radius:22px;padding:14px 16px;box-shadow:0 10px 30px #0002;font-size:1.06rem}
 #ov .bubble{width:100%}#ov .bubble:before{left:58px;top:-9px;bottom:auto;border:9px solid transparent;border-bottom-color:#fffffff2;border-top:0}

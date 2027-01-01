@@ -12,7 +12,7 @@ import bpy
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
-import kit, piante_arredi, allestimenti, luci, reperti, reperti_egitto  # noqa: E402,F401
+import kit, piante_arredi, allestimenti, luci, reperti, reperti_egitto, reperti_sumeri  # noqa: E402,F401
 
 try:
     import edificio, personaggi  # noqa: E402,F401

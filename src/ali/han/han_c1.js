@@ -169,7 +169,7 @@ MK("La fine di Chen Sheng",3,6,[
 [["Fui il cocchiere di Chen Sheng.","Lo uccisi mentre fuggiva.","Mi arresi ai Qin."],"Zhuang Jia","Tian Zang|Zhang Han|Wu Chen",[["Chen Sheng fece uccidere un vecchio compagno dei campi.","S"],["Chen Sheng regnò per trent'anni.","L"],["Wu Guang fu ucciso da un suo generale.","S"]],"Chen Sheng fu re per circa sei mesi.",[["Vecchio compagno","Ucciso"],["Tian Zang","Uccise Wu Guang"],["Zhang Han","Vincitore"],["Zhuang Jia","Cocchiere traditore"],["Sei mesi","Regno"]]]),
 
 MK("Xiang Yu, il gigante di Chu",3,6,[
-`Dopo di me la guida dei ribelli passò a una famiglia nobile di Chu: Xiang Liang e suo nipote Xiang Yu, nipoti del generale Xiang Yan. Si erano ribellati uccidendo il governatore della commenda di Kuaiji.`,
+`Dopo di me la guida dei ribelli passò a una famiglia nobile di Chu: Xiang Liang, figlio del generale Xiang Yan, e suo nipote Xiang Yu. Si erano ribellati uccidendo il governatore della commenda di Kuaiji.`,
 `Xiang Yu era alto e fortissimo: si diceva che riuscisse a sollevare un grande tripode di bronzo. Da ragazzo non voleva studiare né la scrittura né la scherma: «Voglio imparare a combattere contro diecimila uomini», diceva.`,
 `Per avere il sostegno del popolo, Xiang Liang trovò un nipote del re Huai di Chu, che faceva il pastore, e lo mise sul trono con lo stesso nome di suo nonno: re Huai.`],
 [["A quale famiglia passò la guida dei ribelli?","A una famiglia nobile di Chu","A una famiglia di Qin|A una famiglia di mercanti|A una famiglia di Xiongnu"],

@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.121.0
+
+- Ala di Cina Qin e Han: verificati i fatti. Corretti: il «viola Han», l'arciere inginocchiato, la famiglia di Xiang Yu, i canti di Gaixia, la data del Capodanno cinese, Kangju, i fratelli Ban, l'anno del viaggio di Ban Zhao, Deng Sui a sei anni, la data dell'operazione di Guan Yu nel romanzo, il titolo di re di Cao Cao e l'anno in cui Sun Quan diventò imperatore.
+
 ## v1.120.0
 
 - Sale dei Sumeri: al posto delle emoji ci sono reperti in 3D (vaso di Warka, Dama di Uruk, lira di Ur, Gioco reale, tavolette, sigilli, Gudea e gli altri) e immagini nello stile dei mosaici e dei rilievi sumeri.

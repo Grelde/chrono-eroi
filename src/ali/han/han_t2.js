@@ -33,7 +33,7 @@ MK("Il libro bruciato",3,6,[
 [["Chi pregò Cao Cao di perdonare Hua Tuo?","Il consigliere Xun Yu","Fan A|Liu Bei|Zhang Heng"],
 ["Che cosa disse Xun Yu della sua arte?","Che salva la vita a molti","Che era inutile|Che era magia|Che era pericolosa"],
 ["Cao Cao lo ascoltò?","No","Sì|In parte|Non rispose"],
-["A che cosa paragonò Hua Tuo Cao Cao?","A un topo","A un drago|A un cavallo|A una tigre"],
+["A quale animale Cao Cao paragonò Hua Tuo?","A un topo","A un drago|A un cavallo|A una tigre"],
 ["Che cosa capì Hua Tuo in prigione?","Che non sarebbe uscito vivo","Che sarebbe stato liberato presto|Che era innocente|Niente"],
 ["Che cosa diede al carceriere?","Un libro con le sue conoscenze mediche","Una moneta d'oro|Una lettera d'amore|Un ago"],
 ["Che cosa disse del libro?","Che poteva salvare la vita alle persone","Che era segreto|Che era noioso|Che era una favola"],
@@ -80,7 +80,7 @@ MK("Il rimpianto di Cao Cao",3,6,[
 
 MK("Storia o romanzo?",3,6,[
 `Più di mille anni dopo la mia morte, nel XIV secolo, fu scritto il famoso romanzo I Tre Regni. Lì compaio anch'io, ma in storie che non sono del tutto vere.`,
-`Nel romanzo opero il braccio del generale Guan Yu, ferito da una freccia avvelenata: gli raschio l'osso mentre lui gioca a scacchi senza un lamento. In realtà quell'operazione avvenne nel 219, quando io ero già morto.`,
+`Nel romanzo opero il braccio del generale Guan Yu, ferito da una freccia avvelenata: gli raschio l'osso mentre lui gioca a scacchi senza un lamento. Il romanzo colloca la scena nel 219, quando io ero già morto.`,
 `Sempre nel romanzo propongo a Cao Cao di aprirgli la testa con un'ascia per curare il suo male. Lui pensa che io voglia ucciderlo e mi fa arrestare. È una storia inventata, ma è diventata famosissima.`],
 [["Quando fu scritto il romanzo I Tre Regni?","Nel XIV secolo","Nel II secolo|Nel XX secolo|Nel 208"],
 ["Quanto tempo dopo la morte di Hua Tuo?","Più di mille anni","Un anno|Dieci anni|Cento anni"],
@@ -89,7 +89,7 @@ MK("Storia o romanzo?",3,6,[
 ["Che ferita aveva Guan Yu?","Una freccia avvelenata nel braccio","Una gamba rotta|Mal di denti|Una febbre"],
 ["Che cosa fa Hua Tuo nel romanzo?","Gli raschia l'osso","Gli taglia il braccio|Gli dà il vino|Niente"],
 ["Che cosa fa intanto Guan Yu?","Gioca a scacchi senza un lamento","Urla|Dorme|Scappa"],
-["In che anno avvenne davvero quell'operazione?","Nel 219","Nel 140|Nel 105|Nel 1400"],
+["In che anno il romanzo colloca quella scena?","Nel 219","Nel 140|Nel 105|Nel 1400"],
 ["Hua Tuo era vivo nel 219?","No, era già morto","Sì|Era in prigione|Era a Roma"],
 ["Che cosa propone a Cao Cao nel romanzo?","Di aprirgli la testa con un'ascia","Di andare in vacanza|Di bere il tè|Di dormire"],
 ["Che cosa pensa Cao Cao nel romanzo?","Che Hua Tuo voglia ucciderlo","Che sia un'ottima idea|Che sia uno scherzo|Niente"],
@@ -100,9 +100,9 @@ MK("Storia o romanzo?",3,6,[
 ["Perché è importante distinguere la storia dalle leggende?","Per sapere che cosa accadde davvero, pur godendosi i racconti","Perché le leggende sono vietate|Non è importante|Perché la storia è noiosa"]],
 ["Due Hua Tuo",`Il romanzo I Tre Regni, del XIV secolo, fa operare a Hua Tuo il braccio di Guan Yu.`,`Ma Hua Tuo era già morto nel 219, e la storia dell'ascia per Cao Cao è inventata.`],
 [`Le Cronache dei Tre Regni raccontano davvero che un medico raschiò l'osso del braccio di Guan Yu mentre lui banchettava, ma non dicono che fosse Hua Tuo.`,`Il romanzo I Tre Regni è attribuito a Luo Guanzhong ed è uno dei quattro grandi romanzi classici della Cina.`],
-["Hua Tuo muore intorno al 208","Guan Yu viene operato nel 219","Nel XIV secolo si scrive il romanzo","Il romanzo unisce Hua Tuo e Guan Yu"],
+["Hua Tuo muore intorno al 208","Guan Yu muore nel 219","Nel XIV secolo si scrive il romanzo","Il romanzo unisce Hua Tuo e Guan Yu"],
 ["Si può amare un romanzo storico sapendo che non è tutto vero?","Sì, basta ricordare che è un racconto e non un libro di storia","No, mai|Solo se è tutto vero|Solo se è corto"],
-[["Fui ferito da una freccia avvelenata.","Giocavo a scacchi mentre mi operavano.","Sono un eroe del romanzo I Tre Regni."],"Guan Yu","Cao Cao|Hua Tuo|Cao Chong",[["Il romanzo I Tre Regni fu scritto nel XIV secolo.","S"],["Hua Tuo operò davvero Guan Yu nel 219.","L"],["La storia dell'ascia per Cao Cao è inventata.","S"]],"Nel 219 Hua Tuo era già morto.",[["XIV secolo","Romanzo"],["Guan Yu","Braccio ferito"],["219","Operazione vera"],["Ascia","Storia inventata"],["Luo Guanzhong","Autore"]]]),
+[["Fui ferito da una freccia avvelenata.","Giocavo a scacchi mentre mi operavano.","Sono un eroe del romanzo I Tre Regni."],"Guan Yu","Cao Cao|Hua Tuo|Cao Chong",[["Il romanzo I Tre Regni fu scritto nel XIV secolo.","S"],["Hua Tuo operò davvero Guan Yu nel 219.","L"],["La storia dell'ascia per Cao Cao è inventata.","S"]],"Nel 219 Hua Tuo era già morto.",[["XIV secolo","Romanzo"],["Guan Yu","Braccio ferito"],["219","Scena del romanzo"],["Ascia","Storia inventata"],["Luo Guanzhong","Autore"]]]),
 
 MK("Zhang Zhongjing e le febbri",3,6,[
 `Al mio tempo visse un altro grande medico, Zhang Zhongjing. La sua famiglia era numerosissima, più di duecento persone, ma in meno di dieci anni ne morirono due terzi, quasi tutti per febbri terribili.`,

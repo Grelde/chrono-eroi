@@ -100,10 +100,10 @@ MK("Il re di Dayuan",3,6,[
 ["Che cosa mostra il viaggio di popolo in popolo?","Che in Asia centrale esistevano già strade e contatti tra regni vicini","Che nessuno viaggiava|Che erano tutti nemici|Niente"],
 ["Perché la promessa di doni funzionò?","Le merci cinesi, come la seta, erano desiderate e rare a ovest","Perché il re era povero|Non funzionò|Perché i doni erano cavalli"]],
 ["Di regno in regno",`A Dayuan, nella valle di Fergana, il re aiutò Zhang Qian con guide e interpreti.`,`Passando per Kangju, Zhang Qian arrivò infine dai Yuezhi.`],
-[`Kangju corrisponde più o meno alla Sogdiana, la terra di Samarcanda, nell'attuale Uzbekistan.`,`Zhang Qian scrisse che a Dayuan c'erano più di settanta città, grandi e piccole, e una popolazione di diverse centinaia di migliaia di persone.`],
+[`Kangju stava nelle steppe a nord della Sogdiana, la terra di Samarcanda, nell'attuale Uzbekistan.`,`Zhang Qian scrisse che a Dayuan c'erano più di settanta città, grandi e piccole, e una popolazione di diverse centinaia di migliaia di persone.`],
 ["Zhang Qian arriva a Dayuan","Parla con il re","Il re gli dà guide e interpreti","Passa per Kangju e arriva dai Yuezhi"],
 ["Perché aiutare chi viene da lontano può essere utile a tutti?","Perché nascono amicizie e scambi di cose e idee","Non è utile|Perché si guadagna sempre|Perché lo dice la legge"],
-[["Ero un paese a nord-ovest di Dayuan.","Accompagnai Zhang Qian dai Yuezhi.","Oggi mi colleghi a Samarcanda."],"Kangju","Dayuan|Daxia|Wusun",[["Il re di Dayuan diede guide a Zhang Qian.","S"],["Il re di Dayuan imprigionò Zhang Qian.","L"],["A Dayuan c'erano vigneti.","S"]],"Il re di Dayuan aiutò Zhang Qian.",[["Dayuan","Fergana"],["Vigneti","Coltivazione"],["Interpreti","Aiuto del re"],["Kangju","Sogdiana"],["Yuezhi","Meta"]]]),
+[["Ero un paese a nord-ovest di Dayuan.","Accompagnai Zhang Qian dai Yuezhi.","Stavo a nord della terra di Samarcanda."],"Kangju","Dayuan|Daxia|Wusun",[["Il re di Dayuan diede guide a Zhang Qian.","S"],["Il re di Dayuan imprigionò Zhang Qian.","L"],["A Dayuan c'erano vigneti.","S"]],"Il re di Dayuan aiutò Zhang Qian.",[["Dayuan","Fergana"],["Vigneti","Coltivazione"],["Interpreti","Aiuto del re"],["Kangju","Steppe"],["Yuezhi","Meta"]]]),
 
 MK("I Yuezhi non tornano",3,6,[
 `Finalmente trovai i Yuezhi. Ma non erano più un popolo in fuga: avevano attraversato il fiume Oxus e conquistato la terra di Daxia, la Battriana, dove vivevano ricchi e tranquilli.`,

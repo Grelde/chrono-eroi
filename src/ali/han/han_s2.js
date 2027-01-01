@@ -110,10 +110,10 @@ MK("Ottomila volti",3,6,[
 ["Che cosa succede ai colori quando si scava?","Si rovinano in pochi minuti","Diventano più brillanti|Restano uguali|Diventano d'oro"]],
 null,
 ["L'esercito dipinto",`Circa ottomila soldati di terracotta, alti come uomini, con teste rifinite a mano.`,`Erano dipinti a colori vivaci, che si rovinano all'aria quando vengono scavati.`],
-[`Il viola dei soldati è un colore artificiale chiamato «blu Han» o «viola Han»: i chimici di oggi lo studiano per le sue proprietà speciali.`,`L'arciere inginocchiato, trovato nella fossa 2, è l'unica statua trovata quasi intera, senza bisogno di essere ricomposta.`],
+[`Il viola dei soldati è un colore artificiale chiamato «viola Han»: i chimici di oggi lo studiano per le sue proprietà speciali.`,`L'arciere inginocchiato, trovato nella fossa 2, è una delle pochissime statue trovate quasi intere, senza bisogno di essere ricomposte.`],
 ["Gli artigiani fanno i corpi con gli stampi","Rifiniscono ogni testa a mano","Dipingono i soldati","I colori svaniscono quando si scava"],
 ["Perché gli artigiani fecero volti tutti diversi, secondo te?","Perché l'esercito sembrasse vero e vivo","Per sbaglio|Perché erano pigri|Perché non avevano stampi"],
-[["Sono una statua di terracotta.","Fui trovato nella fossa 2.","Sono l'unica statua trovata quasi intera."],"L'arciere inginocchiato","Il generale|Il cavaliere|L'auriga",[["Ogni testa dei soldati fu rifinita a mano.","S"],["I soldati di terracotta sono sempre stati grigi.","L"],["Ci sono circa ottomila soldati.","S"]],"All'inizio erano dipinti a colori vivaci.",[["Ottomila","Soldati"],["Stampi","Corpi"],["Mano","Volti"],["Colori","Pittura"],["Viola Han","Pigmento"]]]),
+[["Sono una statua di terracotta.","Fui trovato nella fossa 2.","Ho un ginocchio a terra e reggevo una balestra."],"L'arciere inginocchiato","Il generale|Il cavaliere|L'auriga",[["Ogni testa dei soldati fu rifinita a mano.","S"],["I soldati di terracotta sono sempre stati grigi.","L"],["Ci sono circa ottomila soldati.","S"]],"All'inizio erano dipinti a colori vivaci.",[["Ottomila","Soldati"],["Stampi","Corpi"],["Mano","Volti"],["Colori","Pittura"],["Viola Han","Pigmento"]]]),
 
 MK("Carri, acrobati e uccelli",3,6,[
 `Intorno alla mia tomba gli archeologi hanno trovato molte altre fosse. Nel 1980 apparvero due carri di bronzo grandi la metà del vero, ognuno con quattro cavalli: il secondo ha un tetto per riposare durante il viaggio.`,

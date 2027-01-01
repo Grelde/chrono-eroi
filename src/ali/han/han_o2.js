@@ -58,7 +58,7 @@ MK("Le Scogliere Rosse",3,6,[
 
 MK("Duca e re di Wei",3,6,[
 `Dopo Chibi la Cina restò divisa in tre: io al nord, Sun Quan a sud-est, Liu Bei a ovest, nel Sichuan. Erano i semi dei Tre Regni.`,
-`L'imperatore, che era nelle mie mani, mi nominò duca di Wei nel 213 d.C. e re di Wei nel 216. Ero il primo uomo fuori dalla famiglia Liu a ricevere il titolo di re dopo l'inizio degli Han.`,
+`L'imperatore, che era nelle mie mani, mi nominò duca di Wei nel 213 d.C. e re di Wei nel 216. Dai primi tempi degli Han il titolo di re spettava solo ai Liu: il mio era un segno chiarissimo.`,
 `Nel 219 combattei contro Liu Bei per la valle di Hanzhong, ma senza successo. Una sera diedi come parola d'ordine «costola di pollo». Il funzionario Yang Xiu capì che volevo ritirarmi: la costola ha poca carne ma buttarla dispiace. Indovinò, ma lo feci giustiziare.`],
 [["In quante parti restò divisa la Cina dopo Chibi?","In tre","In due|In dieci|Restò unita"],
 ["Dove era Cao Cao?","Al nord","Al sud-est|A ovest|In Giappone"],
@@ -67,7 +67,7 @@ MK("Duca e re di Wei",3,6,[
 ["Di che cosa erano i semi queste divisioni?","Dei Tre Regni","Della dinastia Qin|Della Via della seta|Dei Turbanti gialli"],
 ["In che anno Cao Cao fu nominato duca di Wei?","Nel 213 d.C.","Nel 196 d.C.|Nel 220 d.C.|Nel 200 d.C."],
 ["In che anno diventò re di Wei?","Nel 216 d.C.","Nel 213 d.C.|Nel 208 d.C.|Nel 220 d.C."],
-["Che cosa aveva di speciale quel titolo di re?","Era il primo fuori dalla famiglia Liu dopo l'inizio degli Han","Era il primo re della storia|Era un titolo romano|Niente"],
+["Che cosa aveva di speciale quel titolo di re?","Di solito spettava solo alla famiglia Liu","Era il primo re della storia|Era un titolo romano|Niente"],
 ["Per quale valle combatté nel 219?","La valle di Hanzhong","La valle del Nilo|La valle di Fergana|La valle dei re"],
 ["Contro chi?","Contro Liu Bei","Contro Sun Quan|Contro Yuan Shao|Contro i Wuhuan"],
 ["Quale fu la parola d'ordine?","Costola di pollo","Drago d'oro|Vento della testa|Cielo giallo"],
@@ -143,7 +143,7 @@ MK("Solo il talento",3,6,[
 MK("La fine degli Han",3,6,[
 `Morii a Luoyang all'inizio del 220 d.C., a sessantacinque anni. Nel testamento chiesi un funerale semplice: niente oro, giada o tesori nella tomba, e le mie vesti di tutti i giorni. Dissi anche che le mie concubine potevano fare scarpe di seta da vendere per vivere.`,
 `Mio figlio Cao Pi ereditò il titolo di re di Wei. Alla fine dello stesso anno l'imperatore Xian, l'ultimo degli Han, gli cedette il trono in una grande cerimonia, come se fosse un dono volontario.`,
-`Cao Pi fondò la dinastia Wei. L'imperatore Xian diventò duca di Shanyang e visse tranquillo fino al 234. Dopo più di quattrocento anni la dinastia Han era finita; nel 221 Liu Bei e poi Sun Quan si proclamarono imperatori: era l'epoca dei Tre Regni.`],
+`Cao Pi fondò la dinastia Wei. L'imperatore Xian diventò duca di Shanyang e visse tranquillo fino al 234. Dopo più di quattrocento anni la dinastia Han era finita; nel 221 Liu Bei, e nel 229 Sun Quan, si proclamarono imperatori: era l'epoca dei Tre Regni.`],
 [["Dove morì Cao Cao?","A Luoyang","A Xu|A Chang'an|A Qiao"],
 ["Quando morì?","All'inizio del 220 d.C.","Nel 208 d.C.|Nel 234 d.C.|Nel 184 d.C."],
 ["Quanti anni aveva?","Sessantacinque","Trenta|Novanta|Quaranta"],

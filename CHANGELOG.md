@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.125.0
+
+- Ala della valle dell'Indo: riscritte le risposte sbagliate di circa 2.000 domande, perché quella giusta non si riconosca più dalla lunghezza.
+
 ## v1.124.0
 
 - Ala della Cina Qin e Han: riscritte le risposte sbagliate di circa 1.800 domande, perché quella giusta non si riconosca più dalla lunghezza.

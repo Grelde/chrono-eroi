@@ -1,5 +1,10 @@
 # Cambiamenti
 
+## v1.125.0
+
+- Schermata delle domande: sfondi ridisegnati per le 5 sale della Preistoria (brachiosauro, stegosauro, savana, mammut, villaggio, megaliti) e scenari propri per le ali che mostravano le piramidi o lo ziggurat di un'altra.
+- L'insegnante ora si muove: respira, sbatte gli occhi, saluta, spiega con le mani, muove la bocca quando legge e reagisce alle risposte.
+
 ## v1.124.0
 
 - Ala della Cina Qin e Han: riscritte le risposte sbagliate di circa 1.800 domande, perché quella giusta non si riconosca più dalla lunghezza.

@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.133.0
+
+- Sale dei Babilonesi: al posto delle emoji ci sono reperti in 3D (la stele di Hammurabi, i kudurru, la Porta di Ishtar, i giardini pensili, la torre di Babilonia, il cilindro di Ciro e gli altri) e immagini a mattoni smaltati alle pareti.
+
 ## v1.132.0
 
 - Sale degli Assiri: al posto delle emoji ci sono reperti in 3D (l'obelisco nero, i prismi, gli avori di Nimrud, il lamassu, le porte di Balawat, i plastici e gli altri) e immagini nello stile dei rilievi assiri.

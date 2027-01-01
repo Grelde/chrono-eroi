@@ -24,7 +24,7 @@ def _chioma(k, p, r, colori, seme, quante):
 
 
 def _tronco(k, h, r, col):
-    k.metti(k.gobbe(k.cono(r, r * .55, h, 12), r * .22, 4.0), col, (0, h / 2, 0))
+    k.metti(k.gobbe(k.tronco_cono(r, r * .55, h, 12), r * .22, 4.0), col, (0, h / 2, 0))
     for i in range(5):  # radici
         a = i * 2 * PI / 5 + .4
         k.metti(k.bezier((math.cos(a) * r * .5, .42, math.sin(a) * r * .5), (math.cos(a) * r, .2, math.sin(a) * r),
@@ -47,13 +47,13 @@ def pino(k):
     _tronco(k, 1.7, .28, '#8a5a2b')
     for i in range(5):
         y, r = 1.75 + i * .78, 1.7 - i * .29
-        base = k.metti(k.gobbe(k.cono(r * .72, .05, 1.25, 14), .16, 3.0), '#2a8043', (0, y, 0))
+        base = k.metti(k.gobbe(k.tronco_cono(r * .72, .05, 1.25, 14), .16, 3.0), '#2a8043', (0, y, 0))
         ramo = k.muovi(k.cono(.11, 0, .52, 4), p=(0, 0, .2), rot=(PI * .62, 0, 0), s=(1, 1, .45))
         k.metti(k.copie(ramo, [(math.cos(a * 2 * PI / 15 + i) * r * .66, y - .45 + (a % 2) * .12, math.sin(a * 2 * PI / 15 + i) * r * .66) for a in range(15)]), '#2f8f4a')
         for a in range(13):  # frange di aghi verso l'esterno
             t = a * 2 * PI / 13 + i * .7
             k.metti(_foglia(k, .42, .13), '#3aa556' if a % 3 else '#2f8f4a', (math.cos(t) * r * .8, y - .52, math.sin(t) * r * .8), (.45, PI / 2 - t, 0))
-    k.metti(k.cono(.2, 0, .6, 10), '#3aa556', (0, 5.45, 0))
+    k.metti(k.tronco_cono(.2, 0, .6, 10), '#3aa556', (0, 5.45, 0))
 
 
 @modello
@@ -101,7 +101,7 @@ def ciuffo(k):
     for i in range(8):
         a = i * 2.4
         x, z, h = math.cos(a), math.sin(a), .28 + (i * 7 % 5) * .05
-        k.metti(k.cono(.035, 0, h, 3), '#5cc24a' if i % 3 else '#3f9d3a', (x * .12, h * .46, z * .12), (z * .45, 0, -x * .45), (1, 1, .45))
+        k.metti(k.tronco_cono(.035, 0, h, 3), '#5cc24a' if i % 3 else '#3f9d3a', (x * .12, h * .46, z * .12), (z * .45, 0, -x * .45), (1, 1, .45))
 
 
 @modello
@@ -427,7 +427,7 @@ def lesena_classica(k):
 def lesena_egizia(k):
     st = '#e0c088'
     _base(k, '#c9a35c')
-    k.metti(k.onde(k.cono(.27, .22, 2.45, 48), 8, .1), st, (0, 1.62, .06))
+    k.metti(k.onde(k.tronco_cono(.27, .22, 2.45, 48), 8, .1), st, (0, 1.62, .06))
     for y, c in ((.6, '@tinta'), (.74, '#d4a017'), (2.55, '#d4a017'), (2.69, '@tinta')):
         k.metti(k.anello(.25, .045, lati=5, ris=20), c, (0, y, .06), (PI / 2, 0, 0))
     k.Y(.23, .42, .38, '@tinta', (0, 3.03, .06), lati=16)
@@ -441,7 +441,7 @@ def lesena_egizia(k):
 def lesena_legno(k):
     l, s = '#8a5a2b', '#6b4423'
     _base(k, '#8a8174')
-    k.metti(k.gobbe(k.cono(.2, .18, 2.75, 14), .035, 5.0), l, (0, 1.8, .08))
+    k.metti(k.gobbe(k.tronco_cono(.2, .18, 2.75, 14), .035, 5.0), l, (0, 1.8, .08))
     for y in (.6, .72, 2.72, 2.84):
         k.metti(k.anello(.2, .04, lati=5, ris=16), '#d8b45a', (0, y, .08), (PI / 2, 0, 0))
     k.B(.9, .16, .34, s, (0, 3.22, .09), r=.04)
@@ -465,8 +465,8 @@ def lesena_mattoni(k):
 @modello
 def lesena_lacca(k):
     r, o = '#9a2f24', '#d4a017'
-    k.metti(k.cono(.33, .26, .28, 20), '#9a958c', (0, .14, .08))
-    k.metti(k.cono(.2, .19, 2.6, 24), r, (0, 1.58, .08))
+    k.metti(k.tronco_cono(.33, .26, .28, 20), '#9a958c', (0, .14, .08))
+    k.metti(k.tronco_cono(.2, .19, 2.6, 24), r, (0, 1.58, .08))
     for y in (.34, .5, 2.62, 2.8):
         k.metti(k.anello(.2, .03, lati=5, ris=20), o, (0, y, .08), (PI / 2, 0, 0))
     for i, (w, y) in enumerate(((.5, 2.95), (.72, 3.1), (.94, 3.25))):  # mensole a gradini
@@ -479,7 +479,7 @@ def lesena_lacca(k):
 def lesena_minoica(k):
     """Colonna di Cnosso: fusto rosso che si allarga verso l'alto, capitello nero a cuscino."""
     _base(k, '#d8cfbb')
-    k.metti(k.cono(.18, .27, 2.45, 24), '@tinta', (0, 1.65, .08))
+    k.metti(k.tronco_cono(.18, .27, 2.45, 24), '@tinta', (0, 1.65, .08))
     k.Y(.32, .32, .1, '#d4a017', (0, 2.93, .08), lati=24)
     k.metti(k.palla(.36, 3), '#2b2b2b', (0, 3.07, .08), s=(1, .42, 1))
     k.B(.86, .14, .42, '#2b2b2b', (0, 3.27, .1), r=.04)
@@ -489,11 +489,11 @@ def lesena_minoica(k):
 def lesena_persiana(k):
     """Colonna di Persepoli: base a campana, fusto scanalato, capitello con due teste."""
     st = '#d5cab2'
-    k.metti(k.cono(.34, .2, .42, 24), '#b9ae97', (0, .21, .08))
-    k.metti(k.onde(k.cono(.2, .18, 2.25, 48), 12, .09), st, (0, 1.52, .08))
+    k.metti(k.tronco_cono(.34, .2, .42, 24), '#b9ae97', (0, .21, .08))
+    k.metti(k.onde(k.tronco_cono(.2, .18, 2.25, 48), 12, .09), st, (0, 1.52, .08))
     k.B(.34, .26, .3, st, (0, 2.78, .08), r=.05)
     k.B(.3, .34, .28, '@tinta', (0, 3.08, .08), r=.05)
     for q in (-1, 1):
         k.S(.15, st, (q * .32, 3.14, .08), (1.25, 1, .9))
         k.metti(k.bezier((q * .12, 3.0, .08), (q * .25, 2.95, .08), (q * .3, 3.0, .08), (q * .34, 3.12, .08), .09, .07, 6, 6), st)
-        k.metti(k.cono(.05, 0, .22, 6), '#d4a017', (q * .38, 3.32, .08), (0, 0, -q * .5))
+        k.metti(k.tronco_cono(.05, 0, .22, 6), '#d4a017', (q * .38, 3.32, .08), (0, 0, -q * .5))

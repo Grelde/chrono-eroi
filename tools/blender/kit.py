@@ -163,6 +163,10 @@ class Kit:
         return self.metti(self.cono(r0, r1, h, lati), colore, p, rot, s) if False else \
             self.metti(self._centra(self.cono(r0, r1, h, lati), h), colore, p, rot, s)
 
+    def tronco_cono(self, r0, r1, h, lati=12):
+        """Come cono, ma centrato: p e' la meta' dell'altezza (cono parte dalla base)."""
+        return self._centra(self.cono(r0, r1, h, lati), h)
+
     def _centra(self, geo, h):
         return self.nodo('GeometryNodeTransform', Geometry=geo, Translation=(0, 0, -h / 2)).outputs[0]
 

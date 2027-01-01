@@ -21,7 +21,7 @@ MK("Io sono Gargi",3,6,[
 ["Perché scegliere di non sposarsi era una scelta particolare?","Nella società vedica il matrimonio era la strada normale per una donna","Perché era vietato sposarsi|Non era particolare|Perché tutti restavano soli"],
 ["Perché la Brihadaranyaka è una fonte preziosa per conoscere Gargi?","È tra le Upanishad più antiche e riporta i dialoghi in cui lei parla","Perché l'ha scritta Gargi da sola|Non è preziosa|Perché è un romanzo moderno"]],
 ["La filosofa",`Gargi Vachaknavi, figlia di Vachaknu e della famiglia di Garga, era una brahmavadini alla corte di Janaka.`,`Interrogò Yajnavalkya nella gara delle mille vacche, raccontata nella Brihadaranyaka Upanishad.`],
-[`Gargi è ricordata come una delle «nove gemme» della corte di Janaka.`,`Il nome Brihadaranyaka vuol dire «grande testo della foresta».`],
+[`Alcuni libri moderni chiamano Gargi una delle «nove gemme» della corte di Janaka, ma i testi antichi non usano questo titolo per lei.`,`Il nome Brihadaranyaka vuol dire «grande testo della foresta».`],
 ["Gargi nasce nella famiglia di Garga","Studia la realtà più profonda","Va alla corte di Janaka","Interroga Yajnavalkya"],
 ["Che cosa ti piacerebbe studiare per tutta la vita?","Le stelle, gli animali, la storia: ogni idea ragionata va bene","Niente|Solo videogiochi|Non lo so mai"],
 [["Sono una brahmavadini.","Vivo a Mithila.","Ho interrogato Yajnavalkya."],"Gargi","Maitreyi|Sita|Ghosha",[["Gargi era figlia di Vachaknu.","S"],["Gargi era la moglie di Janaka.","L"],["Le domande di Gargi sono nella Brihadaranyaka.","S"]],"Gargi è la più famosa filosofa dell'India antica.",[["Gargi","Filosofa"],["Vachaknu","Padre"],["Garga","Famiglia"],["Mithila","Corte di Janaka"],["Brihadaranyaka","Upanishad"]]]),

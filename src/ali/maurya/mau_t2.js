@@ -91,7 +91,7 @@ MK("Sacrifici, mucche e monete",3,6,[
 ["Che cosa è il rajasuya?","Il rito di consacrazione regale","Una danza|Una festa di primavera|Un mercato"],
 ["Che cosa dice per ogni sacrificio?","Quanto fu donato ai sacerdoti","Quanti nemici morirono|Che tempo faceva|Niente"],
 ["Quante mucche in un rito?","Undicimila","Una|Dieci|Un milione"],
-["Quanti cavalli furono usati nel grande rito dei Satavahana con 11.000 mucche?","Mille","Due|Centomila|Nessuno"],
+["Nel rito dei Satavahana con 11.000 mucche, quanti cavalli furono donati?","Mille","Due|Centomila|Nessuno"],
 ["Quante mucche in un altro rito?","Diecimila e una","Cento|Una|Tre"],
 ["Come si chiamano le monete nominate?","Karshapana","Dracme|Denari|Dollari"],
 ["Quante in un dono?","Ventiquattromilaquattrocento","Due|Cento|Un miliardo"],

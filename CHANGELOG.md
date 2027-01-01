@@ -1,8 +1,40 @@
 # Cambiamenti
 
-## v1.109.0
+## v1.117.0
 
 - Non si può più salire sui reperti: corretti gli ingombri di mammut, T-rex, toro alato e Anubi, e ora sono solide anche le vetrine doppie, le colonne, i bracieri e i candelabri.
+
+## v1.116.0
+
+- Ala di Roma: verificati i fatti. Corretti: Traiano come primo imperatore di una famiglia delle province, l'estensione dell'Impero nel 117 d.C., la nascita di Adriano, il soprannome moderno del solido, gli studi di Giuliano, la lettura del testamento di Cesare e la durata delle prime due guerre puniche.
+
+## v1.115.0
+
+- Ala di Nok e Meroe: verificati i fatti. Corretti: il confronto sulla durata della cultura Nok, la parola meroitica per uomo (abr), la distanza di Procopio dai fatti del 298 e l'anno da cui Bernard Fagg studiò i Nok. Tolta la mostra del 1947 al British Museum, che non risulta dalle fonti controllate, e una voce fuori posto nel gioco delle parole.
+
+## v1.114.0
+
+- Sale dell'Egitto: al posto delle emoji ci sono reperti in 3D (maschera d'oro, sarcofago, Stele di Rosetta, vasi canopi, barca solare, gatto, sfinge e gli altri) e pitture nello stile delle tombe egizie.
+
+## v1.113.0
+
+- Ala dell'Hindu Kush: verificati i fatti. Corretti: chi sposò il re di Cirene (una nipote di Apama, non una figlia), l'anno della morte di Calano (324 a.C.), una domanda con greci e indiani scambiati (gli Yavana sono i greci) e l'origine di Eutidemo (Asia Minore, non Ionia).
+
+## v1.112.0
+
+- Ala dell'India Maurya: verificati i fatti. Corrette sei domande: il talento (era una misura di peso), il nome della carica di satrapo, due domande con greci e indiani scambiati (gli Yavana sono i greci), il luogo dello sbarco del ramo sacro e i cavalli donati nel rito dei Satavahana.
+
+## v1.111.0
+
+- Ala degli Assiri: riscritte le risposte sbagliate di circa 1.800 domande, perché quella giusta non si riconosca più dalla lunghezza.
+
+## v1.110.0
+
+- Sale di Roma: al posto delle emoji ci sono reperti in 3D (Lupa, busto di Augusto, armatura, aquila, Colosseo, acquedotto, elefante, monete e gli altri) e quadri nello stile della pittura romana, con i mosaici «Cave canem» e del pesce. La testa in stile moai è diventata un busto romano.
+
+## v1.109.0
+
+- Ala dell'India dei Veda e del Buddha: verificati i fatti. Corretti le vesti delle monache (cinque, non tre), l'articolo 1 della Costituzione, lo studio genetico del 2013, la data delle catapulte greche, le «nove gemme» di Gargi, la traduzione di «neti neti», una domanda poco chiara sui Bharata e un doppio punto.
 
 ## v1.108.0
 

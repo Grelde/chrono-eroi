@@ -140,7 +140,7 @@ MK("Verso il Gange?",3,6,[
 ["Che cos'era Pataliputra?","Una grande capitale dell'India orientale","Un villaggio greco|Un fiume|Un monte"],
 ["Come si chiama il testo indiano che ne parla?","Yuga Purana","Rigveda|Mahabharata|Arthashastra"],
 ["In che forma è scritto?","Come una profezia","Come una ricetta|Come una lettera|Come una canzone d'amore"],
-["Come chiamavano i Greci gli Indiani?","Yavana","Saka|Kushan|Arya"],
+["Come chiamavano gli Indiani i Greci?","Yavana","Saka|Kushan|Arya"],
 ["Perché i Greci se ne vanno, secondo il testo?","Per una guerra tra loro","Per la pioggia|Per noia|Per paura dei Romani"],
 ["Dove ne hai già sentito parlare?","Nella sala dei regni dopo i Maurya","In Egitto|A Roma|Mai"],
 ["È sicuro che fu Menandro a guidare la spedizione?","No","Sì|Sì, lo dicono le monete|Sì, lo dice Plutarco"],

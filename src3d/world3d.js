@@ -5,6 +5,7 @@ import MODELLI from './modelli.js';
 import {creaLuci} from './luci.js';
 import {creaBagliore} from './effetti.js';
 import ABITI from './abiti.js';
+import {QUADRI,dipingi,DIPINTO_W,DIPINTO_H} from './dipinti.js';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {stileDi,pavimento,LATO,fregio,zoccolo,tappeto,passatoia,ombre,setAnisoAmb} from './ambienti.js';
 import {setAniso,superficie,tipoDi,PER_NOME,rilievoDa,uvScatola} from './superfici.js';
@@ -55,6 +56,21 @@ function label(text,{bg='rgba(30,25,20,.82)',fg:fgc='#fff',size=26,sc=95,dot,dn}
 const emCache=new Map();
 function emojiTex(e){if(!emCache.has(e)){const t=tex(128,128,(c,w,h)=>{c.font='96px serif';c.textAlign='center';c.textBaseline='middle';c.fillText(e,w/2,h/2+6)});t.userData.keep=1;emCache.set(e,t)}return emCache.get(e)}
 function emojiSprite(e,size){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:emojiTex(e),transparent:true}));s.scale.set(size,size,1);return s}
+// ---------- reperti e quadri veri al posto delle emoji (per ora: Roma ed Egitto) ----------
+// modello 3D per ogni oggetto della sala (per id) e per gli espositori d'arredo (per emoji); 'lastra:x' = mosaico
+const REPERTI={roma:{id:{armatura:'r_armatura',anfora:'r_anfora',monete:'r_denari',tavoletta:'r_tavoletta',lupa:'r_lupa',aquila:'r_aquila',busto:'r_busto',pugnale:'r_pugnale',calendario:'r_calendario',colosseo:'r_colosseo',alloro:'r_alloro',acquedotto:'r_acquedotto',elefante:'r_elefante',fichi:'r_fichi',catene:'r_catene',rostri:'r_rostro',plastico:'r_citta',mosaico:'lastra:cane',ferri:'r_ferri',solido:'r_solido',pesce:'lastra:pesce',plastico5:'r_forte',mura:'r_mura'},
+ em:{'⚱️':'r_anfora','🏺':'r_anfora','🗿':'r_busto','🛡️':'r_scudo','⚔️':'r_gladi','🪖':'r_elmo','🦅':'r_aquila','🔱':'r_tridente','⚖️':'r_bilancia','🌿':'r_alloro','📜':'r_rotolo','🪙':'r_denari','⛪':'r_basilica','✝️':'r_basilica','📅':'r_calendario','🐺':'r_lupa','🪓':'r_fasci','🏟️':'r_colosseo'},
+ quadri:{colli:'colli',fasci:'fasci',mappaimpero:'impero',commentari:'commentari'}},
+ egitto:{id:{sarcofago:'e_sarcofago',papiro:'e_papiro',scarabeo:'e_scarabeo',gatto:'e_gatto',canopi:'e_canopi',bilancia:'e_pesatura',maschera:'e_maschera',corona:'e_corona',piramide:'e_taccuino',barca:'e_barca',rosetta:'e_rosetta',usekh:'e_usekh',regolo:'e_regolo',blocco:'e_blocco',amuleti:'e_amuleti',meketre:'e_meketre',pianta:'lastra:pianta',uncino:'e_uncino',lettera:'e_tavoletta',punt:'lastra:punt',asciaoro:'e_ascia',amarna:'e_citta',ostrakon:'lastra:ostrakon',qadesh:'lastra:qadesh',deirmedina:'e_villaggio',abbott:'lastra:abbott',sfingetaharqa:'e_sfinge',athlit:'e_rostro',gnomone:'e_gnomone',monetacleo:'e_moneta'},
+ em:{'🌾':'e_papiri','🌿':'e_loto','🪷':'e_loto','🐊':'e_coccodrillo','🦅':'e_falco','🐍':'e_cobra','🦛':'e_ippopotamo','⚱️':'e_canopi','🏺':'e_giara','🏹':'e_arco','🐎':'e_cavallo','🛡️':'e_scudo','🔨':'e_mazzuolo','🪓':'e_ascia','🎨':'e_tavolozza','🧱':'e_mattoni','👁️':'e_wedjat','📜':'e_papiro','🏛️':'e_colonna','🌍':'e_sfera','🐬':'e_pesce','🐟':'e_pesce','⛵':'e_barca','🕯️':'e_lucerna','🌙':'e_luna','☀️':'e_sole','🪶':'e_piuma','🔑':'e_ankh','🐈':'e_micio','🍇':'e_uva','🪨':'e_pietra','🧺':'r_fichi','⚖️':'e_pesatura','🪙':'e_moneta','📐':'e_regolo','🐫':'e_cammello','🌊':'e_pesce','🐄':'e_mucca'},
+ quadri:{nilo:'nilo',geroglifici:'geroglifici',tut:'akhenaton',djoser:'djoser'}}};
+const dpCache=new Map();
+function dipintoTex(n){if(!dpCache.has(n)){const t=tex(DIPINTO_W,DIPINTO_H,c=>dipingi(c,n));t.userData.keep=1;dpCache.set(n,t)}return dpCache.get(n)}
+const tela=(n,w,h,o={})=>new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:dipintoTex(n),roughness:.85,...o}));
+// il reperto appoggiato con la base in y; scala s; guarda verso la camera
+function reperto(g,nome,{y=0,z=0,s=1}={}){const o=new THREE.Group();o.position.set(0,y,z);o.scale.setScalar(s);const[mod,dis]=nome.split(':');
+ if(dis){gn(o,'r_lastra',{ol:false});const p=tela(dis,.8,.72);p.position.set(0,.508,-.022);p.rotation.x=-.2;o.add(p)}else gn(o,mod,{ol:false});
+ g.add(o);return o}
 // ---------- inizializzazione ----------
 api.attach=function(h){host=h;if(renderer){host.insertBefore(glc,host.firstChild);api.ok=true;api.resize();api.room=null;return true}try{
  renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
@@ -237,6 +253,7 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.solidi=[];luci.ambien
  // bordi bassi davanti (a spaccato)
  const trM=M('#cdbf9f');
  const spans=(a,b,open)=>{const o=[...open].sort((u,v)=>u[0]-v[0]),out=[];let c=a;o.forEach(([p,q])=>{if(p>c)out.push([c,p]);c=Math.max(c,q)});if(b>c)out.push([c,b]);return out};
+ let nq=0;const prossimo=()=>{const q=QUADRI[fam];return q[nq++%q.length]};
  const usedW={};const pickEm=key=>{const fpool={han:['🏯','🐎','📜','🪙','🏹','⚔️','🧵','🐫','🏮','🖌️','🔭','🌏','🐉','🏺','🎋','🍵','⭐','🌙','🧭','🛡️','🌾','📚','🪷','☸️'],indo:['🪷','🐘','☸️','🧱','🦁','🐂','🏺','🌳','🙏','📿','🪙','🔥','🐄','🐎','🌾','🦚','⭐','🌙','🏯','📜','🌊','🌿','💧','⚖️'],vedica:['🪷','🐘','☸️','🧱','🦁','🐂','🏺','🌳','🙏','📿','🪙','🔥','🐄','🐎','🌾','🦚','⭐','🌙','🏯','📜','🌊','🌿','💧','⚖️'],maurya:['🪷','🐘','☸️','🧱','🦁','🐂','🏺','🌳','🙏','📿','🪙','🔥','🐄','🐎','🌾','🦚','⭐','🌙','🏯','📜','🌊','🌿','💧','⚖️'],persia:['👑','🏹','🛣️','🔥','🐎','🪙','📜','🏛️','🦁','🐂','🌹','⚔️','🛡️','⛵','☀️','🍞','🍷','🐫','🗺️','⚖️','🦅','🌾','🏺','⭐'],giappone:['🏺','🌰','🐚','🦌','🐗','🐟','🔥','🛶','🌳','🌊','⭐'],nok:['🏺','🌾','🔥','⚒️','🐒','🐘','🐍','🥁','📿','🌳','🏹','👑','🔺','📜','🪙','🦁','⭐','🌙','🌿','🪨','🫘','🐆','🏞️','☀️'],celti:['🧂', '⛏️', '👑', '🏺', '🔥', '🛖', '🐂', '🌲', '⛰️', '🛡️', '⚔️', '🌿', '🌳', '💧', '🦌', '🌙', '⭐', '🐗', '🌀', '🔨'],sciti:['🐎','🏹','🥇','🦌','🐆','🌾','🛖','🥛','🧊','🏔️','⚓','🏺','🦅','🛡️','🌙','⭐'],etruschi:['🏺','⚱️','🎨','🐆','🎶','🍇','⚡','🐑','🛖','🔨','🪖','🏛️','🐺','⚔️','🛡️','🍷','🫒','🌾','🪙','📜','🔥','🐬','🌿','🐎'],fenici:['⛵','⚓','🌲','🐚','🔤','📜','🏺','👑','🌊','⭐','🧭','🐟','🌙','🐘','⚔️','🛡️','🫒','🌾','🪙','🏛️','🔥','🪵','🐬','🧵'],micenei:['🐂','🏺','🪓','🐬','👑','🌿','🐍','📜','🌸','⛵','🌋','🐟','🐒','🦁','🗡️','🛡️','🐴','🦅','🫒','🍷','🔥','⚓','⭐','🌙'],babilonesi:['⚖️','🐉','🦁','🌙','⭐','🧱','📜','👑','🐎','🪨','🏺','🌾','🔭','🌿','🐂','💧','🔏','🌟','🔥','⚕️','🐫','🏹','🛡️','🌴'],hindukush:['🏔️','🪙','🗿','👑','☸️','🐎','🐪','🏛️','🏺','🍇','🦉','🏹','⚔️','📜','🪷','🌙','⭐','🔥','🌾','🛡️','🎭','🌿','🐘','💧'],cina:['🐉','🏺','🌾','🐢','🦴','🔔','📜','🎋','🌸','🪷','🏯','☯️','🐎','🛞','🌙','☀️','⭐','🐟','🍵','🎶','⚔️','🏹','🧱','🪙'],assiri:['🦁','🐂','🏹','🐎','🏰','🌳','👑','🛡️','📜','🌙','⭐','🦅','🐪','🍇','🪙','🏺','💧','🔥','🌾','📚','🌊','🪨','⚔️','🐑'],sumeri:['🧱','🌾','🐂','🌙','⭐','🏺','🐑','🐟','🌴','🛶','🦁','🪙','🎵','🍺','🐐','🦅','🔥','🌊','🪨','🐄','🏹','💍','🛡️','📏'],preistoria:['🦴','🌋','🌿','🦕','🪨','🔥','🐚','🦣','🐾','🏔️','🦌','🐟','🌾','🏹','🎨','🪶','🐘','🦬','🐺','🌲','🍄','🐗','🪵','🌙'],roma:['🏛️','🏺','🗿','⚔️','🌿','🦅','🏟️','📜','⚖️','🔱','🛡️','🪙','🍇','🫒','🐺','⛵','🏹','🌋','🐎','🍷'],egitto:['👁️','🐍','🦅','🪲','🔺','🌊','🐊','🐈','☀️','📜','🏺','🌾','🐪','⚱️','🪶','🌙','🦁','🐄'],hall:['🖼️','🌄','🏰','🎨','📜','🌳','🗺️','⛵','🌍','🏺']}[fam]||['🖼️'];
   const u=usedW[key]||(usedW[key]=new Set(((spec.usedEm||{})[key]||[]).concat(objs.filter(o=>o.k=='wall').map(o=>o.emoji))));const e=fpool.find(x=>!u.has(x));if(e)u.add(e);return e||null};
  // pareti davanti: alte come le altre (finestre, quadri, stendardi), diventano trasparenti quando il personaggio ci passa dietro
@@ -260,11 +277,11 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.solidi=[];luci.ambien
   // decorazioni sul lato interno (si vedono quando la parete diventa trasparente)
   let i=0;const ems=FEM[fam]||FEM.hall;
   for(let g=cb.a+2;g<cb.b-1;g+=3.2,i++){if(cb.open.some(([a,b])=>g>a-1&&g<b+1)||(cb.fd||[]).some(d=>Math.abs(g-d.p)<3.2))continue;const k=(i+1)%3,[x,z]=at(g,-.06),d=new THREE.Group();d.position.set(x,0,z);d.rotation.y=Z?Math.PI:-Math.PI/2;
-   const em=k==1?null:pickEm(cb.key);if(k!=1&&!em)continue;if(k!=1&&k!=2){}
+   const RQ=REPERTI[fam],em=k==1||RQ?null:pickEm(cb.key);if(k!=1&&!em&&!RQ)continue;
    if(k==0){d.position.y=2.0;gn(d,'cornice',{mat:fm,ol:false});const cv=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.6),fm(fam=='egitto'?'#e9d9a6':fam=='preistoria'?'#d8c7a3':fam=='sumeri'?'#dcc6a0':FPAL[i%6]));cv.position.z=.07;d.add(cv);
-    const e=new THREE.Sprite(new THREE.SpriteMaterial({map:emojiTex(em),transparent:true}));e.scale.set(1.2,1.2,1);e.position.z=.2;mats.push(e.material);d.add(e)}
+    if(RQ){const p=tela(prossimo(),1.5,1.6,{transparent:true});p.position.z=.075;mats.push(p.material);d.add(p)}else{const e=new THREE.Sprite(new THREE.SpriteMaterial({map:emojiTex(em),transparent:true}));e.scale.set(1.2,1.2,1);e.position.z=.2;mats.push(e.material);d.add(e)}}
    else if(k==1){d.position.y=2.1;gn(d,'arazzo',{pal:{drappo:['#7b2d8e','#b3222f','#2a6fd6'][i%3]},mat:(c,o,tipo)=>fm(c,{side:THREE.DoubleSide},tipo),ol:false})}
-   else{d.position.y=2.3;gn(d,'scudo',{mat:fm,ol:false});const e=new THREE.Sprite(new THREE.SpriteMaterial({map:emojiTex(fam=='assiri'?'🦁':fam=='cina'?'🐉':fam=='han'?'🏯':fam=='indo'?'🧱':fam=='vedica'?'☸️':fam=='maurya'?'🦁':fam=='hindukush'?'🏔️':fam=='babilonesi'?'🐉':fam=='micenei'?'🐂':fam=='fenici'?'⛵':fam=='etruschi'?'🏺':fam=='persia'?'👑':fam=='sciti'?'🐎':fam=='celti'?'🛡️':fam=='nok'?'🏺':fam=='giappone'?'🌸':fam=='sumeri'?'🌙':fam=='egitto'?'☀️':fam=='preistoria'?'🦴':'🛡️'),transparent:true}));e.scale.set(.7,.7,1);e.position.z=.2;mats.push(e.material);d.add(e)}
+   else{d.position.y=2.3;gn(d,'scudo',{mat:fm,ol:false});if(!RQ){const e=new THREE.Sprite(new THREE.SpriteMaterial({map:emojiTex(fam=='assiri'?'🦁':fam=='cina'?'🐉':fam=='han'?'🏯':fam=='indo'?'🧱':fam=='vedica'?'☸️':fam=='maurya'?'🦁':fam=='hindukush'?'🏔️':fam=='babilonesi'?'🐉':fam=='micenei'?'🐂':fam=='fenici'?'⛵':fam=='etruschi'?'🏺':fam=='persia'?'👑':fam=='sciti'?'🐎':fam=='celti'?'🛡️':fam=='nok'?'🏺':fam=='giappone'?'🌸':fam=='sumeri'?'🌙':fam=='egitto'?'☀️':fam=='preistoria'?'🦴':'🛡️'),transparent:true}));e.scale.set(.7,.7,1);e.position.z=.2;mats.push(e.material);d.add(e)}}
    grp.add(d)}
   // porte sul lato davanti del corridoio del museo
   (cb.fd||[]).forEach(d=>{const mid=d.p;pezzo('portone',mid,.32,0,{pal:{porta:d.locked?'#7a7a80':'#4a2c14',porta2:d.locked?'#8a8a90':'#5e3a1e'}});
@@ -337,9 +354,10 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.solidi=[];luci.ambien
  // decorazioni alle pareti
  const PAINT=['#8aa7c7','#c79a6a','#7fae8a','#b46d6d','#a79ac7','#d9c27a'],EMF={roma:['🏛️','🏺','🗿','⚔️','🌿','🦅'],egitto:['👁️','🐍','🦅','🪲','🔺','🌊'],assiri:['🦁','🐂','🏹','🏰','🌳','📚'],cina:['🐉','🏺','📜','🔔','🎋','🏯'],han:['🏯','🐎','📜','🧭','🐫','🏮'],indo:['🧱','🐂','🏺','🌾','🐘','💧'],vedica:['☸️','🪷','🔥','🌳','📿','🦚'],maurya:['🦁','🐘','☸️','📜','🏯','🐚'],hindukush:['🏔️','🪙','🗿','👑','☸️','🐪'],babilonesi:['🦁','🐉','⚖️','🌙','⭐','🧱'],micenei:['🐂','🐬','🦁','🏺','🐴','🌸'],fenici:['⛵','🐚','🌲','🏺','🐘','🌙'],etruschi:['🏺','🐆','🍇','⚡','🎶','🐺'],persia:['👑','🏹','🔥','🦁','🌹','🐎'],celti:['🧂','🛡️','👑','🌿','⛏️','🏺'],giappone:['🏺','🐚','🦌','🌾','🔔','👑'],nok:['🏺','🌾','⚒️','👑','🔺','🏹'],sciti:['🐎','🏹','🥇','🦌','🌾','🛡️'],sumeri:['🧱','🌾','🐂','🌙','⭐','🏺'],preistoria:['🦴','🌋','🌿','🦕','🪨','🔥'],hall:['🖼️','🌄','🏰','🎨','📜','🌳']};
  const place=(g3,axis,pos,h,ln=0)=>{g3.position.set(axis=='z'?pos:ln+.06,h,axis=='z'?ln+.06:pos);if(axis=='x')g3.rotation.y=Math.PI/2;if(axis=='p')g3.rotation.y=0;add(g3)};
- function picture(axis,pos,emoji,bg,wo,low,po){const g=new THREE.Group();const w=low?.9:1.5,h=low?.8:1.6;OLD=false;
+ function picture(axis,pos,emoji,bg,wo,low,po,quadro){const g=new THREE.Group();const w=low?.9:1.5,h=low?.8:1.6;OLD=false;
+  const Q=quadro||(wo&&REPERTI[fam]&&REPERTI[fam].quadri[wo.id]);
   gn(g,'cornice',{sx:w/1.5,sy:h/1.6,ol:false});g.add(mesh(new THREE.PlaneGeometry(w,h),M(bg),0,0,.07,false,true,false));
-  const e=emojiSprite(emoji,Math.min(w,h)*.8);e.position.set(0,0,.2);g.add(e);OLD=true;
+  if(Q){const p=tela(Q,w,h);p.position.z=.078;g.add(p)}else{const e=emojiSprite(emoji,Math.min(w,h)*.8);e.position.set(0,0,.2);g.add(e)}OLD=true;
   if(axis=='p'){g.position.set(pos,1.2,po+.06)}else{const ln=po||0;g.position.set(axis=='z'?pos:ln+.06,2.0,axis=='z'?ln+.06:pos);if(axis=='x')g.rotation.y=Math.PI/2}
   add(g);if(!low&&(axis=='z'||axis=='x'))aMuro('quadro',axis,pos,po||0);if(wo){const pk=new THREE.Mesh(new THREE.BoxGeometry(2,2.2,1.4),new THREE.MeshBasicMaterial({visible:false}));pk.position.copy(g.position);pk.userData.pick={kind:'obj',id:wo.id};add(pk);pickables.push(pk);dynObjs.push({id:wo.id,wall:true,x:g.position.x,y:g.position.y,z:g.position.z,axis})}}
  const segObjs=seg=>objs.filter(o=>o.k=='wall'&&o.wall==seg.wall&&Math.abs((o.wl||0)-seg.line)<.01&&o.p>seg.a&&o.p<seg.b);
@@ -348,6 +366,7 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.solidi=[];luci.ambien
   for(let g=a+2;g<b-1;g+=3.2,i++){if(seg.cuts.some(c=>!c.win&&g>c.a-(c.door&&c.door.per?2.3:1)&&g<c.b+(c.door&&c.door.per?2.3:1)))continue;
    if(segObjs(seg).some(o=>Math.abs(o.p-g)<1.7))continue;const wo=null,k=(i+(Z?0:2)+(seg.cor?1:0))%3,pf=fam=='egitto'||fam=='preistoria'||fam=='sumeri';
    if(k==1){const bb=new THREE.Group();gn(bb,'arazzo',{pal:{drappo:['#7b2d8e','#b3222f','#2a6fd6'][i%3]},ol:false,cast:false});place(bb,axis,g,2.1,line)}
+   else if(REPERTI[fam])picture(axis,g,null,'#d9c27a',null,false,line,prossimo());
    else{const em=pickEm(seg.key);if(em)picture(axis,g,em,fam=='egitto'?'#e9d9a6':fam=='preistoria'?'#d8c7a3':fam=='sumeri'?'#dcc6a0':PAINT[i%6],null,false,line)}}
   // oggetti a parete che non cadono su uno slot (per sicurezza)
  });
@@ -366,7 +385,8 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.solidi=[];luci.ambien
  const emo=(g,e,sz,y)=>{const sp=emojiSprite(e,sz);sp.position.set(0,y,0);g.add(sp);return sp};
  const TECA={vetrina:[2.4,1.2],rotonda:[2.39,.9],cassettiera:[1.99,.9],bacheca:[1.3,1.4]};
  const VC={};const VAR=(kind,id,emoji)=>{if(!id||emoji=='🟠')return 0;VC[kind]=(VC[kind]||0)+1;const h=hid(fam)+VC[kind]*(kind=='case'?2:1)+(hid(id)%2);if(kind=='case')return h%5;if(kind=='plinth')return fam=='preistoria'?[0,1,2,3][h%4]:h%3;return h%4};
- const pedestal=(x,z,kind,emoji,name,id)=>{const g=new THREE.Group();g.position.set(x,0,z);const v=VAR(kind,id,emoji);
+ const R=REPERTI[fam],REP=(id,emoji)=>R&&(R.id[id]||R.em[emoji]);
+ const pedestal=(x,z,kind,emoji,name,id)=>{let rep;const g=new THREE.Group();g.position.set(x,0,z);const v=VAR(kind,id,emoji);
   const pal={legno:WOOD,fregio:TRIM};BOOKC.slice(0,4).forEach((c,i)=>pal['libro'+i]=c);
   const nome=kind=='case'?['vetrina','libreria','bacheca','rotonda','cassettiera'][v]:kind=='plinth'?['piedistallo','rocco','gradini','masso'][v]:['asta','cavalletto','stendardo','stele'][v];
   gn(g,nome,{pal,ol:true});macchia(x,z,2.4,2.4,nome=='rotonda'||nome=='asta'||nome=='masso'?'tonda':'quadra');
@@ -379,9 +399,12 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.solidi=[];luci.ambien
   if(nome=='rotonda')g.add(mesh(new THREE.CylinderGeometry(.74,.74,1.34,20,1,true),glassM,0,1.75,0,false,false,false));
   if(nome=='cassettiera')g.add(mesh(RB(1.2,.84,.9,.06),glassM,0,1.6,0,false,false,false));
   if(emoji=='🟠'){g.add(mesh(RB(.5,.12,.5,.04),M('#2b2b2b'),0,1.15,0));const am=mesh(new THREE.IcosahedronGeometry(.42,2),new THREE.MeshPhysicalMaterial({color:0xf29a12,transparent:true,opacity:.78,roughness:.15,clearcoat:1,emissive:0x5a2a00}),0,1.55,0,false,false,false);am.scale.set(1.2,.85,1);g.add(am);const bug=new THREE.Group();bug.position.set(0,1.55,0);[[0,0,.13],[0,0,-.08]].forEach(([x,y,r])=>bug.add(mesh(new THREE.SphereGeometry(.09,8,6),M('#2a1a0a'),x,y,r,false,false,false)));[-1,1].forEach(q=>{const w=mesh(new THREE.SphereGeometry(.1,8,6),M('#d8e8f0'),q*.1,.04,0,false,false,false);w.scale.set(1.2,.2,.7);bug.add(w)});g.add(bug)}
+  else if(REP(id,emoji)){const[y,s,z=0]={libreria:[2.8,1],bacheca:[1.36,.85],rotonda:[1.09,1.1],cassettiera:[1.14,.95],vetrina:[1.09,1.15],piedistallo:[1.48,1.25],rocco:[1.51,1.2],gradini:[.98,1.3],masso:[1.24,1.15],asta:[1.81,1],cavalletto:[1,1.05,.35],stendardo:[1.1,1.1,.4],stele:[1.2,1.1,.45]}[nome];rep=reperto(g,REP(id,emoji),{y,s,z})}
   else{const Y={libreria:[1.1,3.45],bacheca:[1.1,1.85],rotonda:[1.1,1.7],cassettiera:[1,1.58],vetrina:[1.1,1.7],piedistallo:[1.7,2.4],rocco:[1.7,2.4],gradini:[1.7,1.95],masso:[1.7,2.0],asta:[1.7,2.55],cavalletto:[1.2,1.6],stendardo:[1.1,1.9],stele:[1.2,1.85]}[nome];
    const sp=emo(g,emoji,Y[0],Y[1]);if(nome=='stendardo')sp.position.z=.2;if(nome=='stele')sp.position.z=.3}
   if(id&&((kind=='case'&&(v==1||v==2||v==4))||(kind!='case'&&kind!='plinth'&&v>0))){const rr=rects.find(r=>!r.hall&&x>=r.x0&&x<=r.x1&&z>=r.z0&&z<=r.z1);if(rr){const cx=(rr.x0+rr.x1)/2,cz=(rr.z0+rr.z1)/2,ex=Math.min(x-rr.x0,rr.x1-x),ez=Math.min(z-rr.z0,rr.z1-z),CX=(rr.x1-rr.x0)*.46,CZ=(rr.z1-rr.z0)*.46;const sx=Math.sign(cx-x)||1,sz=Math.sign(cz-z)||1;let a;if(ex<CX&&ez<CZ)a=Math.atan2(sx,sz);else if(ex<=ez)a=Math.atan2(sx,0);else a=Math.atan2(0,sz);g.rotation.y=a}}
+  // i sostegni piatti si girano verso la camera, se no il reperto finisce dietro
+  if(rep){if(['cavalletto','stendardo','stele','asta'].includes(nome))g.rotation.y=Math.PI/4;rep.rotation.y=Math.PI/4-g.rotation.y}
   add(g);return g};
  decor.forEach(d=>{if(['trex','mammoth','eggs','camp','hut','trilithon','colli','ship','statue','colosseo','colossus','giza','anubis','chariot','abusimbel','faro','ziggurat','lamassu'].includes(d.k)){OLD=true;setPiece(d.k,d.gx,d.gy,add);OLD=false;return}if(d.k=='plant'){if(d.emoji=='🌳'){OLD=true;tree(d.gx,d.gy,.8,0);OLD=false}else plantF(d.gx,d.gy,1)}else if(d.k=='bench')bench(d.gx,d.gy);else if(d.k=='desk'){const g=new THREE.Group();g.position.set(d.gx,0,d.gy);gn(g,'reception',{ol:true});if(d.emoji){const e=emojiSprite(d.emoji,1.1);e.position.set(0,1.9,0);g.add(e);const lb=label('RECEPTION',{bg:'#2a6fd6',size:22});lb.position.set(0,.65,1);g.add(lb)}add(g)}else pedestal(d.gx,d.gy,d.k,d.emoji,null,(d.emoji||'')+d.k+d.gx+','+d.gy)});
  // vetrine doppie: ogni tanto due espositori vicini lungo la stessa parete (non negli angoli) diventano una sola grande vetrina
@@ -392,7 +415,7 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.solidi=[];luci.ambien
    MRG.set(a.id,{lead:1,a,b,alongX});MRG.set(b.id,{lead:0});break}})}
  const bigCase=(m)=>{const {a,b,alongX}=m,cx=(a.gx+b.gx)/2,cz=(a.gy+b.gy)/2,L=Math.hypot(a.gx-b.gx,a.gy-b.gy)+1.8,g=new THREE.Group();g.position.set(cx,0,cz);if(!alongX)g.rotation.y=Math.PI/2;
   gn(g,'teca_grande',{sx:L/6,pal:{legno:WOOD,fregio:TRIM},ol:true});gn(g,'luce_teca',{y:2.4,sx:L-.5,cast:false});luci.fonte(root,'teca',cx,2.2,cz);api.solidi.push({gx:cx,gy:cz,hw:alongX?L/2+.4:1.15,hh:alongX?1.15:L/2+.4});luci.piedistallo(root,cx,cz);g.add(mesh(RB(L,1.34,1.5,.08),glassM,0,1.76,0,false,false,false));add(g)};
- objs.filter(o=>o.k!='wall').forEach(o=>{const mg=MRG.get(o.id);let g;if(mg){if(mg.lead)bigCase(mg);g=new THREE.Group();g.position.set(o.gx,0,o.gy);const sp=emojiSprite(o.emoji,1.1);sp.position.set(0,1.7,0);g.add(sp);add(g)}else g=pedestal(o.gx,o.gy,o.k,o.emoji,o.name,o.id);const pk=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,3,10),new THREE.MeshBasicMaterial({visible:false}));pk.position.set(o.gx,1.5,o.gy);pk.userData.pick={kind:'obj',id:o.id};add(pk);pickables.push(pk);dynObjs.push({id:o.id,x:o.gx,y:0,z:o.gy})});
+ objs.filter(o=>o.k!='wall').forEach(o=>{const mg=MRG.get(o.id);let g;if(mg){if(mg.lead)bigCase(mg);g=new THREE.Group();g.position.set(o.gx,0,o.gy);const n=REP(o.id,o.emoji);if(n)reperto(g,n,{y:1.09,s:1.15}).rotation.y=Math.PI/4;else{const sp=emojiSprite(o.emoji,1.1);sp.position.set(0,1.7,0);g.add(sp)}add(g)}else g=pedestal(o.gx,o.gy,o.k,o.emoji,o.name,o.id);const pk=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,3,10),new THREE.MeshBasicMaterial({visible:false}));pk.position.set(o.gx,1.5,o.gy);pk.userData.pick={kind:'obj',id:o.id};add(pk);pickables.push(pk);dynObjs.push({id:o.id,x:o.gx,y:0,z:o.gy})});
  // cartelli degli allestimenti: leggio con titolo, si può leggere avvicinandosi
  (spec.signs||[]).forEach(o=>{const g=new THREE.Group();g.position.set(o.gx,0,o.gy);gn(g,'leggio',{ol:true});
   const pt=new THREE.Mesh(new THREE.PlaneGeometry(.95,.6),new THREE.MeshBasicMaterial({map:tex(256,160,(c,w,h)=>{c.fillStyle='#f6ecd2';c.fillRect(0,0,w,h);c.fillStyle='#5a3d24';c.font='bold 30px Georgia,serif';c.textAlign='center';c.fillText(o.name,w/2,52,w-16);c.fillStyle='#8a6a4a';for(let i=0;i<4;i++)c.fillRect(30,78+i*18,w-60-(i==3?70:0),6)})}));

@@ -150,7 +150,7 @@ def bivacco(k):
     k.metti(k.segmento((-2.15, 1.55, -1.8), (-.45, 1.55, -1.8), .05), '#6b4423')
     k.metti(k.gobbe(k.scatola(1.15, .95, .08), .08, 3), '#a9743f', (-1.3, .98, -1.78))
     # cenere e sassolini, spiedo, pelli per sedersi, vasi e lance
-    k.metti(k.gobbe(k.cono(.85, .6, .08, 24), .06, 5), '#5a4a38', (0, .1, 0))
+    k.metti(k.gobbe(k.tronco_cono(.85, .6, .08, 24), .06, 5), '#5a4a38', (0, .1, 0))
     for i in range(34):
         a = i * 2 * PI / 34
         k.metti(k.palla(.07 + .03 * (i % 3), 1), '#8a8174', (math.cos(a) * 2.38, .1, math.sin(a) * 2.38), s=(1, .6, 1))
@@ -159,14 +159,14 @@ def bivacco(k):
         k.metti(k.segmento((q * 1.18, 0, -.14), (q * 1.02, 1.3, 0), .05), '#6b4423')
     k.metti(k.segmento((-1.2, 1.2, 0), (1.2, 1.2, 0), .035), '#6b4423')
     for p, r in (((1.55, .1, .85), .5), ((-1.55, .1, -.45), .55), ((.3, .1, 1.85), .45)):
-        k.metti(k.gobbe(k.cono(r, r * .92, .07, 20), .16, 3.5), '#8b5e2e', p, s=(1.2, 1, .85))
+        k.metti(k.gobbe(k.tronco_cono(r, r * .92, .07, 20), .16, 3.5), '#8b5e2e', p, s=(1.2, 1, .85))
     for p, h in (((1.55, .32, -.2), .5), ((1.85, .26, .2), .36)):
-        k.metti(k.cono(.2, .13, h, 16), '#9a4430', p)
+        k.metti(k.tronco_cono(.2, .13, h, 16), '#9a4430', p)
         k.metti(k.anello(.14, .03, lati=5), '#c4572f', (p[0], p[1] + h / 2, p[2]), (PI / 2, 0, 0))
     for i in range(3):
         x = 1.0 + i * .22
         k.metti(k.segmento((x, 0, -1.9), (x + .12, 1.9, -2.05), .028), '#8a6a3a')
-        k.metti(k.cono(.07, 0, .26, 4), '#7d7468', (x + .13, 2.02, -2.06), s=(1, 1, .4))
+        k.metti(k.tronco_cono(.07, 0, .26, 4), '#7d7468', (x + .13, 2.02, -2.06), s=(1, 1, .4))
 
 
 @modello
@@ -395,7 +395,7 @@ def lamassu(k):
     k.Y(.56, .6, .6, dk, (1.85, 3.95, 0), lati=18)
     for y in (3.72, 3.95, 4.22):
         k.metti(k.anello(.59, .045), '#d4a017', (1.85, y, 0), (PI / 2, 0, 0))
-    k.metti(k.copie(k.cono(.08, 0, .2, 5), [(1.85 + math.cos(i * PI / 6) * .5, 4.3, math.sin(i * PI / 6) * .5) for i in range(12)]), '#d4a017')
+    k.metti(k.copie(k.tronco_cono(.08, 0, .2, 5), [(1.85 + math.cos(i * PI / 6) * .5, 4.3, math.sin(i * PI / 6) * .5) for i in range(12)]), '#d4a017')
     for q in (-1, 1):
         for i in range(8):  # piume
             for fila, (col, lung) in enumerate(((dk, 2.3), ('#9c8c6c', 1.5))):

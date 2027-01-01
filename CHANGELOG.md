@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.122.0
+
+- Museo: le colonne di legno, egizie, laccate, minoiche e persiane non sono più staccate dal pavimento. Corretti allo stesso modo i fusti di querce e pini, l'erba alta e alcuni dettagli del bivacco.
+
 ## v1.121.0
 
 - Il gioco pesa meno da scaricare (circa 2 MB compressi in meno): i modelli 3D sono impacchettati meglio. Nelle sale non cambia niente.

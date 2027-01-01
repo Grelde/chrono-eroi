@@ -1,9 +1,13 @@
 # Cambiamenti
 
-## v1.124.0
+## v1.125.0
 
 - Schermata delle domande: sfondi ridisegnati per le 5 sale della Preistoria (brachiosauro, stegosauro, savana, mammut, villaggio, megaliti) e scenari propri per le ali che mostravano le piramidi o lo ziggurat di un'altra.
 - L'insegnante ora si muove: respira, sbatte gli occhi, saluta, spiega con le mani, muove la bocca quando legge e reagisce alle risposte.
+
+## v1.124.0
+
+- Ala della Cina Qin e Han: riscritte le risposte sbagliate di circa 1.800 domande, perché quella giusta non si riconosca più dalla lunghezza.
 
 ## v1.123.0
 - Verifica dei fatti nell'ala del Giappone antico: la prima fase del Jōmon è quella «incipiente», la ceramica di Ōmori aveva circa tremila anni quando fu trovata, a Sannai-Maruyama i mucchi di terra sono tre, a Tawayama le oltre 3.000 sono pietre (forse da lanciare). Corretti anche alcuni errori di italiano.

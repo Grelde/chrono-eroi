@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.135.0
+
+- Ala dei Minoici e Micenei: riscritte le risposte sbagliate di circa 1.800 domande, perché quella giusta non si riconosca più dalla lunghezza.
+
 ## v1.134.0
 
 - Ala dei Babilonesi: riscritte le risposte sbagliate di circa 2.000 domande, perché quella giusta non si riconosca più dalla lunghezza.

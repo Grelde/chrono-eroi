@@ -142,7 +142,7 @@ function mergeStatic(){root.updateMatrixWorld(true);const groups=new Map(),del=[
 // ---------- costruzione stanza ----------
 function clearRoom(){if(root){scene.remove(root);const ms=new Set(),gs=new Set();root.traverse(o=>{if(o.geometry&&!o.geometry.userData.keep)gs.add(o.geometry);const m=o.material;if(m)(Array.isArray(m)?m:[m]).forEach(x=>{if(!x.userData.keep)ms.add(x)})});gs.forEach(g=>g.dispose());ms.forEach(m=>{if(m.map&&!m.map.userData.keep)m.map.dispose();m.dispose()})}root=new THREE.Group();scene.add(root);pickables=[];fades=[];flames.length=0;if(luci)luci.svuota();people.clear();hero=null;spinners=[];dynObjs=[]}
 const L_=(o,x,y,z)=>{o.position.set(x,y,z);return o};
-api.build=function(spec){if(!api.ok)return;clearRoom();luci.ambiente(!spec.ext);api.room=spec.room;api.spec=spec;
+api.build=function(spec){if(!api.ok)return;clearRoom();api.solidi=[];luci.ambiente(!spec.ext);api.room=spec.room;api.spec=spec;
  const {NX,NY,fam,regs,part,doors,objs,decor,themes,ext}=spec,WALL=3.4,add=o=>{root.add(o);return o},DES=fam=='egitto'||fam=='sumeri';
  const grassC=ext||!DES?'#86c85a':'#e8d49b';
  scene.background=new THREE.Color(DES?0xe6d29a:fam=='preistoria'?0x6fa152:0x86c85a);
@@ -414,7 +414,7 @@ api.build=function(spec){if(!api.ok)return;clearRoom();luci.ambiente(!spec.ext);
    const alongZ=Math.abs(a.gx-b.gx)<.6&&ia.wallX,alongX=Math.abs(a.gy-b.gy)<.6&&ia.wallZ;if(!alongZ&&!alongX)continue;{const r=ia.r,mx=(a.gx+b.gx)/2,mz=(a.gy+b.gy)/2;if(alongX?Math.abs(mx-(r.x0+r.x1)/2)>(r.x1-r.x0)*.2:Math.abs(mz-(r.z0+r.z1)/2)>(r.z1-r.z0)*.2)continue}if(hid(a.id+b.id)%2)continue;
    MRG.set(a.id,{lead:1,a,b,alongX});MRG.set(b.id,{lead:0});break}})}
  const bigCase=(m)=>{const {a,b,alongX}=m,cx=(a.gx+b.gx)/2,cz=(a.gy+b.gy)/2,L=Math.hypot(a.gx-b.gx,a.gy-b.gy)+1.8,g=new THREE.Group();g.position.set(cx,0,cz);if(!alongX)g.rotation.y=Math.PI/2;
-  gn(g,'teca_grande',{sx:L/6,pal:{legno:WOOD,fregio:TRIM},ol:true});gn(g,'luce_teca',{y:2.4,sx:L-.5,cast:false});luci.fonte(root,'teca',cx,2.2,cz);luci.piedistallo(root,cx,cz);g.add(mesh(RB(L,1.34,1.5,.08),glassM,0,1.76,0,false,false,false));add(g)};
+  gn(g,'teca_grande',{sx:L/6,pal:{legno:WOOD,fregio:TRIM},ol:true});gn(g,'luce_teca',{y:2.4,sx:L-.5,cast:false});luci.fonte(root,'teca',cx,2.2,cz);api.solidi.push({gx:cx,gy:cz,hw:alongX?L/2+.4:1.15,hh:alongX?1.15:L/2+.4});luci.piedistallo(root,cx,cz);g.add(mesh(RB(L,1.34,1.5,.08),glassM,0,1.76,0,false,false,false));add(g)};
  objs.filter(o=>o.k!='wall').forEach(o=>{const mg=MRG.get(o.id);let g;if(mg){if(mg.lead)bigCase(mg);g=new THREE.Group();g.position.set(o.gx,0,o.gy);const n=REP(o.id,o.emoji);if(n)reperto(g,n,{y:1.09,s:1.15}).rotation.y=Math.PI/4;else{const sp=emojiSprite(o.emoji,1.1);sp.position.set(0,1.7,0);g.add(sp)}add(g)}else g=pedestal(o.gx,o.gy,o.k,o.emoji,o.name,o.id);const pk=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,3,10),new THREE.MeshBasicMaterial({visible:false}));pk.position.set(o.gx,1.5,o.gy);pk.userData.pick={kind:'obj',id:o.id};add(pk);pickables.push(pk);dynObjs.push({id:o.id,x:o.gx,y:0,z:o.gy})});
  // cartelli degli allestimenti: leggio con titolo, si può leggere avvicinandosi
  (spec.signs||[]).forEach(o=>{const g=new THREE.Group();g.position.set(o.gx,0,o.gy);gn(g,'leggio',{ol:true});
@@ -425,7 +425,7 @@ api.build=function(spec){if(!api.ok)return;clearRoom();luci.ambiente(!spec.ext);
  // lampade a terra, solo dove non c'e' nient'altro
  const occ=[...objs.filter(o=>o.k!='wall').map(o=>[o.gx,o.gy]),...decor.map(o=>[o.gx,o.gy,o.k=='plant'||o.k=='bench'?1.5:5]),...(spec.signs||[]).map(o=>[o.gx,o.gy]),...spec.npcs.map(o=>[o.gx,o.gy]),...doors.map(o=>[o.gx,o.gy,2.6])];
  const libero=(x,z)=>!occ.some(([u,v,r])=>u!=null&&Math.hypot(x-u,z-v)<(r||1.7));
- const aTerra=(tipo,nome,x,z,h)=>{if(!libero(x,z))return;gn(root,nome,{x,z});luci.fonte(root,tipo,x,h,z)};
+ const aTerra=(tipo,nome,x,z,h)=>{if(!libero(x,z))return;gn(root,nome,{x,z});api.solidi.push({gx:x,gy:z,r:.75});luci.fonte(root,tipo,x,h,z)};
  if(!ext&&spec.lay)spec.lay.rooms.forEach(r=>{const d=r.c?r.c/2+.6:.85;[[r.x0,r.z0,1,1],[r.x1,r.z0,-1,1],[r.x0,r.z1,1,-1],[r.x1,r.z1,-1,-1]].forEach(([x,z,sx,sz])=>aTerra('braciere','braciere',x+sx*d,z+sz*d,1.9))});
  if(!ext&&spec.cross){const X=spec.cross,N=X.N,m=(X.a0+X.a1)/2;
   for(let k=4;k<X.c0-1;k+=7)[-2.8,2.8].forEach(o=>[[m+o,k],[m+o,N-k],[k,m+o],[N-k,m+o]].forEach(([x,z])=>aTerra('candelabro','candelabro',x,z,2.6)));

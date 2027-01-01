@@ -19,10 +19,13 @@ function spec3(){
   signs:SIGNS.filter(o=>o.room==room).map(o=>({id:o.id,gx:o.gx,gy:o.gy,name:o.name})),
   usedEm:(()=>{const u={};[...OBJS.filter(o=>o.room==room),...(DECOR[room]||[])].forEach(o=>{const k=regKey(room,o.gx,o.gy);(u[k]=u[k]||[]).push(o.emoji)});return u})(),
   hero:{look:heroLook(),name:S.nome}}}
+// ingombri che decide il 3D (vetrine doppie, lampade a terra): si aggiungono a quelli della sala
+const SOLID0={};
+function g3solidi(){const base=SOLID0[room]||(SOLID0[room]=(SOLIDS[room]||[]).slice());SOLIDS[room]=base.concat(W3D.solidi||[]);unstick()}
 function g3face(id,o){let f=g3fc.get(id);if(!f){f={x:o.gx,y:o.gy,f:Math.PI/4};g3fc.set(id,f)}const dx=o.gx-f.x,dy=o.gy-f.y;if(dx*dx+dy*dy>1e-6){f.f=Math.atan2(dx,dy);f.x=o.gx;f.y=o.gy}return f.f}
 function g3marker(n){if(n.id=="prof"&&!S.briefed)return"❗";return n.chat?"💬":n.game&&!n.lessons.length?"🎮":!n.lessons.length?"⏳":lesDone(n)==n.lessons.length?"✅":"❗"}
 function draw3(t,dt){
- if(W3D.room!==room||g3dirty){W3D.build(spec3());g3dirty=false;g3fc.clear()}
+ if(W3D.room!==room||g3dirty){W3D.build(spec3());g3solidi();g3dirty=false;g3fc.clear()}
  const wr=cv.parentNode;if(wr&&(wr.clientWidth!=g3.w||wr.clientHeight!=g3.h)){g3.w=wr.clientWidth;g3.h=wr.clientHeight;W3D.resize()}
  const npcs=NPCS.filter(n=>n.room==room).map(n=>{let face=g3face(n.id,n);if(!n.mv&&near==n)face=Math.atan2(hero.gx-n.gx,hero.gy-n.gy);
   return{id:n.id,gx:n.gx,gy:n.gy,mv:!!n.mv,face,wave:near==n&&!n.mv,marker:g3marker(n)}});

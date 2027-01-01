@@ -1,8 +1,12 @@
 # Cambiamenti
 
-## v1.133.0
+## v1.134.0
 
 - Ala dei Babilonesi: riscritte le risposte sbagliate di circa 2.000 domande, perché quella giusta non si riconosca più dalla lunghezza.
+
+## v1.133.0
+
+- Sale dei Babilonesi: al posto delle emoji ci sono reperti in 3D (la stele di Hammurabi, i kudurru, la Porta di Ishtar, i giardini pensili, la torre di Babilonia, il cilindro di Ciro e gli altri) e immagini a mattoni smaltati alle pareti.
 
 ## v1.132.0
 

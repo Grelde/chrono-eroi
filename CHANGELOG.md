@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.137.0
+
+- Ala dei Fenici: al posto delle emoji ci sono reperti 3D (il sarcofago di Ahiram, la nave fenicia, il Giovane di Mozia, i cippi di Melqart...) e alle pareti quadri sul mondo fenicio.
+
 ## v1.136.0
 
 - Ala dei Minoici e Micenei: riscritte le risposte sbagliate di circa 1.800 domande, perché quella giusta non si riconosca più dalla lunghezza.

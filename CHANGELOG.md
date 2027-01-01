@@ -1,8 +1,12 @@
 # Cambiamenti
 
-## v1.115.0
+## v1.116.0
 
 - Ala della Cina Shang e Zhou: riscritte le risposte sbagliate di circa 1.800 domande, perché quella giusta non si riconosca più dalla lunghezza.
+
+## v1.115.0
+
+- Ala di Nok e Meroe: verificati i fatti. Corretti: il confronto sulla durata della cultura Nok, la parola meroitica per uomo (abr), la distanza di Procopio dai fatti del 298 e l'anno da cui Bernard Fagg studiò i Nok. Tolta la mostra del 1947 al British Museum, che non risulta dalle fonti controllate, e una voce fuori posto nel gioco delle parole.
 
 ## v1.114.0
 

@@ -85,3 +85,11 @@ create policy "reagisci alle imprese degli amici" on public.reactions for insert
   with check (auth.uid() = user_id and public.can_see_feed(feed_id)
               and not exists (select 1 from public.feed f where f.id = reactions.feed_id and f.user_id = auth.uid()));
 create policy "togli le tue reazioni" on public.reactions for delete to authenticated using (auth.uid() = user_id);
+
+-- ===== Permessi (v1.122.0) =====
+-- Nei progetti nuovi Supabase non li assegna da solo: senza, l'app riceve «permission denied» (42501).
+-- Le policy qui sopra continuano a decidere quali righe vede e modifica ogni utente.
+grant select, insert, update, delete on public.progress, public.profiles to authenticated;
+grant select, insert, delete on public.follows, public.feed, public.reactions to authenticated;
+grant select, insert, update on public.public_stats to authenticated;
+grant execute on function public.mutual(uuid, uuid), public.can_see_feed(bigint) to authenticated;

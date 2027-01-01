@@ -4716,7 +4716,7 @@ three/build/three.module.js:
    *)
 */
 
-const VERSION="1.121.0";
+const VERSION="1.122.0";
 // (contenuti: vedi content.js)
 const CLOZE=[
  [`Roma sorge sulle rive del fiume ___.`,`Tevere`,[`Nilo`,`Po`,`Tigri`],"r"],
@@ -104918,10 +104918,16 @@ function mergeAll(a,b){const del=Object.assign({},a.del||{},b.del||{}),chars={},
  const days=Object.assign({},a.days||{});Object.keys(b.days||{}).forEach(k=>{days[k]=Math.max(days[k]||0,b.days[k])});
  return{days,cur:a.cur&&chars[a.cur]?a.cur:(b.cur&&chars[b.cur]?b.cur:Object.keys(chars)[0]||null),prev:a.prev,chars,del}}
 let pushT=0;
+const errHttp=(m,r)=>{const e=new Error(m);e.status=r.status;return e};
+// perché non si collega: senza stato HTTP è la rete, altrimenti è il server che rifiuta
+const errRete=e=>{const s=e&&e.status;return !s?"Connessione non riuscita. Controlla la rete e riprova.":s==401||s==403?`Il server non permette di accedere ai dati (errore ${s}). I progressi restano su questo dispositivo.`:`Il server ha risposto con un errore (${s}). I progressi restano su questo dispositivo, riprova più tardi.`};
+async function cloudSave(){if(!(Object.keys(ALL.chars).length||Object.keys(ALL.del||{}).length))return;
+ const r=await sbFetch("/rest/v1/progress?on_conflict=user_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({user_id:sess.uid,data:stripAll(ALL),updated_at:new Date().toISOString()})});
+ if(!r.ok)throw errHttp("scrittura",r)}
 function cloudPush(){if(!cloudOn()||!sess||!(Object.keys(ALL.chars).length||Object.keys(ALL.del||{}).length))return;clearTimeout(pushT);pushT=setTimeout(async()=>{
- try{await sbFetch("/rest/v1/progress?on_conflict=user_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({user_id:sess.uid,data:stripAll(ALL),updated_at:new Date().toISOString()})})}catch(e){}if(typeof statsPush=="function")statsPush()},1500)}
+ try{await cloudSave()}catch(e){}if(typeof statsPush=="function")statsPush()},1500)}
 async function cloudPull(){ // true se i dati locali sono cambiati (serve ricaricare)
- const r=await sbFetch("/rest/v1/progress?select=data&user_id=eq."+sess.uid);if(!r.ok)throw new Error("lettura");
+ const r=await sbFetch("/rest/v1/progress?select=data&user_id=eq."+sess.uid);if(!r.ok)throw errHttp("lettura",r);
  const rows=await r.json(),r0=rows[0]&&rows[0].data;let rem=null;
  if(r0&&r0.chars)rem=r0;else if(r0&&r0.nome){r0._id=r0._id||"c1";rem={chars:{[r0._id]:r0},cur:r0._id,del:{}}}
  if(!rem){cloudPush();return false}
@@ -104970,7 +104976,7 @@ function accountScreen(after){
  if(!cloudOn()){openOv(`<h2>👤 Account</h2><div class="card">L'accesso con email non è ancora attivo in questa versione. I tuoi progressi restano salvati su questo dispositivo.</div><button class="btn" id="ax">Chiudi</button>`);$("#ax").onclick=close;return}
  if(sess){openOv(`<h2>👤 Account</h2><div class="card">Sei collegato come <b>${sess.email}</b>.<br>I progressi si salvano da soli e li ritrovi su ogni dispositivo.</div><button class="btn" id="asy">🔄 Sincronizza ora</button><button class="btn ghost" id="alo">Esci dall'account</button><button class="btn" id="ax">Chiudi</button><div id="afb"></div>`);
   $("#ax").onclick=close;$("#alo").onclick=()=>{setSess(null);if(typeof setNick=="function")setNick(null);accountScreen(after)};
-  $("#asy").onclick=async()=>{$("#afb").textContent="Sincronizzo…";try{const ch=await cloudPull();if(ch){location.reload();return}cloudPush();$("#afb").textContent="✅ Tutto sincronizzato."}catch(e){$("#afb").textContent="Connessione non riuscita. Riprova."}};return}
+  $("#asy").onclick=async()=>{$("#afb").textContent="Sincronizzo…";try{const ch=await cloudPull();if(ch){location.reload();return}if(!sess){accountScreen(after);return}await cloudSave();cloudPush();$("#afb").textContent="✅ Tutto sincronizzato."}catch(e){$("#afb").textContent=errRete(e)}};return}
  let mode="login";
  const draw=(msg)=>{openOv(`<h2>👤 ${mode=="login"?"Accedi":"Crea un account"}</h2><div class="card"><p style="margin:0 0 8px">Con un account i tuoi progressi si salvano online e puoi continuare da telefono, tablet o computer.</p>
   <b>Email</b><input style="display:block;width:100%;box-sizing:border-box;padding:12px;margin:4px 0 12px;border:2px solid #e3dccf;border-radius:12px;font-size:1rem" type="email" id="em" autocomplete="email" placeholder="nome@esempio.it"><b>Password</b><input style="display:block;width:100%;box-sizing:border-box;padding:12px;margin:4px 0 12px;border:2px solid #e3dccf;border-radius:12px;font-size:1rem" type="password" id="pw" autocomplete="${mode=="login"?"current-password":"new-password"}" placeholder="almeno 6 caratteri"></div>
@@ -104981,7 +104987,7 @@ function accountScreen(after){
    try{const ok=await authCall(mode,em,pw);
     if(ok===null){mode="login";draw(`<div class="fb ok">📧 Ti abbiamo scritto: apri il link nell'email per confermare, poi torna qui e accedi.</div>`);return}
     const ch=await cloudPull();if(ch){location.reload();return}cloudPush();close()}
-   catch(e){$("#ago").disabled=false;$("#afb").innerHTML=`<div class="fb bad">${e.message=="lettura"?"Accesso riuscito, ma non riesco a leggere i progressi. Riprova.":e.message}</div>`}}};
+   catch(e){$("#ago").disabled=false;$("#afb").innerHTML=`<div class="fb bad">${e.message=="lettura"?"Accesso riuscito, ma non riesco a leggere i progressi. "+errRete(e):e.message}</div>`}}};
  draw()}
 if(cloudOn()&&sess)cloudPull().then(ch=>{if(ch&&getComputedStyle($("#ov")).display=="none")location.reload()}).catch(()=>{});
 // ===== Controllo aggiornamenti nell'app (Android e desktop) =====
@@ -104996,7 +105002,7 @@ const verNewer=(a,b)=>{const x=verNum(a),y=verNum(b);for(let i=0;i<3;i++){if((x[
 function updOpen(){const url=NATIVE?UPD.apk:UPD.page;const br=capP("Browser");if(br)br.open({url}).catch(()=>window.open(url,"_blank"));else window.open(url,"_blank")}
 function updBanner(v,force){const old=document.getElementById("updbar");if(old)old.remove();const d=document.createElement("div");d.id="updbar";
  d.style.cssText="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99999;background:#fff;border:2px solid #7c3aed;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.25);padding:12px 14px;max-width:92vw;width:380px;font:15px system-ui,sans-serif;color:#222";
- d.innerHTML=`<div style="font-weight:700;margin-bottom:4px">⬆️ È disponibile la versione ${v}</div><div style="font-size:13px;color:#555;margin-bottom:10px">Stai usando la ${VERSION}. ${NATIVE?"Scarica la nuova app e installala sopra questa (se Android la rifiuta, disinstalla prima la vecchia: con l'account i progressi restano salvati).":"Scarica la nuova versione dalla pagina delle app."}</div><div style="display:flex;gap:8px;justify-content:flex-end"><button id="updno" style="padding:8px 12px;border-radius:10px;border:1px solid #ccc;background:#f4f4f5;font-weight:600">Più tardi</button><button id="updyes" style="padding:8px 14px;border-radius:10px;border:0;background:#7c3aed;color:#fff;font-weight:700">Scarica</button></div>`;
+ d.innerHTML=`<div style="font-weight:700;margin-bottom:4px">⬆️ È disponibile la versione ${v}</div><div style="font-size:13px;color:#555;margin-bottom:10px">Stai usando la ${VERSION}. ${NATIVE?"Scarica la nuova app e installala sopra questa (se Android la rifiuta, disinstalla la vecchia solo dopo che in Account «Sincronizza ora» risponde «Tutto sincronizzato», altrimenti perdi i progressi).":"Scarica la nuova versione dalla pagina delle app."}</div><div style="display:flex;gap:8px;justify-content:flex-end"><button id="updno" style="padding:8px 12px;border-radius:10px;border:1px solid #ccc;background:#f4f4f5;font-weight:600">Più tardi</button><button id="updyes" style="padding:8px 14px;border-radius:10px;border:0;background:#7c3aed;color:#fff;font-weight:700">Scarica</button></div>`;
  document.body.appendChild(d);d.querySelector("#updyes").onclick=()=>{updOpen();d.remove()};d.querySelector("#updno").onclick=()=>{if(!force)localStorage.setItem("updSkip",v);d.remove()}}
 async function latestApp(){try{const r=await fetch(UPD.api,{headers:{Accept:"application/vnd.github+json"},cache:"no-store"});if(!r.ok)return null;const j=await r.json();
  const m=/Versione:?\s*v?([0-9]+\.[0-9]+\.[0-9]+)/i.exec(j.body||"");return m?m[1]:null}catch(e){return null}}
@@ -109529,7 +109535,7 @@ let statT=0;
 function statsPush(){if(!cloudOn()||!sess||!myNick)return;clearTimeout(statT);statT=setTimeout(async()=>{
  const heroes=Object.values(ALL.chars).filter(c=>c.nome&&c.pub).map(c=>c._id==S._id?S.pub:c.pub);
  try{await sbFetch("/rest/v1/public_stats?on_conflict=user_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({user_id:sess.uid,data:{nick:myNick,heroes},updated_at:new Date().toISOString()})})}catch(e){}},2500)}
-async function sbJson(path){const r=await sbFetch(path);if(!r.ok)throw new Error("rete "+r.status);return r.json()}
+async function sbJson(path){const r=await sbFetch(path);if(!r.ok)throw errHttp("rete "+r.status,r);return r.json()}
 async function loadNick(){const j=await sbJson("/rest/v1/profiles?select=nick&user_id=eq."+sess.uid);setNick(j[0]?j[0].nick:null);return myNick}
 const hEsc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fAgo=t=>{const m=Math.round((Date.now()-new Date(t))/60000);return m<1?"adesso":m<60?m+" min fa":m<1440?Math.round(m/60)+" h fa":Math.round(m/1440)+" g fa"};
@@ -109541,7 +109547,7 @@ async function friendsScreen(back){const close=()=>{closeOv();if(back)back()};
  if(!cloudOn()||!sess){openOv(head+`<div class="card">Per avere amici serve un account: così gli altri giocatori possono trovarti.</div>${myAchHTML()}<button class="btn green" id="fac">👤 Accedi o crea un account</button><button class="btn ghost" id="fcl">Chiudi</button>`);
   $("#fb0").onclick=$("#fcl").onclick=close;$("#fac").onclick=()=>accountScreen(()=>friendsScreen(back));return}
  openOv(head+`<div class="card center">Carico gli amici…</div>`);$("#fb0").onclick=close;
- try{if(!myNick)await loadNick()}catch(e){openOv(head+`<div class="card">Non riesco a collegarmi. Controlla la connessione e riprova.</div><button class="btn" id="fcl">Chiudi</button>`);$("#fb0").onclick=$("#fcl").onclick=close;return}
+ try{if(!myNick)await loadNick()}catch(e){openOv(head+`<div class="card">${errRete(e)}</div><button class="btn" id="fcl">Chiudi</button>`);$("#fb0").onclick=$("#fcl").onclick=close;return}
  if(!myNick)return nickScreen(back);
  let fol=[],fan=[],prof={},stats={},feed=[],mine=[],RX=[];
  try{const F=await sbJson("/rest/v1/follows?select=follower,followee&or=(follower.eq."+sess.uid+",followee.eq."+sess.uid+")");

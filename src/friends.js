@@ -43,7 +43,7 @@ let statT=0;
 function statsPush(){if(!cloudOn()||!sess||!myNick)return;clearTimeout(statT);statT=setTimeout(async()=>{
  const heroes=Object.values(ALL.chars).filter(c=>c.nome&&c.pub).map(c=>c._id==S._id?S.pub:c.pub);
  try{await sbFetch("/rest/v1/public_stats?on_conflict=user_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({user_id:sess.uid,data:{nick:myNick,heroes},updated_at:new Date().toISOString()})})}catch(e){}},2500)}
-async function sbJson(path){const r=await sbFetch(path);if(!r.ok)throw new Error("rete "+r.status);return r.json()}
+async function sbJson(path){const r=await sbFetch(path);if(!r.ok)throw errHttp("rete "+r.status,r);return r.json()}
 async function loadNick(){const j=await sbJson("/rest/v1/profiles?select=nick&user_id=eq."+sess.uid);setNick(j[0]?j[0].nick:null);return myNick}
 const hEsc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fAgo=t=>{const m=Math.round((Date.now()-new Date(t))/60000);return m<1?"adesso":m<60?m+" min fa":m<1440?Math.round(m/60)+" h fa":Math.round(m/1440)+" g fa"};
@@ -55,7 +55,7 @@ async function friendsScreen(back){const close=()=>{closeOv();if(back)back()};
  if(!cloudOn()||!sess){openOv(head+`<div class="card">Per avere amici serve un account: così gli altri giocatori possono trovarti.</div>${myAchHTML()}<button class="btn green" id="fac">👤 Accedi o crea un account</button><button class="btn ghost" id="fcl">Chiudi</button>`);
   $("#fb0").onclick=$("#fcl").onclick=close;$("#fac").onclick=()=>accountScreen(()=>friendsScreen(back));return}
  openOv(head+`<div class="card center">Carico gli amici…</div>`);$("#fb0").onclick=close;
- try{if(!myNick)await loadNick()}catch(e){openOv(head+`<div class="card">Non riesco a collegarmi. Controlla la connessione e riprova.</div><button class="btn" id="fcl">Chiudi</button>`);$("#fb0").onclick=$("#fcl").onclick=close;return}
+ try{if(!myNick)await loadNick()}catch(e){openOv(head+`<div class="card">${errRete(e)}</div><button class="btn" id="fcl">Chiudi</button>`);$("#fb0").onclick=$("#fcl").onclick=close;return}
  if(!myNick)return nickScreen(back);
  let fol=[],fan=[],prof={},stats={},feed=[],mine=[],RX=[];
  try{const F=await sbJson("/rest/v1/follows?select=follower,followee&or=(follower.eq."+sess.uid+",followee.eq."+sess.uid+")");

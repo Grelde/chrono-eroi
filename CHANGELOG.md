@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.131.0
+
+- Sale degli Assiri: al posto delle emoji ci sono reperti in 3D (l'obelisco nero, i prismi, gli avori di Nimrud, il lamassu, le porte di Balawat, i plastici e gli altri) e immagini nello stile dei rilievi assiri.
+
 ## v1.130.0
 
 - Ala dell'India Maurya: riscritte le risposte sbagliate di circa 1.600 domande, perché quella giusta non si riconosca più dalla lunghezza.

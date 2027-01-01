@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.128.0
+
+- Ala dell'India vedica: riscritte le risposte sbagliate di circa 1.700 domande, perché quella giusta non si riconosca più dalla lunghezza.
+
 ## v1.127.0
 
 - Museo: le colonne di legno, egizie, laccate, minoiche e persiane non sono più staccate dal pavimento. Corretti allo stesso modo i fusti di querce e pini, l'erba alta e alcuni dettagli del bivacco.

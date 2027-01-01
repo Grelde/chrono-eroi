@@ -1,5 +1,10 @@
 # Cambiamenti
 
+## v1.122.0
+
+- Schermata delle domande: sfondi ridisegnati per le 5 sale della Preistoria (brachiosauro, stegosauro, savana, mammut, villaggio, megaliti) e scenari propri per le ali che mostravano le piramidi o lo ziggurat di un'altra.
+- L'insegnante ora si muove: respira, sbatte gli occhi, saluta, spiega con le mani, muove la bocca quando legge e reagisce alle risposte.
+
 ## v1.121.0
 
 - Ala di Cina Qin e Han: verificati i fatti. Corretti: il «viola Han», l'arciere inginocchiato, la famiglia di Xiang Yu, i canti di Gaixia, la data del Capodanno cinese, Kangju, i fratelli Ban, l'anno del viaggio di Ban Zhao, Deng Sui a sei anni, la data dell'operazione di Guan Yu nel romanzo, il titolo di re di Cao Cao e l'anno in cui Sun Quan diventò imperatore.

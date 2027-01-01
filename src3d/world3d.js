@@ -547,11 +547,37 @@ api.snap=()=>{snapCam=true};api.where=id=>{const o=dynObjs.find(q=>q.id==id);ret
 api.zoom=d=>{cam.zoom=Math.max(.45,Math.min(1.6,cam.zoom*d));return cam.zoom};api.setZoom=z=>{cam.zoom=Math.max(.45,Math.min(1.6,+z||1))};
 // ritratti 3D per le schermate (lezioni, dialoghi): stesso modello del museo, inquadrato a mezzo busto
 let prR=null,prS=null,prC=null;const prCache=new Map();
-api.portrait=(look,pose)=>{const key=JSON.stringify(look)+(pose||'');if(prCache.has(key))return prCache.get(key);
- try{if(!prR){const cv=document.createElement('canvas');cv.width=720;cv.height=840;prR=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true});prR.setClearColor(0,0);prR.outputColorSpace=THREE.SRGBColorSpace;
+function prInit(){if(prR)return;{const cv=document.createElement('canvas');cv.width=720;cv.height=840;prR=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true});prR.setClearColor(0,0);prR.outputColorSpace=THREE.SRGBColorSpace;
    prS=new THREE.Scene();prS.add(new THREE.HemisphereLight(0xffffff,0xb9a58a,1.7));const d=new THREE.DirectionalLight(0xffffff,1.9);d.position.set(3,5,6);prS.add(d);const r=new THREE.DirectionalLight(0xfff0d8,.8);r.position.set(-4,3,-2);prS.add(r);
-   prC=new THREE.PerspectiveCamera(30,360/420,.1,50)}
+   prC=new THREE.PerspectiveCamera(30,360/420,.1,50)}}
+api.portrait=(look,pose)=>{const key=JSON.stringify(look)+(pose||'');if(prCache.has(key))return prCache.get(key);
+ try{prInit();
   const g=person(look,'',null).g;g.traverse(o=>{if(o.isSprite)o.visible=false;if(o.isMesh&&o.material&&o.material.transparent&&o.geometry.type=='CircleGeometry')o.visible=false});
   g.rotation.y=pose=='r'?0.45:-0.45;prS.add(g);prC.position.set(0,1.7,6.6);prC.lookAt(0,1.28,0);prR.render(prS,prC);
   const url=prR.domElement.toDataURL("image/png");prS.remove(g);prCache.set(key,url);return url}catch(e){console.warn("portrait",e);return null}};
+// insegnante "vivo" nelle schermate: stesso ritratto, ridisegnato a ogni fotogramma (respira, sbatte gli occhi, gesticola, parla, reagisce)
+let vivoG=null,vivoS=null;
+api.vivo=(look,pose)=>{try{prInit();if(!vivoS){vivoS=new THREE.Scene();prS.children.forEach(l=>vivoS.add(l.clone()))}
+  if(vivoG)vivoS.remove(vivoG.g);const p=person(look,'',null);vivoG=p;p.g.traverse(o=>{if(o.isSprite)o.visible=false});vivoS.add(p.g);
+  const giro=pose=='r'?0.45:-0.45,pelle=M(look.skin,{},'p_pelle'),lids=[-1,1].map(q=>{const m=mesh(new THREE.SphereGeometry(.09,12,8),pelle,q*.187,.04,.545,false,false,false);m.scale.set(1,1.15,.65);m.visible=false;p.head.add(m);return m});
+  const bocca=mesh(new THREE.SphereGeometry(.06,12,8),M('#5c1f1a'),0,-.215,.53,false,false,false);bocca.visible=false;p.head.add(bocca);
+  let t0=null,batti=1.6,umore='',umT=0;
+  const liscio=x=>x<=0?0:x>=1?1:x*x*(3-2*x),finestra=(t,da,a)=>liscio((t-da)/.35)*liscio((a-t)/.35);
+  return{cv:prR.domElement,
+   reagisci(u){umore=u;umT=null},
+   disegna(ms,parla){const s=ms/1000;if(t0==null)t0=s;const t=s-t0;if(umT==null)umT=s;const r=umore?s-umT:9;
+    // saluto all'arrivo, poi ogni tanto un gesto da chi spiega
+    const saluto=finestra(t,.25,2),g=(t+3.5)%7,spiega=t>3?finestra(g,0,2.2):0;
+    let ax=0,az=.12+Math.sin(t*1.7)*.035,bx=0,bz=-.12-Math.sin(t*1.7+1)*.035,hx=Math.sin(t*.9)*.04,hy=Math.sin(t*.6)*.16,hz=Math.sin(t*.43)*.05,su=0;
+    bz+=(2.2+Math.sin(t*10)*.35-bz)*saluto;
+    if(spiega){ax+=(-.95+Math.sin(t*4.5)*.18)*spiega;az-=(az+.45)*spiega;hy-=.12*spiega}
+    if(parla){hx+=Math.sin(t*7.5)*.05;if(!spiega){bx-=.35+Math.sin(t*3.1)*.2}}
+    if(umore=='si'&&r<1.6){const k=finestra(r,0,1.6);az+=(-2.3-Math.sin(r*14)*.2-az)*k;bz+=(2.3+Math.sin(r*14)*.2-bz)*k;ax*=1-k;bx*=1-k;su=Math.abs(Math.sin(r*7))*.16*k;hx-=.12*k}
+    else if(umore=='no'&&r<1.5){const k=finestra(r,0,1.5);hy+=Math.sin(r*13)*.38*k;hx+=.16*k;az*=1-.6*k;bz*=1-.6*k}
+    else if(umore)umore='';
+    p.arms[0].rotation.set(ax,0,az);p.arms[1].rotation.set(bx,0,bz);p.head.rotation.set(hx,hy,hz);
+    p.g.position.y=su;p.g.rotation.y=giro+Math.sin(t*.5)*.1;p.up.position.y=Math.sin(t*2.1)*.022;p.up.rotation.z=Math.sin(t*.8)*.02;
+    if(t>batti+.13)batti=t+2+Math.random()*3;const chiusi=t>batti;lids.forEach(m=>m.visible=chiusi);
+    const ap=parla?Math.abs(Math.sin(t*11)*Math.sin(t*4.3+1)):umore=='si'?.8:0;bocca.visible=ap>.12;bocca.scale.set(1.15,.25+ap*.95,.45);
+    prC.position.set(0,1.7,6.6);prC.lookAt(0,1.28,0);prR.render(vivoS,prC)}}}catch(e){console.warn("vivo",e);return null}};
 api.scene=()=>scene;window.W3D=api;

@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.128.0
+
+- Sale della Preistoria: al posto delle emoji ci sono reperti in 3D (ammonite, T. rex, Lucy, la Venere di Willendorf, il flauto d'osso, l'ascia di Ötzi e gli altri), pitture rupestri alle pareti e tavole illustrate.
+
 ## v1.127.0
 
 - Museo: le colonne di legno, egizie, laccate, minoiche e persiane non sono più staccate dal pavimento. Corretti allo stesso modo i fusti di querce e pini, l'erba alta e alcuni dettagli del bivacco.

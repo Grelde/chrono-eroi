@@ -4,7 +4,7 @@ Uso:  python tools/blender/museo.py        (serve il pacchetto bpy, Python 3.13)
   o:  blender -b -P tools/blender/museo.py
 
 Scrive tools/blender/museo.blend (un oggetto per modello, con i nodi da ritoccare)
-e src3d/modelli.js (le mesh gia' calcolate: nel browser i nodi non girano).
+e src3d/modelli.js (le mesh gia' calcolate e compresse: nel browser i nodi non girano).
 """
 import json, os, sys
 import bpy
@@ -44,7 +44,10 @@ def main():
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, 'museo.blend'), compress=True)
     with open(os.path.join(ROOT, 'src3d', 'modelli.js'), 'w') as f:
         f.write('// Generato da tools/blender/museo.py (Geometry Nodes). Non modificare a mano.\n')
-        f.write('export default ' + json.dumps(dati, separators=(',', ':')) + ';\n')
+        # un modello per riga: nei merge si vede quale e' cambiato
+        righe = ['%s:%s' % (json.dumps(n), json.dumps(kit.comprimi(p), separators=(',', ':')))
+                 for n, p in dati.items()]
+        f.write('export default {\n' + ',\n'.join(righe) + '\n};\n')
 
 
 main()

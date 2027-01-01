@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import MODELLI from './modelli.js';
+import{inflateSync}from'fflate';
 import {creaLuci} from './luci.js';
 import {creaBagliore} from './effetti.js';
 import ABITI from './abiti.js';
@@ -33,12 +34,20 @@ const M=(c,o={},tipo)=>{const k=c+JSON.stringify(o)+(tipo||'');if(!mats.has(k)){
 let OLD=false;
 const rbc=new Map();const RB=(w,h,d,r=.08)=>{const k=[w,h,d,r].join();if(!rbc.has(k)){const g=new RoundedBoxGeometry(w,h,d,2,Math.min(r,w/2-.001,h/2-.001,d/2-.001));g.userData.keep=1;rbc.set(k,g)}return rbc.get(k)};
 // modelli fatti con i Geometry Nodes di Blender (tools/blender/museo.py): si decodificano una volta sola
-const gnc=new Map();const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
-function gnParts(nome){if(!gnc.has(nome))gnc.set(nome,MODELLI[nome].map(p=>{const g=new THREE.BufferGeometry();
- g.setAttribute('position',new THREE.BufferAttribute(Float32Array.from(new Int16Array(bytes(p.p)),v=>v/1000),3));
- g.setAttribute('normal',new THREE.BufferAttribute(Float32Array.from(new Int8Array(bytes(p.n)),v=>v/127),3));
+const gnc=new Map();
+// ogni modello e' compresso (kit.comprimi): si scompatta la prima volta che serve
+function scompatta({m,z}){const b=inflateSync(Uint8Array.from(atob(z),c=>c.charCodeAt(0)));let o=0;
+ return m.map(([c,nv,ni])=>{const n=nv*3+ni,P=new Float32Array(nv*3),N=new Float32Array(nv*3),I=new Uint16Array(ni);
+  const leggi=k=>{const u=b[o+k]|b[o+n+k]<<8;return(u>>>1)^-(u&1)};
+  for(let a=0,k=0;a<3;a++){let q=0;for(let v=0;v<nv;v++,k++){q=(q+leggi(k))<<16>>16;P[v*3+a]=q/1000}}
+  for(let j=0,nuovo=0;j<ni;j++){const i=nuovo-leggi(nv*3+j);I[j]=i;if(i===nuovo)nuovo++}
+  o+=n*2;for(let a=0;a<3;a++){let q=0;for(let v=0;v<nv;v++){q=(q+b[o++])<<24>>24;N[v*3+a]=q/127}}
+  return{c,P,N,I}})}
+function gnParts(nome){if(!gnc.has(nome))gnc.set(nome,scompatta(MODELLI[nome]).map(p=>{const g=new THREE.BufferGeometry();
+ g.setAttribute('position',new THREE.BufferAttribute(p.P,3));
+ g.setAttribute('normal',new THREE.BufferAttribute(p.N,3));
  g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(g.attributes.position.count*2),2));
- g.setIndex(new THREE.BufferAttribute(new Uint16Array(bytes(p.i)),1));const n=uvScatola(g.toNonIndexed());g.dispose();n.userData.keep=1;return{g:n,c:p.c}}));return gnc.get(nome)}
+ g.setIndex(new THREE.BufferAttribute(p.I,1));const n=uvScatola(g.toNonIndexed());g.dispose();n.userData.keep=1;return{g:n,c:p.c}}));return gnc.get(nome)}
 const BASIC=new Map();const luce=c=>{if(!BASIC.has(c)){const m=new THREE.MeshBasicMaterial({color:col(c)});m.userData.keep=1;m.userData.base=m.color.clone();if(api.q>=2)m.color.multiplyScalar(3.6);BASIC.set(c,m)}return BASIC.get(c)};
 // monta un modello dentro un gruppo. pal = colori per i nomi '@...'; mat = materiale su misura (pareti che sfumano)
 function gn(g,nome,{x=0,y=0,z=0,rx=0,ry=0,rz=0,s=1,sx,sy,sz,pal={},cast=true,rec=true,ol=OLD,mat}={}){const o=new THREE.Group();o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.scale.set(sx??s,sy??s,sz??s);

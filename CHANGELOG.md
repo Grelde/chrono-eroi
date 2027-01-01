@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.117.0
+
+- Non si può più salire sui reperti: corretti gli ingombri di mammut, T-rex, toro alato e Anubi, e ora sono solide anche le vetrine doppie, le colonne, i bracieri e i candelabri.
+
 ## v1.116.0
 
 - Ala di Roma: verificati i fatti. Corretti: Traiano come primo imperatore di una famiglia delle province, l'estensione dell'Impero nel 117 d.C., la nascita di Adriano, il soprannome moderno del solido, gli studi di Giuliano, la lettura del testamento di Cesare e la durata delle prime due guerre puniche.

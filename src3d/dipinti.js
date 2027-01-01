@@ -1,5 +1,5 @@
-// Quadri, affreschi e mosaici disegnati su canvas nello stile dell'epoca (per ora: Roma ed Egitto).
-// Sono disegni nostri ispirati alla pittura romana ed egizia, non copie di opere esistenti.
+// Quadri, affreschi e mosaici disegnati su canvas nello stile dell'epoca (per ora: Roma, Egitto e Sumeri).
+// Sono disegni nostri ispirati alla pittura romana, egizia e sumera, non copie di opere esistenti.
 const W=384,H=412;
 const caso=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 const disco=(c,x,y,r,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()};
@@ -140,7 +140,38 @@ Object.assign(scene,{
  abbott(c,r){fondo(c,'#d9bf88',r,'#5a3415');for(let i=0;i<13;i++){let x=330;const y=62+i*23;while(x>60){const w=8+r()*24;linea(c,i==0||i==7?'#a8382c':'#2a1a0a',3,[x,y+(r()-.5)*8,x-w*.5,y+(r()-.5)*12,x-w,y+(r()-.5)*8]);x-=w+7}}},
  ostrakon(c,r){fondo(c,'#3a2a1a',r,'#1c1410');poli(c,'#e2cfa0',[60,96,150,52,290,74,338,170,318,300,224,362,98,336,48,226]);c.save();figura(c,160,300,1.15,1,{pelle:'#c9785a',braccio:1});c.restore();for(let x=80;x<320;x+=30)linea(c,'rgba(168,56,44,.45)',1.5,[x,96,x,316]);for(let y=120;y<320;y+=30)linea(c,'rgba(168,56,44,.45)',1.5,[80,y,310,y])},
 });
-export const QUADRI={roma:['tempio','giardino','natura','ritratto','marina','vesuvio','lupa','aquila','biga','vasi'],
+// ---------- Sumeri: mosaici di conchiglia su lapislazzuli, rilievi su pietra e argilla ----------
+function lapis(c,r){fondo(c,'#1f3a6b',r,'#5a3415');for(let i=0;i<420;i++){c.fillStyle=['#2a4a86','#182f5a','#3a5a96'][r()*3|0];c.fillRect(30+r()*320,30+r()*348,9,9)}for(const y of[36,366]){for(let x=36,i=0;x<350;x+=16,i++)poli(c,i%2?'#b5432c':'#efe3c8',[x,y,x+8,y-8,x+16,y,x+8,y+8])}}
+const fascia2=(c,y)=>{c.fillStyle='#b5432c';c.fillRect(30,y,324,6);c.fillStyle='#efe3c8';c.fillRect(30,y+6,324,3)};
+// omino sumero: gonna a ciocche, testa rasata, occhio grande, mani giunte o con un carico
+function sumero(c,x,y,s,v,{col='#efe3c8',carico=0,barba=0}={}){c.save();c.translate(x,y);c.scale(v*s,s);
+ linea(c,col,7,[-6,-30,-8,0,2,0]);linea(c,col,7,[7,-30,10,0,20,0]);poli(c,col,[-14,-58,14,-58,19,-22,-19,-22]);for(let i=-16;i<18;i+=7)linea(c,'#8a6a3a',1.5,[i*.8,-50,i,-24]);
+ poli(c,col,[-16,-88,16,-88,9,-56,-9,-56]);linea(c,col,6,carico?[12,-84,26,-72,20,-102]:[12,-82,24,-66,10,-70]);disco(c,3,-101,13,col);poli(c,col,[13,-108,24,-97,13,-94]);disco(c,7,-103,4.5,'#fff8e8');disco(c,8,-103,2.4,'#111');
+ if(barba)poli(c,'#3a2a1a',[0,-96,18,-94,8,-70,-2,-80]);if(carico){ovale(c,18,-112,16,10,'#c9a06a');disco(c,12,-120,6,'#8a5a2b');disco(c,24,-121,6,'#8a5a2b')}c.restore()}
+const toro=(c,x,y,s,col)=>{c.save();c.translate(x,y);c.scale(s,s);for(const d of[-30,-18,18,30])linea(c,col,8,[d,-22,d+2,0]);ovale(c,0,-34,42,21,col);disco(c,42,-54,15,col);linea(c,col,16,[28,-42,42,-54]);linea(c,'#d9a441',4,[40,-66,34,-80,44,-86]);linea(c,'#d9a441',4,[48,-66,58,-78,52,-86]);disco(c,47,-56,3,'#111');linea(c,col,4,[-40,-42,-50,-14]);c.restore()};
+const pecora=(c,x,y,col)=>{for(const d of[-12,-4,8,15])linea(c,col,4,[x+d,y-12,x+d,y]);ovale(c,x,y-18,20,12,col);disco(c,x+21,y-28,7,col);disco(c,x+23,y-29,1.6,'#111');c.strokeStyle='#d9a441';c.lineWidth=2.5;c.beginPath();c.arc(x+18,y-31,5,0,5);c.stroke()};
+const cuneo=(c,x,y,a,col)=>{c.save();c.translate(x,y);c.rotate(a);poli(c,col,[-4,-4,5,0,-4,4]);linea(c,col,1.6,[4,0,11,0]);c.restore()};
+const scrittura=(c,r,x0,y0,x1,y1,col,passo=24)=>{for(let y=y0;y<y1;y+=passo){linea(c,col,1,[x0-8,y+10,x1,y+10]);for(let x=x0;x<x1-6;x+=15)cuneo(c,x+r()*4,y-2+r()*4,[0,1.57,.8,-.8][r()*4|0],col)}};
+const canne=(c,r,x0,x1,base,h)=>{for(let x=x0;x<x1;x+=13){const t=base-h*(.6+r()*.4);linea(c,'#6f9a48',3,[x,base,x+(r()-.5)*14,t]);ovale(c,x+(r()-.5)*10,t,3.5,11,'#c9a24a')}};
+Object.assign(scene,{
+ corteo(c,r){lapis(c,r);for(const y of[148,252,356]){fascia2(c,y)}for(let i=0;i<5;i++)sumero(c,66+i*63,147,.82,1,{carico:i%2});toro(c,110,251,.85,'#efe3c8');sumero(c,190,251,.82,-1);pecora(c,254,249,'#efe3c8');pecora(c,314,249,'#d9b98a');for(let i=0;i<5;i++)sumero(c,66+i*63,355,.82,1,{col:i%2?'#d9b98a':'#efe3c8'})},
+ banchetto(c,r){lapis(c,r);fascia2(c,324);for(const[x,v]of[[96,1],[288,-1]]){c.fillStyle='#d9a441';c.fillRect(x-26,276,40,8);for(const d of[-22,8])linea(c,'#d9a441',5,[x+d,282,x+d,324]);sumero(c,x,300,1.3,v,{barba:v<0});ovale(c,x+v*34,196,7,9,'#d9a441')}ovale(c,192,282,24,34,'#c4883a');c.fillStyle='#c4883a';c.fillRect(182,236,20,18);for(const q of[-1,1])linea(c,'#d9a441',3,[192+q*6,240,192+q*70,190]);for(let i=0;i<7;i++)uccello(c,66+i*44,82+(i%2)*26,.5,'#efe3c8','#d9b98a')},
+ carri(c,r){lapis(c,r);fascia2(c,214);fascia2(c,356);for(const[y,x]of[[213,96],[355,150]]){for(const q of[0,1]){const h=x+70+q*34;for(const d of[-26,-10,20,34])linea(c,q?'#d9b98a':'#efe3c8',6,[h+d*.7,y-42,h+d,y]);ovale(c,h,y-50,34,17,q?'#d9b98a':'#efe3c8');linea(c,q?'#d9b98a':'#efe3c8',14,[h+22,y-56,h+40,y-86]);ovale(c,h+50,y-88,15,9,q?'#d9b98a':'#efe3c8',.5);disco(c,h+50,y-90,2.5,'#111')}c.fillStyle='#b5432c';c.fillRect(x-44,y-62,60,34);for(const d of[-30,8]){disco(c,x+d,y-18,18,'#d9a441');disco(c,x+d,y-18,6,'#5a3415')}sumero(c,x-20,y-40,.7,1);linea(c,'#d9a441',3,[x-10,y-92,x+40,y-124])}},
+ gregge(c,r){lapis(c,r);fascia2(c,180);fascia2(c,356);for(let i=0;i<5;i++)pecora(c,64+i*62,179,i%2?'#d9b98a':'#efe3c8');toro(c,120,355,1.1,'#efe3c8');toro(c,268,355,1.1,'#d9b98a');for(let i=0;i<6;i++){const x=70+i*48;linea(c,'#d9a441',3,[x,270,x,208]);for(let j=0;j<4;j++)ovale(c,x+(j%2?5:-5),214+j*8,3,7,'#d9a441',j%2?.5:-.5)}},
+ ziggurat(c,r){fondo(c,'#e2cfa0',r,'#5a3415');disco(c,296,84,26,'#f5c542');let y=306;for(const[w,h]of[[150,62],[108,52],[68,44]]){c.fillStyle='#c9785a';c.fillRect(192-w,y-h,w*2,h);for(let x=192-w+10;x<192+w-8;x+=24){c.fillStyle='#b05f42';c.fillRect(x,y-h+6,10,h-8)}y-=h}c.fillStyle='#1f3a6b';c.fillRect(160,y-40,64,40);c.fillStyle='#d9a441';c.fillRect(183,y-26,18,26);poli(c,'#e6d3a8',[168,344,184,244,200,244,216,344]);for(let i=0;i<9;i++)linea(c,'#8a6a3a',2,[170+i*1.4,338-i*11,214-i*1.4,338-i*11]);c.fillStyle='#d9b27a';c.fillRect(28,306,128,58);c.fillRect(228,306,128,58);for(const x of[60,324])palma(c,x,352,86)},
+ // --- i tre dipinti della sala ---
+ paludi(c,r){fondo(c,'#cfe0dc',r,'#5a3415');c.fillStyle='#2a6f9e';c.fillRect(28,218,328,146);for(let y=234;y<360;y+=18){const p=[30,y];for(let x=44;x<356;x+=14)p.push(x,y+((x/14|0)%2?-4:3));linea(c,'#8fd0e0',2,p)}canne(c,r,34,130,250,150);canne(c,r,268,354,262,170);
+  c.fillStyle='#c4883a';c.beginPath();c.moveTo(104,262);c.quadraticCurveTo(192,332,296,246);c.quadraticCurveTo(196,296,104,262);c.fill();sumero(c,178,290,.72,1,{col:'#b9653a'});linea(c,'#5a3415',4,[204,240,246,322]);for(const[x,y]of[[118,100],[222,82],[272,132]])uccello(c,x,y,.9,'#5a3d24','#e9ddc2');for(const[x,y]of[[110,330],[246,342]]){ovale(c,x,y,19,8,'#b8c0cc');poli(c,'#b8c0cc',[x-16,y,x-32,y-9,x-32,y+9])}},
+ apkallu(c,r){fondo(c,'#cdb892',r,'#5a4a38');const s='#8a7454',d='#6b5638';c.fillStyle=s;poli(c,s,[150,344,166,214,218,214,238,344]);for(let y=238;y<330;y+=22)linea(c,d,3,[158,y,230,y]);linea(c,s,16,[170,336,164,352,196,352]);linea(c,s,16,[214,336,224,352,252,352]);poli(c,s,[150,132,234,132,214,218,168,218]);disco(c,196,108,28,s);poli(c,d,[182,112,216,112,206,176,186,168]);
+  c.fillStyle=d;c.beginPath();c.moveTo(174,96);c.quadraticCurveTo(178,30,214,44);c.quadraticCurveTo(232,52,240,78);c.lineTo(222,82);c.quadraticCurveTo(232,160,200,250);c.lineTo(140,286);c.lineTo(160,240);c.quadraticCurveTo(128,180,174,96);c.fill();for(let y=110;y<260;y+=16)for(let x=150;x<186;x+=14){c.strokeStyle='#cdb892';c.lineWidth=1.6;c.beginPath();c.arc(x+(y%32?7:0)-(y-110)*.08,y,7,0,3.14);c.stroke()}disco(c,212,62,5,'#fff8e8');disco(c,213,62,2.4,'#111');disco(c,204,102,4,'#111');
+  linea(c,s,13,[220,146,262,166,276,128]);ovale(c,280,116,11,17,d);linea(c,s,13,[164,146,128,196,150,226]);c.strokeStyle=d;c.lineWidth=4;c.strokeRect(122,222,40,36);scrittura(c,r,56,70,128,130,d,22)},
+ listareale(c,r){fondo(c,'#d9bf88',r,'#5a3415');c.fillStyle='#c9a26a';c.beginPath();c.roundRect(52,44,280,322,22);c.fill();c.strokeStyle='#8a6a3a';c.lineWidth=3;for(const x of[145,238]){c.beginPath();c.moveTo(x,52);c.lineTo(x,358);c.stroke()}for(const x of[70,163,256])scrittura(c,r,x,70,x+66,350,'#4a2c14',21)},
+ // --- rilievi e mosaici per le lastre ---
+ stendardo(c,r){scene.corteo(c,r)},
+ naramsin(c,r){fondo(c,'#b98f55',r,'#5a3415');poli(c,'#d9b27a',[46,362,120,58,268,58,338,362]);poli(c,'#8a6a3a',[196,180,252,72,320,362,250,362]);disco(c,150,92,13,'#e8c060');disco(c,214,86,10,'#e8c060');sumero(c,196,178,1.1,1,{col:'#5a3415',barba:1});for(const q of[-1,1])linea(c,'#5a3415',4,[197+q*7,66,197+q*18,52]);for(let i=0;i<4;i++)sumero(c,96+i*30,330-i*42,.62,1,{col:'#6b4a24'});for(let i=0;i<2;i++)sumero(c,286-i*18,330-i*40,.55,-1,{col:'#3a2a1a'})},
+});
+export const QUADRI={sumeri:['corteo','paludi','banchetto','ziggurat','carri','gregge'],
+ roma:['tempio','giardino','natura','ritratto','marina','vesuvio','lupa','aquila','biga','vasi'],
  egitto:['papiri','offerta','barca','caccia','orto','anubi','mietitura','musica']};
 export function dipingi(c,nome){const r=caso(1+[...nome].reduce((a,x)=>a*31+x.charCodeAt(0)&0xffffff,7));scene[nome](c,r);if(!['cane','pesce','ostrakon'].includes(nome))crepe(c,r)}
 export const DIPINTO_W=W,DIPINTO_H=H;

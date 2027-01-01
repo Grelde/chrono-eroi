@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.123.0
+- Verifica dei fatti nell'ala del Giappone antico: la prima fase del Jōmon è quella «incipiente», la ceramica di Ōmori aveva circa tremila anni quando fu trovata, a Sannai-Maruyama i mucchi di terra sono tre, a Tawayama le oltre 3.000 sono pietre (forse da lanciare). Corretti anche alcuni errori di italiano.
+
 ## v1.121.0
 
 - Ala di Cina Qin e Han: verificati i fatti. Corretti: il «viola Han», l'arciere inginocchiato, la famiglia di Xiang Yu, i canti di Gaixia, la data del Capodanno cinese, Kangju, i fratelli Ban, l'anno del viaggio di Ban Zhao, Deng Sui a sei anni, la data dell'operazione di Guan Yu nel romanzo, il titolo di re di Cao Cao e l'anno in cui Sun Quan diventò imperatore.

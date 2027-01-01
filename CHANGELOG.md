@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.119.0
+
+- Ala della Cina Shang e Zhou: riscritte le risposte sbagliate di circa 1.800 domande, perché quella giusta non si riconosca più dalla lunghezza.
+
 ## v1.117.0
 
 - Non si può più salire sui reperti: corretti gli ingombri di mammut, T-rex, toro alato e Anubi, e ora sono solide anche le vetrine doppie, le colonne, i bracieri e i candelabri.

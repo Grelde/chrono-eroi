@@ -1,8 +1,12 @@
 # Cambiamenti
 
-## v1.128.0
+## v1.129.0
 
 - Ala dell'India vedica: riscritte le risposte sbagliate di circa 1.700 domande, perché quella giusta non si riconosca più dalla lunghezza.
+
+## v1.128.0
+
+- Sale della Preistoria: al posto delle emoji ci sono reperti in 3D (ammonite, T. rex, Lucy, la Venere di Willendorf, il flauto d'osso, l'ascia di Ötzi e gli altri), pitture rupestri alle pareti e tavole illustrate.
 
 ## v1.127.0
 

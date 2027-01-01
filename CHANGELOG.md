@@ -1,8 +1,12 @@
 # Cambiamenti
 
-## v1.126.0
+## v1.127.0
 
 - Museo: le colonne di legno, egizie, laccate, minoiche e persiane non sono più staccate dal pavimento. Corretti allo stesso modo i fusti di querce e pini, l'erba alta e alcuni dettagli del bivacco.
+
+## v1.126.0
+
+- Ala della valle dell'Indo: riscritte le risposte sbagliate di circa 2.000 domande, perché quella giusta non si riconosca più dalla lunghezza.
 
 ## v1.125.0
 

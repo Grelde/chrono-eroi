@@ -1,8 +1,16 @@
 # Cambiamenti
 
-## v1.116.0
+## v1.118.0
 
 - Sale dei Sumeri: al posto delle emoji ci sono reperti in 3D (vaso di Warka, Dama di Uruk, lira di Ur, Gioco reale, tavolette, sigilli, Gudea e gli altri) e immagini nello stile dei mosaici e dei rilievi sumeri.
+
+## v1.117.0
+
+- Non si può più salire sui reperti: corretti gli ingombri di mammut, T-rex, toro alato e Anubi, e ora sono solide anche le vetrine doppie, le colonne, i bracieri e i candelabri.
+
+## v1.116.0
+
+- Ala di Roma: verificati i fatti. Corretti: Traiano come primo imperatore di una famiglia delle province, l'estensione dell'Impero nel 117 d.C., la nascita di Adriano, il soprannome moderno del solido, gli studi di Giuliano, la lettura del testamento di Cesare e la durata delle prime due guerre puniche.
 
 ## v1.115.0
 

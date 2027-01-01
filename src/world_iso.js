@@ -472,10 +472,14 @@ Object.keys(LAY).forEach(f=>{
  {const c=LAY[f].cors[0];NPCS.filter(n=>n.room==f&&n.guide).forEach(n=>{if(c.ax=="z"){n.gx=n.hx=c.x0+1;n.gy=n.hy=(c.z0+c.z1)/2}else{n.gx=n.hx=(c.x0+c.x1)/2;n.gy=n.hy=c.z0+1}n.wr=Math.min(n.wr||1,.6)})}
 });
 // ingombri alla misura vera dei mobili 3D (+0,4 per il corpo della persona)
-const solidOf=(k,gx,gy)=>k=="case"||k=="plinth"?{gx,gy,hw:1.15,hh:1.15}:k=="bench"?{gx,gy,hw:1.5,hh:.8}:k=="desk"?{gx,gy,hw:1.15,hh:1.25}:k=="trex"||k=="mammoth"?{gx,gy,hw:2.1,hh:4.4}:k=="eggs"?{gx,gy,r:1.9}:k=="camp"?{gx,gy,r:2.6}:k=="hut"?{gx,gy,r:3.2}:k=="trilithon"?{gx,gy,hw:3.2,hh:1.3}:k=="colli"?{gx,gy,r:3.6}:k=="ship"?{gx,gy,hw:1.4,hh:3.5}:k=="statue"?{gx,gy,hw:1.0,hh:1.0}:k=="colosseo"?{gx,gy,r:3.3}:k=="colossus"?{gx,gy,hw:2.9,hh:1.4}:k=="giza"||k=="ziggurat"?{gx,gy,hw:3.1,hh:3.1}:k=="anubis"?{gx,gy,hw:1.0,hh:1.5}:k=="chariot"?{gx,gy,hw:2.2,hh:1.5}:k=="abusimbel"?{gx,gy,hw:1.5,hh:1.3}:k=="faro"?{gx,gy,hw:1.6,hh:1.6}:k=="plant"?{gx,gy,r:.75}:{gx,gy,r:.8};
+const solidOf=(k,gx,gy)=>k=="case"||k=="plinth"?{gx,gy,hw:1.15,hh:1.15}:k=="bench"?{gx,gy,hw:1.5,hh:.8}:k=="desk"?{gx,gy,hw:1.15,hh:1.25}:k=="trex"||k=="mammoth"?{gx,gy,hw:4.8,hh:2.2}:k=="lamassu"?{gx,gy,hw:3.2,hh:2.0}:k=="eggs"?{gx,gy,r:1.9}:k=="camp"?{gx,gy,r:2.6}:k=="hut"?{gx,gy,r:3.2}:k=="trilithon"?{gx,gy,hw:3.2,hh:1.3}:k=="colli"?{gx,gy,r:3.6}:k=="ship"?{gx,gy,hw:2.1,hh:4.2}:k=="statue"?{gx,gy,hw:1.3,hh:1.3}:k=="colosseo"?{gx,gy,r:3.3}:k=="colossus"?{gx,gy,hw:2.9,hh:1.4}:k=="giza"||k=="ziggurat"?{gx,gy,hw:3.1,hh:3.1}:k=="anubis"?{gx,gy,hw:1.3,hh:2.3}:k=="chariot"?{gx,gy,hw:2.2,hh:1.5}:k=="abusimbel"?{gx,gy,hw:1.5,hh:1.3}:k=="faro"?{gx,gy,hw:1.6,hh:1.6}:k=="plant"?{gx,gy,r:.75}:{gx,gy,r:.8};
 ["ext","hall","hall1",...Object.keys(LAY)].forEach(r=>{SOLIDS[r]=[...(DECOR[r]||[]).map(d=>r=="ext"&&d.k=="plant"?{gx:d.gx,gy:d.gy,r:.6}:solidOf(d.k,d.gx,d.gy)),...OBJS.filter(o=>o.room==r&&o.k!="wall").map(o=>solidOf(o.k,o.gx,o.gy)),...SIGNS.filter(o=>o.room==r).map(o=>({gx:o.gx,gy:o.gy,r:.55}))]});
 SOLIDS.hall.push({gx:56,gy:56,r:5});SOLIDS.hall1.push({gx:56,gy:56,r:5});
 {const F=SOLIDS.ext;[5.3,6,6.7].forEach(g=>F.push({gx:g,gy:.9,r:.5}));for(let j=.3;j<11.3;j+=.7){F.push({gx:.1,gy:j,r:.55});F.push({gx:13.9,gy:j,r:.55})}for(let i=.3;i<14;i+=.7){if(i<5.4||i>8.6)F.push({gx:i,gy:11.1,r:.55})}}
+// colonne delle sale d'onore
+Object.keys(LAY).forEach(f=>LAY[f].rooms.forEach(r=>colsOf(r).forEach(([gx,gy])=>SOLIDS[f].push({gx,gy,r:1}))));
+// nessuno parte dentro un reperto: chi ci cade dentro si sposta di lato
+NPCS.forEach(n=>{(SOLIDS[n.room]||[]).forEach(s=>{if(s.hw&&Math.abs(s.gx-n.gx)<s.hw&&Math.abs(s.gy-n.gy)<s.hh){n.gy=n.hy=s.gy+(n.gy<s.gy?-1:1)*(s.hh+.4)}})});
 const blocked=(gx,gy)=>!walkLay(gx,gy)||(SOLIDS[room]||[]).some(s=>s.hw?Math.abs(s.gx-gx)<s.hw&&Math.abs(s.gy-gy)<s.hh:Math.hypot(s.gx-gx,s.gy-gy)<s.r)||(PART[room]||[]).some(r=>gx>r[0]-.35&&gx<r[1]+.35&&gy>r[2]-.35&&gy<r[3]+.35);
 // oggetti collegati alle lezioni (domanda che si risolve solo con l'informazione dell'oggetto)
 CESARE[0].fr=["vici","alea"];

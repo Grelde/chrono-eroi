@@ -159,7 +159,7 @@ MK("La congiura",3,6,[
 MK("Le Idi di marzo",3,6,[
 `La mattina del 15 marzo del 44 a.C. mia moglie Calpurnia mi supplicò di non uscire: aveva sognato di tenermi morto tra le braccia. Ero quasi convinto, ma uno dei congiurati, Decimo Bruto, venne a prendermi e mi convinse ad andare in Senato, che si riuniva nella Curia di Pompeo.`,
 `Per strada qualcuno mi diede un biglietto che svelava la congiura, ma non lo lessi. In Curia i congiurati mi circondarono fingendo di presentarmi una supplica. Tillio Cimbro mi tirò la toga, Casca mi colpì per primo, poi tutti gli altri. Ricevetti ventitré pugnalate. Quando vidi Bruto, mi coprii il volto con la toga e caddi ai piedi della statua di Pompeo.`,
-`I congiurati corsero gridando «Libertà!», ma il popolo non li seguì. Al mio funerale Marco Antonio lesse il mio testamento: lasciavo dei soldi a ogni cittadino e i miei giardini al popolo, e adottavo come figlio ed erede il mio pronipote diciottenne, Gaio Ottavio. La folla, furiosa, diede la caccia agli assassini. Iniziava una nuova guerra civile.`],
+`I congiurati corsero gridando «Libertà!», ma il popolo non li seguì. Il mio testamento fu aperto e letto in casa di Marco Antonio, che poi parlò al popolo al mio funerale. Lasciavo dei soldi a ogni cittadino e i miei giardini al popolo, e adottavo come figlio ed erede il mio pronipote diciottenne, Gaio Ottavio. La folla, furiosa, diede la caccia agli assassini. Iniziava una nuova guerra civile.`],
 [["Chi supplicò Cesare di non uscire?","Sua moglie Calpurnia","La regina Cleopatra|Sua figlia Giulia|Sua moglie Cornelia"],
 ["Che cosa aveva sognato Calpurnia?","Di tenere Cesare morto tra le braccia","Di vederlo trionfare una seconda volta|Di un elefante nel Foro|Di un lungo viaggio in Egitto"],
 ["Chi convinse Cesare ad andare in Senato?","Decimo Bruto, uno dei congiurati","Marco Antonio, il console suo collega|Cicerone, con un lungo discorso in casa|Sua moglie Calpurnia, dopo il sogno"],
@@ -170,7 +170,7 @@ MK("Le Idi di marzo",3,6,[
 ["Quante pugnalate ricevette?","Ventitré","Una|Cento|Tre"],
 ["Che cosa fece Cesare vedendo Bruto?","Si coprì il volto con la toga","Lo abbracciò chiedendo aiuto|Fuggì correndo verso l'uscita|Lo ferì con lo stilo per difendersi"],
 ["Che cosa gridavano i congiurati?","Libertà!","Viva Cesare!|Alea iacta est!|Roma è nostra!"],
-["Chi lesse il testamento di Cesare?","Marco Antonio","Bruto|Cicerone|Calpurnia"],
+["Chi parlò al popolo al funerale di Cesare?","Marco Antonio","Bruto|Cicerone|Calpurnia"],
 ["Chi adottò Cesare come figlio ed erede?","Il pronipote Gaio Ottavio","Marco Giunio Bruto|Cesarione, figlio di Cleopatra|Il console Marco Antonio"]],
 [["Perché il testamento rese il popolo furioso contro i congiurati?","Cesare lasciava doni al popolo, e così gli assassini apparivano come nemici dei cittadini","Cesare lasciava tutti i suoi beni ai congiurati, che apparivano quindi come ladri avidi|Il popolo scoprì che il testamento era un falso scritto dai congiurati per arricchirsi|Cesare non lasciava nulla a nessuno e il popolo incolpò gli assassini di aver rubato"],
 ["Perché fu Decimo Bruto, e non un estraneo, a convincere Cesare a uscire?","Era un uomo di cui Cesare si fidava, quindi più credibile","Perché era il console in carica e poteva ordinare a Cesare di presentarsi in Senato|Perché era il figlio di Cesare e nessun padre avrebbe detto di no a un figlio|Perché era un indovino famoso e Cesare si affidava sempre alle sue previsioni"],

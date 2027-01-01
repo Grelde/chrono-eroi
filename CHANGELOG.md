@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.131.0
+
+- Ala dell'Hindu Kush: riscritte le risposte sbagliate di circa 1.900 domande, perché quella giusta non si riconosca più dalla lunghezza.
+
 ## v1.130.0
 
 - Ala dell'India Maurya: riscritte le risposte sbagliate di circa 1.600 domande, perché quella giusta non si riconosca più dalla lunghezza.

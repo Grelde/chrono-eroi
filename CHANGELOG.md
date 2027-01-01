@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.135.0
+
+- Ala dei Minoici e Micenei: al posto delle emoji ci sono reperti 3D (il disco di Festo, la maschera d'oro, la Porta dei Leoni, il centauro di Lefkandi...) e alle pareti affreschi dell'epoca.
+
 ## v1.134.0
 
 - Ala dei Babilonesi: riscritte le risposte sbagliate di circa 2.000 domande, perché quella giusta non si riconosca più dalla lunghezza.

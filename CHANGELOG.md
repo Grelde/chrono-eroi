@@ -1,8 +1,13 @@
 # Cambiamenti
 
-## v1.125.0
+## v1.126.0
 
 - Museo: le colonne di legno, egizie, laccate, minoiche e persiane non sono più staccate dal pavimento. Corretti allo stesso modo i fusti di querce e pini, l'erba alta e alcuni dettagli del bivacco.
+
+## v1.125.0
+
+- Schermata delle domande: sfondi ridisegnati per le 5 sale della Preistoria (brachiosauro, stegosauro, savana, mammut, villaggio, megaliti) e scenari propri per le ali che mostravano le piramidi o lo ziggurat di un'altra.
+- L'insegnante ora si muove: respira, sbatte gli occhi, saluta, spiega con le mani, muove la bocca quando legge e reagisce alle risposte.
 
 ## v1.124.0
 

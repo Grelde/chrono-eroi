@@ -31,6 +31,7 @@ In `ali/<ala>/`: `<prefisso>_<lettera>*.js` lezioni, `<prefisso>_games*.js` gioc
 | `part_a.js`, `part_b.js`, `part_c.js`, `engine2.js`, `engine3.js` | schermate, lezioni, dialoghi, esercizi |
 | `levels.js`, `exam.js`, `badges.js`, `daily.js`, `friends.js`, `chars.js` | livelli, esami, badge, serie giornaliera, amici, più personaggi |
 | `extras.js`, `objgames.js`, `hall_games.js` | curiosità e mini giochi |
+| `sfondi.js` | scenari disegnati dietro le domande |
 | `ambient.js`, `celebra.js` | suoni, festa per le risposte giuste |
 | `account.js`, `config.js`, `update.js`, `widget.js` | account, aggiornamenti app, widget Android |
 

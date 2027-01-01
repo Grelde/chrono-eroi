@@ -1,8 +1,12 @@
 # Cambiamenti
 
-## v1.118.0
+## v1.120.0
 
 - Sale dei Sumeri: al posto delle emoji ci sono reperti in 3D (vaso di Warka, Dama di Uruk, lira di Ur, Gioco reale, tavolette, sigilli, Gudea e gli altri) e immagini nello stile dei mosaici e dei rilievi sumeri.
+
+## v1.119.0
+
+- Ala della Cina Shang e Zhou: riscritte le risposte sbagliate di circa 1.800 domande, perché quella giusta non si riconosca più dalla lunghezza.
 
 ## v1.117.0
 

@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.116.0
+
+- Ala di Roma: verificati i fatti. Corretti: Traiano come primo imperatore di una famiglia delle province, l'estensione dell'Impero nel 117 d.C., la nascita di Adriano, il soprannome moderno del solido, gli studi di Giuliano, la lettura del testamento di Cesare e la durata delle prime due guerre puniche.
+
 ## v1.115.0
 
 - Ala di Nok e Meroe: verificati i fatti. Corretti: il confronto sulla durata della cultura Nok, la parola meroitica per uomo (abr), la distanza di Procopio dai fatti del 298 e l'anno da cui Bernard Fagg studiò i Nok. Tolta la mostra del 1947 al British Museum, che non risulta dalle fonti controllate, e una voce fuori posto nel gioco delle parole.

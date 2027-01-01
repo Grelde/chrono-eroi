@@ -2,6 +2,10 @@
 
 ## v1.121.0
 
+- Il gioco pesa meno da scaricare (circa 2 MB compressi in meno): i modelli 3D sono impacchettati meglio. Nelle sale non cambia niente.
+
+## v1.121.0
+
 - Ala di Cina Qin e Han: verificati i fatti. Corretti: il «viola Han», l'arciere inginocchiato, la famiglia di Xiang Yu, i canti di Gaixia, la data del Capodanno cinese, Kangju, i fratelli Ban, l'anno del viaggio di Ban Zhao, Deng Sui a sei anni, la data dell'operazione di Guan Yu nel romanzo, il titolo di re di Cao Cao e l'anno in cui Sun Quan diventò imperatore.
 
 ## v1.120.0

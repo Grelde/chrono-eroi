@@ -5,6 +5,7 @@ La conversione negli assi di Blender (z in alto) avviene qui dentro.
 I colori che cambiano da un'ala all'altra si scrivono '@legno', '@fregio', ...
 """
 import base64, math, struct
+import zlib
 import bpy
 from mathutils import Euler, Matrix, Vector
 
@@ -207,3 +208,34 @@ def cuoci(ob):
         out.append({'c': colore, 'p': b('h', [x for q in v for x in q[:3]]),
                     'n': b('b', [x for q in v for x in q[3:]]), 'i': b('H', idx)})
     return out, sum(len(q[2]) // 3 for q in parti.values())
+
+
+def comprimi(parti):
+    """Impacchetta le mesh di un modello, senza perdere nulla: differenze tra valori vicini
+    (byte bassi, byte alti, normali) e poi deflate. Le rilegge gnParts in src3d/world3d.js."""
+    buf, testa = bytearray(), []
+    for parte in parti:
+        P, N, I = (base64.b64decode(parte[k]) for k in ('p', 'n', 'i'))
+        P = struct.unpack('<%dh' % (len(P) // 2), P)
+        I = struct.unpack('<%dH' % (len(I) // 2), I)
+        nv = len(P) // 3
+        d = []
+        for a in range(3):
+            q = 0
+            for v in P[a::3]:
+                d.append((v - q + 32768) % 65536 - 32768)
+                q = v
+        nuovo = 0
+        for i in I:
+            d.append(nuovo - i)
+            nuovo += i == nuovo
+        z = [(x << 1 if x >= 0 else (-x << 1) - 1) & 65535 for x in d]
+        buf += bytes(x & 255 for x in z) + bytes(x >> 8 for x in z)
+        for a in range(3):
+            q = 0
+            for v in N[a::3]:
+                buf.append((v - q) & 255)
+                q = v
+        testa.append([parte['c'], nv, len(I)])
+    c = zlib.compressobj(9, zlib.DEFLATED, -15)
+    return {'m': testa, 'z': base64.b64encode(c.compress(bytes(buf)) + c.flush()).decode()}

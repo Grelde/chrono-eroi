@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.137.0
+
+- Ala dei Fenici: riscritte le risposte sbagliate di circa 1.800 domande, perché quella giusta non si riconosca più dalla lunghezza.
+
 ## v1.136.0
 
 - Ala dei Minoici e Micenei: riscritte le risposte sbagliate di circa 1.800 domande, perché quella giusta non si riconosca più dalla lunghezza.

@@ -1,5 +1,8 @@
 # Cambiamenti
 
+## v1.123.0
+- Verifica dei fatti nell'ala del Giappone antico: la prima fase del Jōmon è quella «incipiente», la ceramica di Ōmori aveva circa tremila anni quando fu trovata, a Sannai-Maruyama i mucchi di terra sono tre, a Tawayama le oltre 3.000 sono pietre (forse da lanciare). Corretti anche alcuni errori di italiano.
+
 ## v1.121.0
 
 - Il gioco pesa meno da scaricare (circa 2 MB compressi in meno): i modelli 3D sono impacchettati meglio. Nelle sale non cambia niente.

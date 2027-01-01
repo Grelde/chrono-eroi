@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.118.0
+
+- Ala di Cina Qin e Han: verificati i fatti. Corretti: il «viola Han», l'arciere inginocchiato, la famiglia di Xiang Yu, i canti di Gaixia, la data del Capodanno cinese, Kangju, i fratelli Ban, l'anno del viaggio di Ban Zhao, Deng Sui a sei anni, la data dell'operazione di Guan Yu nel romanzo, il titolo di re di Cao Cao e l'anno in cui Sun Quan diventò imperatore.
+
 ## v1.117.0
 
 - Non si può più salire sui reperti: corretti gli ingombri di mammut, T-rex, toro alato e Anubi, e ora sono solide anche le vetrine doppie, le colonne, i bracieri e i candelabri.

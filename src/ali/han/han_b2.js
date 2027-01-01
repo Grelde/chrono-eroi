@@ -21,7 +21,7 @@ MK("Il fratello che gettò il pennello",3,6,[
 ["Perché Ban Chao attaccò con così pochi uomini?","Se avesse aspettato, il re li avrebbe forse consegnati agli Xiongnu","Perché aveva un esercito nascosto|Per gioco|Perché era stato obbligato"],
 ["Perché la frase sulla tana della tigre si usa ancora oggi?","Significa che senza rischiare non si ottengono grandi risultati","Perché parla di zoo|Perché è una ricetta|Perché insegna a cacciare"]],
 ["Nella tana della tigre",`Ban Chao gettò il pennello per fare il soldato e nel 73 d.C. andò a Shanshan con trentasei uomini.`,`Attaccò di notte gli ambasciatori Xiongnu e il re passò dalla parte degli Han.`],
-[`In cinese «gettare il pennello e prendere le armi» è ancora oggi un modo di dire per chi lascia gli studi per fare il soldato.`,`Ban Chao e Ban Gu erano gemelli: uno diventò il più grande storico del suo tempo, l'altro uno dei più grandi generali.`],
+[`In cinese «gettare il pennello e prendere le armi» è ancora oggi un modo di dire per chi lascia gli studi per fare il soldato.`,`Ban Chao e Ban Gu erano fratelli: uno diventò il più grande storico del suo tempo, l'altro uno dei più grandi generali.`],
 ["Ban Chao copia documenti","Getta il pennello","Va a Shanshan con trentasei uomini","Attacca il campo degli Xiongnu"],
 ["Che cosa vuol dire entrare nella tana della tigre?","Avere il coraggio di rischiare per qualcosa di importante","Andare allo zoo|Fare dispetti|Nascondersi"],
 [["Ero un copista.","Gettai il pennello.","Andai a Shanshan con trentasei uomini."],"Ban Chao","Ban Gu|Zhang Qian|Huo Qubing",[["Ban Chao partì nel 73 d.C.","S"],["Ban Chao andò a Shanshan con diecimila uomini.","L"],["Il re di Shanshan si schierò con gli Han.","S"]],"Aveva solo trentasei uomini.",[["Pennello","Gettato via"],["73 d.C.","Partenza"],["Shanshan","Regno nel deserto"],["Trentasei","Uomini"],["Tana della tigre","Coraggio"]]]),
@@ -79,10 +79,10 @@ MK("La lettera all'imperatore",3,6,[
 [["Scrissi all'imperatore nel 100 d.C.","Chiesi il ritorno di mio fratello.","Ricordai che aveva quasi settant'anni."],"Ban Zhao","Ban Gu|L'imperatrice Deng|Gan Ying",[["Ban Chao voleva passare vivo la porta di Yumen.","S"],["Ban Chao visse ancora vent'anni dopo il ritorno.","L"],["L'imperatore He fu commosso dalla lettera.","S"]],"Ban Chao morì un mese dopo il ritorno.",[["Yumen","Porta del confine"],["Jiuquan","Città lontana"],["100 d.C.","Lettera"],["102 d.C.","Ritorno"],["Un mese","Poi la morte"]]]),
 
 MK("Viaggio verso est",3,6,[
-`Intorno al 95 d.C. mio figlio Cao Cheng ricevette un incarico a Chenliu, a est di Luoyang, e io partii con lui. Durante il viaggio scrissi un lungo fu chiamato Viaggio verso est.`,
+`Nel 113 d.C. mio figlio Cao Cheng ricevette un incarico a Chenliu, a est di Luoyang, e io partii con lui. Durante il viaggio scrissi un lungo fu chiamato Viaggio verso est.`,
 `Nel fu racconto le tappe: lasciare la capitale all'alba, attraversare fiumi e città antiche, ricordare gli eroi e i saggi che erano vissuti in quei luoghi, come Confucio.`,
 `Alla fine scrivo a mio figlio che la cosa più importante non è la ricchezza, ma comportarsi con onestà e rispetto: chi è giusto troverà la strada anche in un posto sconosciuto.`],
-[["Intorno a che anno fece il viaggio?","Intorno al 95 d.C.","Nel 9 d.C.|Nel 138 a.C.|Nel 220 d.C."],
+[["In che anno fece il viaggio?","Nel 113 d.C.","Nel 9 d.C.|Nel 138 a.C.|Nel 220 d.C."],
 ["Come si chiamava suo figlio?","Cao Cheng","Ban Yong|Ma Rong|Deng Zhi"],
 ["Dove aveva ricevuto un incarico?","A Chenliu","A Kashgar|A Chang'an|A Roma"],
 ["Dove si trova Chenliu?","A est di Luoyang","A ovest di Chang'an|In Mongolia|In Vietnam"],
@@ -98,11 +98,11 @@ MK("Viaggio verso est",3,6,[
 ["Perché nel fu ricorda i saggi del passato?","I luoghi visitati le facevano pensare agli esempi da seguire","Per vantarsi|Perché erano suoi parenti|Per riempire il foglio"],
 ["Perché il fu di Ban Zhao è prezioso?","È uno dei pochi testi antichi di viaggio scritti da una donna","Perché è lunghissimo|Perché è in latino|Perché fu inciso sull'oro"],
 ["Perché alla fine dà consigli morali al figlio?","Voleva prepararlo a fare un buon lavoro come funzionario","Perché era arrabbiata|Perché lui era un bambino piccolo|Per abitudine"]],
-["Il viaggio di una madre",`Intorno al 95 d.C. Ban Zhao accompagnò il figlio Cao Cheng a Chenliu e scrisse il fu Viaggio verso est.`,`Ricorda i saggi del passato e consiglia onestà e rispetto.`],
+["Il viaggio di una madre",`Nel 113 d.C. Ban Zhao accompagnò il figlio Cao Cheng a Chenliu e scrisse il fu Viaggio verso est.`,`Ricorda i saggi del passato e consiglia onestà e rispetto.`],
 [`Il fu di Ban Zhao fu inserito secoli dopo in una famosa antologia di letteratura, l'Antologia letteraria, accanto alle opere dei più grandi scrittori.`,`In molti fu degli Han il viaggio diventa un'occasione per riflettere: ogni città ricorda una storia antica.`],
 ["Cao Cheng riceve l'incarico","Ban Zhao parte con lui all'alba","Attraversa fiumi e città antiche","Scrive i consigli finali"],
 ["Che cosa può insegnare un viaggio?","A conoscere posti nuovi e a pensare a come comportarsi","Niente|Solo a camminare|Solo a spendere"],
-[["Sono un lungo fu.","Racconto un viaggio da Luoyang a Chenliu.","Fui scritto da una madre."],"Il Viaggio verso est","Il fu delle due capitali|Le Lezioni per le donne|Il Libro degli Han",[["Ban Zhao viaggiò con il figlio.","S"],["Chenliu era a ovest di Chang'an.","L"],["Nel fu Ban Zhao ricorda Confucio.","S"]],"Chenliu era a est di Luoyang.",[["Cao Cheng","Figlio"],["Chenliu","Destinazione"],["95 d.C.","Viaggio"],["Confucio","Saggio ricordato"],["Onestà","Consiglio"]]]),
+[["Sono un lungo fu.","Racconto un viaggio da Luoyang a Chenliu.","Fui scritto da una madre."],"Il Viaggio verso est","Il fu delle due capitali|Le Lezioni per le donne|Il Libro degli Han",[["Ban Zhao viaggiò con il figlio.","S"],["Chenliu era a ovest di Chang'an.","L"],["Nel fu Ban Zhao ricorda Confucio.","S"]],"Chenliu era a est di Luoyang.",[["Cao Cheng","Figlio"],["Chenliu","Destinazione"],["113 d.C.","Viaggio"],["Confucio","Saggio ricordato"],["Onestà","Consiglio"]]]),
 
 MK("Lezioni per le donne",3,6,[
 `Da vecchia scrissi un piccolo libro chiamato Lezioni per le donne, in cinese Nüjie. Dissi di averlo scritto per le ragazze della mia famiglia, perché sapessero comportarsi dopo il matrimonio.`,

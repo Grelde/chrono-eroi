@@ -23,7 +23,7 @@ PLACES.mappahan2={t:"Metti al posto giusto: la nascita degli Han",rounds:[
 ]};
 MG.guerrachuhan=["intruso"];MG.liubangxiangyu=["sort"];MG.nascitahan=["order"];MG.sigilloimperatrice=["dig"];MG.tavolamawangdui=["diff"];MG.mappahan2=["place"];
 Object.assign(UQ,{
- guerrachuhan:[`Chi fece cantare le canzoni di Chu a Gaixia?`,`Han Xin`,[`Xiang Yu`,`Fan Zeng`,`Xiao He`]],
+ guerrachuhan:[`Quali canti si sentirono di notte a Gaixia?`,`I canti di Chu`,[`I canti di Qin`,`I canti di Zhao`,`I canti degli Xiongnu`]],
  liubangxiangyu:[`Quante leggi lasciò Liu Bang nel 206 a.C.?`,`Tre`,[`Una`,`Diciotto`,`Cento`]],
  nascitahan:[`Quale capitale scelse Liu Bang?`,`Chang'an`,[`Pengcheng`,`Pei`,`Xianyang`]],
  sigilloimperatrice:[`Quale animale c'è sopra il sigillo dell'imperatrice?`,`Una tigre`,[`Un drago`,`Un cavallo`,`Un serpente`]],

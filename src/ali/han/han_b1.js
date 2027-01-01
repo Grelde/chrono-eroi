@@ -2,7 +2,7 @@
 const BANZHAO=[
 MK("Io sono Ban Zhao",3,6,[
 `Mi chiamo Ban Zhao e nacqui intorno al 45 d.C., sotto gli Han orientali. Sono la prima donna storica della Cina di cui conosciamo il nome e le opere.`,
-`La mia famiglia, i Ban, amava i libri. Mio padre Ban Biao scriveva di storia, mio fratello Ban Gu fu il grande storico di corte, e il suo gemello Ban Chao fu un generale famoso nelle terre dell'ovest.`,
+`La mia famiglia, i Ban, amava i libri. Mio padre Ban Biao scriveva di storia, mio fratello Ban Gu fu il grande storico di corte, e l'altro mio fratello Ban Chao fu un generale famoso nelle terre dell'ovest.`,
 `A quattordici anni sposai un uomo della famiglia Cao, ma restai vedova giovane. Non mi risposai: dedicai la vita allo studio, alla scrittura e all'insegnamento. A corte mi chiamavano «la Grande dama Cao».`],
 [["Intorno a che anno nacque Ban Zhao?","Intorno al 45 d.C.","Intorno al 45 a.C.|Nel 221 a.C.|Nel 220 d.C."],
 ["Sotto quale dinastia visse?","Gli Han orientali","I Qin|Gli Han occidentali|I Tang"],
@@ -10,7 +10,7 @@ MK("Io sono Ban Zhao",3,6,[
 ["Come si chiamava suo padre?","Ban Biao","Ban Gu|Ban Chao|Cao Cao"],
 ["Che cosa faceva suo padre?","Scriveva di storia","Era generale|Faceva il mercante|Costruiva barche"],
 ["Chi era Ban Gu?","Suo fratello, grande storico di corte","Suo marito|Suo figlio|Un imperatore"],
-["Chi era Ban Chao?","Il gemello di Ban Gu, generale nelle terre dell'ovest","Un poeta di Chu|Un ribelle|Un mercante di seta"],
+["Chi era Ban Chao?","Il fratello di Ban Gu, generale nelle terre dell'ovest","Un poeta di Chu|Un ribelle|Un mercante di seta"],
 ["A che età si sposò?","A quattordici anni","A trent'anni|A cinque anni|Mai"],
 ["In quale famiglia entrò sposandosi?","I Cao","I Liu|I Wang|I Lü"],
 ["Che cosa le capitò da giovane?","Restò vedova","Diventò imperatrice|Andò in esilio|Diventò generale"],
@@ -20,8 +20,8 @@ MK("Io sono Ban Zhao",3,6,[
 ["Perché Ban Zhao poté studiare tanto, cosa rara per una donna?","Nacque in una famiglia di studiosi piena di libri","Perché era la figlia dell'imperatore|Perché la legge lo imponeva|Perché viveva in un tempio"],
 ["Perché a corte la chiamavano con il nome dei Cao?","Usavano il cognome della famiglia del marito","Perché era sua madre|Perché aveva cambiato nome da sola|Per sbaglio"],
 ["Perché la scelta di non risposarsi era apprezzata ai suoi tempi?","Si pensava che una vedova fedele fosse un esempio di virtù","Perché era vietato sposarsi|Perché non c'erano uomini|Non era apprezzata"]],
-["Una famiglia di storici",`Ban Zhao nacque intorno al 45 d.C. nella famiglia Ban: il padre Ban Biao, il fratello Ban Gu e il gemello di lui Ban Chao.`,`Vedova giovane, si dedicò allo studio e a corte la chiamavano la Grande dama Cao.`],
-[`Ban Gu e Ban Chao erano gemelli ma diversissimi: uno passava le giornate tra i libri, l'altro tra i soldati e i cavalli.`,`Una prozia di Ban Zhao, la dama Ban, era stata una poetessa e una concubina famosa alla corte degli Han occidentali.`],
+["Una famiglia di storici",`Ban Zhao nacque intorno al 45 d.C. nella famiglia Ban: il padre Ban Biao, i fratelli Ban Gu e Ban Chao.`,`Vedova giovane, si dedicò allo studio e a corte la chiamavano la Grande dama Cao.`],
+[`Ban Gu e Ban Chao erano fratelli ma diversissimi: uno passava le giornate tra i libri, l'altro tra i soldati e i cavalli.`,`Una prozia di Ban Zhao, la dama Ban, era stata una poetessa e una concubina famosa alla corte degli Han occidentali.`],
 ["Ban Zhao nasce nella famiglia Ban","Si sposa a quattordici anni","Resta vedova","Diventa la Grande dama Cao"],
 ["Che cosa ci insegna la storia di Ban Zhao sullo studio?","Che chi può studiare può lasciare un segno anche in un mondo difficile","Che studiare è inutile|Che solo i re possono studiare|Che bisogna studiare solo da bambini"],
 [["Ero la sorella di uno storico e di un generale.","Restai vedova giovane.","Mi chiamavano la Grande dama Cao."],"Ban Zhao","Lü Zhi|Xin Zhui|Wang Zhengjun",[["Ban Zhao si sposò a quattordici anni.","S"],["Ban Chao era uno storico di corte.","L"],["Ban Biao era il padre di Ban Zhao.","S"]],"Ban Chao era un generale; lo storico di corte era Ban Gu.",[["Ban Biao","Padre"],["Ban Gu","Fratello storico"],["Ban Chao","Fratello generale"],["Cao","Famiglia del marito"],["Grande dama Cao","Nome a corte"]]]),
@@ -53,7 +53,7 @@ MK("Il seguito di Sima Qian",3,6,[
 [["Scrissi un seguito alle Memorie storiche.","Morii nel 54 d.C.","Mio figlio continuò il mio lavoro."],"Ban Biao","Ban Gu|Sima Qian|Ban Chao",[["Ban Biao giudicava mal scritti i seguiti degli altri.","S"],["Ban Gu fu arrestato nel 120 d.C.","L"],["Le Memorie storiche finivano con l'imperatore Wu.","S"]],"Ban Gu fu arrestato nel 62 d.C.",[["Sima Qian","Memorie storiche"],["Ban Biao","Seguito incompiuto"],["54 d.C.","Morte di Ban Biao"],["Ban Gu","Continua l'opera"],["62 d.C.","Arresto"]]]),
 
 MK("Ban Chao salva il fratello",3,6,[
-`Quando Ban Gu fu arrestato, suo fratello gemello Ban Chao corse alla capitale Luoyang. Chiese di parlare con l'imperatore Ming e spiegò che Ban Gu non voleva tradire nessuno, ma solo scrivere una storia onesta.`,
+`Quando Ban Gu fu arrestato, suo fratello Ban Chao corse alla capitale Luoyang. Chiese di parlare con l'imperatore Ming e spiegò che Ban Gu non voleva tradire nessuno, ma solo scrivere una storia onesta.`,
 `L'imperatore fece portare il manoscritto e lo lesse. Gli piacque così tanto che non solo liberò Ban Gu, ma lo nominò storico di corte, con il permesso ufficiale di continuare.`,
 `Per più di vent'anni Ban Gu lavorò nella biblioteca imperiale. Scriveva anche poesie lunghe chiamate fu: la più famosa descrive le due capitali, Chang'an e Luoyang.`],
 [["Chi corse alla capitale per aiutare Ban Gu?","Ban Chao","Ban Biao|Ban Zhao|Sima Qian"],
@@ -158,7 +158,7 @@ MK("Ban Zhao finisce il libro",3,6,[
 
 MK("Maestra a palazzo",3,6,[
 `L'imperatore He mi chiamò spesso a palazzo come maestra dell'imperatrice e delle dame di corte. Insegnavo loro i classici, la storia, l'astronomia e la matematica.`,
-`Una delle mie allieve era Deng Sui, che diventò imperatrice nel 102 d.C. Era molto colta e quando aveva sei anni già leggeva i libri di storia.`,
+`Una delle mie allieve era Deng Sui, che diventò imperatrice nel 102 d.C. Era molto colta e a sei anni sapeva già scrivere.`,
 `Ogni volta che arrivava un dono raro o un fatto importante, l'imperatore mi chiedeva di scrivere una poesia o un discorso. Così nacquero molte mie opere.`],
 [["Chi la chiamò come maestra a palazzo?","L'imperatore He","Wang Mang|L'imperatore Ming|Liu Bang"],
 ["A chi insegnava?","All'imperatrice e alle dame di corte","Ai soldati|Ai mercanti|Ai contadini"],
@@ -166,7 +166,7 @@ MK("Maestra a palazzo",3,6,[
 ["Chi era una sua allieva?","Deng Sui","Lü Zhi|Xin Zhui|Wang Zhengjun"],
 ["In che anno Deng Sui divenne imperatrice?","Nel 102 d.C.","Nel 9 d.C.|Nel 25 d.C.|Nel 220 d.C."],
 ["Com'era Deng Sui?","Molto colta","Analfabeta|Crudele|Straniera"],
-["Che cosa faceva Deng Sui a sei anni?","Leggeva i libri di storia","Andava a cavallo in guerra|Faceva la mercante|Dormiva tutto il giorno"],
+["Che cosa sapeva già fare Deng Sui a sei anni?","Sapeva già scrivere","Andava a cavallo in guerra|Faceva la mercante|Dormiva tutto il giorno"],
 ["Che cosa le chiedeva l'imperatore quando arrivava un dono raro?","Di scrivere una poesia o un discorso","Di custodirlo|Di venderlo|Di dipingerlo"],
 ["Che cosa nacque così?","Molte sue opere","Nuove monete|Un esercito|Una città"],
 ["Ban Zhao insegnava anche la matematica?","Sì","No|Solo ai maschi|Solo di notte"],
@@ -180,7 +180,7 @@ MK("Maestra a palazzo",3,6,[
 [`Nel 101 d.C. arrivarono a corte dalla Persia dei Parti uno struzzo e dei leoni: Ban Zhao scrisse un fu sul «grande uccello».`,`Si racconta che Deng Sui, da bambina, studiasse di notte di nascosto perché la madre voleva che imparasse solo a cucire.`],
 ["L'imperatore He chiama Ban Zhao","Lei insegna alle dame","Deng Sui diventa imperatrice","Ban Zhao scrive per le occasioni"],
 ["Perché è importante che anche le bambine studino?","Perché tutti hanno diritto a imparare e possono fare cose grandi","Non è importante|Solo se sono principesse|Solo per cucinare"],
-[["Ero allieva di Ban Zhao.","Leggevo storia a sei anni.","Diventai imperatrice nel 102 d.C."],"Deng Sui","Lü Zhi|Yin Lihua|Wang Zhengjun",[["Ban Zhao insegnava anche la matematica.","S"],["Deng Sui non sapeva leggere.","L"],["Ban Zhao scrisse un fu su uno struzzo.","S"]],"Deng Sui era molto colta.",[["Imperatore He","Chiama la maestra"],["Dame","Allieve"],["Deng Sui","Imperatrice"],["102 d.C.","Incoronazione"],["Struzzo","Grande uccello"]]]),
+[["Ero allieva di Ban Zhao.","A sei anni sapevo già scrivere.","Diventai imperatrice nel 102 d.C."],"Deng Sui","Lü Zhi|Yin Lihua|Wang Zhengjun",[["Ban Zhao insegnava anche la matematica.","S"],["Deng Sui non sapeva leggere.","L"],["Ban Zhao scrisse un fu su uno struzzo.","S"]],"Deng Sui era molto colta.",[["Imperatore He","Chiama la maestra"],["Dame","Allieve"],["Deng Sui","Imperatrice"],["102 d.C.","Incoronazione"],["Struzzo","Grande uccello"]]]),
 
 MK("L'imperatrice Deng",3,6,[
 `Nel 105 d.C. l'imperatore He morì giovane. L'imperatrice Deng governò come reggente per i nuovi imperatori bambini, per circa quindici anni, fino alla sua morte nel 121.`,

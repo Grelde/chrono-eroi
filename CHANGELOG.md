@@ -1,8 +1,12 @@
 # Cambiamenti
 
-## v1.118.0
+## v1.120.0
 
 - Ala di Cina Qin e Han: verificati i fatti. Corretti: il «viola Han», l'arciere inginocchiato, la famiglia di Xiang Yu, i canti di Gaixia, la data del Capodanno cinese, Kangju, i fratelli Ban, l'anno del viaggio di Ban Zhao, Deng Sui a sei anni, la data dell'operazione di Guan Yu nel romanzo, il titolo di re di Cao Cao e l'anno in cui Sun Quan diventò imperatore.
+
+## v1.119.0
+
+- Ala della Cina Shang e Zhou: riscritte le risposte sbagliate di circa 1.800 domande, perché quella giusta non si riconosca più dalla lunghezza.
 
 ## v1.117.0
 

@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.143.0
+
+- Ala dei Celti: riscritte le risposte sbagliate di 686 domande, perché quella giusta non si riconosca più dalla lunghezza.
+
 ## v1.142.0
 
 - Ala degli Sciti: riscritte le risposte sbagliate di 1.256 domande, perché quella giusta non si riconosca più dalla lunghezza.

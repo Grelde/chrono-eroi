@@ -66,7 +66,7 @@ const FEN_OBJS=(OBJ,OBJW)=>[
  OBJ("navefenicia","fenici3","⛵","Una nave fenicia",`Vele, remi e testa di cavallo.`),
  OBJ("mappacolonie1","fenici3","🗺️","Plastico delle colonie",`Mozia, Gadir, Kerne e Kition.`),
  OBJ("vetrinacartagine","fenici4","🔍","Vetrina di Cartagine",`Chi c'entra con la città di Elissa?`),
- OBJ("leggendaostoria","fenici4","🗂️","Leggenda o storia?",`Pelle di bue, porti e frammenti.`),
+ OBJ("leggendaostoriafenici","fenici4","🗂️","Leggenda o storia?",`Pelle di bue, porti e frammenti.`),
  OBJ("viaggioelissa","fenici4","⏳","La leggenda di Elissa",`Da Tiro al rogo.`),
  OBJ("segnotanit","fenici4","🪨","Scavo di una stele",`Che segno c'è sulla pietra?`),
  OBJ("portocartagine","fenici4","⚓","I porti di Cartagine",`Navi, rimesse e magazzini.`),
@@ -78,4 +78,4 @@ const FEN_OBJS=(OBJ,OBJW)=>[
  OBJ("assediotiro","fenici5","🏰","L'assedio di Tiro",`Mura, navi e una nave di fuoco.`),
  OBJ("mappaannibale1","fenici5","🗺️","Plastico delle ultime guerre",`Sagunto, Canne, Tiro e Cartagine.`)
 ];
-const FEN_KIND={vetrinatiro:["case",2],cedroopapiro:["plinth",3],portobiblo:["case",6],viaggiowenamun:["case",5],sarcofagoahiram:["case",9],mappafenicia1:["stand",11],vetrinaporpora:["case",2],mitoostoriacadmo:["plinth",3],bottegaporpora:["case",6],viaggioalfabeto:["case",5],cippimelqart:["case",9],mappaporpora1:["stand",11],vetrinamozia:["case",2],madrioecolonie:["plinth",3],navefenicia:["case",6],viaggioannone:["case",5],giovanemozia:["case",9],mappacolonie1:["stand",11],vetrinacartagine:["case",2],leggendaostoria:["plinth",3],portocartagine:["case",6],viaggioelissa:["case",5],segnotanit:["case",9],mappacartagine1:["stand",11],vetrinapuniche:["case",2],romaocartagine:["plinth",3],assediotiro:["case",6],viaggioannibale:["case",5],statereazemilco:["case",9],mappaannibale1:["stand",11]};
+const FEN_KIND={vetrinatiro:["case",2],cedroopapiro:["plinth",3],portobiblo:["case",6],viaggiowenamun:["case",5],sarcofagoahiram:["case",9],mappafenicia1:["stand",11],vetrinaporpora:["case",2],mitoostoriacadmo:["plinth",3],bottegaporpora:["case",6],viaggioalfabeto:["case",5],cippimelqart:["case",9],mappaporpora1:["stand",11],vetrinamozia:["case",2],madrioecolonie:["plinth",3],navefenicia:["case",6],viaggioannone:["case",5],giovanemozia:["case",9],mappacolonie1:["stand",11],vetrinacartagine:["case",2],leggendaostoriafenici:["plinth",3],portocartagine:["case",6],viaggioelissa:["case",5],segnotanit:["case",9],mappacartagine1:["stand",11],vetrinapuniche:["case",2],romaocartagine:["plinth",3],assediotiro:["case",6],viaggioannibale:["case",5],statereazemilco:["case",9],mappaannibale1:["stand",11]};

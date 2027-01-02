@@ -33,6 +33,8 @@ try{const y=JSON.parse(localStorage.getItem("chrono3")||"null");if(y&&y.chars)AL
 let S=ALL.cur&&ALL.chars[ALL.cur]?Object.assign(NEWS(),ALL.chars[ALL.cur]):NEWS();
 // v0.49: le lezioni 9-10 di Gaio (Cartagine, Annibale) ora sono le prime due di Lucio
 if(!S.mig49){const L=S.les||{};if(L.gaio8){L.lucio0=L.gaio8;delete L.gaio8}if(L.gaio9){L.lucio1=L.gaio9;delete L.gaio9}S.mig49=1}
+// v1.139: il tavolo dei Fenici aveva lo stesso id di quello degli Etruschi: chi l'aveva usato tiene i progressi su entrambi
+if(!S.migLS){for(const[m,k]of[[S.found,""],[S.unlock,""],[S.games,"og_"]]){const v=m&&m[k+"leggendaostoria"];if(v)m[k+"leggendaostoriafenici"]=v}S.migLS=1}
 if(S._id)ALL.chars[S._id]=S;
 const persist=()=>{try{localStorage.setItem("chrono3",JSON.stringify(ALL))}catch(e){}};
 const save=()=>{if(S.nome){if(!S._id)S._id="c"+Date.now().toString(36);ALL.chars[S._id]=S;ALL.cur=S._id}persist();if(typeof cloudPush=="function")cloudPush()};

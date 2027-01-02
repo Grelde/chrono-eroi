@@ -1,8 +1,13 @@
 # Cambiamenti
 
-## v1.139.0
+## v1.140.0
 
 - Ala dei Persiani: al posto delle emoji ci sono reperti 3D (la tomba di Ciro, la placca dell'Oxus, il darico, la colonna con i tori, la trireme...) e alle pareti quadri come i mattoni smaltati di Susa e i rilievi di Persepoli.
+
+## v1.139.0
+
+- Ala degli Etruschi: riscritte le risposte sbagliate di 1.674 domande, perché quella giusta non si riconosca più dalla lunghezza.
+- Fenici: il tavolo «Leggenda o storia?» mostrava il gioco e la domanda del tavolo degli Etruschi. Ora ha di nuovo i suoi, e i progressi salvati restano.
 
 ## v1.138.0
 

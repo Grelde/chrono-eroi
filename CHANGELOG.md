@@ -1,8 +1,25 @@
 # Cambiamenti
 
-## v1.142.0
+## v1.146.0
 
 - Ala degli Etruschi: al posto delle emoji ci sono reperti 3D (l'urna villanoviana, il fegato di Piacenza, l'Arringatore, le lamine di Pyrgi, le capanne...) e alle pareti pitture come quelle delle tombe di Tarquinia.
+
+## v1.145.0
+
+- Ala Nok e Meroe: riscritte le risposte sbagliate di 998 domande, perché quella giusta non si riconosca più dalla lunghezza.
+
+## v1.144.0
+
+- Teche dei manufatti: via il coperchio pieno e la striscia di luce davanti ai reperti, vetro più trasparente con spigoli chiari e riflessi.
+
+## v1.143.0
+
+- Ala dei Celti: riscritte le risposte sbagliate di 686 domande, perché quella giusta non si riconosca più dalla lunghezza.
+
+## v1.142.0
+
+- Ala degli Sciti: riscritte le risposte sbagliate di 1.256 domande, perché quella giusta non si riconosca più dalla lunghezza.
+- Etruschi: sei domande comparivano due volte con lo stesso testo nella stessa lezione. La seconda ora è formulata in modo diverso.
 
 ## v1.141.0
 

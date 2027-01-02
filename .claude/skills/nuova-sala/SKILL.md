@@ -19,7 +19,8 @@ Partire da `main` aggiornato. Modello da copiare: l'ultima ala completa (`src/al
 2. Scrivere un testo per insegnante nel formato di `python3 tools/lezioni/mk.py --help`, fuori dal repo.
 3. `python3 tools/lezioni/mk.py *.txt` crea `src/ali/<ala>/<prefisso>_<x>.js`.
 - Domande comprensibili da sole (escono in ordine casuale): niente "Perché?" o "Dove?" senza soggetto.
-- Le 3 risposte errate plausibili e lunghe quanto quella giusta.
+- **La risposta giusta non si deve indovinare senza aver letto la lezione.** Le 3 errate: lunghe quanto la giusta (mai giusta oltre 1,3 volte la più lunga delle errate e di almeno 8 caratteri), stesso tono e stessa forma, plausibili. Nel complesso la giusta è la più lunga circa 1 volta su 3.
+- Ogni errata dev'essere falsa senza dubbi: non la giusta allungata, accorciata, tra virgolette o detta con altre parole.
 - La risposta giusta non sta nella domanda; nessuna domanda ripetuta nella lezione.
 - Indicare le fonti nelle righe `//`.
 

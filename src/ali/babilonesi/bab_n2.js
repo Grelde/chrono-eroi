@@ -114,7 +114,7 @@ MK("Marduk re degli dèi",3,6,[
 `Al tempo di Hammurabi, Marduk era il dio di Babilonia, ma non era ancora il re di tutti gli dèi: il più grande era Enlil di Nippur.`,
 `Alcuni studiosi, come Wilfred Lambert, pensano che fu proprio nel mio regno, dopo il ritorno della statua, che Marduk diventò il capo degli dèi. Altri pensano che fosse successo già con i Cassiti.`,
 `Forse a quell'epoca fu scritto anche il grande poema della creazione, l'Enuma elish, in cui Marduk vince il caos e diventa re degli dèi. Ma anche la sua data è discussa.`],
-[["Chi era il più grande degli dèi al tempo di Hammurabi?","Enlil di Nippur","Enlil, il signore di Nippur|Shamash, il dio del sole|Zeus, il padre degli dèi"],
+[["Chi era il più grande degli dèi al tempo di Hammurabi?","Enlil di Nippur","Ashur, il signore degli Assiri|Shamash, il dio del sole|Zeus, il padre degli dèi"],
 ["Che cosa era Marduk al tempo di Hammurabi?","Il dio di Babilonia","Il re di tutti gli dèi|Un dio straniero|Un re"],
 ["Quale studioso pensa che Marduk diventò capo degli dèi sotto Nabucodonosor I?","Wilfred Lambert","George Smith|Howard Carter|Heinrich Schliemann"],
 ["Quando, secondo lui?","Dopo il ritorno della statua","Già molto prima di Hammurabi|Solo al tempo dei Romani|Non accadde in nessun momento"],

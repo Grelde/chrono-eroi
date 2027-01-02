@@ -162,7 +162,7 @@ MK("Hathor e Bastet",3,6,[
 ["Che cosa ha sulla testa Hathor?","Corna di mucca con il disco del sole","Una testa di falco con la corona|Un serpente arrotolato|Un elmo di bronzo"],
 ["Che animale può essere Hathor?","Una mucca","Un coccodrillo|Un ibis|Uno sciacallo"],
 ["Chi protegge Hathor?","Le donne e le madri","Solo i soldati|I ladri|I pescatori stranieri"],
-["Perché Ra mandò Hathor dagli uomini?","Per punirli perché si erano ribellati","Per punirli, perché si erano ribellati a lui|Per insegnare loro a scrivere i segni sacri|Per portare la pioggia sui campi assetati"],
+["Perché Ra mandò Hathor dagli uomini?","Per punirli perché si erano ribellati","Per premiarli, perché gli avevano costruito templi|Per insegnare loro a scrivere i segni sacri|Per portare la pioggia sui campi assetati"],
 ["In che cosa si trasformò Hathor?","In Sekhmet, una leonessa feroce","In una tranquilla gatta di casa|In un serpente velenoso|In una grande nuvola nera"],
 ["Come fu fermata Sekhmet?","Con birra colorata di rosso","Con una grande rete da caccia|Con un intero esercito armato|Con un lungo canto dei sacerdoti"],
 ["Che cosa credette di bere Sekhmet?","Sangue","Acqua|Latte|Miele"],

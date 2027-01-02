@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.149.0
+
+- L'erba intorno al museo è più naturale: terreno a chiazze di verdi diversi e ciuffi di fili veri che si muovono al vento (alla qualità grafica minima resta solo il terreno).
+
 ## v1.148.0
 
 - Corretto: sei visitatori avevano lo stesso codice di un visitatore di un'altra sala e, parlando con loro, compariva il volto sbagliato.

@@ -14,7 +14,8 @@ NODE_PATH=$(npm root -g) node tools/lezioni/controlla.js <ala> --avvisi
 ```
 `<ala>` è il nome delle stanze senza numero (roma, giappone, nok...). `--tutto` mostra elenchi completi.
 - ERRORI: da correggere tutti.
-- AVVISI: guardare gli esempi e correggere quelli veri. "Risposta giusta molto più lunga" rende la domanda indovinabile: allungare le errate, non accorciare la giusta.
+- AVVISI: guardare gli esempi e correggere quelli veri. "Errata che contiene quella giusta": controllare che non dica la stessa cosa.
+- La giusta non si deve riconoscere dalla lunghezza: se lo script lo segnala, allungare le errate, non accorciare la giusta. Nessuna errata deve voler dire quello che dice la giusta.
 
 ## 2. Fatti
 Estrarre con uno script solo le domande dell'ala con: date, numeri, misure, "primo", "più grande", "unico", attribuzioni, scopritori.

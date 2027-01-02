@@ -180,7 +180,7 @@ MK("Gli acquedotti di Roma",3,6,[
 ["Come si chiamava il canale coperto dell'acquedotto?","Specus","Impluvium|Cloaca|Statumen"],
 ["Quale forza muoveva l'acqua?","La gravità","Le pompe a vapore|I cavalli|Il vento"],
 ["Come doveva essere la pendenza?","Leggerissima e costante","Ripida come una cascata|In salita|Del tutto piatta"],
-["Che cosa succedeva se l'acqua scendeva troppo?","Correva veloce e rovinava il canale","Correva troppo veloce e rovinava il canale|Diventava salata come quella del mare|Evaporava del tutto prima di arrivare"],
+["Che cosa succedeva se l'acqua scendeva troppo?","Correva veloce e rovinava il canale","Si fermava a metà strada e tornava indietro|Diventava salata come quella del mare|Evaporava del tutto prima di arrivare"],
 ["A che cosa servivano gli archi?","Ad attraversare le valli","A decorare le città|A fermare i nemici|A raccogliere la pioggia"],
 ["Chi fu nominato responsabile delle acque nel 97 d.C.?","Sesto Giulio Frontino","L'architetto Vitruvio|Marco Vipsanio Agrippa|Il censore Appio Claudio"],
 ["Che cosa combatté Frontino?","Chi rubava acqua con tubi abusivi","I pirati che infestavano le coste|Le tribù germaniche oltre il Reno|I gladiatori che si erano ribellati"]],

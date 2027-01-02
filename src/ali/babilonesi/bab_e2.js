@@ -159,7 +159,7 @@ MK("Un sapere lungo mille anni",3,6,[
 ["In quali regioni fu copiato?","In Babilonia e in Assiria","Solo in Egitto|In Cina|In Grecia soltanto"],
 ["In quale biblioteca famosa ce n'erano copie?","In quella di Assurbanipal a Ninive","Soltanto in quella di Alessandria d'Egitto|In quella dell'imperatore a Roma|In quella dei sovrani cinesi a Pechino"],
 ["In che anno fu compilata la lista dei sapienti di Uruk?","Nel 165 a.C.","Nel 1792 a.C.|Nel 612 a.C.|Nel 2000 d.C."],
-["Chi regnava allora in Mesopotamia?","Re di origine greca","Re di origine greca arrivati con Alessandro|Gli imperatori venuti dalla città di Roma|Il solo Hammurabi, vissuto senza successori"],
+["Chi regnava allora in Mesopotamia?","Re di origine greca","I faraoni egizi della città di Tebe|Gli imperatori venuti dalla città di Roma|Il solo Hammurabi, vissuto senza successori"],
 ["Dove fu scritta quella lista?","A Uruk","A Susa|A Menfi|A Mari"],
 ["Il nome di Esagil-kin-apli c'è nella lista?","Sì","No|Solo cancellato|Non si sa"],
 ["Accanto a quale re compare?","Adad-apla-iddina","Hammurabi|Nabucodonosor II|Ciro"],

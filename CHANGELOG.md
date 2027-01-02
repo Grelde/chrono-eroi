@@ -1,5 +1,16 @@
 # Cambiamenti
 
+## v1.147.0
+
+- Reperti veri in tutte le ali che avevano ancora le emoji: Etruschi, Sciti, Celti, Nok e Meroe, Giappone, valle dell'Indo, Veda e Buddha, Maurya, Cina degli Shang e Zhou, Qin e Han, Hindu Kush.
+- Nelle sale, nelle vetrine e sui piedistalli ora ci sono reperti 3D (l'urna villanoviana, la testa di terracotta dei Nok, il vaso Jōmon a fiamma, i sigilli dell'Indo, il capitello di Sarnath, l'esercito di terracotta, le monete della Battriana...).
+- Alle pareti, al posto dei quadretti con le emoji, ci sono pitture nuove, otto per ogni ala.
+
+## v1.146.0
+
+- Ala del Giappone: riscritte le risposte sbagliate di 780 domande, perché quella giusta non si riconosca più dalla lunghezza.
+- Corrette 8 risposte di altre ali che dicevano in pratica la stessa cosa di quella giusta.
+
 ## v1.145.0
 
 - Ala Nok e Meroe: riscritte le risposte sbagliate di 998 domande, perché quella giusta non si riconosca più dalla lunghezza.

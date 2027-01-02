@@ -1,5 +1,10 @@
 # Cambiamenti
 
+## v1.139.0
+
+- Ala degli Etruschi: riscritte le risposte sbagliate di 1.674 domande, perché quella giusta non si riconosca più dalla lunghezza.
+- Fenici: il tavolo «Leggenda o storia?» mostrava il gioco e la domanda del tavolo degli Etruschi. Ora ha di nuovo i suoi, e i progressi salvati restano.
+
 ## v1.138.0
 
 - Ala dei Fenici: riscritte le risposte sbagliate di circa 1.800 domande, perché quella giusta non si riconosca più dalla lunghezza.

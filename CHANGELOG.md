@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.148.0
+
+- Corretto: sei visitatori avevano lo stesso codice di un visitatore di un'altra sala e, parlando con loro, compariva il volto sbagliato.
+
 ## v1.147.0
 
 - Reperti veri in tutte le ali che avevano ancora le emoji: Etruschi, Sciti, Celti, Nok e Meroe, Giappone, valle dell'Indo, Veda e Buddha, Maurya, Cina degli Shang e Zhou, Qin e Han, Hindu Kush.

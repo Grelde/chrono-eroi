@@ -13,7 +13,7 @@ const r=await p.evaluate(wings=>{const E={},W={},add=(o,k,v)=>(o[k]=o[k]||[]).pu
  const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}+\-<>=%°½¼¾]+/gu,' ').trim();
  const seenId={};const inWing=x=>!wings.length||wings.includes((x.rm0||x.room||'').replace(/\d*(_c)?$/,''));
  for(const x of [...NPCS,...OBJS]){const prima=seenId[x.id];if(prima&&(inWing(x)||inWing(prima)))add(E,'id doppio',`${x.id} (${prima.room}, ${x.room})`);seenId[x.id]=x}
- let nl=0,nq=0,nt=0;
+ let nl=0,nq=0,nt=0,lunghe=0;
  for(const n of NPCS){const wing=(n.rm0||n.room||'').replace(/\d+$/,'');if(wings.length&&!wings.includes(wing))continue;
   const L=n.lessons||[];if(!L.length)continue;nt++;
   if(n.lv&&L.length!=15)add(E,'insegnante senza 15 lezioni',`${n.id}: ${L.length}`);
@@ -32,7 +32,9 @@ const r=await p.evaluate(wings=>{const E={},W={},add=(o,k,v)=>(o[k]=o[k]||[]).pu
     if(bad.length<3)add(W,'meno di 3 risposte errate',w);
     const k=((l.h||[]).includes(q)?'h:':'f:')+norm(t);if(here.has(k))add(E,'domanda ripetuta nella lezione',w);here.add(k);
     const no=norm(ok);if(no.length>3&&(' '+norm(t)+' ').includes(' '+no+' '))add(W,'risposta scritta nella domanda',`${w} → ${ok}`);
-    const max=Math.max(...bad.map(x=>x.length));if(ok.length>=25&&ok.length>max*1.8)add(W,'la risposta giusta è molto più lunga delle altre',`${w} → ${ok} / ${bad.join(' | ')}`);}
+    const max=Math.max(...bad.map(x=>x.length));if(ok.length>max*1.3&&ok.length-max>=8)add(E,'la risposta giusta si riconosce dalla lunghezza',`${w} → ${ok} / ${bad.join(' | ')}`);
+    if(ok.length>max)lunghe++;
+    if(no.length>8&&bad.some(x=>(' '+norm(x)+' ').includes(' '+no+' ')))add(W,'errata che contiene quella giusta',`${w} → ${ok} / ${bad.join(' | ')}`);}
    if(l.ord&&(l.ord.items.length<3||new Set(l.ord.items.map(norm)).size!=l.ord.items.length))add(E,'ordine con voci mancanti o doppie',at);
    for(const x of l.xs||[]){
     if(x.k=='ind'&&[x.ok,...x.bad].map(norm).some((v,i,a)=>a.indexOf(v)!=i))add(E,'indovinello con risposte uguali',at);
@@ -42,8 +44,8 @@ const r=await p.evaluate(wings=>{const E={},W={},add=(o,k,v)=>(o[k]=o[k]||[]).pu
  for(const o of OBJS){const wing=(o.rm0||o.room||'').replace(/\d+$/,'');if(wings.length&&!wings.includes(wing))continue;
   if(MG[o.id]&&!UQ[o.id])add(W,'gioco di sala senza domanda in UQ',o.id);
   if(UQ[o.id]&&new Set([UQ[o.id][1],...UQ[o.id][2]].map(norm)).size!=UQ[o.id][2].length+1)add(E,'UQ con risposte uguali',o.id)}
- return{E,W,nl,nq,nt}},wings);
-console.log(`${r.nt} insegnanti, ${r.nl} lezioni, ${r.nq} domande controllate`);
+ return{E,W,nl,nq,nt,lunghe}},wings);
+console.log(`${r.nt} insegnanti, ${r.nl} lezioni, ${r.nq} domande controllate; giusta la più lunga: ${Math.round(100*r.lunghe/(r.nq||1))}%`);
 for(const [name,o,show] of [['ERRORI',r.E,true],['AVVISI (da guardare a mano)',r.W,WARN]]){
  const tot=Object.values(o).reduce((s,a)=>s+a.length,0);console.log(`\n${name}: ${tot}`);
  for(const [k,a] of Object.entries(o)){console.log(`- ${k}: ${a.length}`);if(show)for(const v of ALL?a:a.slice(0,15))console.log('    '+v)}}

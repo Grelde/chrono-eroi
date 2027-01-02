@@ -1,8 +1,12 @@
 # Cambiamenti
 
-## v1.143.0
+## v1.144.0
 
 - Teche dei manufatti: via il coperchio pieno e la striscia di luce davanti ai reperti, vetro più trasparente con spigoli chiari e riflessi.
+
+## v1.143.0
+
+- Ala dei Celti: riscritte le risposte sbagliate di 686 domande, perché quella giusta non si riconosca più dalla lunghezza.
 
 ## v1.142.0
 

@@ -1,5 +1,6 @@
 """I reperti delle ali di Nok e Meroe ('nk_') e del Giappone antico ('gi_')."""
 from cose import *
+from reperti_sumeri import _asse
 
 TERRACOTTA, SAVANA = '#b0643a', '#b9a24a'
 
@@ -116,8 +117,9 @@ O('gi_cinghiale', PIETRA2, bestia(-.03, 0, 1.5, '#5a4030', 'cinghiale'), w=.75, 
 O('gi_piroga', MARE_S, barca(0, 0, 1.6), w=.9, d=.45)
 O('gi_vaso_fiamma', BASALTO, fiamma(0, 0, 1.75), w=.65, d=.45)
 O('gi_capanna', ERBA, capanna(0, -.02, 1.8, '#8a6a4a', '#a8905a'), w=.75, d=.65)
-O('gi_sole', '#4a1d3a', specchio(0, 0, 1.7, '#c9963a'), w=.65, d=.42)
 O('gi_legno', LEGNO2, incudine(-.08, 0, 1.2, '#6a4a2a'), lancia(.22, .02, 1.2, '#8a6a4a'), w=.75, d=.45)
 O('gi_acqua', PIETRA2, bacile(0, 0, 1.7), pesce(0, 0, 1.1, y=.21), w=.75, d=.65)
 O('gi_campana', LEGNO2, campana(0, 0, 1.65), w=.65, d=.45)
 O('gi_specchio', BASALTO, specchio(0, 0, 1.75), w=.65, d=.42)
+O('nk_serpente', ERBA, serpente(0, 0, 1.7), w=.65, d=.45)
+O('nk_moneta', '#6a1f2a', moneta(-.08, 0, 1.6, ORO, 'testa'), moneta(.2, .06, 1.1, BRONZO2), w=.65, d=.45)

@@ -5,6 +5,7 @@ import MODELLI from './modelli.js';
 import{inflateSync}from'fflate';
 import {creaLuci} from './luci.js';
 import {creaBagliore} from './effetti.js';
+import {disegnaPrato,macchie,semina,ventoErba} from './erba.js';
 import ABITI from './abiti.js';
 import {QUADRI,dipingi,DIPINTO_W,DIPINTO_H} from './dipinti.js';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -34,7 +35,7 @@ function lucida(o,cc,ccr){if(!cc)return new THREE.MeshStandardMaterial(o);const 
 function pbr(c,o={},tipo){const t=superficie(tipo||tipoDi(c));const m=lucida({color:col(c),roughness:t.roughness,metalness:t.metalness,...o},t.cc,t.ccr);
  if(t.map&&!o.map){m.map=t.map;m.normalMap=t.normalMap;m.roughnessMap=t.roughnessMap;m.userData.box=1;m.userData.nm=t.normalMap}return m}
 const M=(c,o={},tipo)=>{const k=c+JSON.stringify(o)+(tipo||'');if(!mats.has(k)){const m=pbr(c,o,tipo);m.userData.keep=1;mats.set(k,m)}return mats.get(k)};
-let OLD=false;
+let OLD=false,prato=null;
 const rbc=new Map();const RB=(w,h,d,r=.08)=>{const k=[w,h,d,r].join();if(!rbc.has(k)){const g=new RoundedBoxGeometry(w,h,d,2,Math.min(r,w/2-.001,h/2-.001,d/2-.001));g.userData.keep=1;rbc.set(k,g)}return rbc.get(k)};
 // modelli fatti con i Geometry Nodes di Blender (tools/blender/museo.py): si decodificano una volta sola
 const gnc=new Map();
@@ -211,11 +212,12 @@ const L_=(o,x,y,z)=>{o.position.set(x,y,z);return o};
 api.build=function(spec){if(!api.ok)return;clearRoom();api.solidi=[];luci.ambiente(!spec.ext);api.room=spec.room;api.spec=spec;
  const {NX,NY,fam,regs,part,doors,objs,decor,themes,ext}=spec,WALL=3.4,add=o=>{root.add(o);return o},DES=fam=='egitto'||fam=='sumeri';
  const grassC=ext||!DES?'#86c85a':'#e8d49b';
- scene.background=new THREE.Color(DES?0xe6d29a:fam=='preistoria'?0x6fa152:0x86c85a);
+ const PR=fam=='preistoria'?'bosco':'verde';scene.background=new THREE.Color(DES?0xe6d29a:PR=='bosco'?0x61863f:0x6f9f45);prato=null;
  // terreno
  OLD=false;
- const grass=tex(512,512,(x,w,h)=>{x.fillStyle=DES?'#e8d49b':fam=='preistoria'?'#6fa152':'#86c85a';x.fillRect(0,0,w,h);for(let i=0;i<2400;i++){x.fillStyle=DES?`rgba(210,${180+Math.random()*30|0},120,.3)`:`rgba(${60+Math.random()*50|0},${150+Math.random()*50|0},${50+Math.random()*30|0},.35)`;x.fillRect(Math.random()*w,Math.random()*h,3+Math.random()*5,3+Math.random()*5)}},[70,70]);
- const gp=mesh(new THREE.PlaneGeometry(500,500),new THREE.MeshStandardMaterial({map:grass,roughness:.97,normalMap:rilievoDa(grass.image,DES?1.2:2.2),normalScale:new THREE.Vector2(.7,.7)}),NX/2,-.03,NY/2,false,true);gp.rotation.x=-Math.PI/2;add(gp);
+ const grass=DES?tex(512,512,(x,w,h)=>{x.fillStyle='#e8d49b';x.fillRect(0,0,w,h);for(let i=0;i<2400;i++){x.fillStyle=`rgba(210,${180+Math.random()*30|0},120,.3)`;x.fillRect(Math.random()*w,Math.random()*h,3+Math.random()*5,3+Math.random()*5)}},[70,70]):tex(1024,1024,(x,w,h)=>disegnaPrato(x,w,h,PR),[70,70]);
+ const gm_=new THREE.MeshStandardMaterial({map:grass,roughness:.97,normalMap:rilievoDa(grass.image,DES?1.2:1.6),normalScale:new THREE.Vector2(.7,.7)});if(!DES)macchie(gm_,PR);
+ const gp=mesh(new THREE.PlaneGeometry(500,500),gm_,NX/2,-.03,NY/2,false,true);gp.rotation.x=-Math.PI/2;add(gp);
  const stone=tex(256,256,(x,w,h)=>{x.fillStyle='#d9d1bf';x.fillRect(0,0,w,h);x.strokeStyle='#bdb49f';x.lineWidth=3;for(let i=0;i<=4;i++){x.beginPath();x.moveTo(0,i*64);x.lineTo(w,i*64);x.stroke();x.beginPath();x.moveTo(i*64,0);x.lineTo(i*64,h);x.stroke()}},[(NX+10)/4,(NY+10)/4]);
  // stanze e corridoi come rettangoli; pareti di fondo alte, bordi davanti bassi (a spaccato)
  const rects=[],segs=[],curbs=[],T0=.5;
@@ -248,7 +250,6 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.solidi=[];luci.ambien
  const bush=(x,z,s)=>{const g=new THREE.Group();g.position.set(x,0,z);gn(g,'cespuglio',{s,ry:(x*5.7+z*2.3)%6.28});add(g)};
  const tree=(x,z,s=1,kind=0)=>{const g=new THREE.Group();g.position.set(x,0,z);gn(g,DES?'palma':kind==1?'pino':'quercia',{s,ry:(x*7.3+z*3.1)%6.28});add(g);terra(x,z,(DES?2.4:3.6)*s)};
  const terra=(x,z,w)=>{const g=new THREE.PlaneGeometry(w,w);g.rotateX(-Math.PI/2);const q=new THREE.Mesh(g,ombre().tonda);q.position.set(x,-.005,z);root.add(q)};
- const erba=(x,z,s=1)=>{const g=new THREE.Group();g.position.set(x,0,z);gn(g,'ciuffo',{s,cast:false,rec:false,ry:(x*3.1+z*5.7)%6.28});add(g)};
  const flower=(x,z)=>{const c=['#ff6fa5','#ffd23f','#ffffff','#c77dff'][rnd()*4|0];const g=new THREE.Group();g.position.set(x,0,z);gn(g,'fiore',{pal:{petalo:c},cast:false,rec:false,ol:false,ry:(x+z)%6.28});add(g)};
  const siepe=(x,z)=>gn(root,'siepe',{x,z,ry:((x+z)%4)*1.5708,ol:true});
  const per=(NX+NY)*2;
@@ -261,7 +262,8 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.solidi=[];luci.ambien
  for(let i=0;i<nt;i++){const a=rnd()*Math.PI*2,r=Math.max(NX,NY)*.5+12+rnd()*30;let x=NX/2+Math.cos(a)*(r+NX*.3*Math.abs(Math.cos(a))),z=NY/2+Math.sin(a)*(r*.8+NY*.45*Math.abs(Math.sin(a)));
   if(x>-7&&x<NX+7&&z>-7&&z<NY+7)continue;if(ext&&z<2)continue;tree(x,z,.9+rnd()*.7,rnd()<.3?1:0)}
  for(let i=0;i<Math.min(160,40+per);i++){const x=-14+rnd()*(NX+28),z=-14+rnd()*(NY+28);if(x>-5.5&&x<NX+5.5&&z>-5.5&&z<NY+5.5&&!ext)continue;if(ext&&(z<8||(x>-1&&x<NX+1&&z<14)))continue;if(DES)continue;flower(x,z)}}
- if(!DES&&!ext){let n=0;for(let i=0;i<1600&&n<150;i++){const x=-9+rnd()*(NX+18),z=-9+rnd()*(NY+18);if(nearRect(x,z,1.4))continue;erba(x,z,.8+rnd()*.8);n++}}
+ // fili d'erba sul terreno scoperto: fuori dalle sale; nel piazzale oltre la strada e ai lati dell'edificio
+ if(!DES){prato=semina(PR,[-18,-18,NX+18,ext?34:NY+18],ext?(x,z)=>z>16.3||(z<-.4&&(x<-4.4||x>NX+4.4)):(x,z)=>!nearRect(x,z,.9));prato.visible=api.q>=1;add(prato)}
  OLD=false;
  // pavimento per regione
  const ST=stileDi(ext?'hall':fam),OM=ombre();
@@ -556,10 +558,9 @@ function buildExterior(spec,add,tree,doors,pickablesRef){const {NX,NY}=spec;OLD=
  [[3.4,2.4],[NX-3.4,2.4],[3.4,10.2],[NX-3.4,10.2]].forEach(([x,z])=>palo(x,z));
  for(let x=-12;x<NX+14;x+=9)palo(x,16.7);
  if(d)[-2.4,2.4].forEach(o=>{gn(root,'candelabro',{x:d.p+o,z:1.5});luci.fonte(root,'candelabro',d.p+o,2.6,1.5)});
- // fioriere ai piedi della facciata e lungo il recinto, ciuffi d'erba oltre la strada
+ // fioriere ai piedi della facciata e lungo il recinto
  for(let x=1.4;x<NX-1;x+=2.3)if(!d||Math.abs(x-d.p)>3.6)gn(root,'aiuola',{x,z:.55,ol:false});
  for(const x of[.75,NX-.75])for(const z of[2.3,6.4])gn(root,'aiuola',{x,z,ry:Math.PI/2,ol:false});
- for(let i=0;i<70;i++){const x=-14+((i*47)%151)/151*(NX+28),z=17.6+((i*83)%157)/157*9;gn(root,'ciuffo',{x,z,s:.8+(i%5)*.18,ry:i,cast:false,rec:false})}
  // bus e taxi
  gn(root,'bus',{x:5,z:12.4,ol:true});gn(root,'taxi',{x:11,z:14.8,ol:true});
  // alberi decorativi
@@ -574,14 +575,14 @@ api.pick=function(cx,cy){const r=glc.getBoundingClientRect();pv.set((cx-r.left)/
  const g=new THREE.Vector3();const gr=ray.ray.intersectPlane(pl,g)?[g.x,g.z]:null;return{ent,ground:gr}};
 const sp=(e)=>{};
 const perf={acc:0,n:0,low:0};
-function setQ(q){api.q=q;const pr=Math.min(devicePixelRatio||1,q>=2?2:q==1?1.5:1);renderer.setPixelRatio(pr);api.resize();
+function setQ(q){api.q=q;if(prato)prato.visible=q>=1;const pr=Math.min(devicePixelRatio||1,q>=2?2:q==1?1.5:1);renderer.setPixelRatio(pr);api.resize();
  renderer.shadowMap.enabled=q>=1;sun.castShadow=q>=1;
  // qualita' minima: niente luci puntiformi, sole di nuovo pieno
  luci.livello(q);brillare(q);atmosfera(q>=1?SERA:GIORNO);scene.traverse(o=>{if(o.material&&o.material.needsUpdate!==undefined)o.material.needsUpdate=true});
  mats.forEach(m=>{if(m.userData.nm)m.normalMap=q>=1?m.userData.nm:null;if(m.userData.cc)m.clearcoat=q>=1?m.userData.cc:0});
  scene.traverse(o=>{const m=o.material;if(m&&m.userData.cc)m.clearcoat=q>=1?m.userData.cc:0})}
 api.setQ=setQ;
-api.frame=function(st,dt){if(!api.ok||!api.room)return;const t=st.t;
+api.frame=function(st,dt){if(!api.ok||!api.room)return;const t=st.t;ventoErba(t);
  perf.acc+=dt;perf.n++;if(perf.n>=90&&api.auto!==false){const avg=perf.acc/perf.n;perf.acc=0;perf.n=0;
   if(avg>.026&&api.q>0){perf.low++;if(perf.low>=1){setQ(api.q-1);perf.low=0}}else if(avg<.0175&&api.q<(api.mobile?1:2)&&api.up!==false){perf.ok=(perf.ok||0)+1;if(perf.ok>=4){setQ(api.q+1);perf.ok=0;api.up=false}}}
  const sync=(p,s,hero)=>{p.g.position.set(s.gx,0,s.gy);

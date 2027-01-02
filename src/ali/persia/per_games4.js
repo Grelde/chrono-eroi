@@ -24,7 +24,7 @@ PLACES.mappazarathustra1={t:"Metti al posto giusto: il fuoco nel mondo",rounds:[
 MG.vetrinafuoco=["intruso"];MG.beneomale=["sort"];MG.storiaavesta=["order"];MG.placcaoxus=["dig"];MG.templofuoco=["diff"];MG.mappazarathustra1=["place"];
 Object.assign(UQ,{
  vetrinafuoco:[`Come si chiama il panno con cui i sacerdoti si coprono la bocca davanti al fuoco?`,`Padan`,[`Barsom`,`Kusti`,`Haoma`]],
- beneomale:[`Che cosa vuol dire asha?`,`Verità e ordine giusto`,[`Menzogna`,`Fuoco`,`Acqua`]],
+ beneomale:[`Che cosa vuol dire asha?`,`Verità e ordine giusto`,[`Menzogna e inganno`,`Il fuoco che brucia`,`L'acqua che scorre`]],
  storiaavesta:[`In che anno Anquetil-Duperron pubblicò lo Zend-Avesta?`,`1771`,[`1731`,`1805`,`1820`]],
  placcaoxus:[`Che cos'è il barsom?`,`Un fascio di ramoscelli sacri`,[`Una bevanda`,`Un panno bianco`,`Una moneta`]],
  templofuoco:[`Come si chiama il fuoco sacro di grado più alto?`,`Atash Behram`,[`Nowruz`,`Iranshah`,`Haoma`]],

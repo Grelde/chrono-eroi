@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.145.0
+
+- Ala Nok e Meroe: riscritte le risposte sbagliate di 998 domande, perché quella giusta non si riconosca più dalla lunghezza.
+
 ## v1.144.0
 
 - Teche dei manufatti: via il coperchio pieno e la striscia di luce davanti ai reperti, vetro più trasparente con spigoli chiari e riflessi.

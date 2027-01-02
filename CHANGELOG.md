@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.139.0
+
+- Ala dei Persiani: al posto delle emoji ci sono reperti 3D (la tomba di Ciro, la placca dell'Oxus, il darico, la colonna con i tori, la trireme...) e alle pareti quadri come i mattoni smaltati di Susa e i rilievi di Persepoli.
+
 ## v1.138.0
 
 - Ala dei Fenici: riscritte le risposte sbagliate di circa 1.800 domande, perché quella giusta non si riconosca più dalla lunghezza.

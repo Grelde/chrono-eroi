@@ -121,7 +121,7 @@ MK("Professore a Roma",3,6,[
 ["Che cosa fece per molti anni?","Insegnò e formò tanti allievi","Viaggiò per mare come marinaio|Si guadagnò da vivere dipingendo|Fece il soldato di professione"],
 ["Che cosa vuol dire «antichità italiche»?","Lo studio dei popoli dell'Italia prima di Roma","Lo studio dell'Italia di oggi|Lo studio delle città della Grecia|Lo studio delle province della Gallia"],
 ["Quale di questi è un popolo italico?","I Sanniti","Gli Aztechi|I Vichinghi|Gli Egizi"],
-["Quale di questi è un popolo italico?","Gli Umbri","I Persiani|I Fenici|Gli Inca"],
+["Quale altro popolo è italico?","Gli Umbri","I Persiani|I Fenici|Gli Inca"],
 ["Perché studiava anche altri popoli?","Per capire un popolo bisogna conoscere i vicini","Per puro caso, quando finivano gli Etruschi|Perché glielo imponeva il servizio militare|Non li studiava: vedeva solo gli Etruschi"],
 ["Che cosa si intende per «Italia prima di Roma»?","L'Italia dei tanti popoli prima della conquista romana","L'Italia divisa dei secoli del Medioevo in tanti piccoli comuni|L'Italia unita dei giorni nostri|L'Italia abitata dai dinosauri"]],
 [["Perché la guerra rendeva difficili gli studi?","Scavi, viaggi e pubblicazioni erano bloccati o pericolosi","Perché una legge vietava di possedere libri di storia antica|Per puro caso, dato che gli studiosi andavano tutti in ferie|Non li rendeva difficili: si scavava più di prima e meglio"],

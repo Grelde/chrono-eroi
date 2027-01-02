@@ -1,8 +1,13 @@
 # Cambiamenti
 
-## v1.142.0
+## v1.143.0
 
 - Teche dei manufatti: via il coperchio pieno e la striscia di luce davanti ai reperti, vetro più trasparente con spigoli chiari e riflessi.
+
+## v1.142.0
+
+- Ala degli Sciti: riscritte le risposte sbagliate di 1.256 domande, perché quella giusta non si riconosca più dalla lunghezza.
+- Etruschi: sei domande comparivano due volte con lo stesso testo nella stessa lezione. La seconda ora è formulata in modo diverso.
 
 ## v1.141.0
 

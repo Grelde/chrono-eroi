@@ -1,8 +1,12 @@
 # Cambiamenti
 
-## v1.141.0
+## v1.142.0
 
 - Ala degli Etruschi: al posto delle emoji ci sono reperti 3D (l'urna villanoviana, il fegato di Piacenza, l'Arringatore, le lamine di Pyrgi, le capanne...) e alle pareti pitture come quelle delle tombe di Tarquinia.
+
+## v1.141.0
+
+- Ala dei Persiani: riscritte le risposte sbagliate di 1.711 domande, perché quella giusta non si riconosca più dalla lunghezza.
 
 ## v1.140.0
 

@@ -222,6 +222,13 @@ def _teca_montanti(k, hx, hz, y, h, col='#e2d6b8', r=.04):
     k.metti(k.copie(k.scatola(r * 2, h, r * 2), [(a * hx, y, b * hz) for a in (-1, 1) for b in (-1, 1)]), col)
 
 
+def _teca_cornice(k, hx, hz, y, col='#e2d6b8', r=.04):
+    """Bordo superiore senza coperchio: dall'alto il reperto deve vedersi."""
+    for q in (-1, 1):
+        k.B(hx * 2 + r * 2, r * 2, r * 2, col, (0, y, q * hz))
+        k.B(r * 2, r * 2, hz * 2 - r * 2, col, (q * hx, y, 0))
+
+
 @modello
 def vetrina(k):
     k.B(1.6, .14, 1.6, '@legno', (0, .07, 0))
@@ -234,8 +241,7 @@ def vetrina(k):
     k.B(1.68, .14, 1.68, '#f1d9a8', (0, 1.02, 0), r=.05)
     k.B(1.55, .05, 1.55, '@fregio', (0, .94, 0))
     _teca_montanti(k, .74, .74, 1.76, 1.36)
-    k.B(1.62, .1, 1.62, '#e2d6b8', (0, 2.46, 0))
-    k.Y(.2, 0, .18, '@fregio', (0, 2.6, 0), (0, PI / 4, 0), lati=4)
+    _teca_cornice(k, .74, .74, 2.46)
 
 
 @modello
@@ -283,9 +289,7 @@ def rotonda(k):
     k.metti(k.onde(k.cono(.84, .76, .84, 72), 18, .045), '@legno', (0, .1, 0))
     k.Y(.88, .88, .12, '@fregio', (0, 1.0, 0), lati=24)
     k.metti(k.copie(k.segmento((0, -.65, 0), (0, .65, 0), .025, 5), [(math.cos(i * PI / 3) * .75, 1.74, math.sin(i * PI / 3) * .75) for i in range(6)]), '@fregio')
-    k.Y(.84, .84, .1, '@legno', (0, 2.43, 0), lati=24)
-    k.metti(k.palla(.8, 3), '@legno', (0, 2.45, 0), s=(1, .22, 1))
-    k.S(.1, '@fregio', (0, 2.68, 0))
+    k.metti(k.anello(.75, .035), '@fregio', (0, 2.43, 0), (PI / 2, 0, 0))
 
 
 @modello
@@ -302,7 +306,7 @@ def cassettiera(k):
                 k.metti(k.anello(.06, .016, PI, 5, 8), '@fregio', (x, y + .02, q * .61), (0, 0, PI))
     k.B(1.72, .1, 1.22, '@fregio', (0, 1.14, 0))
     _teca_montanti(k, .59, .44, 1.6, .84, '@fregio', .025)
-    k.B(1.3, .08, 1.0, '@fregio', (0, 2.04, 0))
+    _teca_cornice(k, .59, .44, 2.03, '@fregio', .025)
 
 
 @modello
@@ -316,7 +320,7 @@ def teca_grande(k):
             k.B(.75, .42, .05, '@legno', (x, .52, q * .765))
     k.B(6.15, .14, 1.65, '#f1d9a8', (0, 1.02, 0))
     k.metti(k.copie(k.scatola(.08, 1.34, .08), [(x, 1.76, q * .74) for x in (-2.97, -1, 1, 2.97) for q in (-1, 1)]), '#e2d6b8')
-    k.B(6.1, .1, 1.6, '@fregio', (0, 2.48, 0))
+    _teca_cornice(k, 2.97, .74, 2.45, '@fregio')
 
 
 @modello

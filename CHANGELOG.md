@@ -1,5 +1,10 @@
 # Cambiamenti
 
+## v1.146.0
+
+- Ala del Giappone: riscritte le risposte sbagliate di 780 domande, perché quella giusta non si riconosca più dalla lunghezza.
+- Corrette 8 risposte di altre ali che dicevano in pratica la stessa cosa di quella giusta.
+
 ## v1.145.0
 
 - Ala Nok e Meroe: riscritte le risposte sbagliate di 998 domande, perché quella giusta non si riconosca più dalla lunghezza.

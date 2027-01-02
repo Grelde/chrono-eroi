@@ -90,7 +90,7 @@ MK("I cavalli che piangono",3,6,[
 ["Quante ne aveva il re della città?","100.000","300.000|Nessuna|Un milione"],
 ["Che cosa chiese il re kushan al posto del resto?","La ciotola del Buddha e un monaco sapiente","Un grande elefante bianco bardato d'oro e di seta|La mano di una principessa|La spada del re sconfitto"],
 ["Chi era il monaco?","Ashvaghosha","Nagasena|Parshva|Tommaso"],
-["Che cosa pensarono i ministri?","Che un monaco valesse poco","Che un monaco valesse troppo poco per loro|Che quel monaco fosse un re travestito|Niente: approvarono subito senza discutere"],
+["Che cosa pensarono i ministri?","Che un monaco valesse poco","Che un monaco valesse più di tutto il regno|Che quel monaco fosse un re travestito|Niente: approvarono subito senza discutere"],
 ["Quanti cavalli fece digiunare il re?","Sette","Due|Cento|Uno"],
 ["Per quanti giorni?","Sei","Uno|Trenta|Cento"],
 ["Che cosa fecero i cavalli quando Ashvaghosha predicò?","Piangevano e non mangiavano","Mangiarono tutto il foraggio in un attimo|Ruppero i recinti e fuggirono lontano|Si addormentarono senza badare a lui"],

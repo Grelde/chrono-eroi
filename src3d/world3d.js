@@ -15,11 +15,14 @@ const api={ok:false,room:null};
 // di sera il museo vive delle sue lampade; alla qualita' minima (senza luci vere) si torna al giorno
 const SERA={cielo:[0xc4ccf0,0x7a6450,.4],sole:0xdfe0ff,forza:1.15,env:.2},GIORNO={cielo:[0xfff6e8,0xb89a6e,.7],sole:0xffe9c4,forza:2.7,env:.35};
 const atmosfera=a=>{hemi.color.setHex(a.cielo[0]);hemi.groundColor.setHex(a.cielo[1]);hemi.intensity=a.cielo[2];sun.color.setHex(a.sole);sun.intensity=a.forza;scene.environmentIntensity=a.env};
-// vetro delle teche: fisico (trasmissione) alla qualita' alta, semplice trasparenza sotto
-const VETRO=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.04,ior:1.5,thickness:.1,depthWrite:false});VETRO.userData.keep=1;
-const vetro=q=>{const si=q>=2;VETRO.transmission=si?.92:0;VETRO.transparent=!si;VETRO.opacity=si?1:.2;VETRO.color.setHex(si?0xffffff:0xcfeaff);VETRO.needsUpdate=true};
+// vetro delle teche: quasi invisibile al centro; si riconosce dagli spigoli chiari e da due riflessi di traverso
+const VETRO=new THREE.MeshBasicMaterial({transparent:true,depthWrite:false});VETRO.userData.keep=1;
+const giroUV=(g,n)=>{const u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setX(i,u.getX(i)*n);return g};
+const vetrata=()=>tex(256,256,(c,w,h)=>{c.fillStyle='rgba(190,230,255,.1)';c.fillRect(0,0,w,h);
+ for(const[x,l,a]of[[.22,.12,.48],[.43,.045,.36]]){const g=c.createLinearGradient(0,h,0,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.6,`rgba(255,255,255,${a})`);g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.beginPath();c.moveTo(x*w,h);c.lineTo((x+l)*w,h);c.lineTo((x+l+.3)*w,0);c.lineTo((x+.3)*w,0);c.fill()}
+ c.strokeStyle='rgba(225,246,255,.85)';c.lineWidth=8;c.strokeRect(4,4,w-8,h-8)},[1,1]);
 // con il bagliore le parti che brillano vanno oltre il bianco
-const brillare=q=>{vetro(q);BASIC.forEach(m=>m.color.copy(m.userData.base).multiplyScalar(q>=2?3.6:1))};
+const brillare=q=>{BASIC.forEach(m=>m.color.copy(m.userData.base).multiplyScalar(q>=2?3.6:1))};
 let ANISO=4,bagliore=null,riflessi=null,luci,hemi,fades=[],renderer,scene,camera,sun,host,glc,root,hl,pickables=[],people=new Map(),hero=null,dynObjs=[],spinners=[];
 const cam={x:0,z:0,zoom:1},tmp=new THREE.Vector3();
 const gm=new THREE.DataTexture(new Uint8Array([90,90,90,255,170,170,170,255,225,225,225,255,255,255,255,255]),4,1,THREE.RGBAFormat);gm.minFilter=gm.magFilter=THREE.NearestFilter;gm.needsUpdate=true;
@@ -403,14 +406,15 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.solidi=[];luci.ambien
  const S=[]; // solido -> gestito dal gioco
  const plantF=(x,z,s=1)=>{const g=new THREE.Group();g.position.set(x,0,z);gn(g,'vaso',{s,ol:true});add(g);macchia(x,z,1.5*s,1.5*s);return g};
  const bench=(x,z)=>{const g=new THREE.Group();g.position.set(x,0,z);gn(g,'panca',{ol:true});add(g);macchia(x,z,3.1,1.5,'quadra')};
- const glassM=VETRO;
+ if(!VETRO.map){VETRO.map=vetrata();VETRO.needsUpdate=true}
+ const glassM=VETRO,teca=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
  // espositori: forme diverse a seconda dell'oggetto e dell'ala, per sale meno monotone
  const WOOD={roma:'#7a4a22',egitto:'#b08a4a',sumeri:'#8a6a3a',assiri:'#5b4636',cina:'#7f1d1d',han:'#3b2a1a',indo:'#7c3a12',vedica:'#7c3a12',maurya:'#3b2a1a',hindukush:'#4a3a2a',babilonesi:'#5b4636',micenei:'#6b3a2a',fenici:'#5b3a2a',etruschi:'#6b3a22',persia:'#5a3d1a',sciti:'#6b4a1f',celti:'#4a3a22',nok:'#6b3a1a',giappone:'#5a2a2a',preistoria:'#6b4a2a'}[fam]||'#7a4a22';
  const TRIM={roma:'#d4a017',egitto:'#2a9d8f',sumeri:'#1e40af',assiri:'#0f766e',cina:'#d4a017',han:'#c9a15a',indo:'#d4a017',vedica:'#d4a017',maurya:'#c9a15a',hindukush:'#1d4e89',babilonesi:'#facc15',micenei:'#be123c',fenici:'#7e22ce',etruschi:'#c2622d',persia:'#c9a15a',sciti:'#d4a017',celti:'#166534',nok:'#c2622d',giappone:'#be185d',preistoria:'#c9a15a'}[fam]||'#d4a017';
  const BOOKC=fam=='cina'||fam=='han'||fam=='indo'||fam=='vedica'||fam=='maurya'||fam=='hindukush'?['#c9a86a','#b7925a','#d9bf88','#a8844e']:fam=='egitto'||fam=='sumeri'?['#d8c08a','#c9a86a','#e2cfa0','#b89a62']:['#b3222f','#2a6fd6','#3f9d3a','#d4a017','#7b2d8e','#c2410c'];
  const hid=t=>{let h=7;for(const c of String(t||''))h=(h*31+c.charCodeAt(0))>>>0;return h};
  const emo=(g,e,sz,y)=>{const sp=emojiSprite(e,sz);sp.position.set(0,y,0);g.add(sp);return sp};
- const TECA={vetrina:[2.4,1.2],rotonda:[2.39,.9],cassettiera:[1.99,.9],bacheca:[1.3,1.4]};
+ const TECA={vetrina:2.4,rotonda:2.39,cassettiera:1.99,bacheca:1.3};
  const VC={};const VAR=(kind,id,emoji)=>{if(!id||emoji=='🟠')return 0;VC[kind]=(VC[kind]||0)+1;const h=hid(fam)+VC[kind]*(kind=='case'?2:1)+(hid(id)%2);if(kind=='case')return h%5;if(kind=='plinth')return fam=='preistoria'?[0,1,2,3][h%4]:h%3;return h%4};
  const R=REPERTI[fam],REP=(id,emoji)=>R&&(R.id[id]||R.em[emoji]);
  const pedestal=(x,z,kind,emoji,name,id)=>{let rep;const g=new THREE.Group();g.position.set(x,0,z);const v=VAR(kind,id,emoji);
@@ -418,13 +422,14 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.solidi=[];luci.ambien
   const nome=kind=='case'?['vetrina','libreria','bacheca','rotonda','cassettiera'][v]:kind=='plinth'?['piedistallo','rocco','gradini','masso'][v]:['asta','cavalletto','stendardo','stele'][v];
   gn(g,nome,{pal,ol:true});macchia(x,z,2.4,2.4,nome=='rotonda'||nome=='asta'||nome=='masso'?'tonda':'quadra');
   if(nome=='piedistallo')for(let a=0;a<4;a++){const[m]=fascia('p',fregio(fam),6),q=new THREE.Mesh(new THREE.PlaneGeometry(1.2,.2),m);q.position.set(Math.sin(a*Math.PI/2)*.655,1.16,Math.cos(a*Math.PI/2)*.655);q.rotation.y=a*Math.PI/2;const uv=q.geometry.attributes.uv;for(let i=0;i<uv.count;i++)uv.setX(i,uv.getX(i)*.3+a*.2);g.add(q)}
-  if(TECA[nome]){const[h,l]=TECA[nome];gn(g,'luce_teca',{y:h,sx:l,cast:false});luci.fonte(root,'teca',x,h-.2,z)}
+  // solo la luce, senza striscia: starebbe davanti al reperto
+  if(TECA[nome])luci.fonte(root,'teca',x,TECA[nome]-.2,z);
   luci.piedistallo(root,x,z);
-  // il vetro resta trasparente, disegnato dal motore
-  if(nome=='vetrina')g.add(mesh(RB(1.5,1.34,1.5,.1),glassM,0,1.76,0,false,false,false));
-  if(nome=='bacheca')g.add(mesh(RB(1.7,.35,1.2,.04),glassM,0,1.15,0,false,false,false));
-  if(nome=='rotonda')g.add(mesh(new THREE.CylinderGeometry(.74,.74,1.34,20,1,true),glassM,0,1.75,0,false,false,false));
-  if(nome=='cassettiera')g.add(mesh(RB(1.2,.84,.9,.06),glassM,0,1.6,0,false,false,false));
+  // il vetro e' disegnato dal motore
+  if(nome=='vetrina')g.add(mesh(teca(1.5,1.34,1.5),glassM,0,1.76,0,false,false,false));
+  if(nome=='bacheca')g.add(mesh(teca(1.7,.35,1.2),glassM,0,1.15,0,false,false,false));
+  if(nome=='rotonda')g.add(mesh(giroUV(new THREE.CylinderGeometry(.74,.74,1.34,20,1,true),4),glassM,0,1.75,0,false,false,false));
+  if(nome=='cassettiera')g.add(mesh(teca(1.2,.84,.9),glassM,0,1.6,0,false,false,false));
   if(emoji=='🟠'){g.add(mesh(RB(.5,.12,.5,.04),M('#2b2b2b'),0,1.15,0));const am=mesh(new THREE.IcosahedronGeometry(.42,2),new THREE.MeshPhysicalMaterial({color:0xf29a12,transparent:true,opacity:.78,roughness:.15,clearcoat:1,emissive:0x5a2a00}),0,1.55,0,false,false,false);am.scale.set(1.2,.85,1);g.add(am);const bug=new THREE.Group();bug.position.set(0,1.55,0);[[0,0,.13],[0,0,-.08]].forEach(([x,y,r])=>bug.add(mesh(new THREE.SphereGeometry(.09,8,6),M('#2a1a0a'),x,y,r,false,false,false)));[-1,1].forEach(q=>{const w=mesh(new THREE.SphereGeometry(.1,8,6),M('#d8e8f0'),q*.1,.04,0,false,false,false);w.scale.set(1.2,.2,.7);bug.add(w)});g.add(bug)}
   else if(REP(id,emoji)){const[y,s,z=0]={libreria:[2.8,1],bacheca:[1.36,.85],rotonda:[1.09,1.1],cassettiera:[1.14,.95],vetrina:[1.09,1.15],piedistallo:[1.48,1.25],rocco:[1.51,1.2],gradini:[.98,1.3],masso:[1.24,1.15],asta:[1.81,1],cavalletto:[1,1.05,.35],stendardo:[1.1,1.1,.4],stele:[1.2,1.1,.45]}[nome];rep=reperto(g,REP(id,emoji),{y,s,z})}
   else{const Y={libreria:[1.1,3.45],bacheca:[1.1,1.85],rotonda:[1.1,1.7],cassettiera:[1,1.58],vetrina:[1.1,1.7],piedistallo:[1.7,2.4],rocco:[1.7,2.4],gradini:[1.7,1.95],masso:[1.7,2.0],asta:[1.7,2.55],cavalletto:[1.2,1.6],stendardo:[1.1,1.9],stele:[1.2,1.85]}[nome];
@@ -441,7 +446,7 @@ api.build=function(spec){if(!api.ok)return;clearRoom();api.solidi=[];luci.ambien
    const alongZ=Math.abs(a.gx-b.gx)<.6&&ia.wallX,alongX=Math.abs(a.gy-b.gy)<.6&&ia.wallZ;if(!alongZ&&!alongX)continue;{const r=ia.r,mx=(a.gx+b.gx)/2,mz=(a.gy+b.gy)/2;if(alongX?Math.abs(mx-(r.x0+r.x1)/2)>(r.x1-r.x0)*.2:Math.abs(mz-(r.z0+r.z1)/2)>(r.z1-r.z0)*.2)continue}if(hid(a.id+b.id)%2)continue;
    MRG.set(a.id,{lead:1,a,b,alongX});MRG.set(b.id,{lead:0});break}})}
  const bigCase=(m)=>{const {a,b,alongX}=m,cx=(a.gx+b.gx)/2,cz=(a.gy+b.gy)/2,L=Math.hypot(a.gx-b.gx,a.gy-b.gy)+1.8,g=new THREE.Group();g.position.set(cx,0,cz);if(!alongX)g.rotation.y=Math.PI/2;
-  gn(g,'teca_grande',{sx:L/6,pal:{legno:WOOD,fregio:TRIM},ol:true});gn(g,'luce_teca',{y:2.4,sx:L-.5,cast:false});luci.fonte(root,'teca',cx,2.2,cz);api.solidi.push({gx:cx,gy:cz,hw:alongX?L/2+.4:1.15,hh:alongX?1.15:L/2+.4});luci.piedistallo(root,cx,cz);g.add(mesh(RB(L,1.34,1.5,.08),glassM,0,1.76,0,false,false,false));add(g)};
+  gn(g,'teca_grande',{sx:L/6,pal:{legno:WOOD,fregio:TRIM},ol:true});luci.fonte(root,'teca',cx,2.2,cz);api.solidi.push({gx:cx,gy:cz,hw:alongX?L/2+.4:1.15,hh:alongX?1.15:L/2+.4});luci.piedistallo(root,cx,cz);g.add(mesh(teca(L,1.34,1.5),glassM,0,1.76,0,false,false,false));add(g)};
  objs.filter(o=>o.k!='wall').forEach(o=>{const mg=MRG.get(o.id);let g;if(mg){if(mg.lead)bigCase(mg);g=new THREE.Group();g.position.set(o.gx,0,o.gy);const n=REP(o.id,o.emoji);if(n)reperto(g,n,{y:1.09,s:1.15}).rotation.y=Math.PI/4;else{const sp=emojiSprite(o.emoji,1.1);sp.position.set(0,1.7,0);g.add(sp)}add(g)}else g=pedestal(o.gx,o.gy,o.k,o.emoji,o.name,o.id);const pk=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,3,10),new THREE.MeshBasicMaterial({visible:false}));pk.position.set(o.gx,1.5,o.gy);pk.userData.pick={kind:'obj',id:o.id};add(pk);pickables.push(pk);dynObjs.push({id:o.id,x:o.gx,y:0,z:o.gy})});
  // cartelli degli allestimenti: leggio con titolo, si può leggere avvicinandosi
  (spec.signs||[]).forEach(o=>{const g=new THREE.Group();g.position.set(o.gx,0,o.gy);gn(g,'leggio',{ol:true});

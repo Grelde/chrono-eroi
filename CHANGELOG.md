@@ -1,5 +1,9 @@
 # Cambiamenti
 
+## v1.140.0
+
+- Teche dei manufatti: via il coperchio pieno e la striscia di luce davanti ai reperti, vetro più trasparente con spigoli chiari e riflessi.
+
 ## v1.139.0
 
 - Ala degli Etruschi: riscritte le risposte sbagliate di 1.674 domande, perché quella giusta non si riconosca più dalla lunghezza.

@@ -7,7 +7,7 @@ MK("I giochi in onore del morto",3,6,[
 [["Che cosa organizzava la famiglia per onorare un morto?","Dei giochi","Una guerra|Un viaggio|Niente"],
 ["Che tipo di giochi?","Gare sportive","Giochi da tavolo moderni|Videogiochi|Quiz televisivi"],
 ["Quale di questi atleti compare?","Il lottatore","Il nuotatore olimpico moderno|Il pilota di auto|Lo sciatore"],
-["Quale di questi atleti compare?","Il lanciatore di disco","Il giocatore di tennis|Il ciclista|Il pattinatore"],
+["Quale altro atleta compare?","Il lanciatore di disco","Il giocatore di tennis|Il ciclista|Il pattinatore"],
 ["Che cos'è una biga?","Un carro tirato da due cavalli","Una nave a due file di remi|Una tribuna per gli spettatori|Una spada a doppio taglio"],
 ["Davanti a chi si correva?","A un pubblico sulle tribune","Da soli al buio|Davanti al re di Persia|In una stanza chiusa"],
 ["Chi altro faceva giochi per i funerali?","I Greci","I Cinesi|Gli Aztechi|I Vichinghi"],
